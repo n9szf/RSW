@@ -112,11 +112,23 @@ floor_z = base_h - 1.2;          // floor level = sill of the arch doors
 ceil_z  = 25.5;                  // ceiling, above the tops of the arches (24 ft)  ESTIMATE from the photos
 wain_h  = 5;                     // dark wood wainscot                              ESTIMATE from the photos
 
-plaster = "#D8CDB0"; wood = "#4E3220"; oak = "#8A6238"; floorc = "#B5AC9A"; lampw = "#F2EFE6"; board = "#1C1C1C";
-brick = "#C8873F"; band = "#C27E3A"; stone = "#C4BDAB"; frame = "#B5532E";   // brick, stone and window frames from Tom's photos (10/9)
+plaster = "#D8CDB0";
+wood = "#4E3220";
+oak = "#8A6238";
+floorc = "#B5AC9A";
+lampw = "#F2EFE6";
+board = "#1C1C1C";
+brick = "#C8873F";   // brick, stone and window frames from Tom's photos (10/9)
+band = "#C27E3A";
+stone = "#C4BDAB";
+frame = "#B5532E";
 MORTAR = "#2A6FDB";   // mortar joints BLUE for now so they stand out (Tom 11/25); the real mortar is a red-brown - set "#8A4A32" for that
 BAND_P = 1.6;   // the brick is laid in banded rustication: a sunk joint every 1.6 ft (photos)
-slate = "#4A4E52"; trim = "#2F4A3A"; glass = "#1E2A33"; pave = "#8E5A45"; metal = "#5E6B5E";
+slate = "#4A4E52";
+trim = "#2F4A3A";
+glass = "#1E2A33";
+pave = "#8E5A45";
+metal = "#5E6B5E";
 T = main_w;   // y of the track-side wall
 
 // ---------------- helpers ----------------
