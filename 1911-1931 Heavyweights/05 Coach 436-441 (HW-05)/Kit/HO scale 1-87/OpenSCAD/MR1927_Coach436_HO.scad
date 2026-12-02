@@ -1,6 +1,6 @@
 // =====================================================================
 //  MR1927_Coach436_HO.scad  -  STAND-ALONE KIT FILE   1:87 (HO scale)
-//  Milwaukee Road 1911-1931 Heavyweights  -  Coach 436-441
+//  Milwaukee Road 1911-1931 Heavyweights  -  Coach 436
 //  Created by Tom Fleming, ribsideworks@gmail.com
 //
 //  Everything is in this one file - open it in OpenSCAD (2025 or newer, Manifold) on its own.
@@ -253,6 +253,8 @@ RIVET_D_IN = 0.875; // rivet head, prototype inches (drawn at least 0.45 mm acro
 RIVETS_HO  = false; // HO rivets come out about 0.3 mm - too small for FDM; true for a resin printer
 MAIL_CATCHERS = [];  // mail catcher arms beside the mail doors [x_ft, side (0 both / -1 / 1)] - RPO and mail cars (Tom 11/17)
 CLER_SASH  = [];    // deck sash windows cut through both deck sides [x_ft, w_in, h_in] (Tom 11/16)
+TRUSS_RODS = [];    // wooden-car truss rods [queen_x0_ft, queen_x1_ft, drop_in below the floor, rod_dia_in, [y_in, ...]]:
+                    //   each rod runs from the truck clearance zone down to two queen posts and back up (1876-1908 cars, Tom 12/01)
 CLER_VENTS = [];    // louvred vents in both deck sides [x_ft, w_in, h_in, slats]
 GRILLES = [];   // door / side grilles [x_ft, z0_in, w_in, h_in, side, slats, inset_in] - per car in its lib (Tom 10/26)
 GLASS_FROST = [0.74, 0.78, 0.80, 0.90];   // frosted panes (window entry 7th value 1) - preview only
@@ -334,7 +336,7 @@ function mr_window_row(start_ft, pitch_ft, n, w_in, h_in, sill_in) =
 // ===================== CAR DATA =====================
 
 // =====================================================================
-//  MR1927_Coach436_lib.scad  -  prototype data: Coach 436-441  (1911-1931 Heavyweights)
+//  MR1927_Coach436_lib.scad  -  prototype data: Coach 436  (1911-1931 Heavyweights)
 //
 //  Every dimension here is an ESTIMATE until checked against the
 //  diagrams / photos you put in ../drawings/.  Units: prototype feet or
@@ -342,11 +344,11 @@ function mr_window_row(start_ft, pitch_ft, n, w_in, h_in, sill_in) =
 //  Shared code: ../../../common/   Fleet settings: common/mr_config.scad
 // =====================================================================
 
-CAR_NAME  = "Coach 436-441";
+CAR_NAME  = "Coach 436";
 CAR_TRAIN = "1911-1931 Heavyweights";
 
 // ---- body ----
-LEN_FT       = 78;    // over body (end sheet to end sheet)
+LEN_FT       = 77.8;    // over body (end sheet to end sheet)
 WIDTH_FT     = 9.9;    // over side sheets
 SIDE_FT      = 7.75;   // bottom of side sill to eave
 ROOF_RISE_FT = 1;   // eave to roof peak
@@ -398,45 +400,55 @@ DIAPHRAGM_TOP_IN = 88;     // top of the frame above the side-sill bottom
 // ---- openings ----  window: [x_ft, w_in, h_in, sill_in, side, shape]  (x from A end, sill above side-sill bottom)
 //   side: 0 both, -1 only -Y side, 1 only +Y side;  shape: 0 rectangle, 1 round porthole (w = diameter), 2 oval
 WINDOWS = [
-        [8, 28, 30, 36, 0, 0],
-        [8, 28, 8, 69, 0, 0],
-        [11.95, 28, 30, 36, 0, 0],
-        [11.95, 28, 8, 69, 0, 0],
-        [15.9, 28, 30, 36, 0, 0],
-        [15.9, 28, 8, 69, 0, 0],
-        [19.85, 28, 30, 36, 0, 0],
-        [19.85, 28, 8, 69, 0, 0],
-        [23.8, 28, 30, 36, 0, 0],
-        [23.8, 28, 8, 69, 0, 0],
-        [27.75, 28, 30, 36, 0, 0],
-        [27.75, 28, 8, 69, 0, 0],
-        [31.7, 28, 30, 36, 0, 0],
-        [31.7, 28, 8, 69, 0, 0],
-        [35.65, 28, 30, 36, 0, 0],
-        [35.65, 28, 8, 69, 0, 0],
-        [39.6, 28, 30, 36, 0, 0],
-        [39.6, 28, 8, 69, 0, 0],
-        [43.55, 28, 30, 36, 0, 0],
-        [43.55, 28, 8, 69, 0, 0],
-        [47.5, 28, 30, 36, 0, 0],
-        [47.5, 28, 8, 69, 0, 0],
-        [51.45, 28, 30, 36, 0, 0],
-        [51.45, 28, 8, 69, 0, 0],
-        [55.4, 28, 30, 36, 0, 0],
-        [55.4, 28, 8, 69, 0, 0],
-        [59.35, 28, 30, 36, 0, 0],
-        [59.35, 28, 8, 69, 0, 0],
-        [63.3, 28, 30, 36, 0, 0],
-        [63.3, 28, 8, 69, 0, 0],
-        [67.25, 28, 30, 36, 0, 0],
-        [67.25, 28, 8, 69, 0, 0],
-        [5, 18, 24, 44, 0, 0],
-        [73, 18, 24, 44, 0, 0],
+        [10.49, 24, 28, 36, 0, 0],
+        [10.49, 24, 8, 67, 0, 0],
+        [13.23, 24, 28, 36, 0, 0],
+        [13.23, 24, 8, 67, 0, 0],
+        [16.6, 24, 28, 36, 0, 0],
+        [16.6, 24, 8, 67, 0, 0],
+        [19.34, 24, 28, 36, 0, 0],
+        [19.34, 24, 8, 67, 0, 0],
+        [22.85, 24, 28, 36, 0, 0],
+        [22.85, 24, 8, 67, 0, 0],
+        [25.77, 24, 28, 36, 0, 0],
+        [25.77, 24, 8, 67, 0, 0],
+        [29.23, 24, 28, 36, 0, 0],
+        [29.23, 24, 8, 67, 0, 0],
+        [31.92, 24, 28, 36, 0, 0],
+        [31.92, 24, 8, 67, 0, 0],
+        [35.39, 24, 28, 36, 0, 0],
+        [35.39, 24, 8, 67, 0, 0],
+        [38.31, 24, 28, 36, 0, 0],
+        [38.31, 24, 8, 67, 0, 0],
+        [41.77, 24, 28, 36, 0, 0],
+        [41.77, 24, 8, 67, 0, 0],
+        [44.47, 24, 28, 36, 0, 0],
+        [44.47, 24, 8, 67, 0, 0],
+        [47.47, 24, 28, 36, 0, 0],
+        [47.47, 24, 8, 67, 0, 0],
+        [50.16, 24, 28, 36, 0, 0],
+        [50.16, 24, 8, 67, 0, 0],
+        [52.95, 24, 28, 36, 0, 0],
+        [52.95, 24, 8, 67, 0, 0],
+        [55.77, 24, 28, 36, 0, 0],
+        [55.77, 24, 8, 67, 0, 0],
+        [58.87, 24, 28, 36, 0, 0],
+        [58.87, 24, 8, 67, 0, 0],
+        [61.56, 24, 28, 36, 0, 0],
+        [61.56, 24, 8, 67, 0, 0],
+        [64.57, 24, 28, 36, 0, 0],
+        [64.57, 24, 8, 67, 0, 0],
+        [67.26, 24, 28, 36, 0, 0],
+        [67.26, 24, 8, 67, 0, 0],
+        [6.53, 20, 28, 36, 0, 0],
+        [6.53, 20, 8, 67, 0, 0],
+        [70.46, 20, 28, 36, 0, 0],
+        [70.46, 20, 8, 67, 0, 0],
         [1.75, 16, 26, 46, 0, 0],
-        [76.25, 16, 26, 46, 0, 0]];
+        [76.05, 16, 26, 46, 0, 0]];
 DOME_WINDOWS = [];
 // door (cut open): [x_ft, w_in, h_in, sill_in]
-DOORS = [[1.75, 26, 80, 6], [76.25, 26, 80, 6]];
+DOORS = [[1.75, 26, 80, 6], [76.05, 26, 80, 6]];
 // closed side door: [x_ft, w_in, h_in, sill_in, side, recess_in]  (recess_in 0 = engraved outline)
 DOOR_PANELS = [];
 // vestibule step boxes: "auto" (under every vestibule side door) | [] | [[x_ft, door_w_in, side], ...]
@@ -478,11 +490,11 @@ VENT_MESH = true;    // crosshatch screen on the vent face (fine detail - resin 
 LETTERING    = "CHICAGO MILWAUKEE & ST. PAUL";
 LETTER_POS_FT = [];   // optional: one x (ft) per letter, -Y side (letterboard broken by windows)
 LETTER_X0_FT = 16;   // centre of first letter
-LETTER_X1_FT = 62;   // centre of last letter
+LETTER_X1_FT = 61.8;   // centre of last letter
 LETTER_Z_IN  = 84;     // baseline above the side-sill bottom
 LETTER_H_IN  = 5;
 // more lettering: [text, x_ft (centre), baseline_in, height_in]
-EXTRA_TEXT   = [["436", 39, 10, 4, 2]];
+EXTRA_TEXT   = [["436", 38.9, 10, 4, 2]];
 
 // ---- side treatment ----
 FLUTES         = "none";   // "none" | "groove" (1937 fluting) | "rib" (1938 Kuhler)
@@ -508,41 +520,41 @@ DOME_RISE_FT  = 0;
 DOME_SLOPE_FT = 6;
 
 // ---- removable roof ----  (lip, magnet size and LED options: common/mr_config.scad)
-MAGNET_X_FT = [9.75, 37.75, 74.5];   // magnet pairs, placed on window piers
+MAGNET_X_FT = [5, 39.9, 72.8];   // magnet pairs, placed on window piers
 
 // ---- interior ----  zone types: see common/mr_interior.scad
 INTERIOR = false;
 INTERIOR_ZONES = [
-    ["bulkhead", 3.6],
-    ["toilet", 3.8, 6.6],
-    ["coach", 6.8, 71.2],
-    ["toilet", 71.4, 74.2],
-    ["bulkhead", 74.4]
+    ["bulkhead", 2.65],
+    ["toilet", 2.85, 8.15],
+    ["coach", 8.35, 69.25],
+    ["toilet", 69.45, 74.95],
+    ["bulkhead", 75.15]
 ];
 
 // ---- underframe ----  hangs under the floor and prints with it (clears the truck swing zones)
 UNDERFRAME       = false;
 CENTER_SILL_W_IN = 24;
 CENTER_SILL_D_IN = 14;
-CROSSBEARERS_FT  = [29.27, 33.65, 48.73, 51.16];
+CROSSBEARERS_FT  = [29.42, 33.69, 48.38, 50.75];
 CROSSBEARER_W_IN = 6;
 CROSSBEARER_D_IN = 8;
 UNDER_MAX_IN     = 30;     // nothing hangs lower than this below the floor
 // equipment: ["box", x_ft, y_in, l_in, w_in, h_in] | ["tank", x_ft, y_in, l_in, dia_in] | ["tankx", x_ft, y_in, dia_in, len_in]
 UNDER_EQUIP = [
-    ["box", 21.39, 0, 36, 22, 22],
-    ["box", 38.95, 0, 100, 50, 27],
-    ["tankx", 45.28, 0, 16, 44],
-    ["tankx", 46.54, 0, 16, 44],
-    ["box", 49.27, 0, 32, 30, 10],
-    ["box", 52.77, 0, 28, 20, 16],
-    ["box", 56.47, 0, 59, 70, 30]
+    ["box", 21.74, 0, 36, 22, 22],
+    ["box", 38.85, 0, 100, 50, 27],
+    ["tankx", 45.01, 0, 16, 44],
+    ["tankx", 46.25, 0, 16, 44],
+    ["box", 48.9, 0, 32, 30, 10],
+    ["box", 52.31, 0, 28, 20, 16],
+    ["box", 55.92, 0, 59, 70, 30]
 ];
 
 // ---- running gear ----  (truck designs: ../../../Trucks/)
 TRUCK_AXLES        = 3;
-TRUCK_WHEELBASE_FT = 11;
-TRUCK_CENTERS_FT   = [10, 68];
+TRUCK_WHEELBASE_FT = 10.5;
+TRUCK_CENTERS_FT   = [10.65, 67.15];
 ELEC_BOX_X_FT      = 0;   // lighting-pack box centre (0 = midway between the trucks)
 
 // ---- printing ----
@@ -556,7 +568,7 @@ FLOOR_COLOR    = "#4A4A4A";
 INTERIOR_COLOR = "#7A3B2E";
 // ---- heavyweight clerestory (deck) roof - 1927 Olympian as built ----
 // [x0_ft, x1_ft, w_in, top_in above the eave, bonnet hood_ft, arch_in, end_in] - as Coach 4000 (Tom 10/29)
-CLERESTORY = [0, 78.0, 66, 37, 3.0, 3, 6];
+CLERESTORY = [0, 77.8, 66, 37, 3.0, 3, 6];
 // deck sash windows, cut through both deck sides: [x_ft, w_in, h_in] (Tom 11/16)
 CLER_SASH = [[4.5, 18, 11], [7.0, 18, 11], [9.5, 18, 11], [12.0, 18, 11], [14.5, 18, 11], [17.0, 18, 11], [19.5, 18, 11], [22.0, 18, 11], [24.5, 18, 11], [27.0, 18, 11], [29.5, 18, 11], [32.0, 18, 11], [34.5, 18, 11], [37.0, 18, 11], [39.5, 18, 11], [42.0, 18, 11], [44.5, 18, 11], [47.0, 18, 11], [49.5, 18, 11], [52.0, 18, 11], [54.5, 18, 11], [57.0, 18, 11], [59.5, 18, 11], [62.0, 18, 11], [64.5, 18, 11], [67.0, 18, 11], [69.5, 18, 11], [72.0, 18, 11]];
 // louvred vents: [x_ft, w_in, h_in, slats]
@@ -788,12 +800,17 @@ module mr_joint_pins() {
 //   shape: 0 rectangle (rounded corners), 1 round porthole (diameter w), 2 oval (rounded ends),
 //          3 arched top (1934 cars), 4 / 5 Kuhler fin window rounded toward the B / A end (1938 Beaver Tail),
 //          6 / 7 raked window, back edge sloped toward the B / A end (1936-37 Beaver Tail, book p. 23; Tom 10/26)
+//          8 segmental arch: straight sides, flat circular arc across the top (wooden-car transoms, P-63; Tom 12/02)
 module mr_opening2d(w, h, shape) {
     if (shape == 1) translate([0, w/2]) circle(d = w, $fn = 40);
     else if (shape == 2) hull() for (e = [-1, 1]) translate([e * (w - h)/2, h/2]) circle(d = h, $fn = 32);
     else if (shape == 3) hull() {   // arched top (1934 cars): square at the bottom, oval at the top
         translate([0, (h - w * 0.2) / 2]) offset(r = w * 0.05) offset(delta = -w * 0.05) square([w, h - w * 0.2], center = true);
         translate([0, h - w * 0.2]) scale([1, 0.4]) circle(d = w, $fn = 48);
+    }
+    else if (shape == 8) let(rise = min(h * 0.5, w * 0.18), R = (w * w / 4 + rise * rise) / (2 * rise)) union() {
+        translate([-w/2, 0]) square([w, h - rise + 0.01]);                     // straight sides
+        intersection() { translate([-w/2, 0]) square([w, h]); translate([0, h - R]) circle(r = R, $fn = 120); }   // segmental top
     }
     else if (shape == 6 || shape == 7) mirror([shape == 7 ? 1 : 0, 0])   // raked: square front edge, short top, sloped back edge
         offset(r = h * 0.06) offset(delta = -h * 0.06)
@@ -2458,6 +2475,33 @@ module mr_underframe() {
         for (x = tcs)                                                                               // body bolsters (inside the truck sideframes)
             translate([x - inch(9), -(T_YI - 1.5), -BOLSTER_H + 0.5])
                 cube([inch(18), 2 * (T_YI - 1.5), BOLSTER_H - 0.49]);
+        mr_truss_rods();
+    }
+}
+
+// ---------- truss rods and queen posts (wooden cars, 1876-1908 - Tom 12/01) ----------
+// TRUSS_RODS = [queen_x0_ft, queen_x1_ft, drop_in, rod_dia_in, [y_in, ...]]. Each rod starts under the floor at the
+// edge of the truck swing zone (so it never fouls a truck), drops to the two queen posts and runs level between them,
+// with a turnbuckle at mid-car. Rods are drawn at least 0.8 mm thick so they print.
+module mr_truss_seg(a, b, d) hull() { translate(a) sphere(d = d, $fn = 12); translate(b) sphere(d = d, $fn = 12); }
+module mr_truss_rods() {
+    if (len(TRUSS_RODS) > 4) {
+        tcs = [for (tc = TRUCK_CENTERS_FT) ft(tc)];
+        xa = tcs[0] + UF_ZONE; xb = tcs[len(tcs) - 1] - UF_ZONE;
+        q0 = ft(TRUSS_RODS[0]); q1 = ft(TRUSS_RODS[1]);
+        dz = -min(inch(TRUSS_RODS[2]), UF_MAX);
+        d  = max(inch(TRUSS_RODS[3]), 0.8);
+        ys = TRUSS_RODS[4];
+        z0 = -d / 2;
+        for (yi = ys) let(y = inch(yi)) {
+            mr_truss_seg([xa, y, z0], [q0, y, dz], d);
+            mr_truss_seg([q0, y, dz], [q1, y, dz], d);
+            mr_truss_seg([q1, y, dz], [xb, y, z0], d);
+            translate([(q0 + q1) / 2, y, dz]) rotate([0, 90, 0]) cylinder(d = d * 2.2, h = max(inch(10), 2), center = true, $fn = 12);   // turnbuckle
+        }
+        pw = max(inch(4), 1.2);
+        for (q = [q0, q1]) for (yi = ys)                                                         // queen posts
+            translate([q - pw / 2, inch(yi) - pw / 2, dz]) cube([pw, pw, -dz + 0.01]);
     }
 }
 

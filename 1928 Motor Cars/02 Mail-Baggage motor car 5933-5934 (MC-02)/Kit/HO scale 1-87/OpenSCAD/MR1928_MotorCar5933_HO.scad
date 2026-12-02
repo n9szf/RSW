@@ -20,13 +20,14 @@
 // =====================================================================
 
 // ---------------- choose ----------------
-VARIANT   = "P31";      // "P30" | "P31" | "P35"
+VARIANT   = "P31";      // "P30" | "P31" | "P35" | "LOCO" (Ryan-Harvester / Pullman steam Locomotor 5940-5942, 1929)
 CAR_NO    = "5933";     // number shown on the sides and the cab end
 SCALE     = 87.1;         // 29 = G (1:29), 48 = O (1:48), 87.1 = HO
 PART      = "assembly"; // assembly | body | roof | floor | sideframe_motor | sideframe_trailer | bolster_motor | bolster_trailer | wheel (G) | joint_test | truck_motor | truck_trailer
 SECTION   = 0;          // 0 = whole part; 1..n = one print section of body / roof / floor
 LETTERING = SCALE < 60; // raised lettering (off for HO - use decals)
-LETTERBOARD = "CHICAGO MILWAUKEE ST. PAUL & PACIFIC";   // TDQ-679: 1928 lettering to confirm
+LETTERBOARD = "THE MILWAUKEE ROAD";   // photos 1931-1952 (TDQ-680); 1931 also CMStP&P near the cab
+RC = 24;                // cab end corner radius in plan - rounded end from the photos, radius EST
 SHOW_WHEELS = true;     // assembly view only
 PRINT_ORIENT = false;   // true: each print part turned to its printing position (floor upside down, sideframes inner face down)
 $with_letters = true;  // the renderer turns this off and asks for the lettering on its own
@@ -74,27 +75,39 @@ function pwin(c) = [c - 14/12, c + 14/12, 85, 116, "w"];
 SIDE_P35 = concat(
     [[0.7, 3.7, 46, 136, "d"], [1.55, 2.85, 98, 124, "w"]],                    // rear side door with sash
     [for (k = [0:11]) pwin(5.3 + 2.9 * k)],                                    // 12 windows (main room 34 + smoker 10)
-    [[45.0, 50.4, 46, 138, "d"]], [for (k = [0:3]) [45.55 + k * 1.3, 46.25 + k * 1.3, 112, 130, "w"]],   // baggage door, 4 lights
-    [[62.2, 66.9, 46, 136, "d"], [62.6, 64.2, 66, 126, "l"]],                  // engine-room door, louvred leaf
-    [[67.1, 68.8, 100, 131, "w"], [69.2, 70.9, 100, 131, "w"]]);               // cab windows
+    [[45.0, 50.4, 46, 138, "d"]], [for (i = [0:3], j = [0:2]) [45.700 + i * 1.000 + 0.06, 45.700 + i * 1.000 + 0.940, 111 + j * 8, 117.5 + j * 8, "w"]],   // baggage door with a 4 x 3 light (photos)
+    [[61.8, 66.0, 46, 136, "d"], [62.2, 63.8, 66, 126, "l"]],                  // engine-room door, louvred leaf
+    [[67.4, 69.6, 100, 131, "w"]]);                                            // cab side window (photos)
 SIDE_P30 = concat(
     [[4.9, 8.1, 46, 136, "d"], [5.8, 7.2, 100, 124, "w"]],                     // mail door with sash
     [[9.2, 10.6, 92, 124, "g"], [11.5, 13.1, 92, 124, "g"]],                   // barred mail-room windows
-    [[45.0, 50.6, 46, 138, "d"]], [for (k = [0:3]) [45.55 + k * 1.35, 46.25 + k * 1.35, 112, 130, "w"]],
-    [[62.2, 67.0, 46, 136, "d"], [62.6, 64.3, 66, 126, "l"]],
-    [[67.3, 68.9, 100, 131, "w"], [69.3, 70.9, 100, 131, "w"]]);
+    [[45.0, 50.6, 46, 138, "d"]], [for (i = [0:3], j = [0:2]) [45.750 + i * 1.025 + 0.06, 45.750 + i * 1.025 + 0.965, 111 + j * 8, 117.5 + j * 8, "w"]],
+    [[61.8, 66.0, 46, 136, "d"], [62.2, 63.8, 66, 126, "l"]],
+    [[67.4, 69.6, 100, 131, "w"]]);
 SIDE_P31 = concat(
     [[4.9, 8.1, 46, 136, "d"], [5.8, 7.2, 100, 124, "w"]],
     [[9.2, 10.6, 92, 124, "g"], [11.5, 13.1, 92, 124, "g"]],
-    [[45.3, 51.0, 46, 138, "d"]], [for (k = [0:3]) [45.85 + k * 1.37, 46.55 + k * 1.37, 112, 130, "w"]],
-    [[62.6, 67.3, 46, 136, "d"], [63.0, 64.7, 66, 126, "l"]],
-    [[67.6, 69.1, 100, 131, "w"], [69.5, 71.0, 100, 131, "w"]]);
-SIDE = VARIANT == "P35" ? SIDE_P35 : (VARIANT == "P31" ? SIDE_P31 : SIDE_P30);
+    [[45.3, 51.0, 46, 138, "d"]], [for (i = [0:3], j = [0:2]) [46.050 + i * 1.050 + 0.06, 46.050 + i * 1.050 + 0.990, 111 + j * 8, 117.5 + j * 8, "w"]],
+    [[61.8, 66.0, 46, 136, "d"], [62.2, 63.8, 66, 126, "l"]],
+    [[67.4, 69.6, 100, 131, "w"]]);
+// Locomotor 5940-5942 (1929): RPO room at the rear (mail door with a 3 x 3 light), express door mid-car,
+// engine-room door, cab door and two cab windows; all positions EST from the photos (no diagram found).
+function grid3(x0, x1) = [for (i = [0:2], j = [0:2]) [x0 + i * (x1 - x0) / 3 + 0.06, x0 + (i + 1) * (x1 - x0) / 3 - 0.06, 110 + j * 8, 116.5 + j * 8, "w"]];
+SIDE_LOCO = concat(
+    [[3.0, 6.4, 46, 136, "d"]], grid3(3.5, 5.9),                               // mail door
+    [[9.0, 10.4, 92, 124, "g"]],                                               // barred mail window
+    [[30.0, 34.8, 46, 138, "d"]], grid3(30.6, 34.2),                           // express door
+    [[51.5, 54.9, 46, 136, "d"], [51.9, 53.4, 66, 126, "l"]],                  // engine-room door
+    [[62.4, 64.6, 46, 136, "d"], [62.8, 64.2, 100, 124, "w"]],                 // cab door with drop sash
+    [[65.4, 67.4, 100, 131, "w"], [67.9, 69.9, 100, 131, "w"]]);               // cab windows
+LOCO = VARIANT == "LOCO";
+SIDE = LOCO ? SIDE_LOCO : VARIANT == "P35" ? SIDE_P35 : (VARIANT == "P31" ? SIDE_P31 : SIDE_P30);
+CONDENSER = [46.0, 71.6, 38, 22];   // Locomotor roof condenser [x0_ft, x1_ft, height, side slope in] - EST, about a third of the car (photos)
 
 // roof gear: muffler box [x0_ft, x1_ft, w_in, h_in]; stacks [x_ft, y_in]; radiator [x0_ft, x1_ft, w_in, h_in, cells]
 MUFFLER  = VARIANT == "P31" ? [58.0, 61.8, 30, 10] : [57.5, 61.7, 30, 10];
 STACKS   = VARIANT == "P31" ? [[62.3, 12], [63.6, 12], [64.9, 12]] : [[62.3, 12]];
-RADIATOR = VARIANT == "P31" ? [66.2, 71.0, 40, 26, 3] : [63.6, 68.5, 40, 26, 3];
+RADIATOR = [64.0, 71.2, 30, 30, 28];   // two banks over the cab end: [x0_ft, x1_ft, bank width, height, tilt deg] - photos, sizes EST
 VENTS_FT = VARIANT == "P35" ? [4.9, 8.6, 14.2, 19.8, 25.4, 31.0, 37.4, 40.3, 56.5]
                             : [4.3, 8.2, 14.0, 19.8, 25.4, 37.0, 45.6, 56.5];
 STACK_H  = 26;          // above the roof - EST (15'-2" overall)
@@ -104,13 +117,16 @@ EQUIP = [[31.4, 35.6, 18, 50, 22, "box"],    // battery boxes
          [39.4, 44.3, 22, 38, 26, "tank"],   // air reservoirs
          [53.8, 57.4, -34, 34, 26, "box"]];  // fuel tank - EST
 
-// paint (preview / renders) - TDQ-679
-C_BODY  = "#2E3A2C";   // Pullman green - EST
+// paint (preview / renders) - TDQ-679: the 1953 scheme from the colour photo of 5937 at Calmar, Iowa, 7 Sept 1953
+// (Milwaukee Railroader 3rd Qtr 2014 pp. 8-9): Milwaukee orange body, maroon letterboard band, black roof. Fleet colour values.
+C_BODY  = LOCO ? "#2E3B2C" : "#FF870F";   // orange (fleet MILW_ORANGE); Locomotors 1929-1940: Pullman green (heavyweight value) - EST, B&W photos only
+C_MAROON = LOCO ? C_BODY : "#741C1F";      // maroon letterboard band (fleet MILW_MAROON); none on the green Locomotor
+BAND_Z  = 118;         // bottom of the maroon band (just above the windows) - from the photo
 C_ROOF  = "#1E1E1E";
 C_UNDER = "#1A1A1A";
 C_TRUCK = "#1A1A1A";
 C_GLASS = "#9FB6C3";
-C_LETTER = "#C9A64A";  // gold leaf - EST
+C_LETTER = "#E8C06A";  // letterboard lettering (fleet PAINT_LETTER)
 
 // =====================================================================
 //  2D section of the body (y, z)
@@ -121,6 +137,9 @@ module prof2d(o = 0) {
         translate([0, EAVE]) scale([HALF, RTOP - EAVE]) circle(1, $fn = 96);
     }
 }
+// plan of the body (x, y): square rear end, rounded cab end
+module plan2d() hull() { translate([-60, -HALF]) square([LEN - RC + 60, 2 * HALF]); for (s = [-1, 1]) translate([LEN - RC, s * (HALF - RC)]) circle(RC, $fn = 64); }
+module plan_prism(o = 0) translate([0, 0, -40]) linear_extrude(400) offset(r = -o) plan2d();
 module inner2d() { union() { prof2d(WALL); translate([-HALF + WALL, 0]) square([2 * (HALF - WALL), SILL + WALL + 1]); } }   // open bottom: the floor fits up inside
 module along(x0, x1) { translate([x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(x1 - x0) children(); }
 
@@ -151,22 +170,28 @@ module side_adds() {
         }
         // belt rail under the windows, letterboard edge, drip rail at the eave
         for (z = [[81, 83.5], [119, 121.5]]) difference() {
-            translate([3, HALF - 0.1, z[0]]) cube([LEN - 6, RAISE, z[1] - z[0]]);
+            translate([3, HALF - 0.1, z[0]]) cube([LEN - RC - 3, RAISE, z[1] - z[0]]);
             for (o = SIDE) if (o[2] < z[1] && o[3] > z[0]) translate([o[0] * FT - 1, HALF - 2, z[0] - 1]) cube([(o[1] - o[0]) * FT + 2, RAISE + 4, z[1] - z[0] + 2]);
         }
-        translate([0, HALF - 0.1, EAVE - 2.5]) cube([LEN, RAISE, 2]);
+        translate([0, HALF - 0.1, EAVE - 2.5]) cube([LEN - RC, RAISE, 2]);
+        for (z = [52 : 16 : 124]) translate([(LOCO ? 61.6 : 61.0) * FT - 7, HALF - 0.1, z]) difference() { cube([14, RAISE + 1.2, 1.5]); translate([1.5, -0.01, -0.01]) cube([11, 1.2, 1.52]); }   // ladder rungs (photos)
     }
 }
 module letters() if (LETTERING) {
     end_number();
-    xm = VARIANT == "P35" ? 21.0 * FT : 27.0 * FT;          // centre of the letterboard text - EST
+    xm = (LOCO ? 17.0 : 27.0) * FT;                                          // letterboard text spread along the car (photos)
     for (s = [-1, 1]) {
         ry = s > 0 ? 180 : 0;
         // letterboard
         translate([xm, s * (HALF - 0.1), 125.5]) rotate([90, 0, ry]) linear_extrude(RAISE)
-            text(LETTERBOARD, size = 7.5, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
+            text(LETTERBOARD, size = 7, spacing = 2.0, font = "Liberation Serif:style=Bold", halign = "center", valign = "center");
+        // RAILWAY EXPRESS AGENCY between the baggage door and the engine-room door; RPO lettering by the mail door (P-30 / P-31)
+        for (t = LOCO ? [["RAILWAY", 100], ["EXPRESS", 93], ["AGENCY Inc.", 86]] : [["RAILWAY EXPRESS", 93], ["AGENCY", 86]]) translate([(LOCO ? 38.0 : 56.0) * FT, s * (HALF - 0.1), t[1]]) rotate([90, 0, ry]) linear_extrude(RAISE)
+            text(t[0], size = 4, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
+        if (VARIANT != "P35") for (t = [[LOCO ? "U S MAIL" : "UNITED STATES", 100], ["RAILWAY", 93], ["POST OFFICE", 86]]) translate([(LOCO ? 12.0 : 16.0) * FT, s * (HALF - 0.1), t[1]]) rotate([90, 0, ry]) linear_extrude(RAISE)
+            text(t[0], size = 4, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
         // number under the cab windows - EST
-        translate([69.0 * FT, s * (HALF - 0.1), 90]) rotate([90, 0, ry]) linear_extrude(RAISE)
+        translate([68.5 * FT, s * (HALF - 0.1), 88]) rotate([90, 0, ry]) linear_extrude(RAISE)
             text(CAR_NO, size = 8, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
     }
 }
@@ -175,41 +200,57 @@ module letters() if (LETTERING) {
 //  ends
 // =====================================================================
 module end_cuts() {
-    // cab end (x = LEN): two front windows and a centre door with a light; rear end (x = 0): end door with a light
-    for (y = [-26, 26]) translate([LEN - WALL - 2, y - 11, 100]) cube([WALL + 4, 22, 31]);
-    translate([LEN - DR, -14, 50]) cube([DR + 2, 28, 86]);
-    translate([LEN - WALL - 2, -10, 102]) cube([WALL + 4, 20, 26]);
+    // cab end (x = LEN): three front windows (photos); rear end (x = 0): end door with a light
+    for (y = [-24, 0, 24]) translate([LEN - WALL - 4, y - 10, 100]) cube([WALL + 8, 20, 31]);
     translate([-2, -14, 50]) cube([DR + 2, 28, 86]);
     translate([-2, -10, 102]) cube([WALL + 4, 20, 26]);
 }
 module end_adds() {
-    // headlight on the cab end below the roof edge, number box, grab irons as raised bars
-    translate([LEN, 0, 141]) rotate([0, 90, 0]) difference() { cylinder(d = 16, h = 10, $fn = 32); translate([0, 0, 7]) cylinder(d = 12, h = 5, $fn = 32); }
-    translate([LEN, -6, 132]) cube([3, 12, 6]);
-    for (y = [-44, 44]) translate([LEN, y - 0.75, 60]) cube([RAISE, 1.5, 60]);
+    // cab end (photos): round headlight top centre, number box top left (seen from the front), class lamps at the top corners
+    translate([LEN - 1, 0, 140]) rotate([0, 90, 0]) difference() { cylinder(d = 15, h = 9, $fn = 32); translate([0, 0, 6]) cylinder(d = 11, h = 5, $fn = 32); }
+    translate([LEN - 1, -32, 133]) cube([4, 16, 8]);                                                   // number box
+    for (s = [-1, 1]) translate([LEN - RC * 0.35, s * (HALF - 5), 136]) rotate([0, 90, 0]) cylinder(d = 6, h = 5, $fn = 20);   // class lamps
+    translate([LEN - 1, -36, 97]) cube([1 + RAISE, 72, 2]);                                            // sill under the front windows
     for (y = [-44, 44]) translate([-RAISE, y - 0.75, 60]) cube([RAISE, 1.5, 60]);
 }
-module end_number() if (LETTERING) translate([LEN - 0.05, 0, 88]) rotate([90, 0, 90]) linear_extrude(RAISE)
-    text(CAR_NO, size = 7, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
+module end_number() if (LETTERING) translate([LEN + 2.95, -24, 137]) rotate([90, 0, 90]) linear_extrude(RAISE)
+    text(CAR_NO, size = 5, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");   // in the number box
 
 // =====================================================================
 //  roof equipment (on the roof part)
 // =====================================================================
 function roof_z(y) = EAVE + (RTOP - EAVE) * sqrt(max(0, 1 - pow(y / HALF, 2)));
+module condenser() {   // big louvred condenser over the cab end (Locomotor)
+    c = CONDENSER; x0 = c[0] * FT; x1 = c[1] * FT; hw = HALF - 3;
+    difference() {
+        hull() {
+            translate([x0, -hw, RTOP - 6]) cube([x1 - x0, 2 * hw, 1]);
+            translate([x0 + 6, -(hw - c[3]), RTOP + c[2] - 1]) cube([x1 - x0 - 6, 2 * (hw - c[3]), 1]);
+        }
+        for (s = [-1, 1]) for (x = [x0 + 10 : 9 : x1 - 10]) translate([x, s * (hw - c[3] / 2), RTOP + c[2] / 2 - 2])   // louvre vanes on the sloped sides
+            rotate([s * 30, 0, 0]) cube([5, 3, c[2] - 6], center = true);
+        for (y = [-30, 0, 30]) translate([x1 - 2, y - 12, RTOP + 4]) cube([4, 24, c[2] - 10]);                         // open front grilles
+    }
+    translate([LEN - 10, 30, RTOP + c[2]]) { cylinder(d = 3, h = 6, $fn = 12); translate([0, 0, 5]) cylinder(d1 = 4, d2 = 11, h = 8, $fn = 24); }   // bell on the roof front
+}
 module roof_gear() {
+    if (LOCO) { condenser(); for (x = VENTS_FT) if (x < CONDENSER[0] - 1) translate([x * FT, 0, RTOP - 3]) { cylinder(d = 9, h = 6, $fn = 20); translate([0, 0, 5]) cylinder(d = 13, h = 2.5, $fn = 20); } }
+    else roof_gear_emc();
+}
+module roof_gear_emc() {
     m = MUFFLER;
     translate([m[0] * FT, -m[2] / 2, RTOP - 4]) cube([(m[1] - m[0]) * FT, m[2], m[3] + 4]);
     for (st = STACKS) translate([st[0] * FT, st[1], RTOP - 4]) {
         cylinder(d = 10, h = STACK_H + 4, $fn = 24);
         translate([0, 0, STACK_H + 2]) cylinder(d = 12, h = 2, $fn = 24);
     }
-    r = RADIATOR; cl = ((r[1] - r[0]) * FT - (r[4] - 1) * 2) / r[4];
-    for (k = [0 : r[4] - 1]) translate([r[0] * FT + k * (cl + 2), -r[2] / 2, RTOP - 6]) difference() {
-        cube([cl, r[2], r[3] + 6]);
-        for (z = [8 : 3 : r[3] + 3]) for (y = [-1, r[2] - 0.6]) translate([1.5, y, z]) cube([cl - 3, 1.6, 1.2]);   // fin lines
+    r = RADIATOR; rl = (r[1] - r[0]) * FT;
+    for (s = [-1, 1]) translate([r[0] * FT, s * 4, RTOP - 3]) rotate([-s * r[4], 0, 0]) translate([0, s > 0 ? 0 : -r[2], 0]) difference() {
+        cube([rl, r[2], r[3]]);
+        for (x = [3 : 4 : rl - 3]) translate([x, -1, 3]) cube([1.6, r[2] + 2, r[3] - 6]);              // core sections (photos)
     }
+    translate([r[0] * FT, -6, RTOP - 3]) cube([rl, 12, 4]);                                              // radiator base
     for (x = VENTS_FT) translate([x * FT, 0, RTOP - 3]) { cylinder(d = 9, h = 6, $fn = 20); translate([0, 0, 5]) cylinder(d = 13, h = 2.5, $fn = 20); }
-    translate([LEN - 30, -24, roof_z(24) - 2]) { cylinder(d = 3, h = 8, $fn = 12); translate([0, 0, 7]) cylinder(d1 = 4, d2 = 10, h = 7, $fn = 24); }  // bell - EST
     translate([LEN - 18, 22, roof_z(22) - 2]) { cylinder(d = 2.5, h = 6, $fn = 12); translate([0, 0, 5]) rotate([0, 90, 0]) cylinder(d1 = 2, d2 = 6, h = 12, $fn = 16); } // horn - EST
 }
 
@@ -218,13 +259,14 @@ module roof_gear() {
 // =====================================================================
 module shell_full() {
     difference() {
-        union() { along(0, LEN) prof2d(0); side_adds(); end_adds(); if ($with_letters) letters(); }
-        along(WALL, LEN - WALL) inner2d();
+        union() { intersection() { along(0, LEN) prof2d(0); plan_prism(0); } side_adds(); end_adds(); if ($with_letters) letters(); }
+        intersection() { along(WALL, LEN + 1) inner2d(); plan_prism(WALL); }
         side_cuts(); end_cuts();
     }
 }
 LIP = mm(4);
 module lip_ring(t) { difference() { prof2d(WALL + CLR); prof2d(WALL + CLR + t); } }
+module band_region() translate([-30, -HALF - 30, BAND_Z]) cube([LEN - RC + 30, 2 * HALF + 60, EAVE - BAND_Z + 0.01]);
 module body_part() {
     intersection() { shell_full(); translate([-20, -HALF - 20, 0]) cube([LEN + 40, 2 * HALF + 40, EAVE]); }
 }
@@ -234,9 +276,9 @@ module roof_part() {
             intersection() { shell_full(); translate([-20, -HALF - 20, EAVE]) cube([LEN + 40, 2 * HALF + 40, 100]); }
             roof_gear();
             // locating lip that drops inside the body walls
-            intersection() { along(WALL + CLR, LEN - WALL - CLR) lip_ring(WALL * 0.8); translate([-1, -HALF, EAVE - LIP]) cube([LEN + 2, 2 * HALF, LIP + 0.01]); }
+            intersection() { along(WALL + CLR, LEN - RC) lip_ring(WALL * 0.8); translate([-1, -HALF, EAVE - LIP]) cube([LEN + 2, 2 * HALF, LIP + 0.01]); }
         }
-        along(WALL, LEN - WALL) intersection() { prof2d(WALL); translate([-HALF, EAVE + 0.01]) square([2 * HALF, 100]); }
+        intersection() { along(WALL, LEN + 1) intersection() { prof2d(WALL); translate([-HALF, EAVE + 0.01]) square([2 * HALF, 100]); } plan_prism(WALL); }
     }
 }
 // splice band inside the walls at a print joint (belongs to the section on the rear side of the cut)
@@ -259,7 +301,7 @@ FW = HALF - WALL - CLR;
 module floor_part() {
     difference() {
         union() {
-            translate([WALL + CLR, -FW, SILL]) cube([LEN - 2 * WALL - 2 * CLR, 2 * FW, FLOOR_T]);
+            intersection() { translate([WALL + CLR, -FW, SILL]) cube([LEN - 2 * WALL - 2 * CLR, 2 * FW, FLOOR_T]); plan_prism(WALL + CLR); }
             translate([0, -12, SILL - 10]) cube([LEN, 24, 10]);                               // centre sill
             for (x = [TC_REAR, TC_CAB]) translate([x - 15, -40, TRUCK_TOP]) cube([30, 80, SILL - TRUCK_TOP + 1]);   // body bolsters
             for (e = EQUIP) for (s = (e[2] > 0 ? [-1, 1] : [1])) {
@@ -292,7 +334,8 @@ module floor_part() {
         else for (x = [0, LEN - 30]) translate([x - 1, -4.5, COUPLER_Z - 3]) cube([32, 9, 7]);    // coupler shank slot
     }
 }
-module pilot() {   // slatted pilot under the cab end - EST from the diagram
+module pilot() {   // slatted pilot under the cab end (5936 in 1952), bell on the pilot beam (photos)
+    if (!LOCO) translate([LEN + 3, 22, 42]) { cube([3, 3, 4]); translate([1.5, 1.5, -8]) cylinder(d1 = 11, d2 = 5, h = 8, $fn = 24); }
     translate([LEN, 0, 0]) difference() {
         hull() { translate([0, -46, 30]) cube([2, 92, 12]); translate([20, -34, 6]) cube([1, 68, 2]); }
         for (y = [-40 : 6 : 40]) translate([-1, y - 1.5, 8]) cube([24, 3, 30]);
@@ -360,10 +403,9 @@ module wheel_mm() {
 module glass_all() {
     for (s = [-1, 1]) at_side(s) for (o = SIDE) if (o[4] == "w")
         translate([o[0] * FT, HALF - WALL - 0.3, o[2]]) cube([(o[1] - o[0]) * FT, 0.3, o[3] - o[2]]);
-    for (y = [-26, 26]) translate([LEN - WALL - 0.3, y - 11, 100]) cube([0.3, 22, 31]);
-    translate([LEN - WALL - 0.3, -10, 102]) cube([0.3, 20, 26]);
+    intersection() { for (y = [-24, 0, 24]) translate([LEN - WALL - 4, y - 10, 100]) cube([WALL + 8, 20, 31]); difference() { plan_prism(WALL * 0.6 - 0.3); plan_prism(WALL * 0.6); } }
     translate([WALL, -10, 102]) cube([0.3, 20, 26]);
-    translate([LEN + 8.5, 0, 141]) rotate([0, 90, 0]) cylinder(d = 12, h = 0.5, $fn = 32);   // headlight lens
+    translate([LEN + 6.5, 0, 140]) rotate([0, 90, 0]) cylinder(d = 11, h = 0.5, $fn = 32);   // headlight lens
 }
 module couplers_visual() {
     translate([-COUPLER_REAR, -4, COUPLER_Z - 4]) cube([COUPLER_REAR + 2, 8, 8]);
@@ -387,14 +429,19 @@ module wheels_all() {
 // =====================================================================
 function ft(f) = f * 304.8 / SCALE;
 L = LEN * K;  W = 2 * HALF * K;  TOP = (RTOP + STACK_H) * K;  RAIL_TOP = 0;  GAUGE = 56.5 * K;
-PAINT_SCHEME = "MOTORCAR";  BODY_COLOR = C_BODY;  PAINT_BODY = C_BODY;  PAINT_END = C_BODY;
-MILW_ORANGE = C_BODY;  MILW_MAROON = C_BODY;  MILW_UPPER_COLOR = C_BODY;  ROOF_COLOR = C_ROOF;  FLOOR_COLOR = C_UNDER;
-INTERIOR_COLOR = "#7A3B2E";  PAINT_TRUCK = C_TRUCK;  PAINT_LETTER = C_LETTER;  PAINT_LETTER_LOW = C_LETTER;
+PAINT_SCHEME = "MILW";  BODY_COLOR = C_BODY;  PAINT_BODY = C_BODY;  PAINT_END = C_BODY;
+MILW_ORANGE = C_BODY;  MILW_MAROON = C_MAROON;  MILW_UPPER_COLOR = C_BODY;  ROOF_COLOR = C_ROOF;  FLOOR_COLOR = C_UNDER;
+INTERIOR_COLOR = "#7A3B2E";  PAINT_TRUCK = C_TRUCK;  PAINT_LETTER = C_LETTER;  PAINT_LETTER_LOW = C_MAROON;
 RIM_SILVER = "#B8B8B8";  STEP_COLOR = C_UNDER;  MILW_3 = false;  N_BODY = 1;  INTERIOR = false;
 INSERT_LIST = [];  TRUCK_CENTERS_FT = [];  TRUCK_AXLES = 2;  TRUCK_WHEELBASE_FT = 7.5;  T_ZC = 0;
 module mr_body_full()   { scale([K, K, K]) let($with_letters = false) body_part(); }
 module mr_cp_ends()     { }
-module mr_body_section(i, a, b) { }
+module mr_body_section(i, a, mode) {   // MILW scheme: orange body, maroon letterboard band
+    scale([K, K, K]) let($with_letters = false) {
+        if (mode == "milw_orange") difference() { body_part(); band_region(); }
+        if (mode == "milw_maroon") intersection() { body_part(); band_region(); }
+    }
+}
 module mr_roof_full()   { scale([K, K, K]) let($with_letters = false) roof_part(); }
 module mr_floor_full()  { scale([K, K, K]) { floor_part(); translate([TC_REAR, 0, 0]) truck(WB_TRAILER, false); translate([TC_CAB, 0, 0]) truck(WB_MOTOR, true); wheels_all(); } }
 module mr_railing() { }  module mr_interior_full() { }  module mr_step_boxes() { }  module mr_equipment() { }
@@ -403,7 +450,7 @@ module mr_coupler_visual() { scale([K, K, K]) couplers_visual(); }
 module mr_at_window(a, b) { }  module mr_win_insert(a, b) { }
 module mr_skytop_glass() { scale([K, K, K]) glass_all(); }
 module mr_lettering()   { scale([K, K, K]) letters(); }
-module mr_extra_text(n = 0) { scale([K, K, K]) if (n != 1) end_number(); }
+module mr_extra_text(n = 0) { }   // all lettering comes with mr_lettering
 module mr_track(len)    { for (s = [-1, 1]) translate([-len / 2, s * GAUGE / 2 - 1.5 * 29 / SCALE, -8 * 29 / SCALE]) cube([len, 3 * 29 / SCALE, 8 * 29 / SCALE]); }
 
 // =====================================================================
@@ -430,7 +477,8 @@ module floor_sectioned() {   // half-lap: cut the lower half of the floor back w
 }
 
 module assembly() {
-    color(C_BODY) body_part();
+    color(C_BODY) difference() { body_part(); band_region(); }
+    color(C_MAROON) intersection() { body_part(); band_region(); }
     color(C_ROOF) roof_part();
     color(C_UNDER) floor_part();
     translate([TC_REAR, 0, 0]) truck(WB_TRAILER, false);

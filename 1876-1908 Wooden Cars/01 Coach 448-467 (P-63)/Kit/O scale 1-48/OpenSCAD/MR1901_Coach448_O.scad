@@ -402,33 +402,33 @@ DIAPHRAGM_TOP_IN = 88;     // top of the frame above the side-sill bottom
 WINDOWS = [
         [6.417, 22, 27, 36, 0, 0],
         [8.583, 22, 27, 36, 0, 0],
-        [7.5, 50, 11, 68, 0, 3],
+        [7.5, 50, 11, 66, 0, 8],
         [12.517, 22, 27, 36, 0, 0],
         [14.683, 22, 27, 36, 0, 0],
-        [13.6, 50, 11, 68, 0, 3],
+        [13.6, 50, 11, 66, 0, 8],
         [18.617, 22, 27, 36, 0, 0],
         [20.783, 22, 27, 36, 0, 0],
-        [19.7, 50, 11, 68, 0, 3],
+        [19.7, 50, 11, 66, 0, 8],
         [24.717, 22, 27, 36, 0, 0],
         [26.883, 22, 27, 36, 0, 0],
-        [25.8, 50, 11, 68, 0, 3],
+        [25.8, 50, 11, 66, 0, 8],
         [30.817, 22, 27, 36, 0, 0],
         [32.983, 22, 27, 36, 0, 0],
-        [31.9, 50, 11, 68, 0, 3],
+        [31.9, 50, 11, 66, 0, 8],
         [36.917, 22, 27, 36, 0, 0],
         [39.083, 22, 27, 36, 0, 0],
-        [38, 50, 11, 68, 0, 3],
+        [38, 50, 11, 66, 0, 8],
         [43.017, 22, 27, 36, 0, 0],
         [45.183, 22, 27, 36, 0, 0],
-        [44.1, 50, 11, 68, 0, 3],
+        [44.1, 50, 11, 66, 0, 8],
         [49.117, 22, 27, 36, 0, 0],
         [51.283, 22, 27, 36, 0, 0],
-        [50.2, 50, 11, 68, 0, 3],
+        [50.2, 50, 11, 66, 0, 8],
         [55.217, 22, 27, 36, 0, 0],
         [57.383, 22, 27, 36, 0, 0],
-        [56.3, 50, 11, 68, 0, 3],
+        [56.3, 50, 11, 66, 0, 8],
         [3.4, 16, 27, 36, 0, 0],
-        [3.4, 16, 9, 68, 0, 3]];
+        [3.4, 16, 9, 66, 0, 8]];
 DOME_WINDOWS = [];
 // door (cut open): [x_ft, w_in, h_in, sill_in]
 DOORS = [];
@@ -781,12 +781,17 @@ module mr_joint_pins() {
 //   shape: 0 rectangle (rounded corners), 1 round porthole (diameter w), 2 oval (rounded ends),
 //          3 arched top (1934 cars), 4 / 5 Kuhler fin window rounded toward the B / A end (1938 Beaver Tail),
 //          6 / 7 raked window, back edge sloped toward the B / A end (1936-37 Beaver Tail, book p. 23; Tom 10/26)
+//          8 segmental arch: straight sides, flat circular arc across the top (wooden-car transoms, P-63; Tom 12/02)
 module mr_opening2d(w, h, shape) {
     if (shape == 1) translate([0, w/2]) circle(d = w, $fn = 40);
     else if (shape == 2) hull() for (e = [-1, 1]) translate([e * (w - h)/2, h/2]) circle(d = h, $fn = 32);
     else if (shape == 3) hull() {   // arched top (1934 cars): square at the bottom, oval at the top
         translate([0, (h - w * 0.2) / 2]) offset(r = w * 0.05) offset(delta = -w * 0.05) square([w, h - w * 0.2], center = true);
         translate([0, h - w * 0.2]) scale([1, 0.4]) circle(d = w, $fn = 48);
+    }
+    else if (shape == 8) let(rise = min(h * 0.5, w * 0.18), R = (w * w / 4 + rise * rise) / (2 * rise)) union() {
+        translate([-w/2, 0]) square([w, h - rise + 0.01]);                     // straight sides
+        intersection() { translate([-w/2, 0]) square([w, h]); translate([0, h - R]) circle(r = R, $fn = 120); }   // segmental top
     }
     else if (shape == 6 || shape == 7) mirror([shape == 7 ? 1 : 0, 0])   // raked: square front edge, short top, sloped back edge
         offset(r = h * 0.06) offset(delta = -h * 0.06)
