@@ -531,11 +531,9 @@ TRUCK4_STYLE = "1938";   // 4-wheel style is not used (6-wheel trucks) - kept fo
 // rivet rows along the side sill and under the windows [z_in, pitch_in] - G and O; HO with RIVETS_HO (Tom 11/17, TDQ-502)
 RIVET_ROWS = [[4, 3], [32, 3]];
 TRUCK6_STYLE = "pullman";   // Pullman-type 6-wheel truck: plain-bearing boxes, drop equalizers (Tom 11/17, TDQ-501)
-// ---- paint: orange and black (Tom 11/15, TDQ-525) - the MILW scheme with black in place of maroon ----
-MILW_MAROON      = "#1A1A1A";   // window band, letterboard and skirt: black
-PAINT_LETTER_LOW = "#1A1A1A";   // lettering below the windows: black
-PAINT_ROOF       = "#1E1E1E";   // clerestory roof: black
-// ---- as HW-01: no window band - all orange, black letterboard and roof (Tom 11/17) ----
+// ---- paint: 1949 rebuild - Milwaukee orange and maroon (fleet MILW scheme), black roof (Tom 12/01) ----
+PAINT_ROOF       = "#1E1E1E";   // roofs went black about 1948-50
+// ---- as HW-01: no window band - orange with a maroon letterboard (1949 colours, Tom 12/01) ----
 MILW_BAND_Z0_IN = 78.5;
 MILW_BAND_Z1_IN = 78.5;
 MILW_STRIPE_IN  = 0.5;
@@ -2622,7 +2620,8 @@ module mr_body_label(i, k) if (LABELS) {
     // shrink the label to fit the longest stretch clear of windows and doors, so it never lands on a door
     // (a recessed door is thinner than the engraving and the label showed through - HW-01, Tom 11/15)
     gw = max(concat([0], [for (q = mr_gaps(bl, x0 + JOINT_W / 2 + 3, x1 - JOINT_W / 2 - 3)) q[1] - q[0]]));
-    sz = mr_lab_size(s, gw >= 60 ? min(x1 - x0 - JOINT_W - 10, gw - 8) : x1 - x0 - JOINT_W - 10, LABEL_SIZE);
+    // a short gap (end pieces of a car with doors near the ends, HW-01 72 ft baggage) still beats the door: shrink to it
+    sz = mr_lab_size(s, gw >= 20 ? min(x1 - x0 - JOINT_W - 10, gw - 8) : x1 - x0 - JOINT_W - 10, LABEL_SIZE);
     cx = mr_lab_x(x0, x1, bl, len(s) * sz * 0.68 + 6);
     intersection() {
         difference() { mr_body_solid(WALL - LABEL_D, -5); mr_body_solid(WALL + 1, -10); }

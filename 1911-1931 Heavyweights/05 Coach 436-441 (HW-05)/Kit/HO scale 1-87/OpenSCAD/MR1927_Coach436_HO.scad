@@ -251,6 +251,7 @@ CLERESTORY = [];    // heavyweight clerestory (deck) roof [x0_ft, x1_ft, w_in, t
 RIVET_ROWS = [];    // rivet rows along both sides [z_in above the body bottom, pitch_in] - heavyweights (Tom 11/17, TDQ-502)
 RIVET_D_IN = 0.875; // rivet head, prototype inches (drawn at least 0.45 mm across so it prints)
 RIVETS_HO  = false; // HO rivets come out about 0.3 mm - too small for FDM; true for a resin printer
+MAIL_CATCHERS = [];  // mail catcher arms beside the mail doors [x_ft, side (0 both / -1 / 1)] - RPO and mail cars (Tom 11/17)
 CLER_SASH  = [];    // deck sash windows cut through both deck sides [x_ft, w_in, h_in] (Tom 11/16)
 CLER_VENTS = [];    // louvred vents in both deck sides [x_ft, w_in, h_in, slats]
 GRILLES = [];   // door / side grilles [x_ft, z0_in, w_in, h_in, side, slats, inset_in] - per car in its lib (Tom 10/26)
@@ -564,9 +565,14 @@ TRUCK4_STYLE = "1938";   // 4-wheel style is not used (6-wheel trucks) - kept fo
 // rivet rows along the side sill and under the windows [z_in, pitch_in] - G and O; HO with RIVETS_HO (Tom 11/17, TDQ-502)
 RIVET_ROWS = [[4, 3], [32, 3]];
 TRUCK6_STYLE = "pullman";   // Pullman-type 6-wheel truck: plain-bearing boxes, drop equalizers (Tom 11/17, TDQ-501)
-// ---- paint: orange and black (Tom 11/15, TDQ-525) - the MILW scheme with black in place of maroon ----
-MILW_MAROON      = "#1A1A1A";   // window band, letterboard and skirt: black
-PAINT_LETTER_LOW = "#1A1A1A";   // lettering below the windows: black
+// ---- paint: Pullman green, as built (Tom 12/01 - replaces the orange and black of 11/15, TDQ-525) ----
+// heavyweights were delivered in dark Pullman green with gold lettering; orange and maroon came with the 1935 Hiawatha
+MILW_ORANGE      = "#2E3B2C";   // body: Pullman green
+MILW_MAROON      = "#2E3B2C";   // window band, letterboard and skirt: the same green (no band)
+PAINT_STRIPE     = "#2E3B2C";   // no stripe
+PAINT_LETTER     = "#C9A54E";   // gold lettering on the letterboard
+PAINT_LETTER_LOW = "#C9A54E";   // gold lettering below the windows
+PAINT_END_DOOR   = "#2E3B2C";   // end doors green too
 PAINT_ROOF       = "#1E1E1E";   // clerestory roof: black
 // ---- Tom 11/15: black band fitted to the windows so it takes in the transom sash; stripe and letterboard above ----
 MILW_BAND_FIT = true;
@@ -979,6 +985,19 @@ module mr_rivets() if (len(RIVET_ROWS) > 0 && (SCALE < 60 || RIVETS_HO)) {
             if (len([for (b = bl) if (x > b[0] && x < b[1]) 1]) == 0)
                 translate([x, s * (W / 2 - 0.1), z]) rotate([s > 0 ? -90 : 90, 0, 0])
                     cylinder(h = rd * 0.45 + 0.1, d1 = rd, d2 = rd * 0.55, $fn = 8);
+    }
+}
+
+// mail catcher arm (MAIL_CATCHERS): a vertical bar beside the mail door on two brackets, with the catcher arm swung
+// up against the car - as carried when not in use. BEST GUESS proportions (Tom 11/17, HW-02 / HW-03).
+module mr_mail_catchers() {
+    for (c = MAIL_CATCHERS) for (s = (c[1] == 0 ? [1, -1] : [c[1]])) {
+        x = ft(c[0]); rd = max(inch(1.5), 0.8); yo = s * (W / 2 + inch(4));
+        translate([x, yo, inch(34)]) cylinder(d = rd, h = inch(52), $fn = 12);                          // upright bar
+        for (z = [inch(38), inch(82)]) translate([x - rd / 2, s > 0 ? W / 2 - 0.2 : -W / 2 - inch(4) - rd / 2, z])
+            cube([rd, inch(4) + rd / 2 + 0.2, rd]);                                                       // brackets to the side
+        translate([x, yo, inch(60)]) rotate([0, 12, 0]) translate([-rd / 2, -rd / 2, 0])
+            cube([rd, rd, inch(22)]);                                                                     // catcher arm, folded up
     }
 }
 
@@ -1740,6 +1759,7 @@ module mr_shell_full() {
                     mr_door_tracks();
                     mr_door_frames();
                     mr_rivets();
+                    mr_mail_catchers();
                 }
                 mr_door_recess_openings();
             }
@@ -2638,7 +2658,8 @@ module mr_body_label(i, k) if (LABELS) {
     // shrink the label to fit the longest stretch clear of windows and doors, so it never lands on a door
     // (a recessed door is thinner than the engraving and the label showed through - HW-01, Tom 11/15)
     gw = max(concat([0], [for (q = mr_gaps(bl, x0 + JOINT_W / 2 + 3, x1 - JOINT_W / 2 - 3)) q[1] - q[0]]));
-    sz = mr_lab_size(s, gw >= 60 ? min(x1 - x0 - JOINT_W - 10, gw - 8) : x1 - x0 - JOINT_W - 10, LABEL_SIZE);
+    // a short gap (end pieces of a car with doors near the ends, HW-01 72 ft baggage) still beats the door: shrink to it
+    sz = mr_lab_size(s, gw >= 20 ? min(x1 - x0 - JOINT_W - 10, gw - 8) : x1 - x0 - JOINT_W - 10, LABEL_SIZE);
     cx = mr_lab_x(x0, x1, bl, len(s) * sz * 0.68 + 6);
     intersection() {
         difference() { mr_body_solid(WALL - LABEL_D, -5); mr_body_solid(WALL + 1, -10); }

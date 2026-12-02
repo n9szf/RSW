@@ -1,6 +1,6 @@
 // =====================================================================
 //  MR1927_Diner104_O.scad  -  STAND-ALONE KIT FILE   1:48 (O scale)
-//  Milwaukee Road 1911-1931 Heavyweights  -  Diner 104
+//  Milwaukee Road 1911-1931 Heavyweights  -  Diner 5113
 //  Created by Tom Fleming, ribsideworks@gmail.com
 //
 //  Everything is in this one file - open it in OpenSCAD (2025 or newer, Manifold) on its own.
@@ -251,6 +251,7 @@ CLERESTORY = [];    // heavyweight clerestory (deck) roof [x0_ft, x1_ft, w_in, t
 RIVET_ROWS = [];    // rivet rows along both sides [z_in above the body bottom, pitch_in] - heavyweights (Tom 11/17, TDQ-502)
 RIVET_D_IN = 0.875; // rivet head, prototype inches (drawn at least 0.45 mm across so it prints)
 RIVETS_HO  = false; // HO rivets come out about 0.3 mm - too small for FDM; true for a resin printer
+MAIL_CATCHERS = [];  // mail catcher arms beside the mail doors [x_ft, side (0 both / -1 / 1)] - RPO and mail cars (Tom 11/17)
 CLER_SASH  = [];    // deck sash windows cut through both deck sides [x_ft, w_in, h_in] (Tom 11/16)
 CLER_VENTS = [];    // louvred vents in both deck sides [x_ft, w_in, h_in, slats]
 GRILLES = [];   // door / side grilles [x_ft, z0_in, w_in, h_in, side, slats, inset_in] - per car in its lib (Tom 10/26)
@@ -333,7 +334,7 @@ function mr_window_row(start_ft, pitch_ft, n, w_in, h_in, sill_in) =
 // ===================== CAR DATA =====================
 
 // =====================================================================
-//  MR1927_Diner104_lib.scad  -  prototype data: Diner 104  (1911-1931 Heavyweights)
+//  MR1927_Diner104_lib.scad  -  prototype data: Diner 5113  (1911-1931 Heavyweights)
 //
 //  Every dimension here is an ESTIMATE until checked against the
 //  diagrams / photos you put in ../drawings/.  Units: prototype feet or
@@ -341,11 +342,11 @@ function mr_window_row(start_ft, pitch_ft, n, w_in, h_in, sill_in) =
 //  Shared code: ../../../common/   Fleet settings: common/mr_config.scad
 // =====================================================================
 
-CAR_NAME  = "Diner 104";
+CAR_NAME  = "Diner 5113";
 CAR_TRAIN = "1911-1931 Heavyweights";
 
 // ---- body ----
-LEN_FT       = 80;    // over body (end sheet to end sheet)
+LEN_FT       = 77.8;    // over body (end sheet to end sheet)
 WIDTH_FT     = 9.9;    // over side sheets
 SIDE_FT      = 7.75;   // bottom of side sill to eave
 ROOF_RISE_FT = 1;   // eave to roof peak
@@ -397,36 +398,29 @@ DIAPHRAGM_TOP_IN = 88;     // top of the frame above the side-sill bottom
 // ---- openings ----  window: [x_ft, w_in, h_in, sill_in, side, shape]  (x from A end, sill above side-sill bottom)
 //   side: 0 both, -1 only -Y side, 1 only +Y side;  shape: 0 rectangle, 1 round porthole (w = diameter), 2 oval
 WINDOWS = [
-        [7.5, 40, 32, 36, 0, 0],
-        [7.5, 40, 8, 71, 0, 0],
-        [12.1, 40, 32, 36, 0, 0],
-        [12.1, 40, 8, 71, 0, 0],
-        [16.7, 40, 32, 36, 0, 0],
-        [16.7, 40, 8, 71, 0, 0],
-        [21.3, 40, 32, 36, 0, 0],
-        [21.3, 40, 8, 71, 0, 0],
-        [25.9, 40, 32, 36, 0, 0],
-        [25.9, 40, 8, 71, 0, 0],
-        [30.5, 40, 32, 36, 0, 0],
-        [30.5, 40, 8, 71, 0, 0],
-        [35.1, 40, 32, 36, 0, 0],
-        [35.1, 40, 8, 71, 0, 0],
-        [39.7, 40, 32, 36, 0, 0],
-        [39.7, 40, 8, 71, 0, 0],
-        [44.3, 40, 32, 36, 0, 0],
-        [44.3, 40, 8, 71, 0, 0],
-        [52, 22, 20, 46, 0, 0],
-        [56, 22, 20, 46, 0, 0],
-        [60, 22, 20, 46, 0, 0],
-        [64, 22, 20, 46, 0, 0],
-        [68, 22, 20, 46, 0, 0],
-        [72, 22, 20, 46, 0, 0],
-        [76, 22, 20, 46, 0, 0]];
+        [11.63, 44, 32, 36, 0, 0],
+        [11.63, 44, 8, 71, 0, 0],
+        [17.7, 44, 32, 36, 0, 0],
+        [17.7, 44, 8, 71, 0, 0],
+        [24.74, 44, 32, 36, 0, 0],
+        [24.74, 44, 8, 71, 0, 0],
+        [31.85, 44, 32, 36, 0, 0],
+        [31.85, 44, 8, 71, 0, 0],
+        [39.75, 44, 32, 36, 0, 0],
+        [39.75, 44, 8, 71, 0, 0],
+        [57.75, 40, 32, 36, 0, 0],
+        [57.75, 40, 8, 71, 0, 0],
+        [64.15, 40, 32, 36, 0, 0],
+        [64.15, 40, 8, 71, 0, 0],
+        [70.15, 40, 32, 36, 0, 0],
+        [70.15, 40, 8, 71, 0, 0],
+        [5.68, 26, 36, 36, 0, 0],
+        [48.35, 26, 36, 36, 0, 0]];
 DOME_WINDOWS = [];
 // door (cut open): [x_ft, w_in, h_in, sill_in]
 DOORS = [[1.75, 26, 80, 6]];
 // closed side door: [x_ft, w_in, h_in, sill_in, side, recess_in]  (recess_in 0 = engraved outline)
-DOOR_PANELS = [[78, 24, 72, 8, 1, 0.5]];
+DOOR_PANELS = [];
 // vestibule step boxes: "auto" (under every vestibule side door) | [] | [[x_ft, door_w_in, side], ...]
 STEPWELLS = [];
 // roof housing (A/C, ice activator): [x0_ft, x1_ft, w_in, h_in]
@@ -466,11 +460,11 @@ VENT_MESH = true;    // crosshatch screen on the vent face (fine detail - resin 
 LETTERING    = "CHICAGO MILWAUKEE & ST. PAUL";
 LETTER_POS_FT = [];   // optional: one x (ft) per letter, -Y side (letterboard broken by windows)
 LETTER_X0_FT = 12;   // centre of first letter
-LETTER_X1_FT = 46;   // centre of last letter
+LETTER_X1_FT = 65.8;   // centre of last letter
 LETTER_Z_IN  = 84;     // baseline above the side-sill bottom
 LETTER_H_IN  = 5;
 // more lettering: [text, x_ft (centre), baseline_in, height_in]
-EXTRA_TEXT   = [["DINING CAR", 62, 12, 4, 2]];
+EXTRA_TEXT   = [["DINING CAR", 38.9, 12, 4, 2], ["5113", 7.15, 12, 4, 2], ["5113", 70.65, 12, 4, 2]];
 
 // ---- side treatment ----
 FLUTES         = "none";   // "none" | "groove" (1937 fluting) | "rib" (1938 Kuhler)
@@ -496,40 +490,41 @@ DOME_RISE_FT  = 0;
 DOME_SLOPE_FT = 6;
 
 // ---- removable roof ----  (lip, magnet size and LED options: common/mr_config.scad)
-MAGNET_X_FT = [5, 42, 74.5];   // magnet pairs, placed on window piers
+MAGNET_X_FT = [7.5, 37.4, 72.8];   // magnet pairs, placed on window piers
 
 // ---- interior ----  zone types: see common/mr_interior.scad
 INTERIOR = false;
 INTERIOR_ZONES = [
-    ["bulkhead", 3.6],
-    ["diner", 3.8, 48.6],
-    ["bulkhead", 48.8],
-    ["kitchen", 49, 79.6]
+    ["bulkhead", 2.65],
+    ["diner", 2.85, 47.15],
+    ["bulkhead", 47.35],
+    ["kitchen", 47.55, 74.95],
+    ["bulkhead", 75.15]
 ];
 
 // ---- underframe ----  hangs under the floor and prints with it (clears the truck swing zones)
 UNDERFRAME       = false;
 CENTER_SILL_W_IN = 24;
 CENTER_SILL_D_IN = 14;
-CROSSBEARERS_FT  = [30.1, 34.56, 49.9, 52.37];
+CROSSBEARERS_FT  = [29.42, 33.69, 48.38, 50.75];
 CROSSBEARER_W_IN = 6;
 CROSSBEARER_D_IN = 8;
 UNDER_MAX_IN     = 30;     // nothing hangs lower than this below the floor
 // equipment: ["box", x_ft, y_in, l_in, w_in, h_in] | ["tank", x_ft, y_in, l_in, dia_in] | ["tankx", x_ft, y_in, dia_in, len_in]
 UNDER_EQUIP = [
-    ["box", 22.08, 0, 36, 22, 22],
-    ["box", 39.95, 0, 100, 50, 27],
-    ["tankx", 46.39, 0, 16, 44],
-    ["tankx", 47.67, 0, 16, 44],
-    ["box", 50.44, 0, 32, 30, 10],
-    ["box", 54.01, 0, 28, 20, 16],
-    ["box", 57.77, 0, 59, 70, 30]
+    ["box", 21.74, 0, 36, 22, 22],
+    ["box", 38.85, 0, 100, 50, 27],
+    ["tankx", 45.01, 0, 16, 44],
+    ["tankx", 46.25, 0, 16, 44],
+    ["box", 48.9, 0, 32, 30, 10],
+    ["box", 52.31, 0, 28, 20, 16],
+    ["box", 55.92, 0, 59, 70, 30]
 ];
 
 // ---- running gear ----  (truck designs: ../../../Trucks/)
 TRUCK_AXLES        = 3;
-TRUCK_WHEELBASE_FT = 11;
-TRUCK_CENTERS_FT   = [10.5, 69.5];
+TRUCK_WHEELBASE_FT = 10.5;
+TRUCK_CENTERS_FT   = [10.65, 67.15];
 ELEC_BOX_X_FT      = 0;   // lighting-pack box centre (0 = midway between the trucks)
 
 // ---- printing ----
@@ -543,18 +538,23 @@ FLOOR_COLOR    = "#4A4A4A";
 INTERIOR_COLOR = "#7A3B2E";
 // ---- heavyweight clerestory (deck) roof - 1927 Olympian as built ----
 // [x0_ft, x1_ft, w_in, top_in above the eave, bonnet hood_ft, arch_in, end_in] - as Coach 4000 (Tom 10/29)
-CLERESTORY = [0, 80.0, 66, 37, 3.0, 3, 6];
+CLERESTORY = [0, 77.8, 66, 37, 3.0, 3, 6];
 // deck sash windows, cut through both deck sides: [x_ft, w_in, h_in] (Tom 11/16)
-CLER_SASH = [[4.5, 18, 11], [7.0, 18, 11], [9.5, 18, 11], [12.0, 18, 11], [14.5, 18, 11], [17.0, 18, 11], [19.5, 18, 11], [22.0, 18, 11], [24.5, 18, 11], [27.0, 18, 11], [29.5, 18, 11], [32.0, 18, 11], [34.5, 18, 11], [37.0, 18, 11], [39.5, 18, 11], [42.0, 18, 11], [44.5, 18, 11], [47.0, 18, 11], [49.5, 18, 11], [52.0, 18, 11], [54.5, 18, 11], [57.0, 18, 11], [59.5, 18, 11], [62.0, 18, 11], [64.5, 18, 11], [67.0, 18, 11], [69.5, 18, 11], [72.0, 18, 11], [74.5, 18, 11]];
+CLER_SASH = [[4.5, 18, 11], [7.0, 18, 11], [9.5, 18, 11], [12.0, 18, 11], [14.5, 18, 11], [17.0, 18, 11], [19.5, 18, 11], [22.0, 18, 11], [24.5, 18, 11], [27.0, 18, 11], [29.5, 18, 11], [32.0, 18, 11], [34.5, 18, 11], [37.0, 18, 11], [39.5, 18, 11], [42.0, 18, 11], [44.5, 18, 11], [47.0, 18, 11], [49.5, 18, 11], [52.0, 18, 11], [54.5, 18, 11], [57.0, 18, 11], [59.5, 18, 11], [62.0, 18, 11], [64.5, 18, 11], [67.0, 18, 11], [69.5, 18, 11], [72.0, 18, 11]];
 // louvred vents: [x_ft, w_in, h_in, slats]
 CLER_VENTS = [];
 TRUCK4_STYLE = "1938";   // 4-wheel style is not used (6-wheel trucks) - kept for the kit tools
 // rivet rows along the side sill and under the windows [z_in, pitch_in] - G and O; HO with RIVETS_HO (Tom 11/17, TDQ-502)
 RIVET_ROWS = [[4, 3], [32, 3]];
 TRUCK6_STYLE = "pullman";   // Pullman-type 6-wheel truck: plain-bearing boxes, drop equalizers (Tom 11/17, TDQ-501)
-// ---- paint: orange and black (Tom 11/15, TDQ-525) - the MILW scheme with black in place of maroon ----
-MILW_MAROON      = "#1A1A1A";   // window band, letterboard and skirt: black
-PAINT_LETTER_LOW = "#1A1A1A";   // lettering below the windows: black
+// ---- paint: Pullman green, as built (Tom 12/01 - replaces the orange and black of 11/15, TDQ-525) ----
+// heavyweights were delivered in dark Pullman green with gold lettering; orange and maroon came with the 1935 Hiawatha
+MILW_ORANGE      = "#2E3B2C";   // body: Pullman green
+MILW_MAROON      = "#2E3B2C";   // window band, letterboard and skirt: the same green (no band)
+PAINT_STRIPE     = "#2E3B2C";   // no stripe
+PAINT_LETTER     = "#C9A54E";   // gold lettering on the letterboard
+PAINT_LETTER_LOW = "#C9A54E";   // gold lettering below the windows
+PAINT_END_DOOR   = "#2E3B2C";   // end doors green too
 PAINT_ROOF       = "#1E1E1E";   // clerestory roof: black
 // ---- Tom 11/15: black band fitted to the windows so it takes in the transom sash; stripe and letterboard above ----
 MILW_BAND_FIT = true;
@@ -967,6 +967,19 @@ module mr_rivets() if (len(RIVET_ROWS) > 0 && (SCALE < 60 || RIVETS_HO)) {
             if (len([for (b = bl) if (x > b[0] && x < b[1]) 1]) == 0)
                 translate([x, s * (W / 2 - 0.1), z]) rotate([s > 0 ? -90 : 90, 0, 0])
                     cylinder(h = rd * 0.45 + 0.1, d1 = rd, d2 = rd * 0.55, $fn = 8);
+    }
+}
+
+// mail catcher arm (MAIL_CATCHERS): a vertical bar beside the mail door on two brackets, with the catcher arm swung
+// up against the car - as carried when not in use. BEST GUESS proportions (Tom 11/17, HW-02 / HW-03).
+module mr_mail_catchers() {
+    for (c = MAIL_CATCHERS) for (s = (c[1] == 0 ? [1, -1] : [c[1]])) {
+        x = ft(c[0]); rd = max(inch(1.5), 0.8); yo = s * (W / 2 + inch(4));
+        translate([x, yo, inch(34)]) cylinder(d = rd, h = inch(52), $fn = 12);                          // upright bar
+        for (z = [inch(38), inch(82)]) translate([x - rd / 2, s > 0 ? W / 2 - 0.2 : -W / 2 - inch(4) - rd / 2, z])
+            cube([rd, inch(4) + rd / 2 + 0.2, rd]);                                                       // brackets to the side
+        translate([x, yo, inch(60)]) rotate([0, 12, 0]) translate([-rd / 2, -rd / 2, 0])
+            cube([rd, rd, inch(22)]);                                                                     // catcher arm, folded up
     }
 }
 
@@ -1728,6 +1741,7 @@ module mr_shell_full() {
                     mr_door_tracks();
                     mr_door_frames();
                     mr_rivets();
+                    mr_mail_catchers();
                 }
                 mr_door_recess_openings();
             }
@@ -2626,7 +2640,8 @@ module mr_body_label(i, k) if (LABELS) {
     // shrink the label to fit the longest stretch clear of windows and doors, so it never lands on a door
     // (a recessed door is thinner than the engraving and the label showed through - HW-01, Tom 11/15)
     gw = max(concat([0], [for (q = mr_gaps(bl, x0 + JOINT_W / 2 + 3, x1 - JOINT_W / 2 - 3)) q[1] - q[0]]));
-    sz = mr_lab_size(s, gw >= 60 ? min(x1 - x0 - JOINT_W - 10, gw - 8) : x1 - x0 - JOINT_W - 10, LABEL_SIZE);
+    // a short gap (end pieces of a car with doors near the ends, HW-01 72 ft baggage) still beats the door: shrink to it
+    sz = mr_lab_size(s, gw >= 20 ? min(x1 - x0 - JOINT_W - 10, gw - 8) : x1 - x0 - JOINT_W - 10, LABEL_SIZE);
     cx = mr_lab_x(x0, x1, bl, len(s) * sz * 0.68 + 6);
     intersection() {
         difference() { mr_body_solid(WALL - LABEL_D, -5); mr_body_solid(WALL + 1, -10); }
