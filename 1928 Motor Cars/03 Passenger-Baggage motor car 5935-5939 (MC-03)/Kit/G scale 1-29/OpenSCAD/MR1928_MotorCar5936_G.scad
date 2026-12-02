@@ -10,6 +10,7 @@
 //    P-35  5935-5939  Pullman / EMC, April 1928 (diagram: 1927) - 44 passengers + baggage + engine room
 //  Diagram figures: 54'-9" truck centres, about 75'-1" to 75'-4" over couplers (TDQ-677),
 //  12'-10" rail to roof, 15'-2" over the radiators, motor truck 7'-7" wb, trailer truck 7'-4" wb, 33" wheels.
+//  G: wheels, bearings, axle rod and couplers are the G fleet hardware (see "G running gear" below).
 //  Window, door and roof-gear positions are measured off the diagrams (scaled from the truck centres);
 //  the other side is assumed the same as the side drawn. ESTIMATES are marked EST.
 //
@@ -22,11 +23,12 @@
 VARIANT   = "P35";      // "P30" | "P31" | "P35"
 CAR_NO    = "5936";     // number shown on the sides and the cab end
 SCALE     = 29;         // 29 = G (1:29), 48 = O (1:48), 87.1 = HO
-PART      = "assembly"; // assembly | body | roof | floor | truck_motor | truck_trailer | coupler_test
+PART      = "assembly"; // assembly | body | roof | floor | sideframe_motor | sideframe_trailer | bolster_motor | bolster_trailer | wheel (G) | joint_test | truck_motor | truck_trailer
 SECTION   = 0;          // 0 = whole part; 1..n = one print section of body / roof / floor
 LETTERING = SCALE < 60; // raised lettering (off for HO - use decals)
 LETTERBOARD = "CHICAGO MILWAUKEE ST. PAUL & PACIFIC";   // TDQ-679: 1928 lettering to confirm
 SHOW_WHEELS = true;     // assembly view only
+PRINT_ORIENT = false;   // true: each print part turned to its printing position (floor upside down, sideframes inner face down)
 $with_letters = true;  // the renderer turns this off and asks for the lettering on its own
 
 // ---------------- scale ----------------
@@ -39,6 +41,14 @@ DR      = WALL * 0.45;                          // door recess depth
 FLOOR_T = max(6, mm(3.0));
 // print sections: cut positions in feet, chosen clear of windows and doors
 CUTS_FT = SCALE < 35 ? [18.35, 35.75, 54.0] : (SCALE < 60 ? [35.75] : []);
+
+// ---------------- G running gear: the same hardware as the G fleet (common/mr_config.scad) ----------------
+// printed wheels pressed on 3 mm brass rod, F683ZZ flanged ball bearings (3 x 7 x 3, flange 8.1 x 0.8) in the
+// journal boxes, 40.5 mm back-to-back, G coupler gearbox 30 x 15 x 8 mm on an M2 / 2-56 screw.
+HW = SCALE < 35;
+B2B_MM = 40.5; WW_MM = 6.5; FLT_MM = 1.5; FLH_MM = 2.0; AXLE_MM = 3.0; SFC_MM = 0.8;
+BRG = [3, 7, 3, 8.1, 0.8]; BFIT = 0.10;
+CPL_BOX_MM = [30, 15, 8]; CPL_SCREW_MM = 1.8;
 
 // ---------------- body sizes ----------------
 FT    = 12;
@@ -111,7 +121,7 @@ module prof2d(o = 0) {
         translate([0, EAVE]) scale([HALF, RTOP - EAVE]) circle(1, $fn = 96);
     }
 }
-module inner2d() { union() { prof2d(WALL); translate([-HALF + WALL, 0]) square([2 * (HALF - WALL), SILL + 1]); } }
+module inner2d() { union() { prof2d(WALL); translate([-HALF + WALL, 0]) square([2 * (HALF - WALL), SILL + WALL + 1]); } }   // open bottom: the floor fits up inside
 module along(x0, x1) { translate([x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(x1 - x0) children(); }
 
 // =====================================================================
@@ -261,9 +271,13 @@ module floor_part() {
                     for (xs = [x0 + 6, x1 - 8]) translate([xs, s * (e[2] + d / 2) - 1, SILL - d / 2]) cube([2, 2, d / 2 + 1]);
                 }
             }
-            // coupler draft-gear boxes
-            translate([0, -8, COUPLER_Z - 6]) cube([30, 16, SILL - COUPLER_Z + 7]);
-            translate([LEN - 30, -8, COUPLER_Z - 6]) cube([30, 16, SILL - COUPLER_Z + 7]);
+            // couplers: G = pads for the fleet's G gearbox (top of gearbox at coupler centre + 4 mm); O / HO = draft-gear boxes
+            if (HW) for (x0 = [0, LEN - mm(CPL_BOX_MM[0] + 2)])
+                translate([x0, -mm(CPL_BOX_MM[1] / 2 + 2), COUPLER_Z + mm(CPL_BOX_MM[2] / 2)]) cube([mm(CPL_BOX_MM[0] + 2), mm(CPL_BOX_MM[1] + 4), SILL - COUPLER_Z - mm(CPL_BOX_MM[2] / 2) + 1]);
+            else {
+                translate([0, -8, COUPLER_Z - 6]) cube([30, 16, SILL - COUPLER_Z + 7]);
+                translate([LEN - 30, -8, COUPLER_Z - 6]) cube([30, 16, SILL - COUPLER_Z + 7]);
+            }
             // rear side-door steps and engine-door steps (both sides)
             for (s = [-1, 1]) for (st = (VARIANT == "P35" ? [[0.7, 3.7], [62.4, 64.6]] : [[4.9, 8.1], [62.4, 64.6]]))
                 translate([st[0] * FT + 2, s > 0 ? HALF - 14 : -HALF, 14]) difference() {
@@ -273,39 +287,75 @@ module floor_part() {
             pilot();
         }
         for (x = [TC_REAR, TC_CAB]) translate([x, 0, TRUCK_TOP - 1]) cylinder(d = mm(SCALE < 60 ? 2.6 : 1.8), h = 40, $fn = 16);   // truck screw
-        for (x = [0, LEN - 30]) translate([x - 1, -4.5, COUPLER_Z - 3]) cube([32, 9, 7]);         // coupler shank slot
+        if (HW) for (x = [mm(CPL_BOX_MM[0] / 2), LEN - mm(CPL_BOX_MM[0] / 2)])                     // gearbox screw (tap M2 / 2-56)
+            translate([x, 0, COUPLER_Z]) cylinder(d = mm(CPL_SCREW_MM), h = 30, $fn = 16);
+        else for (x = [0, LEN - 30]) translate([x - 1, -4.5, COUPLER_Z - 3]) cube([32, 9, 7]);    // coupler shank slot
     }
 }
 module pilot() {   // slatted pilot under the cab end - EST from the diagram
     translate([LEN, 0, 0]) difference() {
         hull() { translate([0, -46, 30]) cube([2, 92, 12]); translate([20, -34, 6]) cube([1, 68, 2]); }
         for (y = [-40 : 6 : 40]) translate([-1, y - 1.5, 8]) cube([24, 3, 30]);
-        translate([-1, -6, COUPLER_Z - 5]) cube([30, 12, 10]);
+        translate([-1, HW ? -mm(9) : -6, COUPLER_Z - (HW ? mm(6) : 5)]) cube([30, HW ? mm(18) : 12, HW ? mm(12) : 10]);   // coupler opening
     }
 }
 
 // =====================================================================
-//  trucks: equalized arch-bar style frame (EST from the diagram outline), wheels are bought wheelsets
+//  trucks: equalized frame (EST from the diagram outline). Printed as 2 sideframes + 1 bolster per truck;
+//  G uses the fleet hardware (bearing pockets on the sideframe inner face), O / HO a plain axle hole.
 // =====================================================================
-module truck(wb, motor) {
-    yf = 37;
-    color(C_TRUCK) difference() {
+YI   = HW ? mm(B2B_MM / 2 + WW_MM + 1 + SFC_MM) : 32.6;     // sideframe inner face from the centre line
+SF_T = HW ? mm(4.5) : 5;                                     // side member thickness
+JB_T = HW ? mm(BRG[4] + BRG[2] + 1.2 + 1.8) : 6;             // journal box thickness (pocket + 1.8 mm wall)
+PEG  = mm(SCALE < 60 ? 3.0 : 2.0);                           // bolster end pegs (square)
+module sideframe(wb) {   // local: inner face on y = 0, outward +y
+    difference() {
         union() {
-            for (s = [-1, 1]) translate([0, s * yf, 0]) {
-                translate([-wb / 2 - 16, -2.5, 28]) cube([wb + 32, 5, 5]);                       // top member
-                for (x = [-wb / 2, wb / 2]) translate([x - 6, -3, 11]) cube([12, 6, 18]);        // journal boxes
-                hull() { for (x = [-wb / 2 + 6, wb / 2 - 6]) translate([x - 1, -2, 9]) cube([2, 4, 3]); }   // equalizer
-                for (x = [-wb / 2 + 9, wb / 2 - 9]) translate([x - 2, -2, 12]) cube([4, 4, 16]);  // equalizer springs
-                translate([-10, -2.5, 14]) cube([20, 5, 15]);                                    // bolster window
-            }
-            translate([-8, -yf, 26]) cube([16, 2 * yf, TRUCK_TOP - 26 - 1]);                     // bolster
-            translate([0, 0, TRUCK_TOP - 1.01]) cylinder(d = 16, h = 1, $fn = 32);               // centre plate
-            if (motor) for (x = [-wb / 2 + 14, wb / 2 - 14]) translate([x - 9, -20, 12]) cube([18, 40, 15]);   // traction motors
+            translate([-wb / 2 - 16, 0, 28]) cube([wb + 32, SF_T, 5]);                          // top member
+            for (x = [-wb / 2, wb / 2]) translate([x - 7, 0, 10]) cube([14, JB_T, 15]);        // journal boxes
+            hull() for (x = [-wb / 2 + 7, wb / 2 - 7]) translate([x - 1, 0, 8]) cube([2, SF_T, 3]);   // equalizer
+            for (x = [-wb / 2 + 10, wb / 2 - 10]) translate([x - 2, 0, 10]) cube([4, SF_T, 19]); // equalizer springs
+            translate([-10, 0, 14]) cube([20, SF_T, 15]);                                       // bolster column
         }
-        translate([0, 0, 10]) cylinder(d = mm(SCALE < 60 ? 3.2 : 2.2), h = 40, $fn = 16);       // pivot screw
-        for (x = [-wb / 2, wb / 2]) translate([x, 0, WHEEL_D / 2]) rotate([90, 0, 0])
-            cylinder(d = mm(SCALE < 60 ? 3.2 : 2.0), h = 2 * yf + 10, center = true, $fn = 16);   // axle bearing holes
+        for (x = [-wb / 2, wb / 2]) translate([x, -0.01, WHEEL_D / 2]) rotate([-90, 0, 0]) {
+            if (HW) {
+                cylinder(d = mm(BRG[3] + BFIT + 0.2), h = mm(BRG[4]) + 0.01, $fn = 48);          // flange counterbore
+                cylinder(d = mm(BRG[1] + BFIT), h = mm(BRG[4] + BRG[2]) + 0.01, $fn = 48);       // bearing, press fit
+                cylinder(d = mm(BRG[0] + 1.0), h = mm(BRG[4] + BRG[2] + 1.2), $fn = 20);         // relief for the axle tip
+            } else cylinder(d = mm(SCALE < 60 ? 3.25 : 2.1), h = JB_T - mm(0.8), $fn = 20);
+        }
+        translate([-PEG / 2 - CLR, -0.01, 29 - PEG / 2 - CLR]) cube([PEG + 2 * CLR, SF_T * 0.75, PEG + 2 * CLR]);  // bolster peg socket
     }
+}
+module bolster(wb, motor) {
+    yb = YI - CLR;
+    difference() {
+        union() {
+            translate([-8, -yb, 24]) cube([16, 2 * yb, TRUCK_TOP - 24 - 1]);
+            translate([0, 0, TRUCK_TOP - 1.01]) cylinder(d = 16, h = 1, $fn = 32);              // centre plate
+            for (s = [-1, 1]) translate([-PEG / 2, s > 0 ? yb - 0.01 : -yb - SF_T * 0.7 + 0.01, 29 - PEG / 2]) cube([PEG, SF_T * 0.7, PEG]);  // pegs
+            if (motor) {   // traction motors hung from the bolster (between the axles, inside the wheels)
+                ym = HW ? mm(B2B_MM / 2 - 2.5) : 18;
+                for (x = [-wb / 2 + 5, wb / 2 - 23]) translate([x, -ym, 12]) cube([18, 2 * ym, 14]);
+                translate([-wb / 2 + 5, -6, 22]) cube([wb - 10, 12, 4]);                       // motor frame bar
+            }
+        }
+        translate([0, 0, 10]) cylinder(d = mm(SCALE < 60 ? 3.2 : 2.2), h = 40, $fn = 16);       // pivot screw (clearance)
+    }
+}
+module truck(wb, motor) {
+    color(C_TRUCK) {
+        for (s = [-1, 1]) scale([1, s, 1]) translate([0, YI, 0]) sideframe(wb);
+        bolster(wb, motor);
+    }
+}
+// printed wheel (G): flange face at z = 0, same profile as the fleet's mr_wheel, 33 in tread
+module wheel_mm() {
+    R = WHEEL_D * K / 2; rb = AXLE_MM * 0.97 / 2; hub = AXLE_MM / 2 + 3.5;
+    rotate_extrude($fn = 96) polygon([
+        [rb, 0], [R + FLH_MM, 0], [R + FLH_MM, FLT_MM * 0.5], [R + 0.3, FLT_MM + 0.3],
+        [R, FLT_MM + 0.8], [R - (WW_MM - FLT_MM) * 0.05, WW_MM], [R - 2.2, WW_MM],
+        [R - 2.2, WW_MM * 0.55], [hub, WW_MM * 0.55], [hub, WW_MM + 1.0], [rb, WW_MM + 1.0]]);
 }
 module glass_all() {
     for (s = [-1, 1]) at_side(s) for (o = SIDE) if (o[4] == "w")
@@ -320,7 +370,11 @@ module couplers_visual() {
     translate([LEN - 2, -4, COUPLER_Z - 4]) cube([COUPLER_CAB + 2, 8, 8]);
 }
 module wheels_all() {
-    for (t = [[TC_REAR, WB_TRAILER], [TC_CAB, WB_MOTOR]]) for (x = [-t[1] / 2, t[1] / 2]) translate([t[0] + x, 0, WHEEL_D / 2]) rotate([90, 0, 0]) {
+    if (HW) for (t = [[TC_REAR, WB_TRAILER], [TC_CAB, WB_MOTOR]]) for (x = [-t[1] / 2, t[1] / 2]) translate([t[0] + x, 0, WHEEL_D / 2]) {
+        rotate([90, 0, 0]) cylinder(d = mm(AXLE_MM), h = 2 * YI + 2 * mm(BRG[2]), center = true, $fn = 16);
+        for (s = [-1, 1]) scale([1, s, 1]) translate([0, mm(B2B_MM / 2), 0]) rotate([-90, 0, 0]) scale([1 / K, 1 / K, 1 / K]) wheel_mm();
+    }
+    else for (t = [[TC_REAR, WB_TRAILER], [TC_CAB, WB_MOTOR]]) for (x = [-t[1] / 2, t[1] / 2]) translate([t[0] + x, 0, WHEEL_D / 2]) rotate([90, 0, 0]) {
         cylinder(d = 6, h = 64, center = true, $fn = 16);
         for (s = [-1, 1]) translate([0, 0, s * 28.25]) cylinder(d = WHEEL_D, h = 5, center = true, $fn = 40);
     }
@@ -357,20 +411,21 @@ module mr_track(len)    { for (s = [-1, 1]) translate([-len / 2, s * GAUGE / 2 -
 // =====================================================================
 CUTS = concat([-30], [for (c = CUTS_FT) c * FT], [LEN + 60]);
 NSEC = len(CUTS) - 1;
+$sec = SECTION;
 module sectioned(part) {
-    if (SECTION == 0) children();
+    if ($sec == 0) children();
     else {
-        a = CUTS[SECTION - 1]; b = CUTS[SECTION];
+        a = CUTS[$sec - 1]; b = CUTS[$sec];
         intersection() { children(); translate([a, -200, -50]) cube([b - a, 400, 400]); }
-        if (SECTION < NSEC && part != "floor") splice(b, part);
-        if (part == "floor" && SECTION < NSEC)   // half-lap tongue under the next section's floor
+        if ($sec < NSEC && part != "floor") splice(b, part);
+        if (part == "floor" && $sec < NSEC)   // half-lap tongue under the next section's floor
             intersection() { children(); translate([b, -200, SILL]) cube([SPLICE, 400, FLOOR_T / 2]); }
     }
 }
 module floor_sectioned() {   // half-lap: cut the lower half of the floor back where the previous section's tongue goes
     difference() {
         sectioned("floor") floor_part();
-        if (SECTION > 1) translate([CUTS[SECTION - 1] - 0.01, -200, SILL - 0.01]) cube([SPLICE + 0.02 + CLR, 400, FLOOR_T / 2 + 0.01]);
+        if ($sec > 1) translate([CUTS[$sec - 1] - 0.01, -200, SILL - 0.01]) cube([SPLICE + 0.02 + CLR, 400, FLOOR_T / 2 + 0.01]);
     }
 }
 
@@ -389,9 +444,19 @@ scale([K, K, K]) {
     if (PART == "assembly") assembly();
     if (PART == "body")  sectioned("body") body_part();
     if (PART == "roof")  sectioned("roof") roof_part();
-    if (PART == "floor") floor_sectioned();
+    if (PART == "floor") { if (PRINT_ORIENT) rotate([180, 0, 0]) floor_sectioned(); else floor_sectioned(); }   // print upside down
     if (PART == "truck_motor")   truck(WB_MOTOR, true);
     if (PART == "truck_trailer") truck(WB_TRAILER, false);
+    if (PART == "sideframe_motor")   rotate([PRINT_ORIENT ? 90 : 0, 0, 0]) sideframe(WB_MOTOR);     // print 2, inner face down
+    if (PART == "sideframe_trailer") rotate([PRINT_ORIENT ? 90 : 0, 0, 0]) sideframe(WB_TRAILER);   // print 2, inner face down
+    if (PART == "bolster_motor")   bolster(WB_MOTOR, true);
+    if (PART == "bolster_trailer") bolster(WB_TRAILER, false);
+    if (PART == "joint_test" && NSEC > 1) {   // TDQ-682: the first body joint, 25 mm each side, printed as two pieces
+        c = CUTS[1]; w = mm(25);
+        let($sec = 1) intersection() { sectioned("body") body_part(); translate([c - w, -200, -50]) cube([w + SPLICE + 1, 400, 400]); }
+        translate([0, 2 * HALF + 20, 0]) let($sec = 2) intersection() { sectioned("body") body_part(); translate([c - 1, -200, -50]) cube([w + 1, 400, 400]); }
+    }
 }
+if (PART == "wheel" && HW) wheel_mm();    // G: print 8, flange face down
 echo(str("RSW motor car ", VARIANT, " ", CAR_NO, " 1:", SCALE, " body ", LEN * K, " mm, over couplers ",
          (LEN + COUPLER_REAR + COUPLER_CAB) * K, " mm, print sections ", NSEC));
