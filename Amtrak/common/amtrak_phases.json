@@ -1,0 +1,68 @@
+{
+  "source": "amtrak_common.scad (AM-00, 1 Dec 2026) - keep both identical",
+  "default": "VII",
+  "note": "hex values are ESTIMATES until matched to photos; stainless body uses a metal material, not this colour",
+  "phases": {
+    "RAINBOW": {
+      "body": "#B0B4B8",
+      "band_top": "#B0B4B8",
+      "band_mid": "#B0B4B8",
+      "band_bottom": "#B0B4B8",
+      "note": "predecessor paint - set per car (MILW orange/maroon, UP yellow/grey)"
+    },
+    "I": {
+      "body": "#B0B4B8",
+      "band_top": "#C8102E",
+      "band_mid": "#FFFFFF",
+      "band_bottom": "#0033A0",
+      "note": "1972: red/blue window band, inverted-arrow logo"
+    },
+    "II": {
+      "body": "#B0B4B8",
+      "band_top": "#C8102E",
+      "band_mid": "#FFFFFF",
+      "band_bottom": "#0033A0",
+      "note": "1975: wide red over wide blue, no arrow"
+    },
+    "III": {
+      "body": "#B0B4B8",
+      "band_top": "#C8102E",
+      "band_mid": "#FFFFFF",
+      "band_bottom": "#0033A0",
+      "note": "about 1979: three equal red/white/blue stripes"
+    },
+    "IIIB": {
+      "body": "#B0B4B8",
+      "band_top": "#A6192E",
+      "band_mid": "#FFFFFF",
+      "band_bottom": "#1F3D7A",
+      "note": "2013 on: Viewliner II variant of Phase III"
+    },
+    "IV": {
+      "body": "#B0B4B8",
+      "band_top": "#A6192E",
+      "band_mid": "#1F3D7A",
+      "band_bottom": "#A6192E",
+      "note": "1993: thick deep blue with two thin red stripes"
+    },
+    "VI": {
+      "body": "#B0B4B8",
+      "band_top": "#A6192E",
+      "band_mid": "#1F3D7A",
+      "band_bottom": "#A6192E",
+      "note": "2002 on (IVb): Phase IV stripes, new logo"
+    },
+    "VII": {
+      "body": "#B0B4B8",
+      "band_top": "#14213D",
+      "band_mid": "#FFFFFF",
+      "band_bottom": "#C8102E",
+      "note": "2022 on: midnight blue and red separated by white arcs; door accent colour by class"
+    }
+  },
+  "class_accent_phase_vii": {
+    "COACH": "#2E9E4F",
+    "BUSINESS": "#6CB4E4",
+    "FIRST": "#C8102E"
+  }
+}
