@@ -84,33 +84,35 @@ COUPLER_CAB  = 25;     // 2'-1 1/4" (diagram)
 
 // ---------------- per-variant layout ----------------
 // side openings: [x0_ft, x1_ft, z0_in, z1_in, kind]   kind: "w" window (through), "d" door (recessed panel),
-//   "g" barred mail window (recess + bars), "l" louvres (recess + slats)
+//   "g" barred mail window (recess + bars), "l" louvres (recess + slats),
+//   "b" bar grille across a glazed opening, made by grille(): [x0, x1, z0, z1, "b", columns, rows] with a "w" of the same size
+//       behind it - the baggage/express door windows, heavy bars over one light, 4 x 3 on the 5937 photo (Tom 12/03)
+function grille(x0, x1, z0, z1, c = 4, r = 3) = [[x0, x1, z0, z1, "w"], [x0, x1, z0, z1, "b", c, r]];
 function pwin(c) = [c - 14/12, c + 14/12, 85, 116, "w"];
 SIDE_P35 = concat(
     [[0.7, 3.7, 46, 136, "d"], [1.55, 2.85, 98, 124, "w"]],                    // rear side door with sash
     [for (k = [0:11]) pwin(5.3 + 2.9 * k)],                                    // 12 windows (main room 34 + smoker 10)
-    [[45.0, 50.4, 46, 138, "d"]], [for (i = [0:3], j = [0:2]) [45.700 + i * 1.000 + 0.06, 45.700 + i * 1.000 + 0.940, 111 + j * 8, 117.5 + j * 8, "w"]],   // baggage door with a 4 x 3 light (photos)
+    [[45.0, 50.4, 46, 138, "d"]], grille(45.70, 49.70, 110.5, 134),          // baggage door: barred window, 4 x 3 (photos, Tom 12/03)
     [[61.8, 66.0, 46, 136, "d"], [62.2, 63.8, 66, 126, "l"]],                  // engine-room door, louvred leaf
     [[67.4, 69.6, 100, 131, "w"]]);                                            // cab side window (photos)
 SIDE_P30 = concat(
     [[4.9, 8.1, 46, 136, "d"], [5.8, 7.2, 100, 124, "w"]],                     // mail door with sash
     [[9.2, 10.6, 92, 124, "g"], [11.5, 13.1, 92, 124, "g"]],                   // barred mail-room windows
-    [[45.0, 50.6, 46, 138, "d"]], [for (i = [0:3], j = [0:2]) [45.750 + i * 1.025 + 0.06, 45.750 + i * 1.025 + 0.965, 111 + j * 8, 117.5 + j * 8, "w"]],
+    [[45.0, 50.6, 46, 138, "d"]], grille(45.75, 49.85, 110.5, 134),
     [[61.8, 66.0, 46, 136, "d"], [62.2, 63.8, 66, 126, "l"]],
     [[67.4, 69.6, 100, 131, "w"]]);
 SIDE_P31 = concat(
     [[4.9, 8.1, 46, 136, "d"], [5.8, 7.2, 100, 124, "w"]],
     [[9.2, 10.6, 92, 124, "g"], [11.5, 13.1, 92, 124, "g"]],
-    [[45.3, 51.0, 46, 138, "d"]], [for (i = [0:3], j = [0:2]) [46.050 + i * 1.050 + 0.06, 46.050 + i * 1.050 + 0.990, 111 + j * 8, 117.5 + j * 8, "w"]],
+    [[45.3, 51.0, 46, 138, "d"]], grille(46.05, 50.25, 110.5, 134),
     [[61.8, 66.0, 46, 136, "d"], [62.2, 63.8, 66, 126, "l"]],
     [[67.4, 69.6, 100, 131, "w"]]);
-// Locomotor 5940-5942 (1929): RPO room at the rear (mail door with a 3 x 3 light), express door mid-car,
+// Locomotor 5940-5942 (1929): RPO room at the rear (mail door with a 3 x 3 barred window), express door mid-car,
 // engine-room door, cab door and two cab windows; all positions EST from the photos (no diagram found).
-function grid3(x0, x1) = [for (i = [0:2], j = [0:2]) [x0 + i * (x1 - x0) / 3 + 0.06, x0 + (i + 1) * (x1 - x0) / 3 - 0.06, 110 + j * 8, 116.5 + j * 8, "w"]];
 SIDE_LOCO = concat(
-    [[3.0, 6.4, 46, 136, "d"]], grid3(3.5, 5.9),                               // mail door
+    [[3.0, 6.4, 46, 136, "d"]], grille(3.5, 5.9, 109.5, 133, 3, 3),            // mail door, 3 x 3 barred window
     [[9.0, 10.4, 92, 124, "g"]],                                               // barred mail window
-    [[30.0, 34.8, 46, 138, "d"]], grid3(30.6, 34.2),                           // express door
+    [[30.0, 34.8, 46, 138, "d"]], grille(30.6, 34.2, 109.5, 133, 3, 3),        // express door, 3 x 3 barred window
     [[51.5, 54.9, 46, 136, "d"], [51.9, 53.4, 66, 126, "l"]],                  // engine-room door
     [[62.4, 64.6, 46, 136, "d"], [62.8, 64.2, 100, 124, "w"]],                 // cab door with drop sash
     [[65.4, 67.4, 100, 131, "w"], [67.9, 69.9, 100, 131, "w"]]);               // cab windows
@@ -125,12 +127,21 @@ SIDE_X670 = concat(
     [[56.3, 59.2, 92, 130, "w"]],                                              // window
     [[61.3, 64.0, 46, 136, "d"], [62.6, 63.6, 66, 126, "l"]],                 // engine-room / cab door
     [[65.7, 69.4, 98, 130, "w"]]);                                            // cab side window
+// X670 far side (s = +1, cab on the left): from the X671 photo (sister car, 1949, Robert Townley / Don Ross Collection),
+// perspective-fitted, EST - five windows at the rear, crew door, one window, engine-room door with a light, cab window (Tom 12/03)
+SIDE_X670_FAR = concat(
+    [[0.5, 2.0, 88, 118, "w"]],                                                // rear-end window
+    [for (r = [[7.3, 8.8], [11.1, 12.7], [14.7, 16.3], [19.1, 20.7]]) [r[0], r[1], 88, 118, "w"]],   // passenger-room windows
+    [[27.2, 30.0, 46, 136, "d"], [27.8, 29.4, 98, 124, "w"]],                 // crew door
+    [[44.3, 47.6, 92, 130, "w"]],                                              // window
+    [[50.9, 53.9, 46, 136, "d"], [51.6, 53.2, 98, 124, "w"]],                 // engine-room door with a light (clear of the 54 ft print cut)
+    [[65.5, 69.4, 98, 130, "w"]]);                                            // cab side window
 // 5940 as built for SP (baggage-passenger): passenger windows the length of the rear room, open baggage door - ALL EST (no photo)
 SIDE_SP = concat(
     [[1.6, 4.8, 46, 136, "d"], [2.5, 3.9, 98, 124, "w"]],
     [for (k = [0:10]) swin(7.0 + 2.75 * k)],                                  // 11 windows, 40-odd seats
     [[39.5, 43.4, 46, 136, "d"], [40.1, 42.8, 98, 124, "w"]],
-    [[46.0, 51.5, 46, 138, "d"]], grid3(46.5, 51.0),                          // baggage door with a 3 x 3 light
+    [[46.0, 51.5, 46, 138, "d"]], grille(46.75, 50.75, 110.5, 134),          // baggage door: barred window as 5937's (Tom 12/03)
     [[56.3, 59.2, 92, 130, "w"]],
     [[61.3, 64.0, 46, 136, "d"], [62.6, 63.6, 66, 126, "l"]],
     [[65.7, 69.4, 98, 130, "w"]]);
@@ -145,7 +156,7 @@ SIDE = SPX ? (LINE ? SIDE_X670 : SIDE_SP) : LOCO ? SIDE_LOCO : VARIANT == "P35" 
 SIDE_P35_NEAR = concat([for (k = [0:11]) pwin(2.2 + 2.9 * k)], [for (o = SIDE_P35) if (o[0] > 40) o]);
 LOUVRE_NEAR = [[14.5, 16.5, 52, 66, "l"]];
 LOUVRE_FAR  = [[18.0, 20.0, 52, 66, "l"]];
-function side_of(s) = SPX ? SIDE : LOCO ? SIDE_LOCO
+function side_of(s) = LINE ? (s > 0 ? SIDE_X670_FAR : SIDE_X670) : SPX ? SIDE : LOCO ? SIDE_LOCO
     : VARIANT == "P35" ? (s < 0 ? SIDE_P35_NEAR : SIDE_P35)
     : concat(SIDE, s < 0 ? LOUVRE_NEAR : LOUVRE_FAR);
 CONDENSER = [46.0, 71.6, 38, 22];   // Locomotor roof condenser [x0_ft, x1_ft, height, side slope in] - EST, about a third of the car (photos)
@@ -199,6 +210,7 @@ module side_cuts() {
         x0 = X(o[0]); x1 = X(o[1]);
         if (o[4] == "w")                       // through
             translate([x0, HALF - WALL - 2, o[2]]) cube([x1 - x0, WALL + 4, o[3] - o[2]]);
+        else if (o[4] == "b") { }              // grille only: its "w" makes the opening
         else                                   // recessed panel
             translate([x0, HALF - DR, o[2]]) cube([x1 - x0, DR + 2, o[3] - o[2]]);
     }
@@ -286,15 +298,25 @@ module condenser() {   // big louvred condenser over the cab end (Locomotor)
     }
     translate([LEN - 10, 30, RTOP + c[2]]) { cylinder(d = 3, h = 6, $fn = 12); translate([0, 0, 5]) cylinder(d1 = 4, d2 = 11, h = 8, $fn = 24); }   // bell on the roof front
 }
-module line_gear() {   // X670 (photo, sizes EST): yellow-sided work platform mid-car on posts, raised housing ahead of it, poles on the rear roof
-    p0 = X(38.0); p1 = X(56.0); hw = HALF - 8;
-    for (x = [p0 + 6, (p0 + p1) / 2, p1 - 8]) for (s = [-1, 1]) translate([x, s * (hw - 8) - 2, roof_z(hw - 8) - 3]) cube([4, 4, RTOP + 20 - roof_z(hw - 8) + 3]);   // posts
-    translate([p0, -hw, RTOP + 18]) cube([p1 - p0, 2 * hw, 3]);                                   // deck
-    for (s = [-1, 1]) translate([p0, s > 0 ? hw - 2 : -hw, RTOP + 18]) cube([p1 - p0, 2, 26]);   // side boards
-    for (x = [p0, p1 - 2]) translate([x, -hw, RTOP + 18]) cube([2, 2 * hw, 26]);                 // end boards
-    translate([X(56.3), -42, RTOP - 4]) cube([X(62.8) - X(56.3), 84, 40]);                        // raised housing (maroon in the photo)
-    for (x = [X(4.0), X(19.0), X(33.5)]) translate([x, -40, RTOP - 4]) cube([4, 80, 9]);         // pole rack
-    for (y = [-30, -18, -6, 8, 22]) translate([X(2.0), y, RTOP + 7]) rotate([0, 90, 0]) cylinder(d = 6, h = X(35.0) - X(2.0), $fn = 12);   // poles / timbers (end short of the 35.75 ft print cut)
+module line_gear() {   // X670 roof (Tom 12/03, from the X671 photo of 1949 and the X670 colour photo; sizes EST)
+    // work platform: a railed deck on one central post (it turned), about 4 ft above the roof, over mid-car
+    pc = X(45.0); dl = X(5.5) - X(0); dw = 51; dz = RTOP + 46;
+    translate([pc, 0, roof_z(0) - 3]) cylinder(d = 16, h = 3 + 4, $fn = 32);                      // base ring
+    translate([pc, 0, roof_z(0)]) cylinder(d = 11, h = dz - roof_z(0), $fn = 28);                  // post
+    translate([pc, 0, dz - 10]) cylinder(d1 = 12, d2 = 30, h = 10, $fn = 28);                       // head under the deck
+    for (a = [45 : 90 : 315]) translate([pc, 0, dz - 22]) rotate([0, 0, a]) rotate([0, 62, 0]) translate([-1.5, -1.5, 0]) cube([3, 3, 40]);   // braces out to the deck corners
+    translate([pc - dl, -dw, dz]) cube([2 * dl, 2 * dw, 3]);                                       // deck
+    for (y = [-dw, dw - 2]) translate([pc - dl, y, dz]) cube([2 * dl, 2, 30]);                      // side rails (boarded, yellow in the colour photo)
+    for (x = [pc - dl, pc + dl - 2]) translate([x, -dw, dz]) cube([2, 2 * dw, 30]);                 // end rails
+    // raised housing ahead of the platform (maroon in the colour photo)
+    translate([X(56.3), -42, RTOP - 4]) cube([X(62.8) - X(56.3), 84, 40]);
+    // long railed housing over the rear of the roof (X671 photo), with the poles and timbers carried on top (X670 photo)
+    h0 = X(3.0); h1 = X(22.0); hy = 40; hz = RTOP + 26;
+    translate([h0, -hy, RTOP - 4]) cube([h1 - h0, 2 * hy, hz - RTOP + 4]);
+    for (y = [-hy - 0.8, hy - 0.4]) for (x = [h0 + 6 : 10 : h1 - 4]) translate([x, y, RTOP + 2]) cube([2.5, 1.2, hz - RTOP - 2]);   // slats on the sides
+    for (y = [-hy + 2, hy - 4]) translate([h0, y, hz]) cube([h1 - h0, 2, 14]);                       // top rail
+    translate([X(33.5), -40, RTOP - 4]) cube([4, 80, hz - RTOP + 4]);                               // rack for the far ends of the poles
+    for (y = [-30, -18, -6, 8, 22]) translate([X(2.0), y, hz + 2.5]) rotate([0, 90, 0]) cylinder(d = 6, h = X(35.0) - X(2.0), $fn = 12);   // poles / timbers
 }
 module roof_gear() {
     if (LINE) line_gear();
@@ -321,11 +343,21 @@ module roof_gear_emc() {
 // =====================================================================
 //  body shell and roof (split at the eave)
 // =====================================================================
+// bar grilles across glazed openings ("b" entries): 3 upright + 3 cross bars, 2.5 in wide, inside the wall depth,
+// added after the window cuts so the cut does not take them away (5937 baggage-door photo, Tom 12/03)
+module grilles() for (s = [-1, 1]) at_side(s) for (o = side_of(s)) if (o[4] == "b") {
+    x0 = X(o[0]); x1 = X(o[1]); BW = 2.5; nc = len(o) > 5 ? o[5] : 4; nr = len(o) > 6 ? o[6] : 3;
+    for (k = [1:nc - 1]) translate([x0 + k * (x1 - x0) / nc - BW / 2, HALF - WALL, o[2] - 0.5]) cube([BW, WALL - 0.4, o[3] - o[2] + 1]);
+    for (k = [1:nr - 1]) translate([x0 - 0.5, HALF - WALL, o[2] + k * (o[3] - o[2]) / nr - BW / 2]) cube([x1 - x0 + 1, WALL - 0.4, BW]);
+}
 module shell_full() {
-    difference() {
-        union() { intersection() { along(0, LEN) prof2d(0); plan_prism(0); } side_adds(); end_adds(); if ($with_letters) letters(); }
-        intersection() { along(WALL, LEN + 1) inner2d(); plan_prism(WALL); }
-        side_cuts(); end_cuts();
+    union() {
+        difference() {
+            union() { intersection() { along(0, LEN) prof2d(0); plan_prism(0); } side_adds(); end_adds(); if ($with_letters) letters(); }
+            intersection() { along(WALL, LEN + 1) inner2d(); plan_prism(WALL); }
+            side_cuts(); end_cuts();
+        }
+        grilles();
     }
 }
 LIP = mm(4);
@@ -396,7 +428,7 @@ module floor_part() {
                 translate([LEN - 30, -8, COUPLER_Z - 6]) cube([30, 16, SILL - COUPLER_Z + 7]);
             }
             // rear side-door steps and engine-door steps (both sides)
-            for (s = [-1, 1]) for (st = SPX ? [[1.6, 4.8], [39.5, 43.4], [61.3, 64.0]] : (VARIANT == "P35" ? (s > 0 ? [[0.7, 3.7], [62.4, 64.6]] : [[62.4, 64.6]]) : [[4.9, 8.1], [62.4, 64.6]]))   // P-35 rear door on the far side only (TDQ-680)
+            for (s = [-1, 1]) for (st = LINE && s > 0 ? [[27.2, 30.0], [50.9, 53.9]] : SPX ? [[1.6, 4.8], [39.5, 43.4], [61.3, 64.0]] : (VARIANT == "P35" ? (s > 0 ? [[0.7, 3.7], [62.4, 64.6]] : [[62.4, 64.6]]) : [[4.9, 8.1], [62.4, 64.6]]))   // P-35 rear door on the far side only (TDQ-680)
                 translate([X(st[0]) + 2, s > 0 ? HALF - 14 : -HALF, 14]) difference() {
                     cube([(st[1] - st[0]) * FT - 4, 14, SILL - 14 + 1]);
                     for (z = [-1, 14]) translate([2, s > 0 ? 3 : -1, z + 3]) cube([(st[1] - st[0]) * FT - 8, 12, 11]);
@@ -408,6 +440,17 @@ module floor_part() {
             translate([x, 0, COUPLER_Z]) cylinder(d = mm(CPL_SCREW_MM), h = 30, $fn = 16);
         else for (x = [0, LEN - 30]) translate([x - 1, -4.5, COUPLER_Z - 3]) cube([32, 9, 7]);    // coupler shank slot
     }
+}
+module pilot() {   // slatted pilot under the cab end (5936 in 1952), bell on the pilot beam (photos)
+    if (!LOCO) translate([LEN + 3, 22, 42]) { cube([3, 3, 4]); translate([1.5, 1.5, -8]) cylinder(d1 = 11, d2 = 5, h = 8, $fn = 24); }
+    translate([LEN, 0, 0]) difference() {
+        hull() { translate([0, -46, 30]) cube([2, 92, 12]); translate([20, -34, 6]) cube([1, 68, 2]); }
+        for (y = [-40 : 6 : 40]) translate([-1, y - 1.5, 8]) cube([24, 3, 30]);
+        translate([-1, HW ? -mm(9) : -6, COUPLER_Z - (HW ? mm(6) : 5)]) cube([30, HW ? mm(18) : 12, HW ? mm(12) : 10]);   // coupler opening
+    }
+}
+
+// =====================================================================
 //  interior - 5940 (VARIANT "SP") only. ALL EST: no diagram or interior photo of the ex-SP cars. Rooms follow the side
 //  openings: rear vestibule, passenger room (11 rows of 2+2 walkover-style seats = 44, luggage racks above the windows),
 //  crew-door vestibule, baggage room with express, engine room (engine + generator), cab with the control stand.
@@ -453,17 +496,6 @@ module interior() {
     translate([X(66.2) - 8, -46, Z0 + 18]) cube([16, 16, 3]);                              // seat
     translate([X(66.2) - 9, -46, Z0 + 21]) cube([2, 16, 14]);
     translate([X(68.6), 26, Z0]) cylinder(d = 8, h = 34, $fn = 16);                        // hand brake column
-}
-
-// =====================================================================
-}
-module pilot() {   // slatted pilot under the cab end (5936 in 1952), bell on the pilot beam (photos)
-    if (!LOCO) translate([LEN + 3, 22, 42]) { cube([3, 3, 4]); translate([1.5, 1.5, -8]) cylinder(d1 = 11, d2 = 5, h = 8, $fn = 24); }
-    translate([LEN, 0, 0]) difference() {
-        hull() { translate([0, -46, 30]) cube([2, 92, 12]); translate([20, -34, 6]) cube([1, 68, 2]); }
-        for (y = [-40 : 6 : 40]) translate([-1, y - 1.5, 8]) cube([24, 3, 30]);
-        translate([-1, HW ? -mm(9) : -6, COUPLER_Z - (HW ? mm(6) : 5)]) cube([30, HW ? mm(18) : 12, HW ? mm(12) : 10]);   // coupler opening
-    }
 }
 
 // =====================================================================
@@ -554,7 +586,8 @@ function ft(f) = f * 304.8 / SCALE;
 L = LEN * K;  W = 2 * HALF * K;  TOP = (RTOP + STACK_H) * K;  RAIL_TOP = 0;  GAUGE = 56.5 * K;
 PAINT_SCHEME = "MILW";  BODY_COLOR = C_BODY;  PAINT_BODY = C_BODY;  PAINT_END = C_BODY;
 MILW_ORANGE = C_BODY;  MILW_MAROON = C_MAROON;  MILW_UPPER_COLOR = C_BODY;  ROOF_COLOR = C_ROOF;  FLOOR_COLOR = C_UNDER;
-INTERIOR_COLOR = "#7A3B2E";   // (5940 interior: seats, partitions, engine room in one colour)  PAINT_TRUCK = C_TRUCK;  PAINT_LETTER = C_LETTER;  PAINT_LETTER_LOW = C_MAROON;
+INTERIOR_COLOR = "#7A3B2E";   // 5940 interior: seats, partitions, engine room in one colour
+PAINT_TRUCK = C_TRUCK;  PAINT_LETTER = C_LETTER;  PAINT_LETTER_LOW = C_MAROON;
 RIM_SILVER = "#B8B8B8";  STEP_COLOR = C_UNDER;  MILW_3 = false;  N_BODY = 1;
 INSERT_LIST = [];  TRUCK_CENTERS_FT = [];  TRUCK_AXLES = 2;  TRUCK_WHEELBASE_FT = 7.5;  T_ZC = 0;
 module mr_body_full()   { scale([K, K, K]) let($with_letters = false) body_part(); }

@@ -248,6 +248,13 @@ GLASS_TINT  = [0.30, 0.40, 0.46, 0.55];
 FLUTE_ZS_IN = [];   // side ribs at these heights (bottom of each rib, in) instead of FLUTE_COUNT x FLUTE_PITCH_IN - per car in its lib (Tom 10/26)
 SMOKE_JACKS = [];   // stove pipes on the roof [x_ft, y_in, dia_in, h_in] - per car in its lib (Tom 10/26)
 CLERESTORY = [];    // heavyweight clerestory (deck) roof [x0_ft, x1_ft, w_in, top_in, hood_ft, arch_in, end_in] - see mr_carbody.scad (Tom 10/29)
+RIVET_ROWS = [];    // rivet rows along both sides [z_in above the body bottom, pitch_in] - heavyweights (Tom 11/17, TDQ-502)
+RIVET_D_IN = 0.875; // rivet head, prototype inches (drawn at least 0.45 mm across so it prints)
+RIVETS_HO  = false; // HO rivets come out about 0.3 mm - too small for FDM; true for a resin printer
+MAIL_CATCHERS = [];  // mail catcher arms beside the mail doors [x_ft, side (0 both / -1 / 1)] - RPO and mail cars (Tom 11/17)
+CLER_SASH  = [];    // deck sash windows cut through both deck sides [x_ft, w_in, h_in] (Tom 11/16)
+TRUSS_RODS = [];    // wooden-car truss rods [queen_x0_ft, queen_x1_ft, drop_in below the floor, rod_dia_in, [y_in, ...]]:
+                    //   each rod runs from the truck clearance zone down to two queen posts and back up (1876-1908 cars, Tom 12/01)
 CLER_VENTS = [];    // louvred vents in both deck sides [x_ft, w_in, h_in, slats]
 GRILLES = [];   // door / side grilles [x_ft, z0_in, w_in, h_in, side, slats, inset_in] - per car in its lib (Tom 10/26)
 GLASS_FROST = [0.74, 0.78, 0.80, 0.90];   // frosted panes (window entry 7th value 1) - preview only
@@ -280,6 +287,8 @@ BRG = AXLE_BEARING == "F683" ? [3, 7, 3, 8.1, 0.8] : AXLE_BEARING == "MR63" ? [3
     : AXLE_BEARING == "683" ? [3, 7, 3, 0, 0] : [];
 AXLE_HOLE_DEPTH = len(BRG) > 0 ? BRG[4] + BRG[2] + 0.5 : 2.5;   // how far the axle end goes into each sideframe: right through the bearing, tip in the relief behind it
 SF_T         = 4.5;    // sideframe thickness, mm
+TRUCK6_STYLE = "plain";  // 6-wheel trucks: "plain" = the general fish-belly frame; "pullman" = Pullman-type heavyweight truck with
+                         // square plain-bearing journal boxes and drop equalizers carrying coil springs (Tom 11/17, TDQ-501)
 TRUCK4_STYLE = "A-4778"; // 4-wheel trucks: "1938" = the 1938 Hiawatha truck (RME 3/1939 photo; set in the libs of the 1935-1942 cars),
                          //   "freight" = cast freight truss sideframe (box-merchandise cars, Tom 10/27),
                          //   "A-4778" = Milwaukee Road 1947 equalizer truck (MPL drawing A-4778,
@@ -728,12 +737,17 @@ module mr_joint_pins() {
 //   shape: 0 rectangle (rounded corners), 1 round porthole (diameter w), 2 oval (rounded ends),
 //          3 arched top (1934 cars), 4 / 5 Kuhler fin window rounded toward the B / A end (1938 Beaver Tail),
 //          6 / 7 raked window, back edge sloped toward the B / A end (1936-37 Beaver Tail, book p. 23; Tom 10/26)
+//          8 segmental arch: straight sides, flat circular arc across the top (wooden-car transoms, P-63; Tom 12/02)
 module mr_opening2d(w, h, shape) {
     if (shape == 1) translate([0, w/2]) circle(d = w, $fn = 40);
     else if (shape == 2) hull() for (e = [-1, 1]) translate([e * (w - h)/2, h/2]) circle(d = h, $fn = 32);
     else if (shape == 3) hull() {   // arched top (1934 cars): square at the bottom, oval at the top
         translate([0, (h - w * 0.2) / 2]) offset(r = w * 0.05) offset(delta = -w * 0.05) square([w, h - w * 0.2], center = true);
         translate([0, h - w * 0.2]) scale([1, 0.4]) circle(d = w, $fn = 48);
+    }
+    else if (shape == 8) let(rise = min(h * 0.5, w * 0.18), R = (w * w / 4 + rise * rise) / (2 * rise)) union() {
+        translate([-w/2, 0]) square([w, h - rise + 0.01]);                     // straight sides
+        intersection() { translate([-w/2, 0]) square([w, h]); translate([0, h - R]) circle(r = R, $fn = 120); }   // segmental top
     }
     else if (shape == 6 || shape == 7) mirror([shape == 7 ? 1 : 0, 0])   // raked: square front edge, short top, sloped back edge
         offset(r = h * 0.06) offset(delta = -h * 0.06)
@@ -906,6 +920,38 @@ module mr_door_recess_parts(grow = 0) {   // recessed door leaf + jamb box
                 translate([x0, W/2 - rec - WALL - 1, z0]) cube([w, rec + WALL + 2, h]);
             }
         }
+    }
+}
+
+// rivet rows along both sides (RIVET_ROWS), skipping windows and doors they would cross - heavyweights, Tom 11/17 TDQ-502.
+// Drawn in G and O; in HO only when RIVETS_HO = true (resin), since they come out about 0.3 mm.
+function mr_rivet_blocks(s, z) = concat(
+    [for (w = WINDOWS) if ((len(w) < 5 || w[4] == 0 || w[4] == s) && inch(w[3]) - 2 < z && z < inch(w[3] + w[2]) + 2)
+        [ft(w[0]) - inch(w[1]) / 2 - 1.5, ft(w[0]) + inch(w[1]) / 2 + 1.5]],
+    [for (d = DOORS) if (z < inch(d[3] + d[2]) + 2) [ft(d[0]) - inch(d[1]) / 2 - 2, ft(d[0]) + inch(d[1]) / 2 + 2]],
+    [for (d = DOOR_PANELS) if ((len(d) < 5 || d[4] == 0 || d[4] == s) && z < inch(d[3] + d[2]) + 2)
+        [ft(d[0]) - inch(d[1]) / 2 - inch(DOOR_FRAME_IN) - 2, ft(d[0]) + inch(d[1]) / 2 + inch(DOOR_FRAME_IN) + 2]]);
+module mr_rivets() if (len(RIVET_ROWS) > 0 && (SCALE < 60 || RIVETS_HO)) {
+    rd = max(inch(RIVET_D_IN), 0.45);
+    for (r = RIVET_ROWS) for (s = [1, -1]) {
+        z = inch(r[0]); p = inch(r[1]); bl = mr_rivet_blocks(s, z);
+        for (x = [ft(1) : p : L - TAIL - ft(1)])
+            if (len([for (b = bl) if (x > b[0] && x < b[1]) 1]) == 0)
+                translate([x, s * (W / 2 - 0.1), z]) rotate([s > 0 ? -90 : 90, 0, 0])
+                    cylinder(h = rd * 0.45 + 0.1, d1 = rd, d2 = rd * 0.55, $fn = 8);
+    }
+}
+
+// mail catcher arm (MAIL_CATCHERS): a vertical bar beside the mail door on two brackets, with the catcher arm swung
+// up against the car - as carried when not in use. BEST GUESS proportions (Tom 11/17, HW-02 / HW-03).
+module mr_mail_catchers() {
+    for (c = MAIL_CATCHERS) for (s = (c[1] == 0 ? [1, -1] : [c[1]])) {
+        x = ft(c[0]); rd = max(inch(1.5), 0.8); yo = s * (W / 2 + inch(4));
+        translate([x, yo, inch(34)]) cylinder(d = rd, h = inch(52), $fn = 12);                          // upright bar
+        for (z = [inch(38), inch(82)]) translate([x - rd / 2, s > 0 ? W / 2 - 0.2 : -W / 2 - inch(4) - rd / 2, z])
+            cube([rd, inch(4) + rd / 2 + 0.2, rd]);                                                       // brackets to the side
+        translate([x, yo, inch(60)]) rotate([0, 12, 0]) translate([-rd / 2, -rd / 2, 0])
+            cube([rd, rd, inch(22)]);                                                                     // catcher arm, folded up
     }
 }
 
@@ -1139,6 +1185,9 @@ module mr_clerestory_cuts() {
         difference() { mr_cler_solid(WALL); mr_body_solid(WALL); }      // hollow deck, open to the roof inside
         c = CLERESTORY; hw = inch(c[2]) / 2; zlo = mr_roof_z(hw); zhi = HS + inch(c[3]) - (len(c) > 5 ? inch(c[5]) : 0);
         dv = min(0.8, WALL / 2);
+        for (v = CLER_SASH) for (s = [1, -1])                          // deck sash windows, right through the deck side (Tom 11/16)
+            translate([ft(v[0]) - inch(v[1]) / 2, s > 0 ? hw - WALL - 0.5 : -hw - 0.5, (zlo + zhi) / 2 - inch(v[2]) / 2])
+                cube([inch(v[1]), WALL + 1, inch(v[2])]);
         for (v = CLER_VENTS) for (s = [1, -1]) {
             n = len(v) > 3 ? v[3] : 4; h = inch(v[2]); zc = (zlo + zhi) / 2; p = h / n;
             for (k = [0:1:n-1])
@@ -1534,7 +1583,8 @@ module mr_step_box(e) {                                         // one box in it
     }
 }
 module mr_at_step(e) { translate([e[0], e[2] * W/2, 0]) scale([1, -e[2], 1]) children(); }
-module mr_step_boxes(grow = 0) {                                // all boxes where they sit on the car
+module mr_step_boxes(grow = 0) {                                // all boxes where they sit on the car (+ baggage-door stirrups)
+    mr_hang_steps(grow);
     for (e = STEP_ITEMS) mr_at_step(e)
         if (grow == 0) mr_step_box(e);
         else translate([mr_step_xa(e) - grow, -1, STEP_ZB - grow]) cube([mr_step_xb(e) - mr_step_xa(e) + 2*grow, STEP_UB + STEP_T + STEP_FLANGE + 1 + grow, -STEP_ZB + grow]);
@@ -1553,12 +1603,68 @@ module mr_grab_holes() {                                        // through the s
 module mr_steps_print() {                                       // every box on its cheek, treads in plane - no supports
     if (len(STEP_ITEMS) > 0) for (i = [0:1:len(STEP_ITEMS) - 1]) let(e = STEP_ITEMS[i])
         translate([10 - STEP_ZB, 10 + i * (STEP_UB + STEP_FLANGE + 12), mr_step_xb(e)]) rotate([0, 90, 0]) mr_step_box(e);
+    if (len(HANG_ITEMS) > 0) mr_hang_steps_print(len(STEP_ITEMS) * (STEP_UB + STEP_FLANGE + 12));   // baggage-door stirrups (TDQ-522)
 }
+// ---------- hanging stirrup step + vertical grab iron at sliding baggage doors (TDQ-522, MILW 2050 at IRM) ----------
+// Every recessed sliding door with a toothed sill (DOOR_TREAD) also gets, on each side it is on: a two-rung stirrup
+// step hung under the floor at one jamb, and two holes for a bent-wire vertical grab iron beside that jamb.
+// Step and grab at the door jamb toward the middle of the car, latch side (J.L. Nelson photos of 2050, 12/05).
+// HANG_STEP = false in a lib turns it off.
+// The step prints with the vestibule step boxes (PART = steps), one M2.5 screw down through the floor; G scale only.
+HS_W_IN    = 18;      // stirrup width, prototype inches
+HS_D_IN    = 6;       // tread depth
+HS_BAR_IN  = 1.5;     // strap / rung width
+HS_INSET_IN = 3;      // stirrup edge in from the door edge
+HANG_STEP_ON = (is_undef(HANG_STEP) ? DOOR_TREAD_ON : HANG_STEP) && SCALE < 40;
+function mr_hs_x(d, dir) = ft(d[0]) + dir * (inch(d[1]) / 2 - inch(HS_INSET_IN) - inch(HS_W_IN) / 2);
+function mr_hs_dir(d) = ft(d[0]) < L / 2 ? 1 : -1;               // the jamb toward the middle of the car (MILW 2050 photos, Tom 12/05)
+HANG_ITEMS = !HANG_STEP_ON ? [] : [for (d = DOOR_PANELS) if (mr_dp_recess(d) > 0)
+    for (sd = mr_dp_side(d) == 0 ? [1, -1] : [mr_dp_side(d)])
+        [mr_hs_x(d, mr_hs_dir(d)), inch(d[1]), sd, inch(d[3]), mr_hs_dir(d), ft(d[0])]];
+HS_W = inch(HS_W_IN); HS_D = max(inch(HS_D_IN), 3); HS_BAR = max(inch(HS_BAR_IN), STEP_T);
+HS_Z1 = STEP_Z0;                                                   // top of the bottom rung (same height as a step box)
+HS_Z2 = HS_Z1 / 2;                                                 // top of the upper rung
+HS_HOLE_U = HS_D + STEP_FLANGE / 2;
+module mr_hang_step2d() {                                          // X = along the car, Y = z
+    for (i = [-1, 1]) translate([i > 0 ? HS_W / 2 - HS_BAR : -HS_W / 2, HS_Z1 - HS_BAR]) square([HS_BAR, -HS_Z1 + HS_BAR - STEP_FL_T + 0.01]);   // straps
+    for (z = [HS_Z1, HS_Z2]) translate([-HS_W / 2, z - HS_BAR]) square([HS_W, HS_BAR]);                                          // rungs
+}
+module mr_hang_step() {                                            // one step in its local frame (u = in from the side)
+    rotate([90, 0, 0]) translate([0, 0, -HS_D]) linear_extrude(HS_D) mr_hang_step2d();       // straps + rungs, u 0..HS_D
+    difference() {                                                                           // top bar + mounting flange
+        translate([-HS_W / 2, 0, -STEP_FL_T]) cube([HS_W, HS_D + STEP_FLANGE, STEP_FL_T]);
+        translate([0, HS_HOLE_U, -STEP_FL_T - 1]) cylinder(d = STEP_PILOT, h = STEP_FL_T + 2, $fn = 16);
+    }
+}
+module mr_hang_steps(grow = 0) {
+    for (e = HANG_ITEMS) mr_at_step(e)
+        if (grow == 0) mr_hang_step();
+        else translate([-HS_W / 2 - grow, -1, HS_Z1 - HS_BAR - grow]) cube([HS_W + 2 * grow, HS_D + STEP_FLANGE + 1 + grow, -HS_Z1 + HS_BAR + grow]);
+}
+module mr_hang_floor_holes() {
+    for (e = HANG_ITEMS) mr_at_step(e) translate([0, HS_HOLE_U, 0]) {
+        translate([0, 0, -1]) cylinder(d = FLOOR_CLEAR_D, h = FLOOR_T + 2, $fn = 16);
+        translate([0, 0, FLOOR_T - 1.8]) cylinder(d = FLOOR_HEAD_D, h = 2, $fn = 20);
+    }
+}
+module mr_hang_grab_holes() {                                      // vertical grab beside the jamb the step hangs at
+    if (GRAB_HOLES) for (e = HANG_ITEMS) mr_at_step(e)
+        for (z = [inch(10), inch(46)]) translate([(e[5] - e[0]) + e[4] * (e[1] / 2 + DP_JAMB + inch(GRAB_OFFSET_IN)), -1, e[3] + z])
+            rotate([-90, 0, 0]) cylinder(d = GRAB_HOLE_D, h = WALL + 2, $fn = 12);
+}
+module mr_hang_steps_print(y0 = 0) {                               // outer face on the bed, straps and rungs stand up - no supports
+    for (i = [0:1:len(HANG_ITEMS) - 1]) translate([10 + HS_W / 2, y0 + 10 + i * (-HS_Z1 + 8), 0])
+        rotate([90, 0, 0]) mr_hang_step();                         // u (in from the side) becomes height: strap faces on the bed
+}
+
 // warn if a truck could swing into a box on a curve
 STEP_TRUCK_R = sqrt(pow(max(ft(TRUCK_WHEELBASE_FT)/2 + inch(WHEEL_D_IN)/2 + 5, mr_truck_half(TRUCK_AXLES, ft(TRUCK_WHEELBASE_FT)) + 2), 2) + pow(GAUGE/2 + 14, 2));
 for (e = STEP_ITEMS, tc = TRUCK_CENTERS_FT)
     if (abs(ft(tc) - e[0]) - mr_step_w(e)/2 < STEP_TRUCK_R)
         echo(str("WARNING: step box at ", e[0] / ft(1), " ft is inside the truck swing circle - check on curves"));
+for (e = HANG_ITEMS, tc = TRUCK_CENTERS_FT)
+    if (abs(ft(tc) - e[0]) - HS_W / 2 < STEP_TRUCK_R)
+        echo(str("WARNING: baggage-door step at ", e[0] / ft(1), " ft is inside the truck swing circle - check on curves"));
 
 // ---------- END DETAILS: corner grab-iron holes, hand-brake wheel (De Karske end views) ----------
 module mr_end_grab_holes() {                                    // through the end sheet at both corners
@@ -1663,6 +1769,8 @@ module mr_shell_full() {
                     mr_side_ladders();
                     mr_door_tracks();
                     mr_door_frames();
+                    mr_rivets();
+                    mr_mail_catchers();
                 }
                 mr_door_recess_openings();
             }
@@ -1678,6 +1786,7 @@ module mr_shell_full() {
         mr_door_panels();
         mr_grilles();
         mr_grab_holes();
+        mr_hang_grab_holes();
         mr_end_grab_holes();
         mr_brake_wheel_hole();
         mr_coupler_clear();
@@ -2361,6 +2470,33 @@ module mr_underframe() {
         for (x = tcs)                                                                               // body bolsters (inside the truck sideframes)
             translate([x - inch(9), -(T_YI - 1.5), -BOLSTER_H + 0.5])
                 cube([inch(18), 2 * (T_YI - 1.5), BOLSTER_H - 0.49]);
+        mr_truss_rods();
+    }
+}
+
+// ---------- truss rods and queen posts (wooden cars, 1876-1908 - Tom 12/01) ----------
+// TRUSS_RODS = [queen_x0_ft, queen_x1_ft, drop_in, rod_dia_in, [y_in, ...]]. Each rod starts under the floor at the
+// edge of the truck swing zone (so it never fouls a truck), drops to the two queen posts and runs level between them,
+// with a turnbuckle at mid-car. Rods are drawn at least 0.8 mm thick so they print.
+module mr_truss_seg(a, b, d) hull() { translate(a) sphere(d = d, $fn = 12); translate(b) sphere(d = d, $fn = 12); }
+module mr_truss_rods() {
+    if (len(TRUSS_RODS) > 4) {
+        tcs = [for (tc = TRUCK_CENTERS_FT) ft(tc)];
+        xa = tcs[0] + UF_ZONE; xb = tcs[len(tcs) - 1] - UF_ZONE;
+        q0 = ft(TRUSS_RODS[0]); q1 = ft(TRUSS_RODS[1]);
+        dz = -min(inch(TRUSS_RODS[2]), UF_MAX);
+        d  = max(inch(TRUSS_RODS[3]), 0.8);
+        ys = TRUSS_RODS[4];
+        z0 = -d / 2;
+        for (yi = ys) let(y = inch(yi)) {
+            mr_truss_seg([xa, y, z0], [q0, y, dz], d);
+            mr_truss_seg([q0, y, dz], [q1, y, dz], d);
+            mr_truss_seg([q1, y, dz], [xb, y, z0], d);
+            translate([(q0 + q1) / 2, y, dz]) rotate([0, 90, 0]) cylinder(d = d * 2.2, h = max(inch(10), 2), center = true, $fn = 12);   // turnbuckle
+        }
+        pw = max(inch(4), 1.2);
+        for (q = [q0, q1]) for (yi = ys)                                                         // queen posts
+            translate([q - pw / 2, inch(yi) - pw / 2, dz]) cube([pw, pw, -dz + 0.01]);
     }
 }
 
@@ -2397,6 +2533,7 @@ module mr_floor_full() {
         mr_ebox_floor_holes();
         mr_floor_screw_holes();
         mr_step_floor_holes();
+        mr_hang_floor_holes();
         mr_eq_holes(false);
         mr_wheel_wells();
         for (tc = TRUCK_CENTERS_FT)
@@ -2561,7 +2698,8 @@ module mr_body_label(i, k) if (LABELS) {
     // shrink the label to fit the longest stretch clear of windows and doors, so it never lands on a door
     // (a recessed door is thinner than the engraving and the label showed through - HW-01, Tom 11/15)
     gw = max(concat([0], [for (q = mr_gaps(bl, x0 + JOINT_W / 2 + 3, x1 - JOINT_W / 2 - 3)) q[1] - q[0]]));
-    sz = mr_lab_size(s, gw >= 60 ? min(x1 - x0 - JOINT_W - 10, gw - 8) : x1 - x0 - JOINT_W - 10, LABEL_SIZE);
+    // a short gap (end pieces of a car with doors near the ends, HW-01 72 ft baggage) still beats the door: shrink to it
+    sz = mr_lab_size(s, gw >= 20 ? min(x1 - x0 - JOINT_W - 10, gw - 8) : x1 - x0 - JOINT_W - 10, LABEL_SIZE);
     cx = mr_lab_x(x0, x1, bl, len(s) * sz * 0.68 + 6);
     intersection() {
         difference() { mr_body_solid(WALL - LABEL_D, -5); mr_body_solid(WALL + 1, -10); }
@@ -2927,6 +3065,31 @@ module mr_sideframe2d_frt(wb) {
     }
 }
 
+// ---- Pullman-type 6-wheel heavyweight truck (TRUCK6_STYLE "pullman", Tom 11/17, TDQ-501) ----
+// Built-up frame with a straight top member, pedestal jaws round square plain-bearing journal boxes, and a drop
+// equalizer under the boxes between each pair of axles carrying two coil springs up to brackets under the frame.
+// BEST GUESS from general Pullman 6-wheel truck practice (2410 / 242 type); no drawing of the 1927 truck yet.
+P6 = TRUCK6_STYLE == "pullman";
+function mr_p6_eq_z(x0, x1, x) = let(t = (x - x0) / (x1 - x0)) inch(10) - inch(5) * sin(180 * t);   // equalizer centre line
+module mr_sideframe2d_p6(wb) {
+    xs = mr_axles(3, wb); hl = wb / 2 + inch(20); zc = T_ZC; r = inch(1.5);
+    hull() { for (sx = [-1, 1]) { translate([sx * (hl - inch(6)), T_TOP - r]) circle(r);      // top member, 6" deep,
+             translate([sx * (hl - inch(6)), T_TOP - inch(6) + r]) circle(r); } }              //   ends rounded down
+    for (sx = [-1, 1]) hull() { translate([sx * (hl - inch(6)), T_TOP - inch(3)]) circle(inch(3));
+                                translate([sx * (hl - r), zc + inch(6)]) circle(r); }          // end drop to the outer pedestal
+    for (a = xs) for (k = [-1, 1])                                                             // pedestal legs, 3" wide
+        translate([a + k * inch(7.5) - inch(1.5), zc - inch(7)]) square([inch(3), T_TOP - inch(3) - (zc - inch(7))]);
+    for (a = xs) translate([a - inch(9), zc - inch(8)]) square([inch(18), inch(1.5)]);       // pedestal tie bars
+    for (i = [0, 1]) let(x0 = xs[i] - inch(2), x1 = xs[i + 1] + inch(2))                       // drop equalizers, 3 1/2" deep
+        for (k = [0:1:11]) hull() {
+            translate([x0 + (x1 - x0) * k / 12, mr_p6_eq_z(x0, x1, x0 + (x1 - x0) * k / 12)]) circle(inch(1.75));
+            translate([x0 + (x1 - x0) * (k + 1) / 12, mr_p6_eq_z(x0, x1, x0 + (x1 - x0) * (k + 1) / 12)]) circle(inch(1.75));
+        }
+    for (i = [0, 1]) for (sx = [-1, 1]) let(xm = (xs[i] + xs[i + 1]) / 2 + sx * inch(13))      // spring brackets under the frame
+        translate([xm - inch(4.5), inch(23)]) square([inch(9), T_TOP - inch(6) - inch(23) + 0.01]);
+}
+function mr_p6_spring_x(wb) = let(xs = mr_axles(3, wb)) [for (i = [0, 1]) for (sx = [-1, 1]) (xs[i] + xs[i + 1]) / 2 + sx * inch(13)];
+
 // ---- sideframe outline in the X-Z plane (Z measured from the rail) ----
 module mr_sideframe2d(axles, wb) {
     xs = mr_axles(axles, wb);
@@ -2985,18 +3148,26 @@ module mr_sideframe(axles, wb) {                                 // the +Y sidef
     eq = axles == 2 && EQ;
     s38 = axles == 2 && S38;
     frt = axles == 2 && FRT;
+    p6 = axles == 3 && P6;
     difference() {
         intersection() {                                            // nothing below the inner face - it prints face down
         translate([-500, T_YI, -50]) cube([1000, 100, 200]);
         union() {
             translate([0, T_YI + SF_T, 0]) rotate([90, 0, 0]) linear_extrude(SF_T)
-                if (eq) mr_sideframe2d_eq(wb); else if (s38) mr_sideframe2d_38(wb); else if (frt) mr_sideframe2d_frt(wb); else mr_sideframe2d(axles, wb);
+                if (eq) mr_sideframe2d_eq(wb); else if (s38) mr_sideframe2d_38(wb); else if (frt) mr_sideframe2d_frt(wb);
+                else if (p6) mr_sideframe2d_p6(wb); else mr_sideframe2d(axles, wb);
+            if (p6) for (a = xs) {                                 // Pullman truck: square plain-bearing journal box with a lid
+                translate([a - inch(6), T_YI + SF_T - 0.01, zc - inch(5.5)]) cube([inch(12), inch(3.5), inch(11)]);
+                translate([a - inch(5), T_YI + SF_T + inch(3.5) - 0.02, zc - inch(3)]) cube([inch(10), inch(1), inch(7)]);   // lid
+            }
+            if (p6) for (x = mr_p6_spring_x(wb)) let(zs = inch(10) - inch(5) * 0.83 + inch(1.5))   // equalizer springs
+                translate([x, T_YI + SF_T / 2 + 0.6, zs]) mr_spring(inch(23) - zs);
             if (frt) for (a = xs) {                                // square plain-bearing journal box with a hinged lid
                 translate([a - inch(6), T_YI + SF_T - 0.01, zc - inch(6)]) cube([inch(12), inch(3.5), inch(11)]);
                 translate([a - inch(5), T_YI + SF_T + inch(3.5) - 0.02, zc - inch(3)]) cube([inch(10), inch(1), inch(7)]);   // lid
             }
             if (frt) for (sx = [-1, 0, 1]) translate([sx * inch(5.5), T_YI + SF_T / 2 + 0.6, inch(8)]) mr_spring(FRT_T - inch(9) - inch(8));   // spring cluster in the bolster opening
-            if (!frt) for (a = xs) {                               // journal box + roller-bearing cap
+            if (!frt && !p6) for (a = xs) {                        // journal box + roller-bearing cap
                 translate([a, T_YI + SF_T - 0.01, zc]) rotate([-90, 0, 0]) cylinder(d = inch(12), h = inch(2.5), $fn = 64);   // round journal box
                 translate([a, T_YI + SF_T + inch(2.5) - 0.01, zc]) rotate([-90, 0, 0]) cylinder(d = inch(9), h = inch(2.2), $fn = 48);
                 translate([a, T_YI + SF_T + inch(4.7) - 0.02, zc]) rotate([-90, 0, 0]) cylinder(d1 = inch(9), d2 = inch(7.4), h = inch(0.8), $fn = 48);   // rounded cap edge

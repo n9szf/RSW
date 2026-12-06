@@ -253,6 +253,8 @@ RIVET_D_IN = 0.875; // rivet head, prototype inches (drawn at least 0.45 mm acro
 RIVETS_HO  = false; // HO rivets come out about 0.3 mm - too small for FDM; true for a resin printer
 MAIL_CATCHERS = [];  // mail catcher arms beside the mail doors [x_ft, side (0 both / -1 / 1)] - RPO and mail cars (Tom 11/17)
 CLER_SASH  = [];    // deck sash windows cut through both deck sides [x_ft, w_in, h_in] (Tom 11/16)
+TRUSS_RODS = [];    // wooden-car truss rods [queen_x0_ft, queen_x1_ft, drop_in below the floor, rod_dia_in, [y_in, ...]]:
+                    //   each rod runs from the truck clearance zone down to two queen posts and back up (1876-1908 cars, Tom 12/01)
 CLER_VENTS = [];    // louvred vents in both deck sides [x_ft, w_in, h_in, slats]
 GRILLES = [];   // door / side grilles [x_ft, z0_in, w_in, h_in, side, slats, inset_in] - per car in its lib (Tom 10/26)
 GLASS_FROST = [0.74, 0.78, 0.80, 0.90];   // frosted panes (window entry 7th value 1) - preview only
@@ -399,23 +401,23 @@ DIAPHRAGM_TOP_IN = 88;     // top of the frame above the side-sill bottom
 //   side: 0 both, -1 only -Y side, 1 only +Y side;  shape: 0 rectangle, 1 round porthole (w = diameter), 2 oval
 WINDOWS = [
         [11.63, 44, 32, 36, 0, 0],
-        [11.63, 44, 8, 71, 0, 0],
+        [11.63, 44, 8, 71, 0, 8],
         [17.7, 44, 32, 36, 0, 0],
-        [17.7, 44, 8, 71, 0, 0],
+        [17.7, 44, 8, 71, 0, 8],
         [24.74, 44, 32, 36, 0, 0],
-        [24.74, 44, 8, 71, 0, 0],
+        [24.74, 44, 8, 71, 0, 8],
         [31.85, 44, 32, 36, 0, 0],
-        [31.85, 44, 8, 71, 0, 0],
+        [31.85, 44, 8, 71, 0, 8],
         [39.75, 44, 32, 36, 0, 0],
-        [39.75, 44, 8, 71, 0, 0],
+        [39.75, 44, 8, 71, 0, 8],
         [57.75, 40, 32, 36, 0, 0],
         [57.75, 40, 8, 71, 0, 0],
         [64.15, 40, 32, 36, 0, 0],
         [64.15, 40, 8, 71, 0, 0],
         [70.15, 40, 32, 36, 0, 0],
         [70.15, 40, 8, 71, 0, 0],
-        [5.68, 26, 36, 36, 0, 0],
-        [48.35, 26, 36, 36, 0, 0]];
+        [5.68, 26, 36, 36, 0, 8],
+        [48.35, 26, 36, 36, 0, 8]];
 DOME_WINDOWS = [];
 // door (cut open): [x_ft, w_in, h_in, sill_in]
 DOORS = [[1.75, 26, 80, 6]];
@@ -770,12 +772,17 @@ module mr_joint_pins() {
 //   shape: 0 rectangle (rounded corners), 1 round porthole (diameter w), 2 oval (rounded ends),
 //          3 arched top (1934 cars), 4 / 5 Kuhler fin window rounded toward the B / A end (1938 Beaver Tail),
 //          6 / 7 raked window, back edge sloped toward the B / A end (1936-37 Beaver Tail, book p. 23; Tom 10/26)
+//          8 segmental arch: straight sides, flat circular arc across the top (wooden-car transoms, P-63; Tom 12/02)
 module mr_opening2d(w, h, shape) {
     if (shape == 1) translate([0, w/2]) circle(d = w, $fn = 40);
     else if (shape == 2) hull() for (e = [-1, 1]) translate([e * (w - h)/2, h/2]) circle(d = h, $fn = 32);
     else if (shape == 3) hull() {   // arched top (1934 cars): square at the bottom, oval at the top
         translate([0, (h - w * 0.2) / 2]) offset(r = w * 0.05) offset(delta = -w * 0.05) square([w, h - w * 0.2], center = true);
         translate([0, h - w * 0.2]) scale([1, 0.4]) circle(d = w, $fn = 48);
+    }
+    else if (shape == 8) let(rise = min(h * 0.5, w * 0.18), R = (w * w / 4 + rise * rise) / (2 * rise)) union() {
+        translate([-w/2, 0]) square([w, h - rise + 0.01]);                     // straight sides
+        intersection() { translate([-w/2, 0]) square([w, h]); translate([0, h - R]) circle(r = R, $fn = 120); }   // segmental top
     }
     else if (shape == 6 || shape == 7) mirror([shape == 7 ? 1 : 0, 0])   // raked: square front edge, short top, sloped back edge
         offset(r = h * 0.06) offset(delta = -h * 0.06)
@@ -2440,6 +2447,33 @@ module mr_underframe() {
         for (x = tcs)                                                                               // body bolsters (inside the truck sideframes)
             translate([x - inch(9), -(T_YI - 1.5), -BOLSTER_H + 0.5])
                 cube([inch(18), 2 * (T_YI - 1.5), BOLSTER_H - 0.49]);
+        mr_truss_rods();
+    }
+}
+
+// ---------- truss rods and queen posts (wooden cars, 1876-1908 - Tom 12/01) ----------
+// TRUSS_RODS = [queen_x0_ft, queen_x1_ft, drop_in, rod_dia_in, [y_in, ...]]. Each rod starts under the floor at the
+// edge of the truck swing zone (so it never fouls a truck), drops to the two queen posts and runs level between them,
+// with a turnbuckle at mid-car. Rods are drawn at least 0.8 mm thick so they print.
+module mr_truss_seg(a, b, d) hull() { translate(a) sphere(d = d, $fn = 12); translate(b) sphere(d = d, $fn = 12); }
+module mr_truss_rods() {
+    if (len(TRUSS_RODS) > 4) {
+        tcs = [for (tc = TRUCK_CENTERS_FT) ft(tc)];
+        xa = tcs[0] + UF_ZONE; xb = tcs[len(tcs) - 1] - UF_ZONE;
+        q0 = ft(TRUSS_RODS[0]); q1 = ft(TRUSS_RODS[1]);
+        dz = -min(inch(TRUSS_RODS[2]), UF_MAX);
+        d  = max(inch(TRUSS_RODS[3]), 0.8);
+        ys = TRUSS_RODS[4];
+        z0 = -d / 2;
+        for (yi = ys) let(y = inch(yi)) {
+            mr_truss_seg([xa, y, z0], [q0, y, dz], d);
+            mr_truss_seg([q0, y, dz], [q1, y, dz], d);
+            mr_truss_seg([q1, y, dz], [xb, y, z0], d);
+            translate([(q0 + q1) / 2, y, dz]) rotate([0, 90, 0]) cylinder(d = d * 2.2, h = max(inch(10), 2), center = true, $fn = 12);   // turnbuckle
+        }
+        pw = max(inch(4), 1.2);
+        for (q = [q0, q1]) for (yi = ys)                                                         // queen posts
+            translate([q - pw / 2, inch(yi) - pw / 2, dz]) cube([pw, pw, -dz + 0.01]);
     }
 }
 

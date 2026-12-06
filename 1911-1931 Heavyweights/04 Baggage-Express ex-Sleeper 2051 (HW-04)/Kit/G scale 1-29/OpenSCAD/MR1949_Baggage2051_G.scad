@@ -253,6 +253,8 @@ RIVET_D_IN = 0.875; // rivet head, prototype inches (drawn at least 0.45 mm acro
 RIVETS_HO  = false; // HO rivets come out about 0.3 mm - too small for FDM; true for a resin printer
 MAIL_CATCHERS = [];  // mail catcher arms beside the mail doors [x_ft, side (0 both / -1 / 1)] - RPO and mail cars (Tom 11/17)
 CLER_SASH  = [];    // deck sash windows cut through both deck sides [x_ft, w_in, h_in] (Tom 11/16)
+TRUSS_RODS = [];    // wooden-car truss rods [queen_x0_ft, queen_x1_ft, drop_in below the floor, rod_dia_in, [y_in, ...]]:
+                    //   each rod runs from the truck clearance zone down to two queen posts and back up (1876-1908 cars, Tom 12/01)
 CLER_VENTS = [];    // louvred vents in both deck sides [x_ft, w_in, h_in, slats]
 GRILLES = [];   // door / side grilles [x_ft, z0_in, w_in, h_in, side, slats, inset_in] - per car in its lib (Tom 10/26)
 GLASS_FROST = [0.74, 0.78, 0.80, 0.90];   // frosted panes (window entry 7th value 1) - preview only
@@ -750,12 +752,17 @@ module mr_joint_pins() {
 //   shape: 0 rectangle (rounded corners), 1 round porthole (diameter w), 2 oval (rounded ends),
 //          3 arched top (1934 cars), 4 / 5 Kuhler fin window rounded toward the B / A end (1938 Beaver Tail),
 //          6 / 7 raked window, back edge sloped toward the B / A end (1936-37 Beaver Tail, book p. 23; Tom 10/26)
+//          8 segmental arch: straight sides, flat circular arc across the top (wooden-car transoms, P-63; Tom 12/02)
 module mr_opening2d(w, h, shape) {
     if (shape == 1) translate([0, w/2]) circle(d = w, $fn = 40);
     else if (shape == 2) hull() for (e = [-1, 1]) translate([e * (w - h)/2, h/2]) circle(d = h, $fn = 32);
     else if (shape == 3) hull() {   // arched top (1934 cars): square at the bottom, oval at the top
         translate([0, (h - w * 0.2) / 2]) offset(r = w * 0.05) offset(delta = -w * 0.05) square([w, h - w * 0.2], center = true);
         translate([0, h - w * 0.2]) scale([1, 0.4]) circle(d = w, $fn = 48);
+    }
+    else if (shape == 8) let(rise = min(h * 0.5, w * 0.18), R = (w * w / 4 + rise * rise) / (2 * rise)) union() {
+        translate([-w/2, 0]) square([w, h - rise + 0.01]);                     // straight sides
+        intersection() { translate([-w/2, 0]) square([w, h]); translate([0, h - R]) circle(r = R, $fn = 120); }   // segmental top
     }
     else if (shape == 6 || shape == 7) mirror([shape == 7 ? 1 : 0, 0])   // raked: square front edge, short top, sloped back edge
         offset(r = h * 0.06) offset(delta = -h * 0.06)
@@ -1591,7 +1598,8 @@ module mr_step_box(e) {                                         // one box in it
     }
 }
 module mr_at_step(e) { translate([e[0], e[2] * W/2, 0]) scale([1, -e[2], 1]) children(); }
-module mr_step_boxes(grow = 0) {                                // all boxes where they sit on the car
+module mr_step_boxes(grow = 0) {                                // all boxes where they sit on the car (+ baggage-door stirrups)
+    mr_hang_steps(grow);
     for (e = STEP_ITEMS) mr_at_step(e)
         if (grow == 0) mr_step_box(e);
         else translate([mr_step_xa(e) - grow, -1, STEP_ZB - grow]) cube([mr_step_xb(e) - mr_step_xa(e) + 2*grow, STEP_UB + STEP_T + STEP_FLANGE + 1 + grow, -STEP_ZB + grow]);
@@ -1610,12 +1618,68 @@ module mr_grab_holes() {                                        // through the s
 module mr_steps_print() {                                       // every box on its cheek, treads in plane - no supports
     if (len(STEP_ITEMS) > 0) for (i = [0:1:len(STEP_ITEMS) - 1]) let(e = STEP_ITEMS[i])
         translate([10 - STEP_ZB, 10 + i * (STEP_UB + STEP_FLANGE + 12), mr_step_xb(e)]) rotate([0, 90, 0]) mr_step_box(e);
+    if (len(HANG_ITEMS) > 0) mr_hang_steps_print(len(STEP_ITEMS) * (STEP_UB + STEP_FLANGE + 12));   // baggage-door stirrups (TDQ-522)
 }
+// ---------- hanging stirrup step + vertical grab iron at sliding baggage doors (TDQ-522, MILW 2050 at IRM) ----------
+// Every recessed sliding door with a toothed sill (DOOR_TREAD) also gets, on each side it is on: a two-rung stirrup
+// step hung under the floor at one jamb, and two holes for a bent-wire vertical grab iron beside that jamb.
+// Step and grab at the door jamb toward the middle of the car, latch side (J.L. Nelson photos of 2050, 12/05).
+// HANG_STEP = false in a lib turns it off.
+// The step prints with the vestibule step boxes (PART = steps), one M2.5 screw down through the floor; G scale only.
+HS_W_IN    = 18;      // stirrup width, prototype inches
+HS_D_IN    = 6;       // tread depth
+HS_BAR_IN  = 1.5;     // strap / rung width
+HS_INSET_IN = 3;      // stirrup edge in from the door edge
+HANG_STEP_ON = (is_undef(HANG_STEP) ? DOOR_TREAD_ON : HANG_STEP) && SCALE < 40;
+function mr_hs_x(d, dir) = ft(d[0]) + dir * (inch(d[1]) / 2 - inch(HS_INSET_IN) - inch(HS_W_IN) / 2);
+function mr_hs_dir(d) = ft(d[0]) < L / 2 ? 1 : -1;               // the jamb toward the middle of the car (MILW 2050 photos, Tom 12/05)
+HANG_ITEMS = !HANG_STEP_ON ? [] : [for (d = DOOR_PANELS) if (mr_dp_recess(d) > 0)
+    for (sd = mr_dp_side(d) == 0 ? [1, -1] : [mr_dp_side(d)])
+        [mr_hs_x(d, mr_hs_dir(d)), inch(d[1]), sd, inch(d[3]), mr_hs_dir(d), ft(d[0])]];
+HS_W = inch(HS_W_IN); HS_D = max(inch(HS_D_IN), 3); HS_BAR = max(inch(HS_BAR_IN), STEP_T);
+HS_Z1 = STEP_Z0;                                                   // top of the bottom rung (same height as a step box)
+HS_Z2 = HS_Z1 / 2;                                                 // top of the upper rung
+HS_HOLE_U = HS_D + STEP_FLANGE / 2;
+module mr_hang_step2d() {                                          // X = along the car, Y = z
+    for (i = [-1, 1]) translate([i > 0 ? HS_W / 2 - HS_BAR : -HS_W / 2, HS_Z1 - HS_BAR]) square([HS_BAR, -HS_Z1 + HS_BAR - STEP_FL_T + 0.01]);   // straps
+    for (z = [HS_Z1, HS_Z2]) translate([-HS_W / 2, z - HS_BAR]) square([HS_W, HS_BAR]);                                          // rungs
+}
+module mr_hang_step() {                                            // one step in its local frame (u = in from the side)
+    rotate([90, 0, 0]) translate([0, 0, -HS_D]) linear_extrude(HS_D) mr_hang_step2d();       // straps + rungs, u 0..HS_D
+    difference() {                                                                           // top bar + mounting flange
+        translate([-HS_W / 2, 0, -STEP_FL_T]) cube([HS_W, HS_D + STEP_FLANGE, STEP_FL_T]);
+        translate([0, HS_HOLE_U, -STEP_FL_T - 1]) cylinder(d = STEP_PILOT, h = STEP_FL_T + 2, $fn = 16);
+    }
+}
+module mr_hang_steps(grow = 0) {
+    for (e = HANG_ITEMS) mr_at_step(e)
+        if (grow == 0) mr_hang_step();
+        else translate([-HS_W / 2 - grow, -1, HS_Z1 - HS_BAR - grow]) cube([HS_W + 2 * grow, HS_D + STEP_FLANGE + 1 + grow, -HS_Z1 + HS_BAR + grow]);
+}
+module mr_hang_floor_holes() {
+    for (e = HANG_ITEMS) mr_at_step(e) translate([0, HS_HOLE_U, 0]) {
+        translate([0, 0, -1]) cylinder(d = FLOOR_CLEAR_D, h = FLOOR_T + 2, $fn = 16);
+        translate([0, 0, FLOOR_T - 1.8]) cylinder(d = FLOOR_HEAD_D, h = 2, $fn = 20);
+    }
+}
+module mr_hang_grab_holes() {                                      // vertical grab beside the jamb the step hangs at
+    if (GRAB_HOLES) for (e = HANG_ITEMS) mr_at_step(e)
+        for (z = [inch(10), inch(46)]) translate([(e[5] - e[0]) + e[4] * (e[1] / 2 + DP_JAMB + inch(GRAB_OFFSET_IN)), -1, e[3] + z])
+            rotate([-90, 0, 0]) cylinder(d = GRAB_HOLE_D, h = WALL + 2, $fn = 12);
+}
+module mr_hang_steps_print(y0 = 0) {                               // outer face on the bed, straps and rungs stand up - no supports
+    for (i = [0:1:len(HANG_ITEMS) - 1]) translate([10 + HS_W / 2, y0 + 10 + i * (-HS_Z1 + 8), 0])
+        rotate([90, 0, 0]) mr_hang_step();                         // u (in from the side) becomes height: strap faces on the bed
+}
+
 // warn if a truck could swing into a box on a curve
 STEP_TRUCK_R = sqrt(pow(max(ft(TRUCK_WHEELBASE_FT)/2 + inch(WHEEL_D_IN)/2 + 5, mr_truck_half(TRUCK_AXLES, ft(TRUCK_WHEELBASE_FT)) + 2), 2) + pow(GAUGE/2 + 14, 2));
 for (e = STEP_ITEMS, tc = TRUCK_CENTERS_FT)
     if (abs(ft(tc) - e[0]) - mr_step_w(e)/2 < STEP_TRUCK_R)
         echo(str("WARNING: step box at ", e[0] / ft(1), " ft is inside the truck swing circle - check on curves"));
+for (e = HANG_ITEMS, tc = TRUCK_CENTERS_FT)
+    if (abs(ft(tc) - e[0]) - HS_W / 2 < STEP_TRUCK_R)
+        echo(str("WARNING: baggage-door step at ", e[0] / ft(1), " ft is inside the truck swing circle - check on curves"));
 
 // ---------- END DETAILS: corner grab-iron holes, hand-brake wheel (De Karske end views) ----------
 module mr_end_grab_holes() {                                    // through the end sheet at both corners
@@ -1737,6 +1801,7 @@ module mr_shell_full() {
         mr_door_panels();
         mr_grilles();
         mr_grab_holes();
+        mr_hang_grab_holes();
         mr_end_grab_holes();
         mr_brake_wheel_hole();
         mr_coupler_clear();
@@ -2420,6 +2485,33 @@ module mr_underframe() {
         for (x = tcs)                                                                               // body bolsters (inside the truck sideframes)
             translate([x - inch(9), -(T_YI - 1.5), -BOLSTER_H + 0.5])
                 cube([inch(18), 2 * (T_YI - 1.5), BOLSTER_H - 0.49]);
+        mr_truss_rods();
+    }
+}
+
+// ---------- truss rods and queen posts (wooden cars, 1876-1908 - Tom 12/01) ----------
+// TRUSS_RODS = [queen_x0_ft, queen_x1_ft, drop_in, rod_dia_in, [y_in, ...]]. Each rod starts under the floor at the
+// edge of the truck swing zone (so it never fouls a truck), drops to the two queen posts and runs level between them,
+// with a turnbuckle at mid-car. Rods are drawn at least 0.8 mm thick so they print.
+module mr_truss_seg(a, b, d) hull() { translate(a) sphere(d = d, $fn = 12); translate(b) sphere(d = d, $fn = 12); }
+module mr_truss_rods() {
+    if (len(TRUSS_RODS) > 4) {
+        tcs = [for (tc = TRUCK_CENTERS_FT) ft(tc)];
+        xa = tcs[0] + UF_ZONE; xb = tcs[len(tcs) - 1] - UF_ZONE;
+        q0 = ft(TRUSS_RODS[0]); q1 = ft(TRUSS_RODS[1]);
+        dz = -min(inch(TRUSS_RODS[2]), UF_MAX);
+        d  = max(inch(TRUSS_RODS[3]), 0.8);
+        ys = TRUSS_RODS[4];
+        z0 = -d / 2;
+        for (yi = ys) let(y = inch(yi)) {
+            mr_truss_seg([xa, y, z0], [q0, y, dz], d);
+            mr_truss_seg([q0, y, dz], [q1, y, dz], d);
+            mr_truss_seg([q1, y, dz], [xb, y, z0], d);
+            translate([(q0 + q1) / 2, y, dz]) rotate([0, 90, 0]) cylinder(d = d * 2.2, h = max(inch(10), 2), center = true, $fn = 12);   // turnbuckle
+        }
+        pw = max(inch(4), 1.2);
+        for (q = [q0, q1]) for (yi = ys)                                                         // queen posts
+            translate([q - pw / 2, inch(yi) - pw / 2, dz]) cube([pw, pw, -dz + 0.01]);
     }
 }
 
@@ -2456,6 +2548,7 @@ module mr_floor_full() {
         mr_ebox_floor_holes();
         mr_floor_screw_holes();
         mr_step_floor_holes();
+        mr_hang_floor_holes();
         mr_eq_holes(false);
         mr_wheel_wells();
         for (tc = TRUCK_CENTERS_FT)

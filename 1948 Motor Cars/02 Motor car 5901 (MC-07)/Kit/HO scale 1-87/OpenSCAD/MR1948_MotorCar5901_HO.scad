@@ -61,7 +61,12 @@ HALF  = 60;                 // 10'-0" wide (EST)
 SILL  = 46;                 // bottom of the body side above the rail (clears the six-wheel truck bolsters - EST)
 EAVE  = 150;                // top of the side / start of the roof (EST)
 RTOP  = 168;                // 14'-0" rail to roof (EST)
-RN    = 40;                 // nose corner radius in plan (photos: round cheeks, flat centre with the headlight column)
+RN    = 28;                 // nose corner radius in plan (Tom 12/03 "Thomas the tank engine": tighter corners, wider flat front - MR p19)
+// cab tumblehome (MR p19, p73): above the number board the cab sides lean in toward the windshield
+TUMBLE_Z  = 134;            // lean starts above this height
+TUMBLE_R  = 0.35;           // inches in per inch up (about 12 in at the roof)
+TUMBLE_X0 = 67.8;           // full width behind this (ft, just behind the cab door)
+TUMBLE_X1 = 71.5;           // full lean ahead of this (ft)
 // nose and cab in side elevation (EST, nose photo p73):
 CAB_X   = LEN - 7.0 * FT;   // roof ends, windshield starts down
 WS_X    = LEN - 4.5 * FT;   // windshield base / hood starts
@@ -90,8 +95,7 @@ SIDE_L = [
     [60.1, 62.9, 128, 148, "w"],
     [52.3, 0, 116, 0, "p"], [55.9, 0, 116, 0, "p"], [61.3, 0, 116, 0, "p"],   // portholes: NOT evenly spaced on this side (both photos)
     [66.0, 67.6, 52, 146, "d"], [66.15, 67.45, 120, 140, "w"],    // cab door with its window
-    [68.1, 71.1, 118, 146, "w"],                                  // cab side window
-    [72.6, 74.6, 140, 158, "w"]];                                 // side windshield
+    [68.1, 71.1, 118, 146, "w"]];                                 // cab side window
 // s = -1, cab-RIGHT side (MR 2014-3 p19 top, c1948): near broadside, positions scaled from the cab door (EST)
 SIDE_R = [
     [13.9, 20.0, 50, 140, "d"],                                   // baggage door - assumed opposite the other (no photo of this end)
@@ -101,8 +105,7 @@ SIDE_R = [
     [61.0, 62.3, 128, 148, "w"], [62.4, 63.7, 128, 148, "w"],
     [54.8, 0, 116, 0, "p"], [57.45, 0, 116, 0, "p"], [60.1, 0, 116, 0, "p"],  // portholes evenly spaced on this side (photo)
     [66.0, 67.6, 52, 146, "d"], [66.15, 67.45, 120, 140, "w"],
-    [68.1, 71.1, 118, 146, "w"],
-    [72.6, 74.6, 140, 158, "w"]];
+    [68.1, 71.1, 118, 146, "w"]];
 function side_of(s) = s > 0 ? SIDE_L : SIDE_R;
 PORT_W = 22; PORT_H = 26;            // porthole, vertical oval (EST: the two views agree only for an oval about 0.83 wide/high)
 STRIPE_Z = [110.5, 115.5, 120.5];    // three aluminium stripes through the portholes, back from the number board (photos)
@@ -124,8 +127,12 @@ EQUIP = [[50.4, 57.0, -36, 36, 22, "box"],    // fuel tank (p19, p73)
 // orange body, maroon band below the portholes and maroon skirt, gray roof, aluminium stripes, porthole rims and lettering.
 C_BODY   = "#FF870F";   // fleet MILW_ORANGE
 C_MAROON = "#741C1F";   // fleet MILW_MAROON
-MAROON_BANDS = [[46, 58], [84, 100]];
-C_ROOF   = "#7E8285";   // gray - EST
+// bands from the tones in MR 2014-3 p19 (12/03): orange top with the windows and portholes; maroon band under the
+// portholes; light gray band (the nose lettering sits in it); maroon lower band; orange skirt; light headlight column
+MAROON_BANDS = [[52, 63], [87, 101]];
+GRAY_BANDS   = [[63, 87]];
+C_GRAY   = "#C3C6C8";   // light gray - EST
+C_ROOF   = "#A6AAAD";   // roof, lighter than first tried (photos) - EST
 C_UNDER  = "#1A1A1A";
 C_TRUCK  = "#1A1A1A";
 C_GLASS  = "#9FB6C3";
@@ -159,7 +166,7 @@ module at_side(s) { if (s > 0) children(); else mirror([0, 1, 0]) children(); }
 module porthole_cut(o, grow = 0) translate([X(o[0]), 0, o[2]]) scale([(PORT_W + grow) / 2, 1, (PORT_H + grow) / 2]) rotate([-90, 0, 0]) cylinder(r = 1, h = 1, $fn = 48);
 module side_cuts() {
     for (s = [-1, 1]) at_side(s) for (o = side_of(s)) {
-        if (o[4] == "w") translate([X(o[0]), HALF - WALL - 2, o[2]]) cube([X(o[1] - o[0]), WALL + 6, o[3] - o[2]]);
+        if (o[4] == "w") translate([X(o[0]), HALF - WALL - 16, o[2]]) cube([X(o[1] - o[0]), WALL + 20, o[3] - o[2]]);
         if (o[4] == "d") translate([X(o[0]), HALF - DR, o[2]]) cube([X(o[1] - o[0]), DR + 6, o[3] - o[2]]);
         if (o[4] == "p") translate([0, HALF - WALL - 2, 0]) scale([1, WALL + 6, 1]) porthole_cut(o);
     }
@@ -167,7 +174,7 @@ module side_cuts() {
 module side_adds() {
     for (s = [-1, 1]) at_side(s) {
         translate([X(NUMBOARD[0]), HALF - 0.1, NUMBOARD[2]]) cube([X(NUMBOARD[1] - NUMBOARD[0]), 2.2, NUMBOARD[3] - NUMBOARD[2]]);   // number board
-        translate([0, HALF - 0.1, EAVE - 2.5]) cube([CAB_X, RAISE, 2]);                                                              // drip rail
+        translate([0, HALF - 0.1, EAVE - 2.5]) cube([X(TUMBLE_X0), RAISE, 2]);                                                              // drip rail
         for (lx = LADDER_X) if (!(s < 0 && lx[0] == 47.8) && !(s > 0 && lx[0] == 51.8))                                             // grab irons beside the doors
             for (x = [X(lx[0]) - 3, X(lx[1]) + 1.5]) translate([x, HALF - 0.1, 56]) difference() { cube([1.5, 3, 78]); translate([-0.1, -0.1, 2]) cube([1.7, 1.8, 74]); }
     }
@@ -195,7 +202,7 @@ module letters() if (LETTERING) {
         translate([X((NUMBOARD[0] + NUMBOARD[1]) / 2), s * (HALF + 2.0), (NUMBOARD[2] + NUMBOARD[3]) / 2]) rotate([90, 0, ry]) linear_extrude(RAISE)
             text(CAR_NO, size = 7, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
         // THE MILWAUKEE ROAD low on the cab side and nose cheek (photos), and high on the baggage section (p73, 1948)
-        translate([X(74.0), s * (HALF - 0.1), 92]) rotate([90, 0, ry]) linear_extrude(RAISE)
+        translate([X(74.0), s * (HALF - 0.1), 75]) rotate([90, 0, ry]) linear_extrude(RAISE)
             text("THE MILWAUKEE ROAD", size = 6, spacing = 1.15, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
         translate([X(31.0), s * (HALF - 0.1), 134]) rotate([90, 0, ry]) linear_extrude(RAISE)
             text("THE MILWAUKEE ROAD", size = 6, spacing = 1.4, font = "Liberation Serif:style=Bold", halign = "center", valign = "center");
@@ -208,9 +215,18 @@ module letters() if (LETTERING) {
 // =====================================================================
 //  ends
 // =====================================================================
+WS_LOW  = HOOD_Z + 2.5;      // glass comes down to the top of the nose bulge
+WS_HIGH = RTOP - 7;          // under the roof brow
+WS_POST = 4;                 // centre post width
+WS_REAR = [CAB_X - 20, CAB_X - 3];   // raked rear edge on the side: x at the top, x at the bottom (top further back, photos)
+module ws_region() rotate([90, 0, 0]) linear_extrude(400, center = true)
+    polygon([[WS_REAR[0], WS_HIGH], [WS_X + 30, WS_HIGH], [WS_X + 30, WS_LOW], [WS_REAR[1], WS_LOW]]);
+module ws_cut() difference() { ws_region(); translate([CAB_X - 40, -WS_POST / 2, 0]) cube([LEN, WS_POST, 400]); }
+module outer_at(o) intersection() { along(-1, LEN + 1) prof2d(o); plan_prism(o); elev_prism(o); tumble_prism(o); }
 module end_cuts() {
-    // windshield: two front panes on the slope (photos)
-    for (s = [-1, 1]) translate([CAB_X - 6, s > 0 ? 4 : -30, HOOD_Z + 3]) cube([WS_X - CAB_X + 12, 26, RTOP - HOOD_Z - 10]);
+    // windshield: two big wrap-round panes (Tom 12/03, photos p73 / MR p19): split only by a thin centre post over the
+    // headlight column, each running out to the cab corner and round onto the side, ending in a raked edge
+    ws_cut();
     // rear end: end door with a light
     translate([-2, -14, 50]) cube([DR + 2, 28, 88]);
     translate([-2, -10, 104]) cube([WALL + 4, 20, 26]);
@@ -246,8 +262,15 @@ module roof_gear() {
 // =====================================================================
 //  body shell and roof (split at the eave)
 // =====================================================================
-module outer() intersection() { along(-1, LEN + 1) prof2d(0); plan_prism(0); elev_prism(0); }
-module inner() intersection() { along(WALL, LEN + 1) inner2d(); plan_prism(WALL); elev_prism(WALL); }
+module tumble2d(o) let (w = HALF - o + 0.01, d = TUMBLE_R * (RTOP + 60 - TUMBLE_Z))
+    polygon([[-w, -60], [w, -60], [w, TUMBLE_Z], [w - d, RTOP + 60], [-(w - d), RTOP + 60], [-w, TUMBLE_Z]]);
+module tumble_prism(o = 0) union() {
+    translate([-100, -300, -100]) cube([X(TUMBLE_X0) + 100.01, 600, 500]);
+    hull() { along(X(TUMBLE_X0), X(TUMBLE_X0) + 0.01) translate([-300, -100]) square([600, 500]); along(X(TUMBLE_X1), X(TUMBLE_X1) + 0.01) tumble2d(o); }
+    along(X(TUMBLE_X1), LEN + 60) tumble2d(o);
+}
+module outer() intersection() { along(-1, LEN + 1) prof2d(0); plan_prism(0); elev_prism(0); tumble_prism(0); }
+module inner() intersection() { along(WALL, LEN + 1) inner2d(); plan_prism(WALL); elev_prism(WALL); tumble_prism(WALL); }
 module shell_full() {
     difference() {
         union() { outer(); side_adds(); end_adds(); if ($with_letters) letters(); }
@@ -257,7 +280,9 @@ module shell_full() {
 }
 LIP = mm(4);
 module lip_ring(t) { difference() { prof2d(WALL + CLR); prof2d(WALL + CLR + t); } }
-module band_region() for (b = MAROON_BANDS) translate([-30, -HALF - 30, b[0]]) cube([LEN + 60, 2 * HALF + 60, b[1] - b[0]]);
+module band_region(bands = MAROON_BANDS) for (b = bands) translate([-30, -HALF - 30, b[0]]) cube([LEN + 60, 2 * HALF + 60, b[1] - b[0]]);
+module gray_region() { band_region(GRAY_BANDS); translate([LEN - 3.5, -12, FACE_Z]) cube([12, 24, NOSE_Z]); }   // + headlight column
+module maroon_region() difference() { band_region(MAROON_BANDS); gray_region(); }
 module body_part() {
     intersection() { shell_full(); translate([-20, -HALF - 20, 0]) cube([LEN + 40, 2 * HALF + 40, EAVE]); }
 }
@@ -267,7 +292,7 @@ module roof_part() {
             intersection() { shell_full(); translate([-20, -HALF - 20, EAVE]) cube([LEN + 40, 2 * HALF + 40, 100]); }
             roof_gear();
             // locating lip that drops inside the body walls
-            intersection() { along(WALL + CLR, CAB_X - 24) lip_ring(WALL * 0.8); translate([-1, -HALF, EAVE - LIP]) cube([LEN + 2, 2 * HALF, LIP + 0.01]); }
+            intersection() { along(WALL + CLR, X(TUMBLE_X0) - 6) lip_ring(WALL * 0.8); translate([-1, -HALF, EAVE - LIP]) cube([LEN + 2, 2 * HALF, LIP + 0.01]); }
         }
         intersection() { along(WALL, LEN + 1) intersection() { prof2d(WALL); translate([-HALF, EAVE + 0.01]) square([2 * HALF, 100]); } plan_prism(WALL); elev_prism(WALL); }
     }
@@ -407,10 +432,10 @@ module wheel_mm(blind = false) {
 }
 module glass_all() {
     for (s = [-1, 1]) at_side(s) for (o = side_of(s)) {
-        if (o[4] == "w") translate([X(o[0]), HALF - WALL - 0.3, o[2]]) cube([X(o[1] - o[0]), 0.3, o[3] - o[2]]);
+        if (o[4] == "w") intersection() { translate([X(o[0]), HALF - WALL - 16, o[2]]) cube([X(o[1] - o[0]), WALL + 16, o[3] - o[2]]); difference() { outer_at(WALL * 0.6 - 0.3); outer_at(WALL * 0.6); } }
         if (o[4] == "p") translate([0, HALF - WALL - 0.3, 0]) scale([1, 0.3, 1]) porthole_cut(o);
     }
-    intersection() { end_cuts(); difference() { elev_prism(WALL * 0.6 - 0.3); elev_prism(WALL * 0.6); } plan_prism(0); }
+    intersection() { ws_cut(); difference() { outer_at(WALL * 0.6 - 0.3); outer_at(WALL * 0.6); } }   // windshield glass, follows the wrap
     translate([WALL, -10, 104]) cube([0.3, 20, 26]);
     for (h = [[126, 20], [93, 16]]) translate([LEN + 3.6, 0, h[0]]) rotate([0, 90, 0]) cylinder(d = h[1], h = 0.5, $fn = 32);   // headlight lenses
 }
@@ -437,16 +462,17 @@ module wheels_all() {
 function ft(f) = f * 304.8 / SCALE;
 L = LEN * K;  W = 2 * HALF * K;  TOP = (RTOP + EXHAUST[2]) * K;  RAIL_TOP = 0;  GAUGE = 56.5 * K;
 PAINT_SCHEME = "MILW";  BODY_COLOR = C_BODY;  PAINT_BODY = C_BODY;  PAINT_END = C_BODY;
-MILW_ORANGE = C_BODY;  MILW_MAROON = C_MAROON;  MILW_UPPER_COLOR = C_BODY;  ROOF_COLOR = C_ROOF;  FLOOR_COLOR = C_UNDER;
+MILW_ORANGE = C_BODY;  MILW_MAROON = C_MAROON;  MILW_UPPER_COLOR = C_GRAY;  ROOF_COLOR = C_ROOF;  FLOOR_COLOR = C_UNDER;
 INTERIOR_COLOR = "#7A3B2E";  PAINT_TRUCK = C_TRUCK;  PAINT_LETTER = C_LETTER;  PAINT_LETTER_LOW = C_LETTER;
-RIM_SILVER = "#B8B8B8";  STEP_COLOR = C_UNDER;  MILW_3 = false;  N_BODY = 1;  INTERIOR = false;
+RIM_SILVER = "#B8B8B8";  STEP_COLOR = C_UNDER;  MILW_3 = true;  N_BODY = 1;  INTERIOR = false;
 INSERT_LIST = [];  TRUCK_CENTERS_FT = [];  TRUCK_AXLES = 3;  TRUCK_WHEELBASE_FT = 11.25;  T_ZC = 0;
 module mr_body_full()   { scale([K, K, K]) let($with_letters = false) body_part(); }
 module mr_cp_ends()     { }
 module mr_body_section(i, a, mode) {   // MILW scheme: orange body, maroon bands
     scale([K, K, K]) let($with_letters = false) {
-        if (mode == "milw_orange") difference() { body_part(); band_region(); }
-        if (mode == "milw_maroon") intersection() { body_part(); band_region(); }
+        if (mode == "milw_orange") difference() { body_part(); band_region(); gray_region(); }
+        if (mode == "milw_maroon") intersection() { body_part(); maroon_region(); }
+        if (mode == "milw_upper")  intersection() { body_part(); gray_region(); }
     }
 }
 module mr_roof_full()   { scale([K, K, K]) let($with_letters = false) roof_part(); }
@@ -484,8 +510,9 @@ module floor_sectioned() {
 }
 
 module assembly() {
-    color(C_BODY) difference() { body_part(); band_region(); }
-    color(C_MAROON) intersection() { body_part(); band_region(); }
+    color(C_BODY) difference() { body_part(); band_region(); gray_region(); }
+    color(C_MAROON) intersection() { body_part(); maroon_region(); }
+    color(C_GRAY) intersection() { body_part(); gray_region(); }
     color(C_ROOF) roof_part();
     color(C_UNDER) floor_part();
     translate([TC_REAR, 0, 0]) truck(WB_TRAILER, false);
