@@ -9,7 +9,9 @@ The 1899 Charles S. Frost depot (rev 2 sizes): head house 121 x 120 ft, pink gra
 
 Open question (TDQ): the shed drawing is 63 ft to the lantern ridge, but the 1908 photo and the NRHP show about 40 ft as built. Rev 2 keeps the drawn profile scaled to 40 ft. The building still stands (Renaissance Minneapolis Hotel, The Depot).
 
-Switches at the top of the .scad: SHOW_SHED, SHOW_BAGGAGE, SHOW_TRACKS, SHOW_UMBRELLA (off).
+Switches at the top of the .scad: SHOW_SHED, SHOW_BAGGAGE, SHOW_TRACKS, SHOW_INTERIOR (on - for the headset), SHOW_UMBRELLA (off).
+
+Interior (6 Dec 2026, for the headset): first floor from sheet 07 - general waiting room 84-2 x 57-0, two stories high, with 10 ft brown enamel-brick dado, round arches on 16-6 bays, mosaic roundels (arms of the States / of cities), clerestory casements, arched oak ribs on corbels, paneled oak ceiling with three ceiling lights; hall and tower vestibule, smoking room, men's toilet, check room, news stand, pantry, lunch room (U counter, stools, tables), women's waiting and retiring rooms, telegraph, office, women's toilet, south hall, ticket office (counters, brass grilles); white marble floor with black border; plain upper floors seen through the windows. Glass is see-through in the GLB; lamp globes glow. Sources and ESTIMATEs in the .scad. Review picture: Notes / Minneapolis_Depot_interior_review.png.
 
 Size: the complex is about 760 ft long - G about 26 ft (8 m), O about 16 ft, HO about 8.7 ft. Not cut into print sections yet.
 

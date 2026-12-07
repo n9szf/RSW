@@ -44,7 +44,7 @@
 //     apart, Fink truss, two-step monitor (glazed clerestory + louvred lantern), glazed gable ends.
 //     The drawing's heights (eave 23, lantern 63 ft) were NOT built: the 1908 photo shows the shed
 //     top just under the head house cornice (NRHP: 40 ft at the ridge).  Rev 2 keeps the drawn
-//     profile and scales it to a 40 ft ridge - ESTIMATE, see TDQ.
+//     profile and scales it to a 40 ft ridge - Tom 12/06 (TDQ-731): keep 40 ft.
 //   sheet 19 baggage building: about 237 ft long; first 58 ft (midway end) two stories, 27 ft;
 //     rest one story, 15 ft; boiler room and 75 ft stack at the east end.
 //  ESTIMATE still:
@@ -61,10 +61,19 @@ SCALE = 29;
 SHOW_SHED     = true;    // 625 ft train shed
 SHOW_BAGGAGE  = true;    // baggage building and 75 ft chimney
 SHOW_TRACKS   = true;    // rails on the five stub tracks
+SHOW_INTERIOR = true;    // first-floor interior of the head house (for the headset; sheets 07, 10, 11, 13)
 SHOW_UMBRELLA = false;   // umbrella shed beyond the train shed (NRHP 1978; date not known - ESTIMATE)
 COL_STEEL = "#3C3E40";   // train shed steel
 COL_RAIL  = "#5A524C";
 COL_CLOCK = "#E9E4D6";
+COL_PLASTER = "#E9DFC4";   // cream enamel brick / plaster walls (depot history: "cream and brown enamel brick")
+COL_WOOD    = "#7A4E2D";   // oak woodwork, dado, ceiling (sheet 10: ornament coloured to match woodwork) - colour ESTIMATE
+COL_FLOOR   = "#ECE8E0";   // white marble floors (NRHP; depot history: "white marble with black borders")
+COL_BORDER  = "#2A2A2A";   // black marble border
+COL_TILE    = "#7B5233";   // brown enamel brick dado
+COL_MOSAIC  = "#3F6F86";   // ceramic mosaic panels "in colors" (sheets 10, 11) - colour ESTIMATE
+COL_METAL   = "#B08D45";
+COL_LAMP    = "#FFF2D2";   // lamp globes - glow in the viewer (make_glb "lamp" paint)   // brass grilles, rails, light fittings - ESTIMATE
 include <../../../_common/rsw_depot.scad>
 
 // ---- colours (photos 06, 08, 12) ----
@@ -77,7 +86,9 @@ COL_SASH  = "#6B4A33";   // window frames - ESTIMATE
 PAINTS = [["walls", COL_BODY], ["brick", COL_BRICK], ["stone", COL_STONE], ["trim", COL_TRIM],
           ["roof", COL_ROOF], ["glass", COL_GLASS], ["doors", COL_DOOR], ["foundation", COL_FOUND],
           ["platform", COL_PLAT], ["chimney", COL_BRICK], ["sash", COL_SASH], ["steel", COL_STEEL],
-          ["rails", COL_RAIL], ["clock", COL_CLOCK]];
+          ["rails", COL_RAIL], ["clock", COL_CLOCK], ["plaster", COL_PLASTER], ["wood", COL_WOOD],
+          ["floor", COL_FLOOR], ["mosaic", COL_MOSAIC], ["metal", COL_METAL], ["lamp", COL_LAMP], ["border", COL_BORDER], ["tile", COL_TILE]];
+COL_GLASS = "#CFE3EA";   // clear window glass (make_glb makes "glass" see-through)
 
 $fn = 24;
 // ---- main sizes (ft) ----
@@ -87,7 +98,7 @@ CORN = 54;  PAR = 60;      // cornice top, parapet top (sheets 03, 11: 52-55 / 5
 TW = 23;  TY0 = HY / 2 - TW / 2;  TX0 = -8;   // tower 23 ft square (sheet 01), projects 8 ft (sheet 07)
 MX0 = HX;  MX1 = HX + 29.7;  MH = 25;         // midway (sheets 07, 03)
 SX0 = MX1;  SL = 600;  SY0 = 0;  SW = 94;     // train shed: 24 bays of 25 ft (sheet 15); posts y 0 and 94
-S_EAVE = 20;  S_TOP = 32;  S_MON = 24;  S_CLR = 36;  S_LAN = 10;  S_RIDGE = 40;  S_BAY = 25;   // ESTIMATE heights, drawn profile
+S_EAVE = 20;  S_TOP = 32;  S_MON = 24;  S_CLR = 36;  S_LAN = 10;  S_RIDGE = 40;  S_BAY = 25;   // 40 ft ridge as built (TDQ-731); in-between heights ESTIMATE
 BX0 = SX0;  BL = 237;  BW = 26;  BH = 15;  BY0 = HY - BW;  B2L = 58;  B2H = 27;   // baggage building (sheets 07, 19)
 TRACKS_Y = [HY - 104.5, HY - 79, HY - 66, HY - 40.5];   // four stub tracks in 1899 (sheet 07)
 
@@ -142,13 +153,13 @@ SOUTH = concat(plain_bays([12.4, 21.7, 97.8, 107.6]), arch_bays([35.7, 47.8, 59.
 NORTH = concat(plain_bays([12.4, 21.7, 97.8, 107.6]), arch_bays([35.7, 47.8, 59.9, 72.2, 84.7]),
                roundels([41.8, 53.9, 66, 78.5]));                                                // ESTIMATE (sheet 02 not read yet)
 EAST  = concat([for (u = [12, 22, 98, 108]) each [[u, 5.7, 26, 8.7, 0], [u, 5.7, 39, 9, 0]]],
-               [for (u = [36, 60, 84]) each [[u, 12, 0.6, 18, 3], [u, 10.8, 24, 25, 4], [u, 9.5, 25.5, 8.5, 0], [u, 8, 37, 10, 1]]]);  // ESTIMATE
+               [for (u = [40.85, 59.35, 77.85]) each [[u, 12, 0.6, 18, 3], [u, 10.8, 24, 25, 4], [u, 9.5, 25.5, 8.5, 0], [u, 8, 37, 10, 1]]]);  // ESTIMATE
 
-module cuts(F) for (o = F) {
-    if (o[4] == 0) opening(o[0], o[1], o[2], o[3], -0.1, 0.9);
-    if (o[4] == 1) opening(o[0], o[1], o[2], o[3], -0.1, 0.9, true);
-    if (o[4] == 2) opening(o[0], o[1], o[2], o[3], -0.1, 1.3);
-    if (o[4] == 3) opening(o[0], o[1], o[2], o[3], -0.1, 1.3, true);
+module cuts(F, extra = 0) for (o = F) {
+    if (o[4] == 0) opening(o[0], o[1], o[2], o[3], -0.1, 0.9 + extra);
+    if (o[4] == 1) opening(o[0], o[1], o[2], o[3], -0.1, 0.9 + extra, true);
+    if (o[4] == 2) opening(o[0], o[1], o[2], o[3], -0.1, 1.3 + extra);
+    if (o[4] == 3) opening(o[0], o[1], o[2], o[3], -0.1, 1.3 + extra, true);
     if (o[4] == 4) opening(o[0], o[1], o[2], o[3], -0.1, 0.5, true);     // shallow Roman arch recess
     if (o[4] == 5) translate([ft(o[0]), -ft(0.1), ft(o[2] + 1)]) rotate([-90, 0, 0]) cylinder(r = ft(o[1] / 2), h = ft(0.4));
 }
@@ -165,7 +176,7 @@ module fills(F) for (o = F) {
     if (o[4] == 5) paint("trim") translate([ft(o[0]), ft(0.25), ft(o[2] + 1)]) rotate([-90, 0, 0]) cylinder(r = ft(o[1] / 2 - 0.2), h = ft(0.1));
 }
 // the granite / brick split of a face's cuts
-module face_cuts(side, F) onface(side) cuts(F);
+module face_cuts(side, F, extra = 0) onface(side) cuts(F, extra);
 module face_fills(side, F) onface(side) fills(F);
 
 // ---------------------------------------------------------------------
@@ -215,7 +226,9 @@ module on_tower(side) {   // face of the tower shaft: X along face (0..TW), Y in
 module tower() {
     c = TW / 2;
     // granite base with the Third Ave entrance and its iron canopy (sheets 01, 07)
-    paint("stone") difference() { tbox(0, 0, 0, TW, TW, GR); on_tower(0) opening(c, 9, 0.6, 18, -0.1, 1.4, true); }
+    paint("stone") difference() { tbox(0, 0, 0, TW, TW, GR); on_tower(0) opening(c, 9, 0.6, 18, -0.1, 1.4, true);
+        if (SHOW_INTERIOR) tbox(1.2, 1.2, FL, TW - 1.2, TW - 2.4, 15); }   // tower vestibule (sheet 07)
+    if (SHOW_INTERIOR) paint("plaster") tbox(1.2, 1.2, FL + 15, TW - 1.2, TW - 2.4, 0.6);
     on_tower(0) door_fill(c, 9, 0.6, 18, true, 1.3);
     paint("doors") on_tower(0) translate([0, -ft(4), 0]) hull() {
         lbox(c, 16, 18.5, 0.4, 0, 4); lbox(c, 16, 20.3, 0.2, 4, 0.1); }
@@ -396,6 +409,249 @@ module baggage() {
         translate([-ft(3.6), -ft(3.6), ft(72)]) cube([ft(7.2), ft(7.2), ft(3)]);
     }
 }
+// ---------------------------------------------------------------------
+//  INTERIOR (first floor of the head house, 1899) - SHOW_INTERIOR
+//  Room layout read from sheet 07 (first floor plan, 22.7 px/ft); waiting room
+//  walls from sheets 10 (long section looking north, ticket windows looking
+//  south) and 11 (cross sections).  Floor at FL; second floor at FL + 18.
+//  General waiting room 84-2 x 57-0 (x 33.9-118, y 30.9-87.8), two stories
+//  high: 10 ft wood dado, five round arches per long side on 16-6 bays
+//  (12.6 ft wide, crown 16.7), ceramic mosaic roundels between them (arms of
+//  the States on the north wall, arms of cities on the south), belt at 21-22,
+//  diamond-pane casement windows 22.7-29.3, cornice and wood ceiling with
+//  corbels at 33.3, three "ceiling lights" under hipped skylights.  West wall:
+//  big arch to the hall (15.4 wide, crown 19.7, doors 10-4) between mosaic-
+//  lunette arches over doors to the smoking and women's waiting rooms.  East
+//  wall: three arches to the midway.  Rooms: smoking, men's toilet, check
+//  room, news stand, serving pantry, lunch room (U counter, tables), women's
+//  waiting and retiring rooms, telegraph, office, women's toilet, south hall
+//  and vestibule, ticket office.  Furniture, finishes, colours: ESTIMATE.
+// ---------------------------------------------------------------------
+FL = 0.8;                         // first floor level (ESTIMATE)
+F2 = FL + 18;                     // second floor
+WX0 = 33.9;  WX1 = 118;  WY0 = 30.9;  WY1 = 87.8;   // general waiting room (sheet 07)
+WC = FL + 33.3;                   // waiting room ceiling (sheets 10, 11)
+WYM = (WY0 + WY1) / 2;            // 59.35
+WARCH = [43.2, 59.7, 76.2, 92.7, 109.2];             // long-wall arch centres (9-4 + 4 x 16-6 + 9-4)
+EARCH = [WYM - 18.5, WYM, WYM + 18.5];               // short-wall arch centres (sheet 11)
+
+// a straight partition wall from (x0,y0) to (x1,y1), axis-aligned, with door gaps
+// doors: [[pos along the wall, width, height], ...]
+module pwall(x0, y0, x1, y1, z0, z1, doors = [], t = 0.6) {
+    alongx = abs(x1 - x0) >= abs(y1 - y0);
+    difference() {
+        if (alongx) fbox(min(x0, x1), y0 - t / 2, z0, abs(x1 - x0), t, z1 - z0);
+        else fbox(x0 - t / 2, min(y0, y1), z0, t, abs(y1 - y0), z1 - z0);
+        for (d = doors) if (alongx) fbox(d[0] - d[1] / 2, y0 - t, z0 - 0.1, d[1], 2 * t, d[2] + 0.1);
+                        else fbox(x0 - t, d[0] - d[1] / 2, z0 - 0.1, 2 * t, d[1], d[2] + 0.1);
+    }
+}
+// arched opening cut into a wall face lying along x (y = yw) or along y (x = xw)
+module arch_cut_x(u, w, zs, crown, yw, t) hull() {
+    fbox(u - w / 2, yw - t, FL - 0.1, w, 2 * t, zs - FL + 0.1);
+    translate([ft(u), ft(yw - t), ft(crown - w / 2)]) rotate([-90, 0, 0]) cylinder(r = ft(w / 2), h = ft(2 * t), $fn = 32); }
+module arch_cut_y(u, w, zs, crown, xw, t) hull() {
+    fbox(xw - t, u - w / 2, FL - 0.1, 2 * t, w, zs - FL + 0.1);
+    translate([ft(xw - t), ft(u), ft(crown - w / 2)]) rotate([0, 90, 0]) cylinder(r = ft(w / 2), h = ft(2 * t), $fn = 32); }
+module lunette_x(u, w, crown, yw, t) intersection() {         // half-disc filling the top of an arch
+    translate([ft(u), ft(yw - t / 2), ft(crown - w / 2)]) rotate([-90, 0, 0]) cylinder(r = ft(w / 2), h = ft(t), $fn = 32);
+    fbox(u - w / 2, yw - t, crown - w / 2, w, 2 * t, w / 2); }
+module lunette_y(u, w, crown, xw, t) intersection() {
+    translate([ft(xw - t / 2), ft(u), ft(crown - w / 2)]) rotate([0, 90, 0]) cylinder(r = ft(w / 2), h = ft(t), $fn = 32);
+    fbox(xw - t, u - w / 2, crown - w / 2, 2 * t, w, w / 2); }
+module disc_x(u, z, d, yw, t) translate([ft(u), ft(yw - t / 2), ft(z)]) rotate([-90, 0, 0]) cylinder(r = ft(d / 2), h = ft(t), $fn = 32);
+module disc_y(u, z, d, xw, t) translate([ft(xw - t / 2), ft(u), ft(z)]) rotate([0, 90, 0]) cylinder(r = ft(d / 2), h = ft(t), $fn = 32);
+
+module bench(x, y, l, dbl = true) {          // station bench, double-backed by default
+    paint("wood") { fbox(x, y - (dbl ? 2 : 1), FL + 1.4, l, dbl ? 4 : 2, 0.25);              // seats
+                    fbox(x, y - 0.15, FL + 1.4, l, 0.3, dbl ? 2.4 : 2.4);                    // back
+                    for (xx = [x + 0.3 : 6 : x + l - 0.3]) fbox(xx, y - (dbl ? 1.9 : 0.9), FL, 0.3, dbl ? 3.8 : 1.8, 1.4);
+                    fbox(x - 0.2, y - (dbl ? 2.1 : 1.1), FL, 0.3, dbl ? 4.2 : 2.2, 2.6); fbox(x + l - 0.1, y - (dbl ? 2.1 : 1.1), FL, 0.3, dbl ? 4.2 : 2.2, 2.6); }
+}
+module pendant(x, y, z0, drop) {             // hanging light fitting (sheet 07 marks fixture positions)
+    paint("metal") fbox(x - 0.05, y - 0.05, z0 - drop, 0.1, 0.1, drop);
+    paint("metal") translate([ft(x), ft(y), ft(z0 - drop)]) cylinder(r1 = ft(1.6), r2 = ft(0.3), h = ft(0.8), $fn = 16);
+    paint("lamp") for (a = [0 : 60 : 300]) translate([ft(x + 1.4 * cos(a)), ft(y + 1.4 * sin(a)), ft(z0 - drop - 0.4)]) sphere(r = ft(0.35), $fn = 12);
+}
+
+module waiting_room() {
+    t = 0.5;
+    // long walls (north y = WY1, south y = WY0) and short walls (west x = WX0, east x = WX1)
+    paint("plaster") difference() {
+        union() {
+            fbox(WX0, WY0 - 1, FL, WX1 - WX0, 1, WC - FL);  fbox(WX0, WY1, FL, WX1 - WX0, 1, WC - FL);
+            fbox(WX0 - 1, WY0 - 1, FL, 1, WY1 - WY0 + 2, WC - FL);  fbox(WX1, WY0 - 1, FL, 2, WY1 - WY0 + 2, WC - FL);
+        }
+        for (u = WARCH) for (yw = [WY0 - 0.5, WY1 + 0.5]) arch_cut_x(u, 12.6, FL + 10.4, FL + 16.7, yw, 1);
+        for (u = EARCH) arch_cut_y(u, u == WYM ? 15.4 : 12.4, FL + 10.4, FL + (u == WYM ? 19.7 : 16.3), WX0 - 0.5, 1);
+        for (u = EARCH) arch_cut_y(u, 12.3, FL + 10.4, FL + 18.75, WX1 + 1, 1.5);
+        for (u = WARCH) for (yw = [WY0 - 0.5, WY1 + 0.5]) fbox(u - 5.5, yw - 1, FL + 22.7, 11, 2, 6.6);       // casement windows
+        for (u = [WYM - 18.5, WYM + 18.5]) fbox(WX0 - 1.5, u - 5.5, FL + 22.7, 2, 11, 6.6);
+    }
+    // 10 ft dado (sheet 11) - brown enamel brick (depot history), arch openings left clear
+    paint("tile") difference() {
+        union() { fbox(WX0, WY0, FL, WX1 - WX0, 0.25, 10.4);  fbox(WX0, WY1 - 0.25, FL, WX1 - WX0, 0.25, 10.4);
+                  fbox(WX0, WY0, FL, 0.25, WY1 - WY0, 10.4);  fbox(WX1 - 0.25, WY0, FL, 0.25, WY1 - WY0, 10.4); }
+        for (u = WARCH) fbox(u - 6.2, WY0 - 1, FL - 1, 12.4, WY1 - WY0 + 2, 14);
+        for (u = EARCH) fbox(WX0 - 1, u - 7.6, FL - 1, WX1 - WX0 + 2, 15.2, 14);
+    }
+    paint("wood") { fbox(WX0, WY0, FL + 10.4, WX1 - WX0, 0.5, 0.6);  fbox(WX0, WY1 - 0.5, FL + 10.4, WX1 - WX0, 0.5, 0.6); }   // dado cap / impost
+    // arch rings, belt, cornice
+    paint("wood") for (u = WARCH) for (yw = [WY0 + 0.15, WY1 - 0.15]) difference() {
+        hull() { fbox(u - 7.1, yw - 0.15, FL + 10.4, 14.2, 0.3, 0.1); translate([ft(u), ft(yw - 0.15), ft(FL + 16.7 - 6.3)]) rotate([-90, 0, 0]) cylinder(r = ft(7.1), h = ft(0.3), $fn = 32); }
+        arch_cut_x(u, 12.6, FL + 10.4, FL + 16.7, yw, 1);  fbox(u - 8, yw - 1, FL - 1, 16, 2, 11.4);
+    }
+    paint("wood") for (yw = [WY0, WY1 - 0.6]) { fbox(WX0, yw, FL + 21, WX1 - WX0, 0.6, 1.2); fbox(WX0, yw, FL + 31, WX1 - WX0, 0.6, 2.3); }
+    paint("wood") for (xw = [WX0, WX1 - 0.6]) { fbox(xw, WY0, FL + 21, 0.6, WY1 - WY0, 1.2); fbox(xw, WY0, FL + 31, 0.6, WY1 - WY0, 2.3); }
+    // corbels under the cornice (sheet 10), one per bay
+    paint("wood") for (u = [WX0 + 1.2 : 8.25 : WX1 - 1]) for (yw = [WY0 + 0.6, WY1 - 1.6]) fbox(u - 0.4, yw, FL + 29.5, 0.8, 1, 1.5);
+    // glazing and fills in the arches
+    paint("glass") {
+        for (u = WARCH) for (yw = [WY0 - 0.5, WY1 + 0.5]) fbox(u - 5.4, yw - 0.05, FL + 22.8, 10.8, 0.1, 6.4);      // casements
+        for (u = [WYM - 18.5, WYM + 18.5]) fbox(WX0 - 0.55, u - 5.4, FL + 22.8, 0.1, 10.8, 6.4);
+        lunette_y(WYM, 15.2, FL + 19.6, WX0 - 0.5, 0.1);                                                     // hall arch fanlight
+        for (u = [WARCH[0], WARCH[1], WARCH[3]]) lunette_x(u, 12.4, FL + 16.6, WY1 + 0.5, 0.1);             // north fanlights
+        for (u = [WARCH[0], WARCH[1], WARCH[3], WARCH[4]]) lunette_x(u, 12.4, FL + 16.6, WY0 - 0.5, 0.1);   // south: ticket windows
+        for (u = EARCH) lunette_y(u, 11.8, FL + 18.5, WX1 + 0.8, 0.1);                                      // east arches to the midway
+    }
+    paint("sash") for (u = WARCH) for (yw = [WY0 - 0.5, WY1 + 0.5]) for (k = [-1.8, 1.8]) fbox(u + k - 0.12, yw - 0.1, FL + 22.8, 0.24, 0.2, 6.4);   // triple casements
+    // mosaic lunettes over the side doors of the west wall (sheet 11: "mosaic panels in colors", a train scene)
+    paint("mosaic") for (u = [WYM - 18.5, WYM + 18.5]) lunette_y(u, 12.2, FL + 16.2, WX0 - 0.5, 0.2);
+    paint("plaster") for (u = [WYM - 18.5, WYM + 18.5]) fbox(WX0 - 0.6, u - 6.2, FL + 8.6, 0.2, 12.4, 1.8);   // panel under the lunette
+    // mosaic roundels between the arches: arms of the States (north), of cities (south) (sheet 10)
+    paint("mosaic") for (k = [0 : 3]) let (u = (WARCH[k] + WARCH[k + 1]) / 2) { disc_x(u, FL + 17.8, 3.7, WY0 + 0.1, 0.2); disc_x(u, FL + 17.8, 3.7, WY1 - 0.1, 0.2); }
+    paint("wood") for (k = [0 : 3]) let (u = (WARCH[k] + WARCH[k + 1]) / 2) for (yw = [WY0 + 0.05, WY1 - 0.05]) difference() { disc_x(u, FL + 17.8, 4.5, yw, 0.25); disc_x(u, FL + 17.8, 3.7, yw, 1); }
+    // doors in the west wall arches (sheet 11: 7-10 side doors, 10-4 centre doors)
+    paint("doors") { for (u = [WYM - 18.5, WYM + 18.5]) for (s = [-1, 1]) fbox(WX0 - 0.7, u + s * 1.6 - 1.5, FL, 0.2, 3, 7.8);
+                     for (s = [-1, 1]) fbox(WX0 - 0.7, WYM + s * 1.75 - 1.65, FL, 0.2, 3.3, 10.3); }
+    paint("glass") fbox(WX0 - 0.6, WYM - 7.6, FL + 10.4, 0.1, 15.2, 9.3 - 7.6);
+    // ticket windows: brass grilles in the south arches over a counter (sheets 10, 13)
+    for (u = [WARCH[3], WARCH[4]]) {
+        paint("wood") fbox(u - 6.3, WY0 - 1, FL, 12.6, 1.4, 3.6);
+        paint("metal") for (g = [u - 5.8 : 0.6 : u + 5.8]) fbox(g - 0.04, WY0 - 0.6, FL + 3.6, 0.08, 0.08, 6.8);
+        paint("metal") fbox(u - 6.3, WY0 - 0.65, FL + 10.2, 12.6, 0.15, 0.2);
+    }
+    for (u = [WARCH[0], WARCH[1]]) {                              // telegraph and office windows (south) - ESTIMATE
+        paint("wood") fbox(u - 6.3, WY0 - 1, FL, 12.6, 1, 3.6);
+        paint("glass") fbox(u - 6.3, WY0 - 0.55, FL + 3.6, 12.6, 0.1, 6.8);
+    }
+    for (u = [WARCH[0], WARCH[1]]) {                              // news stand and check room counters (north)
+        paint("wood") fbox(u - 6.3, WY1, FL, 12.6, 1.2, 3.6);
+        paint("metal") for (g = [u - 5.8 : 1.2 : u + 5.8]) fbox(g - 0.04, WY1 + 0.5, FL + 3.6, 0.08, 0.08, 6.8);   // movable metal guards (sheet 10)
+    }
+    paint("doors") for (s = [-1, 1]) fbox(WARCH[3] + s * 1.6 - 1.5, WY1 + 0.3, FL, 3, 0.2, 8);   // door to the lunch room
+    // ceiling: wood, coffered, with three ceiling lights under hipped skylights (sheet 10)
+    paint("wood") difference() {
+        fbox(WX0 - 1, WY0 - 1, WC, WX1 - WX0 + 2, WY1 - WY0 + 2, 0.8);
+        for (u = [WARCH[1], WARCH[2], WARCH[3]]) fbox(u - 5.5, WYM - 7.5, WC - 1, 11, 15, 3);
+    }
+    paint("wood") for (x = [WX0 + 8.25 : 8.25 : WX1 - 1]) fbox(x - 0.3, WY0, WC - 0.9, 0.6, WY1 - WY0, 0.9);    // ceiling beams
+    paint("wood") for (y = [WY0 + 9.5 : 9.5 : WY1 - 1]) fbox(WX0, y - 0.3, WC - 0.9, WX1 - WX0, 0.6, 0.9);
+    for (u = [WARCH[1], WARCH[2], WARCH[3]]) {
+        paint("plaster") difference() { fbox(u - 5.8, WYM - 7.8, WC, 11.6, 15.6, 4); fbox(u - 5.5, WYM - 7.5, WC - 1, 11, 15, 6); }   // light well
+        paint("glass") hull() { fbox(u - 5.5, WYM - 7.5, WC + 3.6, 11, 15, 0.2); fbox(u - 0.5, WYM - 0.5, WC + 6.5, 1, 1, 0.2); }    // hipped skylight
+        paint("metal") for (k = [-3.7, 0, 3.7]) fbox(u + k - 0.05, WYM - 7.5, WC + 0.1, 0.1, 15, 0.1);    // ceiling-light frame
+    }
+    // floor, benches, light fittings
+    paint("floor") fbox(1, 1, FL - 0.42, HX - 2, HY - 2, 0.4);   // top just under FL (no shared faces)
+    paint("border") difference() { fbox(WX0 + 1.5, WY0 + 1.5, FL - 0.03, WX1 - WX0 - 3, WY1 - WY0 - 3, 0.04); fbox(WX0 + 3.5, WY0 + 3.5, FL - 1, WX1 - WX0 - 7, WY1 - WY0 - 7, 2); }
+    // transverse arched ribs at the piers, springing from corbels at the belt (2014 photo; sheet 11 corner brackets)
+    for (x = [for (k = [0 : 3]) (WARCH[k] + WARCH[k + 1]) / 2]) {
+        paint("wood") fbox(x - 0.7, WY0, WC - 1.8, 1.4, WY1 - WY0, 1.8);                       // ceiling girder
+        for (sd = [0, 1]) let (yw = sd ? WY1 : WY0, dir = sd ? -1 : 1, R = 9.2, z0 = WC - 1.8 - R) {
+            paint("wood") translate([ft(x - 0.6), ft(yw + dir * R), ft(z0)]) rotate([0, 90, 0]) rotate([0, 0, 0])
+                intersection() {
+                    difference() { cylinder(r = ft(R + 1.1), h = ft(1.2), $fn = 48); translate([0, 0, -1]) cylinder(r = ft(R), h = ft(1.2) + 2, $fn = 48); }
+                    translate([-ft(R + 2), sd ? 0 : -ft(R + 2), 0]) cube([ft(R + 2), ft(R + 2), ft(1.2)]);
+                }
+            paint("wood") fbox(x - 0.8, sd ? yw - 1.6 : yw, z0 - 1.6, 1.6, 1.6, 1.9);          // corbel
+        }
+    }
+    paint("wood") for (yy = [WY0 + 9, WY1 - 9]) for (x0 = [WX0 + 6, WX0 + 46]) bench(x0, yy, 30, true);
+    paint("wood") for (x0 = [WX0 + 6, WX0 + 46]) bench(x0, WYM, 30, true);
+    for (x = [WARCH[1], WARCH[3]]) for (y = [WY0 + 14, WY1 - 14]) pendant(x, y, WC, 13);
+}
+
+module rooms() {
+    h = F2 - FL;
+    paint("plaster") {
+        // west range: hall from the tower vestibule, smoking room (north), women's waiting room (south)
+        pwall(1, 66.6, 33.4, 66.6, FL, F2, [[14, 5, 9]]);                  // hall / smoking room
+        pwall(1, 53.1, 33.4, 53.1, FL, F2, [[14, 5, 9]]);                  // hall / women's waiting room
+        // north strip: men's toilet, check room, serving pantry, news stand, lunch room
+        pwall(52.3, WY1 + 1, 52.3, 119, FL, F2, [[93, 3.5, 7.5]]);
+        pwall(70.2, WY1 + 1, 70.2, 119, FL, F2, [[96, 4, 8], [110, 3.5, 7.5]]);
+        pwall(33.4, 96.5, 52.3, 96.5, FL, F2, [[45, 3, 7.5]]);
+        pwall(52.3, 101.5, 70.2, 101.5, FL, F2, [[61, 3, 7.5]]);
+        // south strip: retiring room, telegraph, office, women's toilet, south hall and vestibule, ticket office
+        pwall(52.8, 1, 52.8, WY0 - 1, FL, F2, [[22, 3, 7.5]]);
+        pwall(69.4, 1, 69.4, WY0 - 1, FL, F2, [[20, 3, 7.5]]);
+        pwall(84.0, 1, 84.0, WY0 - 1, FL, F2, [[22, 3.5, 7.5]]);
+        pwall(33.4, 15.2, 52.8, 15.2, FL, F2, [[43, 3, 7.5]]);
+        pwall(52.8, 13, 69.4, 13, FL, F2, [[61, 3, 7.5]]);
+        pwall(69.4, 9.5, 84.0, 9.5, FL, F2, [[76.7, 7.7, 9]]);            // vestibule doors (sheet 07: 7-8 doors)
+        pwall(69.4, 22, 84.0, 22, FL, F2, [[76.7, 7.7, 9]]);
+        // west wall of the east ranges (north and south of the waiting room)
+        pwall(33.4, 1, 33.4, WY0 - 1, FL, F2, [[22, 3, 7.5]]);
+        pwall(33.4, WY1 + 1, 33.4, 119, FL, F2, [[93, 3, 7.5]]);
+    }
+    // ceilings of the first-floor rooms (second floor above, not modelled)
+    paint("plaster") difference() {
+        fbox(1, 1, F2, HX - 2, HY - 2, 0.8);
+        fbox(WX0 - 1, WY0 - 1, F2 - 1, WX1 - WX0 + 2, WY1 - WY0 + 2, 3);
+    }
+    // inside face of the outside walls, plastered, with the window openings cut through
+    paint("plaster") difference() {
+        fbox(1, 1, FL, HX - 2, HY - 2, h);
+        fbox(1.12, 1.12, FL - 1, HX - 2.24, HY - 2.24, h + 2);
+        face_cuts("W", FRONT_W, 0.6); face_cuts("S", SOUTH, 0.6); face_cuts("N", NORTH, 0.6); face_cuts("E", EAST, 0.6);
+        fbox(-1, HY / 2 - 7, FL - 1, 4, 14, 14);                          // into the tower vestibule
+    }
+    // wood dado in the rooms (4 ft) - ESTIMATE
+    paint("wood") difference() { fbox(1.12, 1.12, FL, HX - 2.24, HY - 2.24, 4); fbox(1.3, 1.3, FL - 1, HX - 2.6, HY - 2.6, 6);
+        face_cuts("W", FRONT_W, 0.8); face_cuts("S", SOUTH, 0.8); face_cuts("N", NORTH, 0.8); face_cuts("E", EAST, 0.8); fbox(-1, HY / 2 - 7, FL - 1, 4, 14, 14); }
+    // stair to the upper floors in the south end of the smoking room (sheet 07) - simplified
+    paint("wood") for (i = [0 : 21]) fbox(4 + i * 0.95, 67.2, FL, 0.95, 4.5, (i + 1) * (F2 - FL) / 22);
+    paint("metal") hull() { fbox(4, 71.6, FL + 3, 0.1, 0.1, 0.1); fbox(4 + 21 * 0.95, 71.6, F2 + 3, 0.1, 0.1, 0.1); }
+    // lunch room (sheet 07): U counter, stools, tables
+    paint("wood") { fbox(83.7, 97.1, FL, 20.3, 2.7, 3.5); fbox(100.7, 97.1, FL, 3.3, 15.2, 3.5); fbox(70.6, 103.8, FL, 16.1, 2.7, 3.5);
+                    fbox(87.3, 109.5, FL, 10.4, 2.5, 2.5);
+                    for (t = [[108, 108, 7, 3.1], [108, 99.5, 7, 3.7], [108, 92.2, 7, 3.1]]) fbox(t[0], t[1], FL, t[2], t[3], 2.5); }
+    paint("metal") for (x = [85 : 2.4 : 102]) translate([ft(x), ft(95.8), ft(FL)]) cylinder(r = ft(0.6), h = ft(2.3), $fn = 12);
+    paint("metal") for (y = [99 : 2.4 : 111]) translate([ft(105.3), ft(y), ft(FL)]) cylinder(r = ft(0.6), h = ft(2.3), $fn = 12);
+    // ticket office counters and desks; news stand cases; check room shelves - simplified
+    paint("wood") { fbox(85, WY0 - 4, FL, 32, 2.5, 3.5); fbox(114.5, 3, FL, 2.5, 22, 3.5); fbox(92, 8, FL, 6, 3, 2.6); fbox(102, 8, FL, 6, 3, 2.6);
+                    fbox(53, 92, FL, 16.5, 1.6, 4.5); fbox(35, 94.5, FL, 16.5, 1.5, 7); }
+    paint("steel") for (x = [96.5, 106]) translate([ft(x), ft(14.5), ft(FL)]) cylinder(r = ft(0.5), h = ft(F2 - FL), $fn = 16);   // ticket office columns
+    // women's waiting and smoking rooms: benches along the walls
+    paint("wood") { bench(6, 4, 24, false); bench(6, 49, 24, false); bench(6, 116, 24, false); bench(9, 80, 20, true); }
+    for (p = [[18, 28], [18, 95], [58, 60]]) pendant(p[0], p[1], F2, 5);
+}
+
+// upper floors, plain (seen only through the windows): third floor slab, plastered outside walls,
+// corridors behind the waiting room casements (borrowed lights) - layout ESTIMATE (sheets 08, 09 not read)
+F3 = FL + 36;
+module upper_floors() {
+    paint("plaster") difference() {                       // third floor slab around the waiting room
+        fbox(1, 1, F3, HX - 2, HY - 2, 0.8);
+        fbox(WX0 - 1, WY0 - 1, F3 - 1, WX1 - WX0 + 3, WY1 - WY0 + 2, 3);
+    }
+    paint("plaster") difference() {                       // plaster on the outside walls, floors 2 and 3
+        fbox(1, 1, F2, HX - 2, HY - 2, CORN - 1.4 - F2);
+        fbox(1.12, 1.12, F2 - 1, HX - 2.24, HY - 2.24, CORN);
+        face_cuts("W", FRONT_W, 0.6); face_cuts("S", SOUTH, 0.6); face_cuts("N", NORTH, 0.6); face_cuts("E", EAST, 0.6);
+    }
+    paint("plaster") fbox(1.2, 1.2, CORN - 2, HX - 2.4, HY - 2.4, 0.5);   // top floor ceiling under the roof deck
+    paint("plaster") {                                    // corridor walls behind the casements (8 ft corridors)
+        fbox(WX0 - 9, WY0 - 9, F2, WX1 - WX0 + 9, 0.5, F3 - F2);
+        fbox(WX0 - 9, WY1 + 8.5, F2, WX1 - WX0 + 9, 0.5, F3 - F2);
+        fbox(WX0 - 9, WY0 - 9, F2, 0.5, WY1 - WY0 + 18, F3 - F2);
+    }
+    paint("doors") for (x = [WX0 + 10 : 16.5 : WX1 - 5]) for (y = [WY0 - 9.3, WY1 + 8.8]) fbox(x, y, F2 + 0.8, 3, 1, 7.5);   // office doors
+    paint("floor") difference() { fbox(1.2, 1.2, F2 + 0.8, HX - 2.4, HY - 2.4, 0.15); fbox(WX0 - 1, WY0 - 1, F2, WX1 - WX0 + 3, WY1 - WY0 + 2, 3); }
+}
+module interior() { waiting_room(); rooms(); upper_floors(); }
+
 module umbrella() {
     paint("steel") for (x = [SX0 + SL + 5 : 25 : SX0 + SL + 300]) fbox(x - 0.4, SY0 + SW / 2 - 0.4, 0, 0.8, 0.8, 14);
     paint("roof") fbox(SX0 + SL, SY0 + SW / 2 - 10, 14, 305, 20, 0.6);
@@ -403,6 +659,7 @@ module umbrella() {
 
 // ---------------------------------------------------------------------
 head_house();
+if (SHOW_INTERIOR) interior();
 tower();
 midway();
 if (SHOW_SHED) shed();
