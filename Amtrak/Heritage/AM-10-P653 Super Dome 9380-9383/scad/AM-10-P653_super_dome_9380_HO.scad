@@ -250,7 +250,9 @@ WIN_INSET   = 0.3;       // glass face sits this far in from the car side, mm
 GLASS_TINT  = [0.30, 0.40, 0.46, 0.55];
 FLUTE_ZS_IN = [];   // side ribs at these heights (bottom of each rib, in) instead of FLUTE_COUNT x FLUTE_PITCH_IN - per car in its lib (Tom 10/26)
 SMOKE_JACKS = [];   // stove pipes on the roof [x_ft, y_in, dia_in, h_in] - per car in its lib (Tom 10/26)
-GRILLES = [];   // door / side grilles [x_ft, z0_in, w_in, h_in, side, slats, inset_in] - per car in its lib (Tom 10/26)
+GRILLES = [[63.4, 13.6, 36, 21, -1, 6], [63.4, 37, 36, 18, -1, 5], [67.6, 13.6, 36, 21, -1, 6],
+           [7.85, 13.6, 40, 21, 1, 6], [11.65, 13.6, 40, 21, 1, 6], [17.8, 13.6, 40, 21, 1, 6], [21.6, 13.6, 40, 21, 1, 6]];   // ESTIMATE, Will Anderson drawing (Claude 12/07)
+// GRILLES: door / side grilles [x_ft, z0_in, w_in, h_in, side, slats, inset_in] - per car in its lib (Tom 10/26)
 GLASS_FROST = [0.74, 0.78, 0.80, 0.90];   // frosted panes (window entry 7th value 1) - preview only
 RIM_SILVER  = "#C9CED3";
 
@@ -406,7 +408,8 @@ INTERIOR_COLOR = "#7A3B2E";
 
 
 // ---- added by build_tree.py (new options; edit as needed) ----
-DOOR_PANELS = [[52.7, 23.5, 49, 8.6, 0], [65.0, 78.9, 51, 8.6, 0], [70.4, 41, 51, 8.6, 0]];
+DOOR_PANELS = [[52.7, 23.5, 49, 8.6, -1], [65.0, 78.9, 51, 8.6, -1], [70.4, 41, 51, 8.6, -1],   // side A (-Y): door + grille panels
+               [9.75, 92, 51, 8.6, 1], [19.7, 92, 51, 8.6, 1]];   // side B (+Y): two grille panels, no door - Will Anderson line drawing, ESTIMATE (Claude 12/07)
 ROOF_HOUSINGS = [];
 LETTERING = "AMTRAK";   // Amtrak (was THE MILWAUKEE ROAD)
 LETTER_X0_FT = 23.8;

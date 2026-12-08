@@ -55,9 +55,32 @@
 //  x = along the tracks (x = 0 is the Third Ave front, tracks run to +x),
 //  y = 0 is the Washington Ave (south) face, +y north.  z = 0 grade.  Feet.
 //  SCALE: 29 = G, 48 = O, 87 = HO.  Whole complex is about 760 ft long
-//  (G about 26 ft / 8 m, O about 16 ft, HO about 8.7 ft).  Not cut for printing yet.
+//  (G about 26 ft / 8 m, O about 16 ft, HO about 8.7 ft).
+//
+//  ERA (7 Dec 2026, ST-04): 1899 = tower as built (clock stage, urns, Giralda-style spire, 188 ft).
+//   1941 = after the cupola came off: building permit card #303, 12 May 1941 ("American Lbr. &
+//   Wrgs. Co.", $2,000), work under way 29 May 1941 (Minneapolis Morning Tribune, via Star Tribune
+//   Streetscapes 13 May 2022 - newspaper, not company).  The tower now stops at the corbelled arcade
+//   and heavy cornice (121 ft on sheet 01; NRHP 1978: "terminates at approximately the 100-foot
+//   level where a heavy cornice marks the cupola base") with a dark stepped cap - photos 09, 10
+//   (2012-13).  Big "MILWAUKEE / ROAD" letters on a frame below the clocks (NRHP: clocks above
+//   signs reading The Milwaukee Road; 1948 photo shows them on the front).  ESTIMATE: signs on all
+//   four faces (photos show two), letter sizes, cap profile, colours.  Nothing else changes with
+//   ERA yet (shed tracks, umbrella shed dates not known).
+//  PRINT PARTS (7 Dec 2026): as Madison West - set PRINTER ("P1S" or "GIGA"), SHOW to a part
+//   name (see PIECES) and TILE to the section number; LIST = true echoes PART|name|sections for
+//   MR Print Files (print_parts.json).  Or open Minneapolis_print_G / _O / _HO.scad.  Exterior
+//   only (interior is for the headset).  Head house prints as open-top walls plus a roof piece
+//   (the roof deck is moved down to the cut so it lies flat on the bed); the tower is separate
+//   and drops into a 23 ft notch in the front wall; shed parts are one 25 ft bay (print 24) and
+//   the track-end gable.  Rails left off (use real track).  Not test-printed yet.
 // =====================================================================
 SCALE = 29;
+ERA     = 1899;      // 1899 = tower with its spire (as built)   1941 = flat-top tower after May 1941, MILWAUKEE ROAD signs
+SHOW    = "all";     // all - or a print part name (see PIECES near the end)
+PRINTER = "P1S";     // P1S (256 mm bed) or GIGA (OrangeStorm Giga, 800 x 800 x 1000)
+TILE    = 0;         // which section of a print part (0, 1, 2 ...)
+LIST    = false;     // true: echo the print parts and their section counts, draw nothing
 SHOW_SHED     = true;    // 625 ft train shed
 SHOW_BAGGAGE  = true;    // baggage building and 75 ft chimney
 SHOW_TRACKS   = true;    // rails on the five stub tracks
@@ -73,6 +96,7 @@ COL_BORDER  = "#2A2A2A";   // black marble border
 COL_TILE    = "#7B5233";   // brown enamel brick dado
 COL_MOSAIC  = "#3F6F86";   // ceramic mosaic panels "in colors" (sheets 10, 11) - colour ESTIMATE
 COL_METAL   = "#B08D45";
+COL_SIGN    = "#E8E4D8";   // sign letters (photo 09: white-cream) - ESTIMATE for 1941
 COL_LAMP    = "#FFF2D2";   // lamp globes - glow in the viewer (make_glb "lamp" paint)   // brass grilles, rails, light fittings - ESTIMATE
 include <../../../_common/rsw_depot.scad>
 
@@ -87,10 +111,13 @@ PAINTS = [["walls", COL_BODY], ["brick", COL_BRICK], ["stone", COL_STONE], ["tri
           ["roof", COL_ROOF], ["glass", COL_GLASS], ["doors", COL_DOOR], ["foundation", COL_FOUND],
           ["platform", COL_PLAT], ["chimney", COL_BRICK], ["sash", COL_SASH], ["steel", COL_STEEL],
           ["rails", COL_RAIL], ["clock", COL_CLOCK], ["plaster", COL_PLASTER], ["wood", COL_WOOD],
-          ["floor", COL_FLOOR], ["mosaic", COL_MOSAIC], ["metal", COL_METAL], ["lamp", COL_LAMP], ["border", COL_BORDER], ["tile", COL_TILE]];
+          ["floor", COL_FLOOR], ["mosaic", COL_MOSAIC], ["metal", COL_METAL], ["lamp", COL_LAMP], ["border", COL_BORDER], ["tile", COL_TILE], ["sign", COL_SIGN]];
 COL_GLASS = "#CFE3EA";   // clear window glass (make_glb makes "glass" see-through)
 
 $fn = 24;
+PRINTING = SHOW != "all";                    // a print part is being made
+INT  = SHOW_INTERIOR && !PRINTING;           // interior only on screen / in the GLB
+RAIL = SHOW_TRACKS && !PRINTING;
 // ---- main sizes (ft) ----
 HX = 121;  HY = 120;       // head house: depth along the tracks (sheet 07), Third Ave front (sheet 07)
 GR = 23;                   // granite story to the top of the granite belt (sheets 01, 03)
@@ -187,10 +214,14 @@ module head_shell(z0, z1) difference() {
     face_cuts("W", FRONT_W); face_cuts("S", SOUTH); face_cuts("N", NORTH); face_cuts("E", EAST);
     fbox(1, 1, z0 - 1, HX - 2, HY - 2, z1 - z0 + 2);                     // hollow (keeps windows dark)
 }
-module head_house() {
+DECK = PRINTING ? CORN - 5 : CORN - 1.4;   // roof deck bottom
+CUT  = CORN - 5;                             // head house print cut: walls below, roof piece above
+module tower_notch() if (PRINTING) tbox(0, 0, -1, TW, TW, PAR + 3);   // tower is a separate print part
+module head_house() difference() { head_house_all(); tower_notch(); }
+module head_house_all() {
     paint("stone") difference() { head_shell(0, GR); onface("W") lbox(HY / 2, TW, -1, GR + 2, -1, 3); }
     paint("brick") head_shell(GR, CORN);
-    paint("roof") fbox(1, 1, CORN - 1.4, HX - 2, HY - 2, 0.6);           // flat roof deck (top CORN - 0.8)
+    paint("roof") fbox(1, 1, DECK, HX - 2, HY - 2, 0.6);                 // flat roof deck (top CORN - 0.8; at the print cut when printing)
     // belts, cornice, parapet
     paint("stone") difference() { fbox(-0.4, -0.4, GR - 0.8, HX + 0.8, HY + 0.8, 0.8); fbox(0.5, 0.5, GR - 2, HX - 1, HY - 1, 3); }
     paint("trim") difference() { fbox(-0.25, -0.25, GR + 1, HX + 0.5, HY + 0.5, 0.5); fbox(0.5, 0.5, GR, HX - 1, HY - 1, 3); }
@@ -206,9 +237,9 @@ module head_house() {
     // corner quoins (brick piers slightly proud)
     paint("brick") for (x = [-0.3, HX - 2.7]) for (y = [-0.3, HY - 2.7]) fbox(x, y, GR, 3, 3, CORN - GR - 1.2);
     // chimneys on the roof (ESTIMATE)
-    paint("chimney") { fbox(26, 8, CORN, 4, 3, 12); fbox(26, HY - 11, CORN, 4, 3, 12); fbox(96, 8, CORN, 4, 3, 12); fbox(96, HY - 11, CORN, 4, 3, 12); }
+    paint("chimney") { for (x = [26, 96]) for (y = [8, HY - 11]) fbox(x, y, DECK + 0.5, 4, 3, CORN + 12 - DECK - 0.5); }
     // raised skylight over the general waiting room (sheet 11)
-    paint("brick") difference() { fbox(42, 34, CORN - 0.8, 46, 52, 3.8); fbox(43, 35, CORN - 1, 44, 50, 6); }
+    paint("brick") difference() { fbox(42, 34, DECK + 0.5, 46, 52, CORN + 3 - DECK - 0.5); fbox(43, 35, CORN - 1, 44, 50, 6); }
     paint("glass") hull() { fbox(43, 35, CORN + 3, 44, 50, 0.3); fbox(43, 59.5, CORN + 7, 44, 1, 0.3); }
 }
 
@@ -227,8 +258,8 @@ module tower() {
     c = TW / 2;
     // granite base with the Third Ave entrance and its iron canopy (sheets 01, 07)
     paint("stone") difference() { tbox(0, 0, 0, TW, TW, GR); on_tower(0) opening(c, 9, 0.6, 18, -0.1, 1.4, true);
-        if (SHOW_INTERIOR) tbox(1.2, 1.2, FL, TW - 1.2, TW - 2.4, 15); }   // tower vestibule (sheet 07)
-    if (SHOW_INTERIOR) paint("plaster") tbox(1.2, 1.2, FL + 15, TW - 1.2, TW - 2.4, 0.6);
+        if (INT) tbox(1.2, 1.2, FL, TW - 1.2, TW - 2.4, 15); }   // tower vestibule (sheet 07)
+    if (INT) paint("plaster") tbox(1.2, 1.2, FL + 15, TW - 1.2, TW - 2.4, 0.6);
     on_tower(0) door_fill(c, 9, 0.6, 18, true, 1.3);
     paint("doors") on_tower(0) translate([0, -ft(4), 0]) hull() {
         lbox(c, 16, 18.5, 0.4, 0, 4); lbox(c, 16, 20.3, 0.2, 4, 0.1); }
@@ -257,6 +288,10 @@ module tower() {
     }
     paint("trim") { tbox(-0.4, -0.4, 113.4, TW + 0.8, TW + 0.8, 0.6); tbox(-1.4, -1.4, 116, TW + 2.8, TW + 2.8, 3.5);
                     tbox(-2.1, -2.1, 119.5, TW + 4.2, TW + 4.2, 1.5); }
+    if (ERA < 1941) tower_top_1899(); else tower_top_1941();
+}
+module tower_top_1899() {
+    c = TW / 2;
     // balustrade
     paint("trim") difference() { tbox(-1.2, -1.2, 121, TW + 2.4, TW + 2.4, 3.5); tbox(0, 0, 120, TW, TW, 6);
         for (s = [0 : 3]) on_tower(s) for (u = [2 : 2.2 : TW - 1.5]) lbox(u, 1.2, 121.6, 2.2, -1.5, 3); }
@@ -297,6 +332,25 @@ module tower() {
             translate([0, 0, ft(8.5)]) for (a = [0, 90]) rotate(a) translate([-ft(1.4), -ft(0.08), 0]) cube([ft(2.8), ft(0.16), ft(0.16)]); }   // star / cross arms
     }
 }
+
+// after May 1941: cupola, clock stage and balustrade gone; dark stepped cap on the cornice (photos 09, 10)
+module tower_top_1941() {
+    c = TW / 2;
+    paint("roof") { tbox(-1.6, -1.6, 121, TW + 3.2, TW + 3.2, 1.4); tbox(-0.6, -0.6, 122.4, TW + 1.2, TW + 1.2, 1.6);
+                    tbox(0.4, 0.4, 124, TW - 0.8, TW - 0.8, 0.8); }                  // stepped sheet-metal cap - ESTIMATE
+    // "MILWAUKEE / ROAD" letters on a light frame under each clock (photo 09; NRHP) - sizes ESTIMATE
+    for (s = [0 : 3]) on_tower(s) {
+        m = (s == 0 || s == 2);                                                      // these two faces are placed mirrored
+        paint("steel") { lbox(c, TW - 0.2, 94.6, 0.25, -1.6, 1.6);                   // frame the letters stand on
+                         for (u = [3, TW - 3]) lbox(u, 0.25, 94.6, 4.4, -1.6, 1.6); }
+        paint("sign") { sign_text("MILWAUKEE", c, 94.9, 3.0, TW - 0.4, 1.2, m);
+                        sign_text("ROAD", c, 91.6, 2.2, 7.5, 0.5, m); }
+    }
+}
+SIGN_FONT = "Liberation Sans:style=Bold";
+// letters standing out from a tower face: u = centre along the face, z = bottom, h = letter height, w = word width, d = out from the wall
+module sign_text(txt, u, z, h, w, d, m = false) translate([ft(u), -ft(d), ft(z)]) mirror([m ? 1 : 0, 0, 0]) rotate([90, 0, 0]) mirror([0, 0, 1])
+    linear_extrude(ft(0.35)) resize([ft(w), ft(h)]) text(txt, size = 10, font = SIGN_FONT, halign = "center", spacing = 1.08);
 
 // ---------------------------------------------------------------------
 //  midway (one story, between head house and shed)
@@ -375,7 +429,7 @@ module shed() {
     T = TRACKS_Y;
     paint("platform") for (p = [[SY0, T[0] - 5.5], [T[0] + 5.5, T[1] - 5.5], [T[2] + 5.5, T[3] - 5.5], [T[3] + 5.5, SY0 + SW]])
         fbox(SX0, p[0], 0, SL + 2, p[1] - p[0], 0.8);
-    if (SHOW_TRACKS) paint("rails") for (y = TRACKS_Y) for (r = [-2.35, 2.35]) fbox(SX0 + 12, y + r - 0.12, 0, SL + 40, 0.24, 0.55);
+    if (RAIL) paint("rails") for (y = TRACKS_Y) for (r = [-2.35, 2.35]) fbox(SX0 + 12, y + r - 0.12, 0, SL + 40, 0.24, 0.55);
 }
 
 // ---------------------------------------------------------------------
@@ -658,12 +712,50 @@ module umbrella() {
 }
 
 // ---------------------------------------------------------------------
-head_house();
-if (SHOW_INTERIOR) interior();
-tower();
-midway();
-if (SHOW_SHED) shed();
-if (SHOW_BAGGAGE) baggage();
-if (SHOW_UMBRELLA) umbrella();
-paint("foundation") fbox(-14, -8, -0.3, MX1 + 14, HY + 16, 0.3);    // sidewalks / base pad
-if (SHOW_SHED) paint("foundation") fbox(SX0, SY0 - 6, -0.3, SL + 45, HY + 14, 0.3);   // ballast / yard ground
+//  print parts (7 Dec 2026) - same scheme as Madison West: each part's box (feet) is cut
+//  into equal sections that fit the bed; glue at the cuts.  Names: the word before the first
+//  "_" is the folder MR Print Files puts them in; "-print24" means print 24 of that part.
+// ---------------------------------------------------------------------
+BED = PRINTER == "GIGA" ? [780, 780, 980] : [240, 240, 240];   // usable bed in mm, with a margin
+B1 = SX0 + 2 * S_BAY - 1;                                         // the bay copied for the shed (no smoke jack, no gable)
+PIECES = [
+    ["head_walls",       [-1.7, -1.7, -0.3],          [HX + 1.7, HY + 1.7, CUT]],
+    ["head_roof",        [-1.7, -1.7, CUT],           [HX + 1.7, HY + 1.7, CORN + 12.2]],
+    ["tower_all",        [TX0 - 4.2, TY0 - 2.3, -0.1], [TX0 + TW + 2.3, TY0 + TW + 2.3, ERA < 1941 ? 188.6 : 125]],
+    ["midway_all",       [MX0, -0.8, -0.1],           [MX1, HY + 0.8, MH + 3.5]],
+    ["baggage_building", [BX0 - 0.5, BY0 - 0.5, -0.1], [BX0 + BL + 0.5, BY0 + BW + 0.5, B2H + 0.1]],
+    ["baggage_stack",    [BX0 + BL - 11.1, BY0 + BW / 2 - 5.1, B2H + 0.1], [BX0 + BL - 0.9, BY0 + BW / 2 + 5.1, 75.1]],
+    ["shed_bay-print24", [B1, SY0 - 4.3, -0.3],       [B1 + S_BAY, SY0 + SW + 4.3, S_RIDGE + 0.6]],
+    ["shed_end",         [SX0 + SL - 1, SY0 - 4.3, -0.3], [SX0 + SL + 2.6, SY0 + SW + 4.3, S_RIDGE + 0.6]]
+];
+function piece(n) = [for (p = PIECES) if (p[0] == n) p][0];
+function ncut(p) = [for (d = [0 : 2]) max(1, ceil(ft(p[2][d] - p[1][d]) / BED[d]))];
+function sections(p) = ncut(p)[0] * ncut(p)[1] * ncut(p)[2];
+module piece_geom(n) {
+    if (n == "head_walls" || n == "head_roof") head_house();
+    else if (n == "tower_all") tower();
+    else if (n == "midway_all") midway();
+    else if (n == "baggage_building" || n == "baggage_stack") baggage();
+    else shed();
+}
+module print_piece(n, k) {
+    p = piece(n);
+    c = ncut(p);  i = k % c[0];  j = floor(k / c[0]) % c[1];  l = floor(k / (c[0] * c[1]));
+    L = [for (d = [0 : 2]) (p[2][d] - p[1][d]) / c[d]];
+    lo = [p[1][0] + i * L[0], p[1][1] + j * L[1], p[1][2] + l * L[2]];
+    translate([-ft(lo[0]), -ft(lo[1]), -ft(lo[2])]) intersection() { piece_geom(n); fbox(lo[0], lo[1], lo[2], L[0], L[1], L[2]); }
+}
+
+if (LIST) for (p = PIECES) echo(str("PART|", p[0], "|", sections(p)));
+else if (SHOW != "all") print_piece(SHOW, TILE);
+else {
+    head_house();
+    if (SHOW_INTERIOR) interior();
+    tower();
+    midway();
+    if (SHOW_SHED) shed();
+    if (SHOW_BAGGAGE) baggage();
+    if (SHOW_UMBRELLA) umbrella();
+    paint("foundation") fbox(-14, -8, -0.3, MX1 + 14, HY + 16, 0.3);    // sidewalks / base pad
+    if (SHOW_SHED) paint("foundation") fbox(SX0, SY0 - 6, -0.3, SL + 45, HY + 14, 0.3);   // ballast / yard ground
+}
