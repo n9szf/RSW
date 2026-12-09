@@ -1,0 +1,45 @@
+﻿00:20.296  io.stl           | WARNING Removed 34 degenerate triangles during import
+blender.exe : G:\My Drive\AI Cad\ClaudeProjects\RSW\export\Stations\Washington\Spokane River 
+Bridge\Blender\render_spokane_river_bridge.py:47: DeprecationWarning: 'Material.use_nodes' is expected to be removed 
+in Blender 6.0
+At line:4 char:1
++ & "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (G:\My Drive\AI ... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m = bpy.data.materials.new(name); m.use_nodes = True
+planks 
+railing 
+G:\My Drive\AI Cad\ClaudeProjects\RSW\export\Stations\Washington\Spokane River 
+Bridge\Blender\render_spokane_river_bridge.py:91: DeprecationWarning: 'World.use_nodes' is expected to be removed in 
+Blender 6.0
+  w = bpy.data.worlds.new("sky"); sc.world = w; w.use_nodes = True
+03:06.812  cycles           | WARNING CUEW initialization failed: Error opening the library
+03:06.828  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+03:48.265  render           | Saved: 'G:\My Drive\AI Cad\ClaudeProjects\RSW\export\Stations\Washington\Spokane River Bridge\Renders\EE-1406 - 1920 view from the east bank, downstream.png'
+DONE EE-1406 - 1920 view from the east bank, downstream
+04:34.968  render           | Saved: 'G:\My Drive\AI Cad\ClaudeProjects\RSW\export\Stations\Washington\Spokane River Bridge\Renders\EE-1406 - broadside from the river.png'
+DONE EE-1406 - broadside from the river
+06:10.937  render           | Saved: 'G:\My Drive\AI Cad\ClaudeProjects\RSW\export\Stations\Washington\Spokane River Bridge\Renders\EE-1406 - east viaduct and end pier.png'
+DONE EE-1406 - east viaduct and end pier
+07:10.781  render           | Saved: 'G:\My Drive\AI Cad\ClaudeProjects\RSW\export\Stations\Washington\Spokane River Bridge\Renders\EE-1406 - along the deck, westbound.png'
+DONE EE-1406 - along the deck, westbound
+07:41.734  io.stl           | WARNING Removed 34 degenerate triangles during import
+ties 
+rail 
+ballast 
+10:56.593  render           | Saved: 'G:\My Drive\AI Cad\ClaudeProjects\RSW\export\Stations\Washington\Spokane River Bridge\Renders\EE-1406 - trail bridge today.png'
+DONE EE-1406 - trail bridge today
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+Timer 'STL Import' took 1281.44 ms
+Timer 'STL Import' took 937.58 ms
+Timer 'STL Import' took 1290.10 ms
+Timer 'STL Import' took 42.63 ms
+Timer 'STL Import' took 212.22 ms
+Timer 'STL Import' took 231.51 ms
+Timer 'STL Import' took 298.80 ms
+Timer 'STL Import' took 326.96 ms
+Timer 'STL Import' took 1298.21 ms
+
+Blender quit

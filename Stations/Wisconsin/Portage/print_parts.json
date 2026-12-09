@@ -1,0 +1,11 @@
+{
+  "title": "Milwaukee Road depot and hotel building, Portage, Wisconsin - 1918 to 1944",
+  "slug": "Portage_Depot_1918",
+  "review": {"verified": false, "code": "TDQ-339", "note": "Rev 1 made 8 Dec 2026 from the 1918 and 1942 MPL plans and the 1919 ICC photo - not test-printed yet. Shelter shed (1940) is the SHOW_SHED switch."},
+  "docs": [],
+  "scales": {
+    "G":  {"scad": "OpenSCAD/Portage_Depot_1918_G.scad",  "mode": "list", "printers": [["GIGA", "Large format (OrangeStorm Giga) - fewer, bigger sections"], ["P1S", "Bambu P1S (256 mm bed) - many sections"]]},
+    "O":  {"scad": "OpenSCAD/Portage_Depot_1918_O.scad",  "mode": "list", "printers": [["P1S", "Bambu P1S (256 mm bed) - large parts in sections"], ["GIGA", "Large format (OrangeStorm Giga) - fewer, bigger sections"]]},
+    "HO": {"scad": "OpenSCAD/Portage_Depot_1918_HO.scad", "mode": "list", "printers": [["P1S", "Bambu P1S (256 mm bed)"], ["GIGA", "Large format (OrangeStorm Giga)"]]}
+  }
+}

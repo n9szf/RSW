@@ -1,0 +1,11 @@
+{
+  "title": "Milwaukee Road depot, Portage, Wisconsin - as remodelled in 1944, with the 1940 shelter shed and the baggage and express house",
+  "slug": "Portage_Depot_1944",
+  "review": {"verified": false, "code": "TDQ-339", "note": "Rev 1 made 8 Dec 2026 from the 1944 remodel drawings (B-5618 to B-5660), the 1955 floor plan and B-6039 (baggage room, 1945) - not test-printed yet. Flat roofs lift off."},
+  "docs": [],
+  "scales": {
+    "G":  {"scad": "OpenSCAD/Portage_Depot_1944_G.scad",  "mode": "list", "printers": [["GIGA", "Large format (OrangeStorm Giga) - fewer, bigger sections"], ["P1S", "Bambu P1S (256 mm bed) - many sections"]]},
+    "O":  {"scad": "OpenSCAD/Portage_Depot_1944_O.scad",  "mode": "list", "printers": [["P1S", "Bambu P1S (256 mm bed) - large parts in sections"], ["GIGA", "Large format (OrangeStorm Giga) - fewer, bigger sections"]]},
+    "HO": {"scad": "OpenSCAD/Portage_Depot_1944_HO.scad", "mode": "list", "printers": [["P1S", "Bambu P1S (256 mm bed)"], ["GIGA", "Large format (OrangeStorm Giga)"]]}
+  }
+}

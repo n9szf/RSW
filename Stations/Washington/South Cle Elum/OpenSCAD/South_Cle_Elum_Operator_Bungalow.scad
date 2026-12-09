@@ -16,9 +16,16 @@
 //    Cellar doors on the WEST side. Front door: #3 original Craftsman door, nine lights over
 //      three panels (#1 and #2 have a large five-panel door). Original colour RED; gray by the
 //      1940s (Gladys Para, 1942-46). Not modelled: the later front chimney on #1 and the garages.
-//  ESTIMATE: every dimension (32 x 24 ft body, 12 x 8 ft porch, 12/12 roof, wall heights),
-//    window and door places and counts, chimney place, colours of trim and roof.
-//    Check against photos of the survivors and the 1921 station map / 1925 Sanborn - TDQ.
+//  MEASURED (8 Dec 2026, Google Street View of the street side of No. 1, 805 N Milwaukie Ave,
+//    scaled from its back door, and Google satellite; the three houses are 805, 807, 809):
+//    street wall about 31-33 ft long; first floor about 3 ft above grade; eave soffit about
+//    8 ft above the floor (window heads tucked under it); roof about 12/12; chimney on the
+//    ridge west of centre; no dormer on the street slope; two windows east of the back porch,
+//    each with a basement light under it; back porch about 8 ft wide, west of centre, with its
+//    floor near grade and a shed roof dropping from the main eave.
+//  ESTIMATE: depth 24 ft (no clear gable-end view), the whole railbed side (hidden by trees from
+//    the trail), porch 12 x 8 ft, window places on the ends, colours of trim and roof.
+//    Still worth checking: a railbed-side photo, the 1921 station map / 1925 Sanborn - TDQ.
 //
 //  Built with the shared builder ../../../_common/rsw_depot.scad (paint, fbox, on_face, window).
 //  x along the street, x = 0 EAST end (+x runs west); y = 0 back (street, north) side; front
@@ -36,9 +43,9 @@ COL_SASH  = "#E4DCC8";
 COL_DOOR  = "#5A3A22";   // varnished fir door
 
 L = 32; W = 24;          // body, ft
-FLOOR = 3;               // raised basement: first floor 3 ft above grade
-BASE  = 2.5;             // top of the concrete basement wall
-PLATE = 15;              // 1 1/2 storey: knee wall above the second floor
+FLOOR = 3;               // raised basement: first floor 3 ft above grade (Street View)
+BASE  = 2.4;             // top of the concrete basement wall
+PLATE = 11.5;            // wall top, 8.5 ft above the floor; the half storey is all in the roof (Street View)
 RISE  = 1.0;             // 12 in 12 roof (snow country)
 OVE = 2; OVR = 2;        // eave and rake overhang
 T = 0.5;                 // roof thickness
@@ -46,8 +53,9 @@ RIDGE = PLATE + RISE * W / 2;
 B = [0, L, 0, W];        // block for on_face()
 
 PX = 20; PW = 12; PD = 8;          // front porch: centre x (left of centre seen from the railbed), width, depth
-PPLATE = 11.5; PRISE = 0.75;       // porch plate and roof pitch
-BX = 10; BW = 8; BD = 5;           // back porch: centre x, width, depth
+PPLATE = 10.5; PRISE = 0.75;       // porch plate and roof pitch
+BX = 23; BW = 8; BD = 6;           // back porch: centre x (west of centre, Street View), width, depth
+CX = 23.5;                         // chimney on the ridge, west of centre (Street View)
 
 // ---- pieces ----------------------------------------------------------------
 // gable roof slab. along_x: ridge along x over [x0, x0+l], slopes to y0 and y0+w.
@@ -133,19 +141,18 @@ paint("trim") for (e = [0, 1]) {
         translate([e ? ft(L) : 0, ft(y + 0.15), ft(zt)]) rotate([90, 0, e ? 0 : 180]) translate([0, 0, e ? 0 : -ft(0.3)])
             linear_extrude(ft(0.3)) knee_2d(OVR - 0.2, 2.2);
 }
-// kitchen chimney: single stack, corbelled cap, through the back slope
-paint("chimney") { fbox(BX - 0.9, 8, 4, 1.8, 1.8, RIDGE - 1); fbox(BX - 1.15, 7.75, RIDGE - 1.6, 2.3, 2.3, 0.35);
-                   fbox(BX - 1.05, 7.85, RIDGE - 1.25, 2.1, 2.1, 0.25); }
+// kitchen chimney: single stack, corbelled cap, on the ridge
+paint("chimney") { fbox(CX - 0.9, W / 2 - 0.9, 4, 1.8, 1.8, RIDGE - 1); fbox(CX - 1.15, W / 2 - 1.15, RIDGE + 1.4, 2.3, 2.3, 0.35);
+                   fbox(CX - 1.05, W / 2 - 1.05, RIDGE + 1.75, 2.1, 2.1, 0.25); }
 
-// ---- openings (side 0 back/street, 1 front/railbed, 2 west end, 3 east end) ----
-// first floor 3-over-1 sash: 3 x 5 ft, sill 5.5 ft above grade (2.5 ft above the floor)
-for (o = [[PX - 3.8, 1], [8, 1], [4, 1],                   // front: under the porch, living room pair
-          [27, 0], [21, 0], [3.5, 0],                       // back
+// ---- openings (side 0 back/street, 1 front/railbed, 2 east end (x = 0), 3 west end) ----
+// first floor 3-over-1 sash: 2.6 x 4.4 ft, sill 2.4 ft above the floor, heads under the eave (Street View)
+for (o = [[PX - 3.8, 1], [8, 1], [4, 1],                   // front: under the porch, living room pair (estimate)
+          [6, 0], [13.5, 0],                                // back: two east of the back porch (Street View)
           [6, 2], [12, 2], [18, 2], [6, 3], [20, 3]])       // ends: east (2), west (3) either side of the cellar doors
-    on_face(B, o[0], o[1]) win31(3, 5, FLOOR + 2.5);
-on_face(B, 15.5, 0) win31(2.5, 3, FLOOR + 4);               // kitchen sink window (back)
-for (e = [2, 3], y = [9.5, 14.5]) on_face(B, y, e) win31(2.5, 4, PLATE + 1);   // half storey, in the gables
-for (o = [[27, 0], [3.5, 0], [6, 1], [29, 1], [20, 2]]) on_face(B, o[0], o[1]) window(2.5, 1.3, 0.9);   // basement lights
+    on_face(B, o[0], o[1]) win31(2.6, 4.4, FLOOR + 2.4);
+for (e = [2, 3], y = [9.5, 14.5]) on_face(B, y, e) win31(2.5, 3.5, PLATE + 2.5);   // half storey, in the gables
+for (o = [[6, 0], [13.5, 0], [6, 1], [29, 1], [20, 2]]) on_face(B, o[0], o[1]) window(2.5, 1.2, 0.8);   // basement lights
 on_face(B, PX + 2, 1) cdoor(3, 7);                           // front door, inside the porch
 on_face(B, BX, 0) cdoor(2.8, 7);                             // back door (screen door not shown)
 
@@ -179,16 +186,16 @@ paint("walls") translate([ft(px0), ft(W + PD - 0.4), ft(PPLATE)]) rotate([90, 0,
 paint("trim") translate([ft(px0), ft(W + PD + 1.2 - 0.15), ft(PPLATE + T - 0.05)]) rotate([90, 0, 0]) mirror([0, 0, 1])
     linear_extrude(ft(0.15)) verge_2d(PW, PRISE, 1.2);
 
-// ---- back porch: open, shed roof over the steps -------------------------------
-bx0 = BX - BW / 2;
+// ---- back porch: open (as No. 2 keeps it), floor near grade, steps up inside to the kitchen door,
+//      shed roof dropping from the main eave to about 7.4 ft (Street View of No. 1) ----------------
+bx0 = BX - BW / 2;  BPF = 0.7;  BPE = 7.4;
 paint("platform") {
-    fbox(bx0, -BD, FLOOR - 0.4, BW, BD, 0.4);
-    for (i = [0 : 2]) fbox(bx0 + 0.5, -BD - 1 - i * 1, 0, 3.5, 1, FLOOR - 0.4 - i * 0.85);
+    fbox(bx0, -BD, 0, BW, BD, BPF);                                               // porch floor
+    for (i = [0 : 2]) fbox(BX - 1.75, -1 - i, BPF, 3.5, 1, (FLOOR - BPF) * (3 - i) / 3);   // steps up to the door
 }
-paint("foundation") for (x = [bx0 + 0.2, bx0 + BW - 1.2]) fbox(x, -BD + 0.2, 0, 1, 1, FLOOR - 0.4);
 paint("trim") {
-    for (x = [bx0 + 0.2, bx0 + BW - 1]) fbox(x, -BD + 0.2, FLOOR, 0.8, 0.8, 7.2);
-    fbox(bx0, -BD, FLOOR + 7.2, BW, 0.8, 0.6);
-    fbox(bx0 + BW - 0.5, -BD + 1, FLOOR + 2.3, 0.3, BD - 1, 0.25);                // rail, east side
+    for (x = [bx0 + 0.2, bx0 + BW - 1]) fbox(x, -BD + 0.2, BPF, 0.8, 0.8, BPE - 0.6 - BPF);
+    fbox(bx0, -BD + 0.1, BPE - 0.6, BW, 0.8, 0.6);                               // beam
+    for (x = [bx0 + 0.3, bx0 + BW - 0.6]) fbox(x, -BD + 1, BPF + 2.3, 0.3, BD - 2, 0.25);   // side rails
 }
-paint("roof") hull() { fbox(bx0 - 0.8, -0.1, FLOOR + 9.2, BW + 1.6, 0.1, 0.35); fbox(bx0 - 0.8, -BD - 1, FLOOR + 7.8, BW + 1.6, 0.1, 0.35); }
+paint("roof") hull() { fbox(bx0 - 0.8, -0.1, PLATE - 0.45, BW + 1.6, 0.1, 0.35); fbox(bx0 - 0.8, -BD - 1, BPE - 0.6 - 0.5, BW + 1.6, 0.1, 0.35); }

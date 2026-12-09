@@ -1,0 +1,3 @@
+﻿Blender: C:\Program Files\Blender Foundation\Blender 5.2\blender.exe
+Started: 12/08/2026 23:03:43
+Finished: 12/08/2026 23:15:25 (exit 0)

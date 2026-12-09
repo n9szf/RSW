@@ -1,22 +1,46 @@
 # Portage, Wisconsin - Milwaukee Road passenger depot
 
-Project folder made 24 Nov 2026. Status: drawings filed and dated, no model yet (TDQ-339, TDQ-737).
+Project folder made 24 Nov 2026. Status: drawings filed and dated; model 1 (1918-1944) rev 1 made 8 Dec 2026, model 2 (1944 remodel) rev 1 made 8 Dec 2026 (TDQ-339).
 
-HAND-BUILT station (when the models exist): the depot generator must not overwrite this folder.
+HAND-BUILT station: the depot generator must not overwrite this folder.
+
+## Models
+
+### Model 1 - depot and hotel building, 1918 to 1944 (rev 1, 8 Dec 2026)
+- `OpenSCAD\Portage_Depot_1918.scad` (hand-built; uses `_common\rsw_depot.scad` for paint() and ft()). Open the `_G`, `_O` or `_HO` file.
+- Switches: `SHOW_SHED` (1940 shelter shed and canopies B and C, default off), `SHOW_BAY` (ticket bay, default on), `SHOW_ROOF`. `SHOW = "building"` leaves out the platform.
+- Print parts (`print_parts.json`, `LIST = true`): building_walls, building_roof, platform, shelter_shed. Sections: HO 4/4/5/4, O 8/8/8/8, G on the Giga 2/2/4/4 (P1S 48/24/26/24).
+- Shape: two-storey brick block 123'-1" long; hotel wing 29'-11" wide running 67'-9" back from the track face with gables at both ends (oculus in the town pediment); middle 25'-1" with a lower roof; east block 30'-1" with gables both ends; one-storey west part 26'-5" (roof only on the 1918 second-floor plan); 1918 east stair addition with flat roof, stone coping and the PORTAGE board (1919 photo).
+- The 1919 ICC photo (#142) was taken from the track with the east end on the LEFT.
+- ESTIMATE: roof pitches, window heights, ticket bay date and roof, chimney places, colours, platform, shed post height and distance from the building. Details in the .scad header.
+- Review picture: `Notes\Portage_1918_review rev1.jpg`.
+
+### Model 2 - as remodelled in 1944 (rev 1, 8 Dec 2026)
+- `OpenSCAD\Portage_Depot_1944.scad` (hand-built; same x as model 1). Open the `_G`, `_O` or `_HO` file. Print list: `print_parts_1944.json`.
+- The 1944 job (B-5618 to B-5660, AFE 60440): second floor and roofs off, walls cut 1'-3 above the old second floor and capped with concrete coping; hotel wing cut back to 41'-7 from the track; east stair hall removed (a 2 ft projection with a triple window in its place); raised brick block with a 9'-1 glass-brick window over the ticket office; flat-front ticket bay; flat window heads with a corrugated transite strip; 47'-0 x 6'-0 flat canopy; U-shaped concrete steps at three entrances; canopies to the shelter shed taken away.
+- Footprint and openings from the 1955 floor plan (139'-6 overall, including the one-storey yardmaster's block at the west end).
+- Switches: `SHOW_SHED` (1940 shed, on), `SHOW_BAGGAGE` (baggage and express house, on), `BAGGAGE_FLAT` (the flat roof proposed on B-6039 in 1945; default off = the twin gables of the 1919 photo #148), `SHOW_ROOF`.
+- Print parts: depot_walls, depot_roofs (lift off), baggage_house, platform, shelter_shed. Sections: HO 3/3/1/5/4, O 8/8/4/8/8, G on the Giga 2/2/1/4/4.
+- ESTIMATE: coping heights, raised block depth, window sizes, yardmaster's and west-part openings, chimney, colours (dark green sash and canopy), baggage house position.
+- Review picture: `Notes\Portage_1944_review rev1.jpg`.
 
 ## Eras - Tom 7 Dec 2026: model BOTH, 1918 first, then 1944
 
-Dates read from the title blocks of the small copies (check them on the half-size sheets):
+Dates read on the half-size MPL sheets (MPL record MilwRoad 9328, pages 9307-9327), 8 Dec 2026:
 
 | Set | Sheets | Date | What it shows |
 |---|---|---|---|
-| A | 01 (A-6380, 16-943-4) | early, C.M.&St.P. Bridge & Building Dept. | Plan of alterations to the old depot (ladies' waiting room, turret office bay, smoking room) |
-| B | 02-03 (B-2336/7) | Chicago, Apr 18, 1918 (or 1913) | Depot and hotel building: two-storey brick, pedimented gables, round-head windows; dispatcher and train master offices upstairs |
-| C | 17, 19, 20, 21 (16-947) | Office of Division Engineer, La Crosse, March 1942 (or 1932) | As-built plans before the remodel; first floor 131'-9" long (lunch room, men's and women's waiting rooms, yardmaster) |
-| D | 06-16 (B-5618 to B-5660, AFE 60440) | May 1944 | Remodel to a one-storey flat-roof depot with clerestory over the waiting room, canopy |
-| E | 04-05 shelter sheds; 18 baggage room (B-6039) | c.1946 and later | Additions to the 1944 depot |
+| A | 01 (A-6390) | Chicago, Sept 15, 1905; J. U. Nettenstrom, architect (C.M.&St.P. Bridge & Building Dept.) | Plan of alteration to the old depot (ladies' waiting room, turret office bay, smoking room) |
+| B | 02-03 (B-2336/7) | Chicago, Apr 18, 1918; H. Gothholz, Engineer of Design (C.M.&St.P. Engineering Dept.) | Depot and hotel building: two-storey brick, pedimented gables, round-head windows; dispatcher and train master offices upstairs |
+| E1 | 04-05 shelter sheds (B-4832?, AFE 54615) | Chicago, May 6, 1940; A. O. Lagerstrom, architect; R. J. Middleton, Asst. Chief Engineer | New shelter shed for the eastbound main track - goes with the 1918 building (before the remodel) |
+| C | 18, 19, 20 (16-947 A/C/B) | Office of Division Engineer, La Crosse, March 24 and 30, 1942 | As-built plans before the remodel; first floor 131'-9" long |
+| D | 06-16 (B-5618 to B-5660, AFE 60440) | Chicago, May 15, 1944; A. O. Lagerstrom, architect; R. J. Middleton | Remodel to a one-storey flat-roof depot with clerestory over the waiting room, canopy |
+| E2 | 17 baggage room (B-6039) | June 25, 1945 | Baggage room for the remodelled depot |
+| F | 21 (J-1189d.4) | La Crosse, Nov 28, 1955, revised Dec 1, 1976 | First-floor plan of the remodelled station as used later |
 
-Model 1 = 1918-1944 depot and hotel (sets B + C). Model 2 = 1944 remodel (sets D + E).
+Other MPL records: 7504 = ICC valuation sheet, Aug 27, 1919, with photo #162 of the depot and hotel (massing check for model 1); 7519 = ICC sheet for the express and baggage room.
+
+Model 1 = 1918-1944 depot and hotel (sets B + C, with the 1940 shelter shed as an option). Model 2 = 1944 remodel (sets D + E2, F as a later check).
 
 There are 21 MPL sheets covering several eras: the depot and hotel building remodeling (B-2336, B-2337), new shelter sheds for the eastbound main track, the big alteration and remodeling of the passenger depot (B-5618 to B-5660, with a canopy), and floor plans (16-947). Tom to pick the era to model.
 

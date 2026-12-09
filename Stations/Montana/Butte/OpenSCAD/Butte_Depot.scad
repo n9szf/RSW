@@ -6,7 +6,8 @@
 //  opened 1 Feb 1917 (first train No. 33, 4:30 pm).  STANDS - home of KXLF-TV
 //  since 1957; part of the Butte National Historic Landmark District.
 //  Rib Side Works, 7 Dec 2026.  HAND-BUILT (not made by the generator).
-//  FIRST SHAPE MODEL for review - not cut into print sections.
+//  FIRST SHAPE MODEL for review - not cut into print sections.  Rev 2, 8 Dec 2026: layout from
+//  Google satellite and Street View (web) - head house along Montana St, annex along W 2nd St.
 //  Era modelled: 1917 as built.
 //
 //  SOURCES (company first):
@@ -63,59 +64,66 @@ TRACKS  = true;   // six stub tracks with bumpers
 SITE    = true;   // elliptical drive, grass plots, sidewalk, six lamp posts
 MARQUEE = true;   // ornamental iron marquise over the entrance vestibule
 
-// ---- dimensions (feet) - all ESTIMATE unless noted ----
-HX0 = 304; HL = 96; HY0 = 0; HW = 60;          // head house (2 storeys)
-H_SOFF = 34; H_RISE = 0.35; H_OV = 4.5;        // eave (soffit) height, roof rise per ft, overhang
+// ---- dimensions (feet) ----
+// Rev 2 (8 Dec 2026) from Google satellite (20 ft = 61 px, 2.38 px per ft) and Street View (web,
+// modelling only): the head house runs NORTH-SOUTH along Montana St, about 147 x 57 ft over the
+// eaves - a two-storey centre about 103 ft long with one-storey blocks at the north and south ends;
+// the tower at the middle of the Montana St front; the flat-roofed annex runs WEST along W 2nd St;
+// the six stub tracks came in from the west, south of the annex, ending at the concourse behind
+// the head house (as in the 1917 shed photo, tower beyond the track ends).
+// x = west to east (Montana St at x = HX0 + HL); y = 0 at the north (W 2nd St) face, south is +y.
+HX0 = 304; HL = 48;                             // head house depth (E-W)  - ESTIMATE from the roof
+CY0 = 20;  CL = 94;                             // two-storey centre, y 20..114
+WN = 20;   WS = 20;                             // one-storey north and south end blocks
+HY0 = 0;   HW = WN + CL + WS;                   // whole head house y 0..134
+H_SOFF = 30; H_RISE = 0.35; H_OV = 4.5;         // eave (soffit) height, roof rise per ft, overhang
 H_PLATE = H_SOFF + H_OV * H_RISE;
-W_SOFF = 20;  W_OV = 3.5;                       // one-storey wings
+W_SOFF = 17;  W_OV = 3.5;                       // one-storey end blocks
 W_PLATE = W_SOFF + W_OV * H_RISE;
-SILL2 = 24.5; WIN2_H = 6.5;                     // 2nd floor windows
-SILL1 = 5;    WIN1_H = 10;                      // 1st floor windows
-// tower (Magazine: 95 ft, front centre, battered)
-TB = 18.5; TT = 17.4;                           // shaft width at grade and at the clock stage
-TCY = HY0 + HW / 2;                             // tower centre y (front centre)
-TX1 = HX0 + HL + 12;                            // tower front face x (projects 12 ft from the front)
+SILL2 = 20.5; WIN2_H = 6.5;                     // 2nd floor windows
+SILL1 = 4.5;  WIN1_H = 9.5;                     // 1st floor windows
+// tower (Magazine: 95 ft, front centre, battered; satellite: cap about 23 ft square)
+TB = 18.5; TT = 17.4;
+TCY = CY0 + CL / 2;                             // tower centre y = middle of the front
+TX1 = HX0 + HL + 12;                            // tower front face x (projects 12 ft)
 TCX = TX1 - TB / 2;
 T_SHAFT = 72; T_STAGE = 86; T_CAPEAVE = 87; T_TOP = 95;
-CLOCK_Z = 79; CLOCK_D = 7.3;                    // clock centre and dial (scaled from the photo)
-SIGN_Z = 65.5; SIGN_W = 7; SIGN_H = 6.5;        // tile trade-mark signs
-// other parts
-NW = [HX0 - 18, 68, HY0 - 16, 16];             // north one-storey wing [x0, len, y0, wid]
-FW = [HX0 + 48, 48, HY0 + HW, 20];             // front-south wing (baggage checking office, street end of the concourse)
-AN = [100, 176, HY0 - 16, 42];                 // baggage & express annex (flat roof), parallel to the tracks
-LK = [276, 10, HY0 - 16, 42];                  // glass vestibule between annex and wing
-CA = [262, 42, 30, 120];                       // concourse across the track ends (glass roof)
-CB = [HX0, 48, HY0 + HW, 20];                  // concourse along the head house south face to the street wing
-TRK = [40, 66, 80, 106, 120, 146];             // track centres (y)
+CLOCK_Z = 79; CLOCK_D = 7.3;
+SIGN_Z = 65.5; SIGN_W = 7; SIGN_H = 6.5;
+// other parts - ESTIMATE
+AN = [110, 184, HY0, 40];                       // baggage & express annex (flat roof) along W 2nd St, parallel to the tracks
+LK = [294, 10, HY0, 40];                        // glass vestibule between annex and head house
+CA = [262, 42, 40, 140];                        // concourse across the track ends (glass roof), behind the head house
+TRK = [52, 82, 96, 126, 140, 170];              // track centres (y)
 T_END = 258;                                    // bumpers
-PLATS = [[45, 16], [85, 16], [125, 16]];       // island platforms [y0, wid]
+PLATS = [[59, 16], [103, 16], [147, 16]];       // island platforms [y0, wid]
 SHED_L = 480; SHED_W = 26; SHED_BAY = 20; SHED_POST = 13.5; SHED_RIDGE = 16.5;
 
 // ---- builder blocks ----
 // [x0, len, y0, wid, plate_h, rise_per_ft, roof, overhang, siding]
 BLK = [
-    [HX0, HL, HY0, HW, H_PLATE, H_RISE, 0, H_OV, 2],                 // 0 head house
-    [NW[0], NW[1], NW[2], NW[3], W_PLATE, H_RISE, 0, W_OV, 2],     // 1 north wing
-    [FW[0], FW[1], FW[2], FW[3], 15, 0, 4, 0, 2],                   // 2 front-south wing (flat roof)
-    [AN[0], AN[1], AN[2], AN[3], 18, 0, 4, 0, 2]                    // 3 annex (flat roof)
+    [HX0, HL, CY0, CL, H_PLATE, H_RISE, 0, H_OV, 2],                 // 0 two-storey centre
+    [HX0, HL - 4, HY0, WN, W_PLATE, H_RISE, 0, W_OV, 2],             // 1 north end block
+    [HX0, HL - 4, CY0 + CL, WS, W_PLATE, H_RISE, 0, W_OV, 2],        // 2 south end block (baggage checking office)
+    [AN[0], AN[1], AN[2], AN[3], 18, 0, 4, 0, 2]                     // 3 annex (flat roof)
 ];
-function pairs(xs) = [for (x = xs, d = [-2, 2]) x + d];
+function pairs(xs) = [for (x = xs) for (d = [-2, 2]) x + d];
 WINS = concat(
-    [for (x = pairs([316, 334, 352, 370, 388])) [x, 0, 3, WIN2_H, SILL2, 0]],     // head house north, 2nd floor
-    [for (x = pairs([316, 334, 352, 370, 388])) [x, 1, 3, WIN2_H, SILL2, 0]],     // head house south, 2nd floor
-    [for (x = [368, 388]) [x, 0, 7, WIN1_H, SILL1, 0]],                           // head house north, 1st floor
-    [for (y = pairs([8, 52])) [y, 3, 3, WIN2_H, SILL2, 0]],                        // front, 2nd floor
-    [for (y = [7.5, 52.5]) [y, 3, 7, WIN1_H, SILL1, 0]],                           // front, 1st floor
-    [for (y = pairs([10, 30, 50])) [y, 2, 3, WIN2_H, SILL2, 0]],                   // west end, 2nd floor
-    [for (x = [294, 306, 318, 330, 342]) [x, 0, 6, 9, 4, 1]],                       // north wing
-    [for (x = [364, 388]) [x, 1, 6, 8, 4, 2]],                                       // front-south wing, south side
-    [for (x = [106 : 12 : 270]) [x, 0, 3.5, 5, 8, 3]]                               // annex, north side
+    [for (y = pairs([30, 46, 88, 104])) [y, 3, 3, WIN2_H, SILL2, 0]],             // front, 2nd floor
+    [for (y = [31, 46, 88, 103]) [y, 3, 7, WIN1_H, SILL1, 0]],                     // front, 1st floor
+    [for (y = pairs([30, 50, 84, 104])) [y, 2, 3, WIN2_H, SILL2, 0]],              // back (concourse side), 2nd floor
+    [for (x = pairs([316, 336])) [x, 0, 3, WIN2_H, SILL2, 0]],                     // north end of the centre, 2nd floor
+    [for (x = pairs([316, 336])) [x, 1, 3, WIN2_H, SILL2, 0]],                     // south end of the centre, 2nd floor
+    [for (x = [312, 324, 336]) [x, 0, 6, 9, 4, 1]],                                 // north block
+    [[10, 3, 6, 9, 4, 1]],
+    [for (x = [314, 334]) [x, 1, 6, 8, 4, 2]],                                       // south block
+    [for (x = [116 : 12 : 288]) [x, 0, 3.5, 5, 8, 3]]                               // annex, W 2nd St side
 );
 DOORS = concat(
-    [[318, 1, 6, 8, 0, 0], [338, 1, 6, 8, 0, 0]],                                   // two vestibuled entrances from the concourse
-    [[70, 3, 8, 9, 1, 2]],                                                            // baggage checking office to the street
-    [for (x = [140, 200, 250]) [x, 0, 10, 10, 2, 3]],                               // annex, wagon doors to the street side
-    [for (x = [112 : 24 : 270]) [x, 1, 10, 10, 2, 3]]                               // annex, track side
+    [[50, 2, 6, 8, 0, 0], [84, 2, 6, 8, 0, 0]],                                     // two vestibuled entrances from the concourse
+    [[124, 3, 8, 9, 1, 2]],                                                          // baggage checking office to the street
+    [for (x = [140, 200, 250]) [x, 0, 10, 10, 2, 3]],                               // annex, wagon doors to W 2nd St
+    [for (x = [118 : 24 : 290]) [x, 1, 10, 10, 2, 3]]                               // annex, track side
 );
 
 // ---- details the builder does not draw (brick blocks get no brackets or bands) ----
@@ -134,21 +142,20 @@ module parapet(b, top) { paint("brick") difference() {
                                   fbox(b[0] + 0.8, b[2] + 0.8, top - 0.1, b[1] - 1.6, b[3] - 1.6, 0.8); } }
 
 module details() {
-    for (b = [BLK[0], BLK[1], BLK[2], BLK[3]]) stone_base([b[0], b[1], b[2], b[3]]);
-    band([HX0, HL, HY0, HW], SILL2 - 0.9);                                   // 2nd floor sill course
-    band([HX0, HL, HY0, HW], SILL1 - 0.7, 0.5);
-    brackets(HX0, HL, HY0, HW, H_SOFF, H_OV);
-    brackets(NW[0], NW[1], NW[2], NW[3], W_SOFF, W_OV);
-    parapet(FW, 15); parapet(AN, 18);
-    // chimney (tall stack behind the head house in the 1917 photo)
-    paint("brick") fbox(322, 6, 30, 5.5, 5.5, 32);
-    paint("stone") fbox(321.6, 5.6, 61.5, 6.3, 6.3, 0.8);
-    // downspouts (white in the photo)
-    paint("trim") for (p = [[HX0 + 0.2, HY0 - 0.6], [HX0 + HL - 0.8, HY0 - 0.6], [HX0 + 46, HY0 - 0.6], [NW[0] + NW[1] - 1, NW[2] - 0.6]])
-        fbox(p[0], p[1], 0.5, 0.5, 0.5, (p[1] < NW[2] ? W_SOFF : H_SOFF) - 1);
+    for (b = BLK) stone_base([b[0], b[1], b[2], b[3]]);
+    band([HX0, HL, CY0, CL], SILL2 - 0.9);                                   // 2nd floor sill course
+    band([HX0, HL, CY0, CL], SILL1 - 0.7, 0.5);
+    brackets(HX0, HL, CY0, CL, H_SOFF, H_OV);
+    brackets(HX0, HL - 4, HY0, WN, W_SOFF, W_OV);
+    brackets(HX0, HL - 4, CY0 + CL, WS, W_SOFF, W_OV);
+    parapet(AN, 18);
+    // chimney (tall stack behind the head house in the 1917 photo; also in today's Street View)
+    paint("brick") fbox(318, 30, 28, 5.5, 5.5, 34);
+    paint("stone") fbox(317.6, 29.6, 61.5, 6.3, 6.3, 0.8);
 }
 
-// glass vestibule between the annex and the north wing
+
+// glass vestibule between the annex and the head house
 module glass_link() {
     paint("trim") for (x = [LK[0], LK[0] + LK[1] - 0.8], y = [LK[2], LK[2] + LK[3] - 0.8]) fbox(x, y, 0, 0.8, 0.8, 21);
     paint("glass") { fbox(LK[0], LK[2] - 0.05, 3, LK[1], 0.2, 17); fbox(LK[0], LK[2] + LK[3] - 0.15, 3, LK[1], 0.2, 17); }
@@ -237,7 +244,7 @@ module tracks() {
         paint("doors") fbox(T_END - 1.5, yc - 3.5, 0, 1.5, 7, 3.5);                                            // bumper
     }
     paint("platform") { for (p = PLATS) fbox(T_END - 500, p[0], 0, 500, p[1], 1);
-                        fbox(AN[0], AN[2] + AN[3], 0, T_END - AN[0], 8, 1); }                                   // baggage platform along the annex
+                        fbox(AN[0], AN[2] + AN[3], 0, T_END - AN[0], 7, 1); }                                   // baggage platform along the annex                                   // baggage platform along the annex
 }
 
 module site() {
@@ -247,8 +254,8 @@ module site() {
                                          translate([0, 0, -1]) scale([ft(8), ft(30)]) cylinder(r = 1, h = 5, $fn = 72); }
         paint("stucco") scale([ft(8), ft(30)]) cylinder(r = 1, h = ft(0.35), $fn = 72);
     }
-    paint("platform") fbox(ex + 18, -40, 0, 10, HW + 80, 0.4);                       // Montana St sidewalk
-    for (y = [-30, -14, 2, 58, 74, 90]) {                                             // six verde antique lamp posts
+    paint("platform") fbox(ex + 18, -20, 0, 10, HW + 60, 0.4);                       // Montana St sidewalk
+    for (y = [-5, 15, 35, 100, 120, 140]) {                                             // six verde antique lamp posts
         paint("stone") translate([ft(ex + 24), ft(y), 0]) cylinder(r1 = ft(0.6), r2 = ft(0.3), h = ft(11), $fn = 16);
         paint("trim")  translate([ft(ex + 24), ft(y), ft(11.6)]) sphere(r = ft(0.9), $fn = 18);
     }
@@ -259,7 +266,6 @@ depot(blocks = BLK, wins = WINS, doors = DOORS);
 details();
 glass_link();
 concourse(CA, true);
-concourse(CB, false);
 gates();
 if (TOWER) tower();
 if (SHEDS) sheds();
