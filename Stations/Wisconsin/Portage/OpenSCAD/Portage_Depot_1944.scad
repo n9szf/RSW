@@ -2,6 +2,7 @@
 //  MILWAUKEE ROAD (C.M. St.P. & P.) - PORTAGE, WIS. PASSENGER DEPOT AS REMODELLED IN 1944,
 //  WITH THE 1940 SHELTER SHED AND THE BAGGAGE AND EXPRESS HOUSE
 //  Rib Side Works, 8 Dec 2026 (thread ST-03).  HAND-BUILT - not made by the depot generator.
+//  Rev 2 (9 Dec): interior from the 1955 floor plan (SHOW_INTERIOR; for the headset and renders, not printing).
 //  Rev 1 (8 Dec): first full shape.
 //
 //  SOURCES (Milwaukee Public Library, MilwRoad 9328, private - in copyright:
@@ -36,12 +37,16 @@
 //  SCALE: 29 G, 48 O, 87 HO (set by the _G / _O / _HO files).
 //  SHOW: "all", "building", or a print part name.  LIST = true echoes the print parts.
 //  SHOW_SHED (1940 shed, default on), SHOW_BAGGAGE (baggage and express house, default on),
-//  BAGGAGE_FLAT (the 1945 proposed flat roof), SHOW_ROOF.
+//  BAGGAGE_FLAT (the 1945 proposed flat roof), SHOW_ROOF, SHOW_INTERIOR (rooms, ticket counter, benches; off for printing).
 // =====================================================================
 SCALE = 29;
 // paints not in the shared library are declared before the include so PAINTS (re-declared below) can see them
 COL_GBLK  = "#9FB7BC";   // glass brick
 COL_TRAN  = "#8E8F8A";   // corrugated transite strip
+COL_FLOOR = "#B49A72";   // ESTIMATE tan floor (asphalt tile / terrazzo)
+COL_PLAST = "#E6DCC4";   // ESTIMATE cream plaster walls and ceilings
+COL_WOOD  = "#8A5A33";   // ESTIMATE oak benches, counter, doors inside
+COL_LAMP  = "#FFF4D6";   // ceiling fixtures (make_glb makes "lamp" glow)
 include <../../../_common/rsw_depot.scad>
 
 COL_BRICK = "#8A4433";   // brick to match (B-5623 "new 13 in brick exterior wall to match present")
@@ -55,7 +60,8 @@ COL_PLAT  = "#7A5A48";   // brick platform
 COL_GLASS = "#3F5866";
 PAINTS = [["walls", COL_BRICK], ["stucco", COL_STUC], ["brick", COL_BRICK], ["stone", COL_STONE], ["trim", COL_TRIM],
           ["roof", COL_ROOF], ["glass", COL_GLASS], ["doors", COL_DOOR], ["foundation", COL_FOUND], ["platform", COL_PLAT],
-          ["chimney", COL_BRICK], ["sash", COL_SASH], ["glassbrick", COL_GBLK], ["transite", COL_TRAN]];
+          ["chimney", COL_BRICK], ["sash", COL_SASH], ["glassbrick", COL_GBLK], ["transite", COL_TRAN],
+          ["floor", COL_FLOOR], ["plaster", COL_PLAST], ["wood", COL_WOOD], ["lamp", COL_LAMP]];
 
 SHOW         = "all";
 LIST         = false;
@@ -65,6 +71,8 @@ SHOW_SHED    = true;
 SHOW_BAGGAGE = true;
 BAGGAGE_FLAT = false;
 SHOW_ROOF    = true;
+SHOW_INTERIOR = false;
+SHOW_CEILING  = true;      // turn off to look down into the rooms     // rooms from the 1955 floor plan J-1189d.4 (for the headset and renders, not for printing)
 
 $fn = 24;
 FLOOR = 1.3;
@@ -279,7 +287,98 @@ module shelter_shed() {
     }
 }
 
-module building() { walls(); if (SHOW_ROOF) roofs(); }
+
+// ---- interior (rev 2, 9 Dec 2026, Tom: "Can you do an interior") ---------------------------------------
+// Rooms from the first floor plan J-1189d.4 (Nov 28 1955, rev Dec 1 1976; the layout of the 1944 remodel).
+// Positions are read off the plan in its own pixels (half-size copy shrunk to 1600 px wide, 9.2 px per foot,
+// x = 0 at px 128 = the west end of the yardmaster's block, the track face at py 380) and turned into feet here.
+// No interior photos found (9 Dec): finishes, bench and counter shapes ESTIMATE.
+function PX(px) = (px - 128) / 9.2 - 28.33;     // plan px -> model x
+function PY(py) = YT - (py - 380) / 9.2;         // plan py -> model y
+CEIL_M = H_MAIN - 2.0;  CEIL_L = H_LOW - 2.0;   // ceilings, ESTIMATE
+PT = 0.45;                                       // partition thickness (6 in frame and plaster)
+// partitions [px0, py0, px1, py1] - each is one straight run; door gaps are left between runs
+PARTS = [
+    // ticket office and vestibules (east end)
+    [1072, 380, 1072, 470], [1320, 380, 1320, 440], [1320, 440, 1340, 440], [1385, 440, 1408, 440],
+    [985, 380, 985, 440], [985, 440, 1000, 440], [1055, 440, 1072, 440],
+    // small office west of the middle vestibule
+    [900, 440, 950, 440],
+    // east wall of the big office space (old hotel wing), with the double doors to the waiting room
+    [895, 380, 895, 462], [895, 520, 895, 645],
+    // janitor, check locker, storage, phone booth, women's toilet, west side of the waiting room
+    [995, 500, 995, 690], [900, 505, 995, 505], [900, 505, 900, 690], [948, 505, 948, 585], [900, 545, 995, 545],
+    [900, 585, 995, 585], [900, 690, 995, 690],
+    // men's toilet along the town wall
+    [1020, 690, 1135, 690], [1135, 690, 1135, 735],
+    // two offices on the town side of the big office space
+    [640, 645, 700, 645], [740, 645, 895, 645], [750, 645, 750, 745], [855, 645, 855, 745],
+    // west part: store room, storage, locker room, toilet
+    [515, 430, 515, 600], [515, 625, 515, 640], [520, 515, 600, 515], [400, 590, 470, 590],
+    // yardmaster's block: trainmaster, registry, general office, records, toilet
+    [135, 520, 200, 520], [240, 520, 395, 520], [265, 420, 265, 500], [135, 555, 205, 555], [230, 555, 230, 640], [230, 600, 280, 600]
+];
+module partition(q) let (x0 = PX(min(q[0], q[2])), x1 = PX(max(q[0], q[2])), y0 = PY(max(q[1], q[3])), y1 = PY(min(q[1], q[3])),
+                       ceil = min(q[0], q[2]) < 640 ? CEIL_L : CEIL_M)
+    bx(x0 - (q[0] == q[2] ? PT / 2 : 0), y0 - (q[1] == q[3] ? PT / 2 : 0), FLOOR, max(x1 - x0, PT), max(y1 - y0, PT), ceil - FLOOR);
+module interior() {
+    paint("plaster") for (q = PARTS) partition(q);
+    // floors and ceilings inside each block (the raised block over the ticket office stays open to its glass brick)
+    for (B = [YM, WEST, M1, M2]) {
+        c = B[4] == H_MAIN ? CEIL_M : CEIL_L;
+        paint("floor") bx(B[0] + WT, B[2] + WT, FLOOR - 0.02, B[1] - 2 * WT, B[3] - 2 * WT, 0.06);
+        if (SHOW_CEILING) paint("plaster") difference() {
+            bx(B[0] + WT, B[2] + WT, c, B[1] - 2 * WT, B[3] - 2 * WT, 0.15);
+            bx(RAISE[0] + WT, RAISE[2] + WT, c - 1, RAISE[1] - 2 * WT, RAISE[3] - 2 * WT, 3);
+        }
+    }
+    paint("floor") bx(BAYB[0] + WT, YT - 0.1, FLOOR - 0.02, BAYB[1] - 2 * WT, BAYB[3] - WT + 0.1, 0.06);
+    if (SHOW_CEILING) paint("plaster") bx(EPR[0] - WT, EPR[2] + WT, CEIL_M, EPR[1], EPR[3] - 2 * WT, 0.15);
+    // inner face of the outside walls in plaster (brick shows only outside)
+    paint("plaster") for (B = [YM, WEST, M1, M2]) let (c = B[4] == H_MAIN ? CEIL_M : CEIL_L) difference() {
+        bx(B[0] + WT - 0.05, B[2] + WT - 0.05, FLOOR, B[1] - 2 * WT + 0.1, B[3] - 2 * WT + 0.1, c - FLOOR);
+        bx(B[0] + WT, B[2] + WT, FLOOR - 1, B[1] - 2 * WT, B[3] - 2 * WT, c + 2);
+        for (o = OPEN) if (BLK[o[6]] == B) onf(B, o[0], o[1]) cut(o);
+        for (o = OPEN) if (o[6] == 4 || o[6] == 6) onf(BLK[o[6]], o[0], o[1]) cut(o);
+        bx(M1[0] + WT - 1, M2[2] + WT, FLOOR - 1, M1[1] + M2[1], M2[3] - 2 * WT, c + 2);          // open joint M1-M2
+        bx(BAYB[0] + WT, YT - 2, FLOOR - 1, BAYB[1] - 2 * WT, 3, 9);
+        bx(EPR[0] - 2, EPR[2] + WT, FLOOR - 1, 4, EPR[3] - 2 * WT, 12);
+        bx(WEST[0] + WEST[1] - 2, WEST[2] + WT, FLOOR - 1, 4, WEST[3] - 2 * WT, 10);
+        bx(YM[0] + YM[1] - 2, WEST[2] + WT, FLOOR - 1, 4, YM[3] - 6, 9);
+    }
+    ticket_counter();
+    benches();
+    paint("wood") for (p = [[1135, 570], [1310, 570]]) bx(PX(p[0]) - 0.35, PY(p[1]) - 0.35, FLOOR, 0.7, 0.7, CEIL_M - FLOOR);   // 8x8 posts (plan)
+    // ceiling fixtures: 300 W units in the waiting room, smaller elsewhere (plan notes), as round lamps
+    paint("lamp") for (p = [[1150, 505], [1230, 505], [1310, 505], [1150, 640], [1230, 640], [1310, 640],     // waiting room, 6
+                            [1200, 410], [1250, 410],                                                         // ticket office
+                            [720, 450], [820, 450], [720, 560], [820, 560], [690, 700], [800, 700],          // office spaces
+                            [450, 500], [560, 470], [560, 570], [200, 470], [330, 470], [310, 580], [180, 600],
+                            [1360, 410], [1030, 410], [940, 410]])
+        translate([f(PX(p[0])), f(PY(p[1])), f((p[0] < 640 ? CEIL_L : CEIL_M) - 0.5)]) cylinder(d = f(1.4), h = f(0.5));
+}
+// curved ticket counter across the waiting-room side of the ticket office (plan: bows south to about py 478),
+// counter 3'-6 high with a glazed screen above to 7'-6 (ESTIMATE), three ticket windows
+TC = [[1080, 445], [1140, 466], [1200, 476], [1260, 468], [1316, 445]];
+module ticket_counter() {
+    for (i = [0 : len(TC) - 2]) let (a = [PX(TC[i][0]), PY(TC[i][1])], b = [PX(TC[i + 1][0]), PY(TC[i + 1][1])]) {
+        paint("wood") hull() { translate([f(a[0]), f(a[1]), f(FLOOR)]) cylinder(d = f(1.8), h = f(3.5)); translate([f(b[0]), f(b[1]), f(FLOOR)]) cylinder(d = f(1.8), h = f(3.5)); }
+        paint("glass") hull() { translate([f(a[0]), f(a[1]), f(FLOOR + 3.5)]) cylinder(d = f(0.08), h = f(4.0)); translate([f(b[0]), f(b[1]), f(FLOOR + 3.5)]) cylinder(d = f(0.08), h = f(4.0)); }
+        paint("wood") translate([f(a[0]), f(a[1]), f(FLOOR + 3.5)]) cylinder(d = f(0.3), h = f(4.0));                // mullion
+    }
+    paint("wood") hull() for (p = TC) translate([f(PX(p[0])), f(PY(p[1])), f(FLOOR + 7.5)]) cylinder(d = f(0.5), h = f(0.5));   // head rail
+    paint("wood") for (i = [1 : 3]) let (p = TC[i]) translate([f(PX(p[0])), f(PY(p[1])), f(FLOOR + 3.5)]) cylinder(d = f(2.2), h = f(0.15));  // window shelves
+}
+// four double-sided benches running north-south in the waiting room (plan, px 1050-1370, py 495-655)
+module benches() paint("wood") for (bxp = [1062, 1190, 1268, 1352]) {
+    x = PX(bxp);  y0 = PY(655);  y1 = PY(495);
+    bx(x - 1.9, y0, FLOOR, 3.8, y1 - y0, 0.6);              // base
+    bx(x - 1.8, y0, FLOOR + 1.4, 3.6, y1 - y0, 0.25);       // seats
+    bx(x - 0.12, y0, FLOOR + 1.6, 0.24, y1 - y0, 1.8);      // back between the two sides
+    for (yy = [y0, y1 - 0.25]) bx(x - 1.9, yy, FLOOR, 3.8, 0.25, 2.3);   // ends
+}
+
+module building() { walls(); if (SHOW_ROOF) roofs(); if (SHOW_INTERIOR) interior(); }
 module portage() { building(); platform(); if (SHOW_SHED) shelter_shed(); if (SHOW_BAGGAGE) baggage(); }
 
 // ---- print parts -------------------------------------------------------------------

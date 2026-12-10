@@ -30,8 +30,8 @@ PAINT = {
     "tile": ("#9A4530", 0.75, 0), "vroof": ("#3B3F44", 0.6, 0.2), "glass": ("#2E3E46", 0.05, 0),
     "sash": ("#2F4B3B", 0.45, 0), "doors": ("#3A2A1E", 0.5, 0), "awning": ("#26382E", 0.5, 0.3),
     "clock": ("#EFEBDF", 0.4, 0), "hands": ("#1E1E1E", 0.5, 0), "base": ("#8E8A80", 0.9, 0),
-    "plaster": ("#E4D9C2", 0.7, 0), "wainscot": ("#3F6A55", 0.25, 0), "gilt": ("#B39250", 0.35, 0.8),
-    "floor": ("#ECE8DE", 0.2, 0), "floorband": ("#34312C", 0.3, 0), "oak": ("#B98A4E", 0.45, 0),
+    "plaster": ("#D6C7A6", 0.7, 0), "wainscot": ("#2F5A45", 0.25, 0), "gilt": ("#B39250", 0.35, 0.8),
+    "floor": ("#DCD6C8", 0.25, 0), "floorband": ("#34312C", 0.3, 0), "oak": ("#9A6A34", 0.45, 0),
 }
 W, L = (160.0, 216.4) if MODE == "full" else (120.0, 126.0)
 TAG = "" if MODE == "compressed" else " full size"
@@ -138,10 +138,14 @@ sc.cycles.use_denoising = True
 sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
 vt = [i.identifier for i in sc.view_settings.bl_rna.properties["view_transform"].enum_items]
 sc.view_settings.view_transform = "AgX" if "AgX" in vt else "Filmic"
-sc.view_settings.exposure = -1.0 if VARIANT != "interior" else 0.3
+sc.view_settings.exposure = -1.0 if VARIANT != "interior" else -1.1
+if VARIANT == "interior":      # more contrast inside (the cream hall washed out with the base look)
+    for lk in ("AgX - Medium High Contrast", "AgX - High Contrast", "Medium High Contrast", "High Contrast"):
+        try: sc.view_settings.look = lk; break
+        except Exception: pass
 if VARIANT != "outside":     # soft light inside the Great Hall (the skylights alone leave it dark)
     area = (HX1 - HX0) * (HY1 - HY0) * FT * FT
-    for z, rx, pw in ((SPR - 2, 0, 15), (2.0, math.pi, 6)):
+    for z, rx, pw in ((SPR - 2, 0, 5), (2.0, math.pi, 1.5)):
         bpy.ops.object.light_add(type="AREA"); lt = bpy.context.object
         lt.data.shape = "RECTANGLE"; lt.data.size = (HX1 - HX0 - 4) * FT; lt.data.size_y = (HY1 - HY0 - 4) * FT
         lt.location = (HCX * FT, HYM * FT, z * FT); lt.rotation_euler = (rx, 0, 0)

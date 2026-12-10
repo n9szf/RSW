@@ -1,6 +1,7 @@
 // =====================================================================
 //  MILWAUKEE ROAD (C.M.& St.P.) - PORTAGE, WIS. DEPOT AND HOTEL BUILDING, 1918-1944
 //  Rib Side Works, 8 Dec 2026 (thread ST-03).  HAND-BUILT - not made by the depot generator.
+//  Rev 2 (9 Dec): baggage and express house added (it stands in the 1919 ICC photos; Tom 9 Dec).
 //  Rev 1 (8 Dec): first full shape - two-storey brick depot and hotel, one-storey west part,
 //   south hotel wing, 1918 east stair addition, ticket bay, platform; 1940 shelter shed as a switch.
 //
@@ -31,7 +32,7 @@
 //  wing, y = YT (67.75) the TRACK face; z = 0 the platform.  Feet.
 //  SCALE: 29 G, 48 O, 87 HO (set by the _G / _O / _HO files).
 //  SHOW: "all", "building", or a print part name.  LIST = true echoes the print parts.
-//  SHOW_SHED (1940-44 shelter shed), SHOW_BAY (ticket bay), SHOW_ROOF.
+//  SHOW_SHED (1940-44 shelter shed), SHOW_BAY (ticket bay), SHOW_BAGGAGE (baggage and express house), SHOW_ROOF.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
@@ -57,6 +58,8 @@ TILE      = 0;         // section number of a print part
 SHOW_SHED = false;     // 1940 shelter shed (B-4832); the building stood 1918-1944 without it until 1940
 SHOW_BAY  = true;      // ticket bay on the track side (1942 plan; ESTIMATE for 1918)
 SHOW_ROOF = true;
+SHOW_BAGGAGE = true;  // baggage and express house east of the depot (ICC photo #148, 1919)
+BG_SIGN   = "";      // lettering on the baggage house, if wanted
 
 $fn = 24;
 FLOOR = 1.0;                       // first floor above the platform (B-2337 section)
@@ -264,6 +267,60 @@ module roofs() {
     }
 }
 
+// ---- baggage and express house (ICC photo #148, 1919; sizes from B-6039, 1945) ------------------
+BG = [196, 48, YT - 47, 33];      // ESTIMATE place: 85 ft east of the depot, set back 14 ft (1940 shed plan)
+module baggage() {
+    x0 = BG[0];  l = BG[1];  y0 = BG[2];  w = BG[3];  hw = 12.0;  hr = 18.0;  ov = 3.2;
+    difference() {
+        paint("brick") bx(x0, y0, 0.5, l, w, hw - 0.5);
+        bx(x0 + WT, y0 + WT, 0.8, l - 2 * WT, w - 2 * WT, hw);
+        for (o = [[5, 3, 7.2], [14, 7.5, 9.0], [20.5, 2.5, 6.0], [29, 7.5, 9.0], [36, 2.5, 6.0], [43, 3, 7.2]])
+            translate([f(x0 + o[0] - o[1] / 2), f(y0 + w - WT - 0.5), f(o[1] == 2.5 ? 3.5 : 0.8)]) cube([f(o[1]), f(WT + 1), f(o[2])]);
+        for (o = [[8, 7.5, 9.0], [24, 2.5, 6.0], [38, 7.5, 9.0]])
+            translate([f(x0 + o[0] - o[1] / 2), f(y0 - 0.5), f(o[1] == 2.5 ? 3.5 : 0.8)]) cube([f(o[1]), f(WT + 1), f(o[2])]);
+    }
+    paint("doors") for (o = [[5, 3, 7.2], [14, 7.5, 9.0], [29, 7.5, 9.0], [43, 3, 7.2]]) bx(x0 + o[0] - o[1] / 2, y0 + w - WT * 0.6, 0.8, o[1], 0.1, o[2]);
+    paint("doors") for (o = [[8, 7.5, 9.0], [38, 7.5, 9.0]]) bx(x0 + o[0] - o[1] / 2, y0 + WT * 0.5, 0.8, o[1], 0.1, o[2]);
+    paint("glass") for (o = [[20.5], [36]]) bx(x0 + o[0] - 1.25, y0 + w - WT * 0.6, 3.5, 2.5, 0.08, 6.0);
+    paint("glass") bx(x0 + 24 - 1.25, y0 + WT * 0.5, 3.5, 2.5, 0.08, 6.0);
+    paint("foundation") bx(x0, y0, 0, l, w, 0.5);
+    // lettering on the track face: none here - "RAILWAY EXPRESS" (B-6039) dates from 1929; the express company's
+    // sign in 1918-28 is not known (set BG_SIGN to letter it)
+    if (BG_SIGN != "") paint("trim") translate([f(x0 + l / 2), f(y0 + w + 0.03), f(hw - 1.2)]) rotate([90, 0, 180])
+        linear_extrude(f(0.1)) text(BG_SIGN, size = f(1.0), halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
+    if (SHOW_ROOF) {
+        for (k = [0, 1]) let (gx = x0 + k * l / 2, gl = l / 2, rise = (hr - hw) / (gl / 2)) {
+            paint("roof") difference() {
+                hull() {
+                    translate([f(gx - (k == 0 ? 1 : 0)), f(y0 - ov), f(hw)]) cube([f(gl + 1), f(w + 2 * ov), 0.01]);
+                    translate([f(gx + gl / 2 - 0.05), f(y0 - ov), f(hr)]) cube([f(0.1), f(w + 2 * ov), 0.01]);
+                }
+                translate([0, 0, -f(0.5)]) hull() {
+                    translate([f(gx - (k == 0 ? 1 : 0)), f(y0 - ov - 1), f(hw)]) cube([f(gl + 1), f(w + 2 * ov + 2), 0.01]);
+                    translate([f(gx + gl / 2 - 0.05), f(y0 - ov - 1), f(hr)]) cube([f(0.1), f(w + 2 * ov + 2), 0.01]);
+                }
+            }
+            for (yy = [y0, y0 + w - WT]) {                                      // gable walls with the round window
+                difference() {
+                    paint("brick") translate([f(gx), f(yy + WT), f(hw)]) rotate([90, 0, 0]) linear_extrude(f(WT))
+                        polygon([[0, 0], [f(gl), 0], [f(gl / 2), f(hr - hw - 0.4)]]);
+                    translate([f(gx + gl / 2), f(yy - 0.5), f(hw + 2.4)]) rotate([-90, 0, 0]) cylinder(d = f(2.6), h = f(WT + 1));
+                }
+                paint("glass") translate([f(gx + gl / 2), f(yy + WT / 2), f(hw + 2.4)]) rotate([-90, 0, 0]) cylinder(d = f(2.6), h = f(0.08));
+                paint("trim") translate([f(gx + gl / 2), f(yy == y0 ? yy - 0.05 : yy + WT - 0.1), f(hw + 2.4)]) rotate([-90, 0, 0])
+                    difference() { cylinder(d = f(3.3), h = f(0.15)); translate([0, 0, -1]) cylinder(d = f(2.6), h = f(1)); }
+            }
+            paint("trim") for (yy = [y0 - ov, y0 + w + ov - 0.3], s = [0, 1]) hull() {          // bargeboards
+                translate([f(s ? gx + gl : gx), f(yy), f(hw - 0.5)]) cube([f(0.1), f(0.3), f(0.6)]);
+                translate([f(gx + gl / 2 - 0.05), f(yy), f(hr - 0.5)]) cube([f(0.1), f(0.3), f(0.8)]);
+            }
+            paint("trim") for (yy = [y0 + w, y0], s = [0, 1]) translate([f(s ? gx + gl - 0.8 : gx + 0.5), f(yy), f(hw - 2.2)])
+                rotate([0, 0, yy == y0 ? 180 : 0]) translate([0, 0, 0]) bracket(ov * 0.9, 2.0);          // brackets under the rakes
+        }
+    }
+    paint("chimney") { bx(x0 + 2, y0 + w - 4, hw, 2, 2, 8.5); bx(x0 + 1.75, y0 + w - 4.25, hw + 8.0, 2.5, 2.5, 0.5); }
+}
+
 // ---- platform and the 1940 shelter shed --------------------------------------------
 SHED_Y = YT + 24;            // centre line of canopy "A" (8 ft from the track centre line; distance to the building ESTIMATE)
 SHED_X0 = -40;  SHED_N = 18;  SHED_SP = 14.83;   // 18 column spaces at 14'-10 (B-4832)
@@ -288,7 +345,7 @@ module shelter_shed() {
 }
 
 module building() { walls(); if (SHOW_ROOF) roofs(); }
-module portage() { building(); platform(); if (SHOW_SHED) shelter_shed(); }
+module portage() { building(); platform(); if (SHOW_SHED) shelter_shed(); if (SHOW_BAGGAGE) baggage(); }
 
 // ---- print parts -------------------------------------------------------------------
 BED = PRINTER == "GIGA" ? [780, 780, 980] : [240, 240, 240];
@@ -296,6 +353,7 @@ BED = PRINTER == "GIGA" ? [780, 780, 980] : [240, 240, 240];
 PIECES = [
     ["building_walls", [-0.5, -0.5, 0],          [123.5, YT + 5, FLAT_H + 0.1]],
     ["building_roof",  [-0.5, -3, EAVE - 3],     [123.5, YT + 3, EAVE + 15]],
+    ["baggage_house",  [BG[0] - 3.5, BG[2] - 3.5, 0], [BG[0] + BG[1] + 3.5, BG[2] + BG[3] + 3.5, 21]],
     ["platform",       [SHED_X0 - 6, YT, -0.5],  [SHED_X0 + SHED_N * SHED_SP + 6, YT + 28.5, 0]],
     ["shelter_shed",   [SHED_X0 - 2.5, YT, 0],   [SHED_X0 + SHED_N * SHED_SP + 2.5, SHED_Y + 6.5, 14]]
 ];
@@ -305,6 +363,7 @@ function sections(p) = ncut(p)[0] * ncut(p)[1] * ncut(p)[2];
 module piece_geom(n) {
     if (n == "building_walls") walls();
     else if (n == "building_roof") roofs();
+    else if (n == "baggage_house") baggage();
     else if (n == "platform") platform();
     else if (n == "shelter_shed") shelter_shed();
 }

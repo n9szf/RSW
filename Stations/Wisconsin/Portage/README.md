@@ -1,19 +1,21 @@
 # Portage, Wisconsin - Milwaukee Road passenger depot
 
-Project folder made 24 Nov 2026. Status: drawings filed and dated; model 1 (1918-1944) rev 1 made 8 Dec 2026, model 2 (1944 remodel) rev 1 made 8 Dec 2026 (TDQ-339).
+Project folder made 24 Nov 2026. Status: drawings filed and dated; model 1 (1918-1944) rev 1 made 8 Dec 2026, model 2 (1944 remodel) rev 1 made 8 Dec 2026 (TDQ-339); 1918 rev 2 (baggage house) and 1944 rev 2 (interior) 9 Dec 2026.
 
 HAND-BUILT station: the depot generator must not overwrite this folder.
 
 ## Models
 
-### Model 1 - depot and hotel building, 1918 to 1944 (rev 1, 8 Dec 2026)
+### Model 1 - depot and hotel building, 1918 to 1944 (rev 2, 9 Dec 2026)
 - `OpenSCAD\Portage_Depot_1918.scad` (hand-built; uses `_common\rsw_depot.scad` for paint() and ft()). Open the `_G`, `_O` or `_HO` file.
-- Switches: `SHOW_SHED` (1940 shelter shed and canopies B and C, default off), `SHOW_BAY` (ticket bay, default on), `SHOW_ROOF`. `SHOW = "building"` leaves out the platform.
-- Print parts (`print_parts.json`, `LIST = true`): building_walls, building_roof, platform, shelter_shed. Sections: HO 4/4/5/4, O 8/8/8/8, G on the Giga 2/2/4/4 (P1S 48/24/26/24).
+- Switches: `SHOW_SHED` (1940 shelter shed and canopies B and C, default off), `SHOW_BAY` (ticket bay, default on), `SHOW_BAGGAGE` (baggage and express house, default on; rev 2, Tom 9 Dec - it is in the 1919 ICC photo #148), `BG_SIGN` (lettering on it, default none: "RAILWAY EXPRESS" dates from 1929), `SHOW_ROOF`. `SHOW = "building"` leaves out the platform.
+- Print parts (`print_parts.json`, `LIST = true`): building_walls, building_roof, baggage_house, platform, shelter_shed. Sections: HO 4/4/1/5/4 (baggage house 1 at HO; others below as before), O 8/8/8/8, G on the Giga 2/2/4/4 (P1S 48/24/26/24).
 - Shape: two-storey brick block 123'-1" long; hotel wing 29'-11" wide running 67'-9" back from the track face with gables at both ends (oculus in the town pediment); middle 25'-1" with a lower roof; east block 30'-1" with gables both ends; one-storey west part 26'-5" (roof only on the 1918 second-floor plan); 1918 east stair addition with flat roof, stone coping and the PORTAGE board (1919 photo).
 - The 1919 ICC photo (#142) was taken from the track with the east end on the LEFT.
 - ESTIMATE: roof pitches, window heights, ticket bay date and roof, chimney places, colours, platform, shed post height and distance from the building. Details in the .scad header.
 - Review picture: `Notes\Portage_1918_review rev1.jpg`.
+
+- 3D: `Portage_Depot_1918_HO.glb` (HO size, colours).
 
 ### Model 2 - as remodelled in 1944 (rev 1, 8 Dec 2026)
 - `OpenSCAD\Portage_Depot_1944.scad` (hand-built; same x as model 1). Open the `_G`, `_O` or `_HO` file. Print list: `print_parts_1944.json`.
@@ -68,3 +70,17 @@ Drawings (private, in copyright) are in RSW / reference / Stations / Wisconsin /
 - 21 First floor plan (Engineering Department).jpg
 
 The copies are about 750 px wide, which is small. Re-save the sheets for the chosen era at full size.
+
+## Interior (1944 remodel, rev 2, 9 Dec 2026)
+
+`Portage_Depot_1944.scad` has `SHOW_INTERIOR` (off by default, so prints are unchanged) and `SHOW_CEILING`.
+Turn on SHOW_INTERIOR and turn off SHOW_ROOF and SHOW_CEILING to look into the rooms.
+
+- Rooms from the first-floor plan J-1189d.4 (sheet 21; Nov 28 1955, rev Dec 1 1976): waiting room, curved ticket counter under the glass-brick block, vestibules, offices, janitor, check locker, toilets, west store and locker rooms, yardmaster's rooms.
+- Waiting room: four double benches and two 8x8 posts, as drawn on the plan.
+- No interior photos have been found. Colours (tan floor, cream plaster, oak), bench and counter shapes, ceiling height and lamps are ESTIMATES.
+- 3D file: `Portage_Depot_1944_interior_HO.glb` (roof and ceilings off). For the public viewer, `OpenSCAD/Portage_Depot_1944_inside.scad` makes the same view (G scale). Review pictures: `Notes/Review 1944 interior - *.jpg`.
+
+## Renders
+- `RSW\Blender\Render Portage.bat` (render_portage.py, 9 Dec 2026): 11 review stills, 1920x1080, both eras, into `RSW\Blender\Renders\Portage`. Done when `DONE - Portage renders.txt` says Finished.
+- 3D viewer for both models: claude.ai artifact "Portage depot in 3D".

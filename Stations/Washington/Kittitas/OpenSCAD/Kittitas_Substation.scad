@@ -39,7 +39,17 @@
 //        "transformer" outdoor transformer tank       (print 3)
 //        "tower"       lattice take-off tower         (print 1)
 //        "chimney"     brick chimney                  (print 1)
-//        "mgset"       motor-generator set, interior  (print 2 or 3)
+//        interior (SHOW_INTERIOR / SHOW_ROOF in the "all" view):
+//        "floor"       floor slab ROOM 0 rear / 1 front, PIECE
+//        "mgset"       motor-generator set            (print 2)
+//        "mgpad"       empty foundation, third set    (print 1)
+//        "crane"       overhead travelling crane      (print 1)
+//        "board"       slate operating board          (print 1)
+//        "gallery"     control gallery, benchboard, stair (print 1)
+//        "breaker"     type GA oil circuit breaker    (print 5)
+//        "busframe"    high-tension bus structure     (print 1)
+//        "cellwall"    transformer cell barrier wall  (print 4)
+//        "transformer_in" indoor transformer          (print 3)
 //        "list"        echo the list of print pieces for this SCALE/BED
 // =====================================================================
 SCALE = 29;
@@ -50,7 +60,8 @@ ROW   = 0;
 ROOM  = 0;
 BED   = 250;        // longest piece your printer takes, mm
 SHOW_YARD     = true;   // outdoor transformers and tower in the "all" view
-SHOW_INTERIOR = false;  // motor-generator sets in the "all" view
+SHOW_INTERIOR = false;  // floors and equipment inside both rooms in the "all" view
+SHOW_ROOF     = true;   // false = roof off, to look inside
 PAINT = "";
 
 COL_BRICK = "#8C4A36";   // estimate: dark red pressed brick (photos)
@@ -63,10 +74,13 @@ COL_ROOF  = "#4A4744";   // tar and gravel
 COL_STEEL = "#5E6266";
 COL_INSUL = "#7A4E32";   // brown glazed porcelain
 COL_TANK  = "#6B7068";
-COL_MACH  = "#3E4A3F";
+COL_MACH  = "#3E4A3F";   // Westinghouse machinery green (estimate)
+COL_FLOOR = "#9C978C";   // concrete floor
+COL_SLATE = "#2E3133";   // slate switchboard panels
+COL_COPPER= "#B0703C";
 PAINTS = [["brick", COL_BRICK], ["stone", COL_STONE], ["foundation", COL_FOUND], ["sash", COL_SASH],
           ["glass", COL_GLASS], ["doors", COL_DOOR], ["roof", COL_ROOF], ["steel", COL_STEEL],
-          ["insulator", COL_INSUL], ["tank", COL_TANK], ["machine", COL_MACH]];
+          ["insulator", COL_INSUL], ["tank", COL_TANK], ["machine", COL_MACH], ["floor", COL_FLOOR], ["slate", COL_SLATE], ["copper", COL_COPPER]];
 module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0]) children(); }
 
 function ft(v) = v * 304.8 / SCALE;
@@ -110,7 +124,7 @@ WALLS = [
       [[0, MG_X0 - WT_P - 0.1], [MG_X0 + MG_L + WT_P + 0.1, HT_L]], BELT_HT,
       [[0, MG_X0 - WT_P - 0.1], [MG_X0 + MG_L + WT_P + 0.1, HT_L]],
       [win(MG_X0 / 2, LO_HT), win(MG_X0 / 2, UP_HT), win(HT_L - MG_X0 / 2, LO_HT), win(HT_L - MG_X0 / 2, UP_HT),
-       for (i = [0 : 4]) win(MG_X0 + 6 + 12 * i, CLR)]],
+       for (i = [0 : 4]) win(MG_X0 + 6 + 12 * i, CLR), [MG_X0 + 4, 2, 4, 0, 8.5]]],
   ["MG west side", 3, MG_X0, HT_W, MG_W, MG_H, 0, 1, 0, bays(MG_W, 3), [[0, MG_W]], BELT_MG, [[0, MG_W]], twomg(MG_W, 3)],
   ["MG east side", 1, MG_X0 + MG_L, HT_W, MG_W, MG_H, 0, 1, 0, bays(MG_W, 3), [[0, MG_W]], BELT_MG, [[0, MG_W]],
       [each twomg(MG_W, 3, 1), [bayc(MG_W, 3, 1), 2, 4, 0, 8.5], win(bayc(MG_W, 3, 1), UP_MG)]],
@@ -281,30 +295,119 @@ module tower() {   // lattice take-off / dead-end tower, 12 x 20 ft base, 40 ft 
     paint("foundation") for (x = [0, Lx], y = [0, Ly]) fbox(x - 1, y - 1, -0.5, 2.6, 2.6, 1.5);
 }
 module chimney() paint("brick") { fbox(0, 0, 0, 3, 3, 8); paint("stone") fbox(-0.3, -0.3, 8, 3.6, 3.6, 0.5); }
-module mgset() paint("machine") {   // synchronous motor between two 1,000 kW generators, on a bed (estimate)
-    fbox(-2, -15, 0, 12, 30, 1.5);
-    translate([ft(4), 0, ft(6)]) rotate([90, 0, 0]) {
-        cylinder(r = ft(4.5), h = ft(6), center = true, $fn = 40);
-        for (s = [-1, 1]) translate([0, 0, s * ft(8)]) cylinder(r = ft(3.8), h = ft(6), center = true, $fn = 40);
-        cylinder(r = ft(0.7), h = ft(28), center = true, $fn = 16);
+// ---------------- interior (all estimates, from the 1918 ERJ equipment description) ----------------
+// Westinghouse set: 2,800 hp 14-pole synchronous motor between two 1,000 kW 1,500 V DC generators,
+// an exciter on each end. Set axis along y (across the room), centred on its own origin.
+module mgset() paint("machine") {
+    fbox(-6, -13, 0, 12, 26, 1.2);                                    // bedplate
+    translate([0, 0, ft(6.2)]) rotate([90, 0, 0]) {
+        cylinder(r = ft(4.8), h = ft(5), center = true, $fn = 48);    // motor
+        for (sd = [-1, 1]) {
+            translate([0, 0, sd * ft(6.8)]) cylinder(r = ft(4.0), h = ft(5), center = true, $fn = 48);   // generators
+            translate([0, 0, sd * ft(11)]) cylinder(r = ft(1.6), h = ft(2.2), center = true, $fn = 28);  // exciters
+        }
+        cylinder(r = ft(0.6), h = ft(24), center = true, $fn = 16);   // shaft
     }
-    for (y = [-11, -3, 5]) fbox(1, y, 1.5, 6, 6, 3);   // pedestals
+    for (y = [-9.3, -3.4, 3.4, 9.3]) fbox(-2.6, y - 0.9, 1.2, 5.2, 1.8, 2.4);   // bearing pedestals
+    for (sd = [-1, 1]) fbox(-5.5, sd * 6.8 - 2, 0, 1, 4, 5);          // brush rigging guard (estimate)
+}
+module mgpad() paint("floor") fbox(-6.5, -13.5, 0, 13, 27, 1);       // foundation left for the third set
+// overhead travelling crane: runway girders on the long walls, bridge spanning y
+module crane() {
+    paint("steel") {
+        for (y = [1, MG_W - 3]) fbox(1, y, 19, MG_L - 2 - 2 * T * SCALE / 304.8, 1.2, 1.4);   // runways
+        for (dx = [0, 4]) fbox(26 + dx, 0.5, 20.4, 1, MG_W - 2, 1.8);                         // bridge girders
+        fbox(25.5, 14, 22.2, 6, 6, 1.4);                                                       // trolley
+    }
+    paint("machine") translate([ft(28.5), ft(17), ft(13)]) { cylinder(r = ft(0.15), h = ft(9), $fn = 8); sphere(r = ft(0.7), $fn = 12); }
+}
+// operating board along the back wall of the MG room, with the control gallery above it
+module board() {
+    paint("slate") fbox(0, 0, 0, 40, 1.2, 7.5);
+    paint("steel") fbox(0, 1.2, 0, 40, 0.3, 0.6);
+    for (i = [0 : 19]) {
+        paint("copper") for (z = [5.6, 6.4]) translate([ft(1 + 2 * i), ft(1.2), ft(z)]) rotate([-90, 0, 0]) cylinder(r = ft(0.35), h = ft(0.3), $fn = 16);  // meters
+        paint("steel") fbox(0.7 + 2 * i, 1.2, 3.2, 0.6, 0.7, 0.6);       // switch handles
+    }
+}
+module gallery() {   // deck 8 ft deep at 11 ft, posts, railing, benchboard; stair down at the east end
+    paint("steel") {
+        fbox(0, 0, 11, 44, 8, 0.5);
+        for (x = [0, 14.5, 29, 43.5]) fbox(x, 7.5, 0, 0.5, 0.5, 11);
+        fbox(0, 7.6, 14.2, 44, 0.25, 0.25); fbox(0, 7.6, 12.8, 44, 0.2, 0.2);
+        for (x = [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 43.7]) fbox(x, 7.6, 11.4, 0.2, 0.2, 3.0);
+        for (k = [0 : 10]) fbox(44 + k * 0.9, 0.5, 11 - k, 0.9, 3, 0.3);   // stair treads
+        fbox(44, 0.5, 0, 9.9, 0.3, 11.5);
+    }
+    paint("slate") for (i = [0 : 3]) translate([ft(4 + 10 * i), ft(3), ft(11.5)]) {
+        cube([ft(7), ft(2.5), ft(2.6)]);
+        translate([0, ft(0.1), ft(2.4)]) rotate([-35, 0, 0]) cube([ft(7), ft(1.6), ft(0.3)]);
+    }
+}
+module breaker() {   // Westinghouse type GA oil circuit breaker, 3 tanks on a frame (shape estimate)
+    paint("steel") { fbox(-4, -1.5, 0, 8, 3, 0.4); fbox(-4, -1.5, 8, 8, 3, 1.2); for (x = [-4, 3.6]) fbox(x, -1.5, 0, 0.4, 3, 8); }
+    paint("tank") for (x = [-2.6, 0, 2.6]) translate([ft(x), 0, ft(2)]) cylinder(r = ft(1.1), h = ft(6), $fn = 24);
+    for (x = [-2.6, 0, 2.6], sd = [-0.4, 0.4]) translate([ft(x + sd), 0, ft(9.2)]) insulator(2.4, 0.45);
+    paint("machine") fbox(4, -0.8, 5, 1.2, 1.6, 2.5);   // operating mechanism
+}
+module busframe() {   // steel bus structure over the breakers: two bents 12 ft apart, bus bars along x
+    paint("steel") {
+        for (x = [0 : 14 : 70], y = [0, 12]) fbox(x, y, 0, 0.6, 0.6, 22);
+        for (y = [0, 12]) fbox(0, y, 21.4, 70.6, 0.6, 0.6);
+        for (x = [0 : 14 : 70]) fbox(x, 0, 21.4, 0.6, 12.6, 0.6);
+    }
+    for (x = [0 : 14 : 70], y = [3, 6, 9]) translate([ft(x + 0.3), ft(y), ft(18)]) rotate([180, 0, 0]) insulator(2.5, 0.5);
+    paint("copper") for (y = [3, 6, 9]) fbox(0, y - 0.15, 15.2, 70.6, 0.3, 0.3);
+}
+module cellwall() paint("brick") { fbox(0, 0, 0, 1, 15, 12); }   // brick barrier between transformer cells
+module transformer_in() {   // indoor transformer in its cell (outdoor shape without the pad)
+    paint("tank") {
+        cylinder(r = ft(3.5), h = ft(11), $fn = 40);
+        translate([0, 0, ft(11)]) cylinder(r1 = ft(3.7), r2 = ft(3.0), h = ft(0.8), $fn = 40);
+        for (a = [0 : 30 : 330]) rotate(a) translate([ft(3.3), -ft(0.25), ft(1)]) cube([ft(0.6), ft(0.5), ft(9)]);
+    }
+    for (a = [0, 120, 240]) rotate(a) translate([ft(1.6), 0, ft(11.8)]) insulator(3.5, 0.7);
+}
+FLOORS = [[T, ft(HT_L) - 2 * T, T, ft(HT_W) - 2 * T, FND], [ft(MG_X0) + T, ft(MG_L) - 2 * T, ft(HT_W), ft(MG_W) - T, FND]];
+module floor_slab(R) paint("floor") translate([R[0], R[2], ft(R[4]) - T]) cube([R[1], R[3], T]);
+module floor_piece(k, piece) {
+    R = FLOORS[k]; g = rgrid(R); ix = piece % g[0]; iy = floor(piece / g[0]);
+    dx = R[1] / g[0]; dy = R[3] / g[1];
+    translate([-R[0] - ix * dx, -R[2] - iy * dy, -ft(R[4]) + T]) intersection() {
+        floor_slab(R);
+        translate([R[0] + ix * dx, R[2] + iy * dy, -1]) cube([dx, dy, ft(R[4]) + 2]);
+    }
+}
+module interior() {
+    for (R = FLOORS) floor_slab(R);
+    // motor-generator room (x 12..72, y 50..90): two sets installed, pad for the third
+    for (i = [0 : 2]) translate([ft(MG_X0 + 12 + 18 * i), ft(HT_W + 25.5), ft(FND)]) if (i < 2) mgset(); else mgpad();
+    translate([ft(MG_X0), ft(HT_W), ft(FND)]) crane();
+    translate([ft(MG_X0 + 8), ft(HT_W), ft(FND)]) board();
+    translate([ft(MG_X0 + 6), ft(HT_W), ft(FND)]) gallery();
+    // high-tension room (x 0..84, y 0..50): transformer cells on the town wall, breakers under the bus
+    for (i = [0 : 3]) translate([ft(20 + 15 * i), ft(0), ft(FND)]) cellwall();
+    for (i = [0 : 2]) translate([ft(28 + 15 * i), ft(8), ft(FND)]) transformer_in();
+    for (i = [0 : 4]) translate([ft(14 + 14 * i), ft(31), ft(FND)]) breaker();
+    translate([ft(7), ft(25), ft(FND)]) busframe();
 }
 
 // ---------------- assembled ----------------
 module assembled() {
     for (W = WALLS) multmatrix(wm(W)) wall_local(W, true);
-    for (R = ROOFS) roof_slab(R);
-    roof_hatch();
-    translate([ft(56), ft(8), ft(HT_H - PARAPET)]) roofsteel();
-    for (i = [0 : 5]) translate([ft(24 + (i % 3) * 5), ft(14 + floor(i / 3) * 6), ft(HT_H - PARAPET)]) arrester();
-    translate([ft(5), ft(42), ft(HT_H - PARAPET)]) chimney();
+    if (SHOW_ROOF) {
+        for (R = ROOFS) roof_slab(R);
+        roof_hatch();
+        translate([ft(56), ft(8), ft(HT_H - PARAPET)]) roofsteel();
+        for (i = [0 : 5]) translate([ft(24 + (i % 3) * 5), ft(14 + floor(i / 3) * 6), ft(HT_H - PARAPET)]) arrester();
+        translate([ft(5), ft(42), ft(HT_H - PARAPET)]) chimney();
+    }
     if (SHOW_YARD) {
         for (i = [0 : 2]) translate([ft(54 + 11 * i), -ft(12), 0]) transformer();
         translate([ft(HT_L + 14), ft(12), 0]) tower();
         paint("foundation") fbox(-2, -24, -0.4, HT_L + 34, 24, 0.4);   // yard slab (estimate)
     }
-    if (SHOW_INTERIOR) for (i = [0 : 1]) translate([ft(MG_X0 + 12 + 18 * i), ft(HT_W + MG_W / 2), ft(FND)]) mgset();
+    if (SHOW_INTERIOR) interior();
 }
 
 // ---------------- parts list ----------------
@@ -313,6 +416,7 @@ module list_parts() {
     for (i = [0 : len(WALLS) - 1]) let(W = WALLS[i], c = cuts(W))
         echo(str("WALL ", i, " ", W[0], ": ", len(c) - 1, " piece(s) x ", nrows(W), " row(s), ",
                  round(ft(W[4])), " x ", round(ft(W[5])), " mm, cuts at ", c, " ft"));
+    for (k = [0 : 1]) echo(str("FLOOR ", k, ": ", rgrid(FLOORS[k])[0] * rgrid(FLOORS[k])[1], " piece(s)"));
     for (k = [0 : 1]) echo(str("ROOF ", k, ": ", rgrid(ROOFS[k])[0] * rgrid(ROOFS[k])[1], " piece(s), ",
                                round(ROOFS[k][1]), " x ", round(ROOFS[k][3]), " mm"));
 }
@@ -326,4 +430,13 @@ else if (PART == "transformer") transformer();
 else if (PART == "tower") tower();
 else if (PART == "chimney") chimney();
 else if (PART == "mgset") mgset();
+else if (PART == "floor") floor_piece(ROOM, PIECE);
+else if (PART == "mgpad") mgpad();
+else if (PART == "crane") crane();
+else if (PART == "board") board();
+else if (PART == "gallery") gallery();
+else if (PART == "breaker") breaker();
+else if (PART == "busframe") busframe();
+else if (PART == "cellwall") cellwall();
+else if (PART == "transformer_in") transformer_in();
 else if (PART == "list") list_parts();

@@ -47,3 +47,25 @@ Milwaukee Road (C.M.&St.P.) crew-change point in Kittitas County, on the electri
 - Album sheet 146, Cle Elum, Wash. 1918. This may be the depot's own plan.
 - The NRHP cites the 1919 USRA "Cle Elum Trainmen's Building Plans", the 1921 station map, the 1925 Sanborn map, and the 1927 ICC valuation records.
 - The Cascade Rail Foundation research archive (research.milwelectric.org) and the Friends of the South Cle Elum Depot.
+
+---
+
+# Roundhouse, boiler room and 85 ft turntable - version 2 (added 9 Dec 2026)
+
+Batch 4 item 2 (Stations/Washington/Candidate_Structures_4.md). Replaces the 28 Nov first shape. Built 1909-10, steam only, taken down soon after 1927; the turntable was sold in 1937 to the Green Bay & Western. Pits, pylons and the turntable pit survive on the Iron Horse State Park trail (NRHP 03000305 sites 16-17). Turntable centre 47.18195 N, 120.95501 W.
+
+## Files
+- OpenSCAD / South_Cle_Elum_Roundhouse.scad: master (SCALE 29/48/87; PART all, roundhouse, stall, boiler, leanto, turntable, kit_* parts; ROOF, CUTAWAY, CUT_UPPER, BR_ROOF, INTERIOR, OPEN_DOORS, SITE).
+- OpenSCAD / make_roundhouse_kit.py: remakes Kit / South_Cle_Elum_Roundhouse_G/_O/_HO.scad and, with `stl`, all 22 STLs per scale in STL / G, O, HO (about a minute).
+- Notes / Roundhouse_Building_Instructions.md (v2) and South_Cle_Elum_Roundhouse_review.jpg (OpenSCAD views: assembled, cutaway, inside stall 4, outer wall).
+- Blender: RSW / Blender / render_cle_elum_roundhouse.py + "Render South Cle Elum roundhouse.bat" -> Blender / Renders / South Cle Elum roundhouse (4 exterior + 4 cutaway stills). The old "roundhouse" entry in render_cle_elum.py draws the old shape.
+- Reference: RSW / reference / Stations / South Cle Elum / Roundhouse (INDEX.txt): CWU Krueger 421 (1925), milwelectric c.1919-20 view, trail signs 6 and 8, ruins photos, Esri/Google satellite with NRHP rings, MPL 7315 Spirit Lake roundhouse for smoke-jack style.
+
+## Known
+NRHP: 8 stalls at 8 deg, 92 ft deep, pits 72 x 4 ft x 37 in with a stringer ledge 2 ft up, pylons 1 ft 5 in, boiler room at the outer W end of stall 1, water box in stall 8, pit 43/39 ft radius with a 4 ft ledge, pier 7 ft 5 in. Satellite: pit door ends 116-125 ft, outer ends 194-196 ft from the centre. 1925 photo: low door wall with 8 doors on square posts, roof rising outward to a clerestory sash band and tall outer wall, plain end walls, lean-to by the W doors, tall boiler house with two stacks.
+
+## Estimates
+Door wall at 108 ft and outer wall at 200 ft; all heights (18 ft doors wall, clerestory 22-27 ft, outer wall 28 ft); doors 12 x 15 ft; windows; smoke jacks (MPL 7315 style); boiler room 24 x 18 ft, 16 ft walls, 65 ft stacks; lean-to 38 x 9 ft; deck-girder bridge; interior fittings; colours.
+
+## Leads
+1925 Sanborn map of Cle Elum (South Cle Elum sheet); 1927 ICC valuation notes; the full-size Kerman c.1919-20 print (milwelectric was down on 9 Dec); Cascade Rail Foundation trail-sign originals.
