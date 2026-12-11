@@ -1,22 +1,24 @@
-# Richland Center, Wis. passenger depot
+# Richland Center, Wis. Passenger Depot (1909)
 
-Milwaukee Road (C.M.&St.P.) depot. Folder made 24 Nov 2026.
-Source drawing: Album sheet 67, drawing B-616, Nov 3 1909. Private reference (in copyright): Research Library / RSW / Stations / Standard depots / Album of Depot Plans 1919.
-About 55 miles from Madison.
+Milwaukee Road (C.M.&St.P.) station. Rebuilt by hand 10 Dec 2026 (replaces the 24 Nov generator first shape).
+**HAND-BUILT** - in CUSTOM in _common / generator / make_depots.py so the generator skips it.
 
-## From the drawing
-64 x 20 ft; baggage 12 ft 6 x 19, smoking 16 x 19, ticket office 11 ft 10 x 9 with bay, women's waiting 16 x 19; hipped shingle roof with flared eaves, diamond-pane upper sash.
+## Still standing?
+Yes - 397 W. Seminary St., visitor center (see claude/Handoff - Richland Center depot.md). SW Wis. NRHS says the 1909 depot is BRICK; the sheet draws frame. Tom 10 Dec: model it BRICK.
+
+## Plan
+Album Sheet No. 67, drawing B-616, Bridge and Building Dept., Chicago, Nov 3 1909. Research Library / RSW / Stations / Standard depots / Album of Depot Plans 1919 (in copyright, private reference).
+
+## From the sources
+64 x 20 ft depot drawn in frame (lap siding with paneled wainscot and trim boards): baggage room 12 ft 6 x 19 (left on the track side), coal room, smoking room 14 ft 1 x 19, ticket office 11 ft 10 x 9 with a bay to the track, passage, men's and women's toilets in a town-side projection, women's waiting room 16 ft 1 x 19; hipped shingle roof with flared (bell-cast) eaves on knee braces, diamond-pane upper sash, one chimney; section gives 12 ft ceilings.
 
 ## Files
-- OpenSCAD / Richland_Center_Depot.scad: FIRST SHAPE MODEL. Built with the shared depot builder (Stations / _common / rsw_depot.scad), in colour via PAINTS so make_glb.py makes a coloured .glb. SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections yet.
-- Notes / Richland_Center_Depot_review.png: track side and town side.
-- Blender / GLB / stations / Richland_Center_Depot.glb: the 3D file, made by 'Make station GLBs.bat'.
-- Reference: photos (links below - Claude cannot download them; save any you want into this folder).
+- OpenSCAD / Richland_Center_Depot.scad: FIRST SHAPE MODEL on the shared builder (Stations / _common / rsw_depot.scad), coloured via PAINTS. SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
+- Notes / Richland_Center_Depot_review.png: one long side and a corner.
+- Blender / GLB / stations / Richland_Center_Depot.glb: made by 'Make station GLBs.bat'.
+
+## Modelled as
+As built. RSW default colours (light gray body, dark gray trim, dark roof) - no colour evidence for the as-built scheme. No interior.
 
 ## Estimates in the model
-Wall and ridge heights where not written on the sheet, window count and spacing, door panels, colours (Milwaukee Road depot colours still to confirm).
-
-## Photo leads
-- Restored 2001; now the Richland Museum and Visitor Center, 397 W. Seminary St. Before-and-after photos (1987, 2011): https://www.wisconsinhistory.org/Records/Article/CS40
-- City page: https://www.richlandcenterwi.gov/sites/default/files/fileattachments/about_richland_center/page/2543/the-depot.pdf
-- Photo collection: https://towns-and-nature.blogspot.com/2025/08/richland-center-wi-visitor.html
+Eave 12.0 and ridge 20.4 ft above grade (scaled), roof slope, toilet projection 14 x 3.5 ft, window sizes (diamond panes left off), floor 1.5 ft.  WALLS BRICK (Tom 10 Dec 2026, from SW Wis. NRHS) although the sheet draws lap siding; brick colour is the RSW default brick.

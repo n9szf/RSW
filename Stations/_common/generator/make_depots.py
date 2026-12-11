@@ -3,7 +3,7 @@ sys.path.insert(0, '/tmp/gen'); from stations import S
 ROOT = '/mnt/user-data/outputs/stations_lib/Stations'
 def lit(v): return json.dumps(v).replace('null', 'undef')
 COLS = json.load(open('/tmp/gen/colours.json'))
-CUSTOM = {'Columbus'}   # hand-built files - do not overwrite
+CUSTOM = {'Columbus', 'Milton', 'Mayville', 'Corliss', 'Richland_Center'}   # Milton hand-built from B-1626/B-1628, 10 Dec 2026   # hand-built files - do not overwrite
 for key, d in S.items():
     if key in CUSTOM: continue
     if key in COLS:

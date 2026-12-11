@@ -1,20 +1,24 @@
-# Mayville, Wis. passenger and freight depot
+# Mayville, Wis. Passenger And Freight Depot (1897)
 
-Milwaukee Road (C.M.&St.P.) depot. Folder made 24 Nov 2026.
-Source drawing: Album sheet 140, drawing 7418, July 25 1897 (J. U. Nettenstrom). Private reference (in copyright): Research Library / RSW / Stations / Standard depots / Album of Depot Plans 1919.
-About 55 miles from Madison.
+Milwaukee Road (C.M.&St.P.) station. Rebuilt by hand 10 Dec 2026 (replaces the 24 Nov generator first shape).
+**HAND-BUILT** - in CUSTOM in _common / generator / make_depots.py so the generator skips it.
 
-## From the drawing
-24 x 100 ft passenger and freight depot; freight room, smoking 9 x 20, office 14 x 20 with bay, waiting room 23 x 24; board-and-batten gables, lap siding.
+## Still standing?
+Yes - moved 2007 to Kekoskee and altered (see claude/Handoff - Mayville depot.md). Modelled as built 1897.
+
+## Plan
+Album Sheet No. 140, drawing 7418, "24 x 100 passenger and freight depot as built at Mayville", Bridge and Building Dept., Chicago, July 23 1897, J. U. Nettenstrom architect, C. F. Loweth engineer. Research Library / RSW / Stations / Standard depots / Album of Depot Plans 1919 (in copyright, private reference).
+
+## From the sources
+100 ft frame depot, built 20 ft wide at Mayville (note on the sheet: "Mayville depot only 20 ft wide"); freight room with a baggage room at its end (left on the track side), smoking room 9 x 20 and office 14 x 20 with an 11 ft bay to the track, waiting room 23 x 24 (right); lap siding with a belt, gable roof with deep eaves and a scalloped valance, board-and-batten gables, one chimney.
 
 ## Files
-- OpenSCAD / Mayville_Depot.scad: FIRST SHAPE MODEL. Built with the shared depot builder (Stations / _common / rsw_depot.scad), in colour via PAINTS so make_glb.py makes a coloured .glb. SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections yet.
-- Notes / Mayville_Depot_review.png: track side and town side.
-- Blender / GLB / stations / Mayville_Depot.glb: the 3D file, made by 'Make station GLBs.bat'.
-- Reference: photos (links below - Claude cannot download them; save any you want into this folder).
+- OpenSCAD / Mayville_Depot.scad: FIRST SHAPE MODEL on the shared builder (Stations / _common / rsw_depot.scad), coloured via PAINTS. SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
+- Notes / Mayville_Depot_review.png: one long side and a corner.
+- Blender / GLB / stations / Mayville_Depot.glb: made by 'Make station GLBs.bat'.
+
+## Modelled as
+As built. RSW default colours (light gray body, dark gray trim, dark roof) - no colour evidence for the as-built scheme. No interior.
 
 ## Estimates in the model
-Wall and ridge heights where not written on the sheet, window count and spacing, door panels, colours (Milwaukee Road depot colours still to confirm).
-
-## Photo leads
-- None found yet. Try the Wisconsin Historical Society image search (wisconsinhistory.org, search the town name + depot), rrpicturearchives.net and railpictures.net, and the MRHA.
+Eave 11.9 and ridge 21.5 ft above grade (scaled), roof about 8.9 in 12, the valance drawn as a plain drop board, town-side openings (side not drawn), window sizes, floor 1.5 ft.

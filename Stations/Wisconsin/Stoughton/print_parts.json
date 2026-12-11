@@ -1,0 +1,11 @@
+{
+  "title": "Milwaukee Road passenger station, Stoughton, Wisconsin - 1913 as built",
+  "slug": "Stoughton_Depot",
+  "review": {"verified": false, "code": "TDQ-664", "note": "Rev 2 made 10 Dec 2026 from album sheet 106 and photos - best guess where the sheet is silent (town side). Not test-printed yet. Walls print as an open ring (2.4 mm); the roof lifts off."},
+  "docs": [],
+  "scales": {
+    "G":  {"scad": "OpenSCAD/Stoughton_Depot_G.scad",  "mode": "list", "printers": [["GIGA", "Large format (OrangeStorm Giga) - fewer, bigger sections"], ["P1S", "Bambu P1S (256 mm bed) - many sections"]]},
+    "O":  {"scad": "OpenSCAD/Stoughton_Depot_O.scad",  "mode": "list", "printers": [["P1S", "Bambu P1S (256 mm bed) - large parts in sections"], ["GIGA", "Large format (OrangeStorm Giga) - fewer, bigger sections"]]},
+    "HO": {"scad": "OpenSCAD/Stoughton_Depot_HO.scad", "mode": "list", "printers": [["P1S", "Bambu P1S (256 mm bed)"], ["GIGA", "Large format (OrangeStorm Giga)"]]}
+  }
+}

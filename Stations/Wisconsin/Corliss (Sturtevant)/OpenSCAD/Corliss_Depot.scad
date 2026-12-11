@@ -1,26 +1,87 @@
 // =====================================================================
-//  MILWAUKEE ROAD - CORLISS (STURTEVANT), WIS. JUNCTION DEPOT
-//  Source: Album sheet 39, drawing A-725, May 16 1901 (J. U. Nettenstrom).  Drawings are private reference (in copyright):
-//  Research Library / RSW / Stations / Standard depots / Album of Depot Plans 1919.
-//  Rib Side Works, 24 Nov 2026. FIRST SHAPE MODEL for review - not cut into print sections.
-//  KNOWN (from the sheet): 68 x 68 ft L at the junction of two lines: smoking 15 x 19, general waiting 27 x 27 with octagonal office bay 15 x 15, two 24 and 20 ft pavilions, baggage 15 x 19; tall conical turret over the office, cresting.
-//  ESTIMATE: wall and ridge heights where not written, window count and spacing, colours.
-//  Built with the shared depot builder ../../../_common/rsw_depot.scad (x along the track,
-//  y = 0 town side, track side +y, feet).  SCALE: 29 = G, 48 = O, 87 = HO.
+//  MILWAUKEE ROAD - CORLISS (STURTEVANT), WIS. JUNCTION DEPOT (1901)
+//  At the crossing of the Chicago - Milwaukee main line and the Racine - Kittredge line.
+//  STILL STANDS: moved 2009 (station index said 2010 - corrected) to Caledonia; see its handoff.
+//  Rib Side Works, 10 Dec 2026.  HAND-BUILT FIRST SHAPE MODEL from the album sheet - replaces
+//  the 24 Nov generator model.  Not cut into print sections.  Milton-style hand-built: the
+//  generator must skip it (Corliss is in CUSTOM in make_depots.py).
+//  SOURCE (in copyright, private reference - Research Library / RSW / Stations / Standard
+//   depots / Album of Depot Plans 1919): Album Sheet No. 39, drawing A-725, "68 x 68 passenger
+//   depot as built at Corliss", Bridge and Building Dept., Chicago, May 16 1901,
+//   J. U. Nettenstrom architect, C. F. Loweth engineer.
+//  KNOWN (from the sheet): an L in the angle between the two tracks, 68 ft along each track.
+//   West leg along the north-south track: general waiting room 27 x 27, smoking room 15 x 19,
+//   open pavilion 24 x 20 at the north end.  South leg along the east-west track: the waiting
+//   room, an open pavilion 24 x 20, baggage room 15 x 19 at the east end.  Octagonal office
+//   15 x 15 at the outside corner of the waiting room with the operator's table facing both
+//   tracks, under a tall octagonal turret with a flared spire roof and a finial.  Hip roofs
+//   with cresting and scroll ends, deep eaves; lap siding over a vertical-board wainscot,
+//   ornamental carved panels in the turret frieze; one chimney.
+//  ESTIMATE (scaled from the side elevation, about +/- 1 ft): eave 13 ft, main ridge 22.4 ft,
+//   turret walls to 19 ft and spire tip 37 ft above grade; turret 15 ft across; roof slope
+//   about 6.6 in 12, 3 ft eaves; pavilion posts; every window and door position except those
+//   on the drawn (south) side; ridge cresting and the carved panels left off;
+//   colours RSW default (light gray body, dark gray trim, dark roof); floor 1.5 ft.
+//  Shared builder ../../../_common/rsw_depot.scad, used here in PLAN coordinates (not the
+//  usual one-track layout): x east along the east-west track (track at y < 0), y north along
+//  the north-south track (track at x < 0); the office corner is at the origin.
+//  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS measured from photos 24 Nov 2026: railpictures.net (Greg Mross) colour photo at Sturtevant, Milwaukee Road era, evening light corrected using the cream door as white. Tan-brown siding, cream window and door trim, dark grey shingles. (Painted white later, mustard yellow at Caledonia since 2010.)
-COL_BODY = "#B08866";
-COL_TRIM = "#5E4535";
-COL_SASH = "#E6DFCC";
-COL_DOOR = "#E6DFCC";
-COL_ROOF = "#3E3A3C";
+FLOOR = 1.5;
+WAIN  = 2.2;
+RISE = 0.55;  OV = 3.0;  EAVE = 13.0;  PL = EAVE + OV * RISE;
 
-depot(blocks = [[0, 40, 0, 20, 13, 0.6, 0, 4, 0], [0, 20, 20, 48, 13, 0.6, 0, 4, 0], [64, 16, 0, 20, 13, 0.6, 0, 4, 0]],
-      pavs   = [[40, 24, 0, 20, 13, 0.6, 0, 4, 2, 2]],
-      wins   = [[6.5, 1, 3, 6, 4.2], [15.5, 1, 3, 6, 4.2], [24.5, 1, 3, 6, 4.2], [33.5, 1, 3, 6, 4.2], [6.5, 0, 3, 6, 4.2], [15.5, 0, 3, 6, 4.2], [24.5, 0, 3, 6, 4.2], [33.5, 0, 3, 6, 4.2]],
-      doors  = [[30, 1, 3.5, 8, 0], [72, 1, 5, 8, 1, 2]],
-      bays   = [],
-      chims  = [[30, 10, 26]],
-      plat   = [-5, 90, 10, 0.8]);
+WAIT = [0, 28, 0, 28, PL, RISE, 0, OV, 0];     // general waiting room (office in its SW corner)
+SMOK = [0, 20, 28, 16, PL, RISE, 0, OV, 0];    // smoking room, north of the waiting room
+BAGG = [52, 16, 0, 20, PL, RISE, 0, OV, 0];    // baggage room, east end
+BLKS = [WAIT, SMOK, BAGG];
+PAVS = [[0, 20, 44, 24, PL, RISE, 0, OV, 2, 2],     // north pavilion
+        [28, 24, 0, 20, PL, RISE, 0, OV, 2, 2]];    // east pavilion
+
+WINS = [  // [x, side(0 south,1 north,2 west,3 east), w, h, sill, block]
+    // south side of the waiting room (drawn): windows and the door to the platform
+    [14.0, 0, 3.0, 6.0, 4.0], [19.5, 0, 3.0, 6.0, 4.0], [26.0, 0, 3.0, 6.0, 4.0],
+    // west side of the waiting room and smoking room, along the other track
+    [14.5, 2, 3.0, 6.0, 4.0], [21.5, 2, 3.0, 6.0, 4.0], [33, 2, 3.0, 6.0, 4.0, 1], [39, 2, 3.0, 6.0, 4.0, 1],
+    // inner (east / north) walls facing the pavilions and the yard - ESTIMATE
+    [8, 1, 3.0, 6.0, 4.0, 1], [14, 1, 3.0, 6.0, 4.0, 1], [14, 3, 3.0, 6.0, 4.0], [22, 1, 3.0, 6.0, 4.0],
+    // baggage room
+    [60, 1, 3.0, 4.0, 6.0, 2], [10, 3, 3.0, 4.0, 6.0, 2]
+];
+DOORS = [
+    [22.8, 0, 3.0, 7.5, 0],          // waiting room to the south platform (drawn)
+    [6, 2, 3.0, 7.5, 0, 1],          // smoking room to the west platform - ESTIMATE
+    [8, 1, 3.5, 7.5, 0, 1],          // smoking room to the north pavilion - ESTIMATE
+    [10, 3, 3.5, 7.5, 0],            // waiting room to the east pavilion - ESTIMATE
+    [60.5, 0, 4.5, 8.0, 1, 2],       // baggage room, south (drawn: double door with transom)
+    [10, 2, 4.5, 8.0, 1, 2]          // baggage room to the east pavilion - ESTIMATE
+];
+CHIMS = [[16, 20, 25.5]];
+
+// octagonal office and turret at the outside corner (centre 3.5 ft in from both walls)
+TX = 3.5;  TY = 3.5;  TR = 7.5 / cos(22.5);          // 15 ft across the flats
+module turret() {
+    translate([ft(TX), ft(TY), 0]) rotate([0, 0, 22.5]) {
+        paint("foundation") cylinder(r = ft(TR), h = ft(1.0), $fn = 8);
+        paint("walls") cylinder(r = ft(TR - 0.1), h = ft(18.0), $fn = 8);
+        paint("trim") {
+            translate([0, 0, ft(FLOOR + WAIN - 0.2)]) cylinder(r = ft(TR + 0.05), h = ft(0.35), $fn = 8);   // belt
+            translate([0, 0, ft(14.8)]) cylinder(r = ft(TR + 0.1), h = ft(3.2), $fn = 8);                // frieze band (carved panels left off)
+            translate([0, 0, ft(18.0)]) cylinder(r = ft(TR + 1.6), h = ft(0.5), $fn = 8);                // eave
+        }
+        paint("roof") {
+            translate([0, 0, ft(18.5)]) cylinder(r1 = ft(TR + 1.6), r2 = ft(TR * 0.55), h = ft(2.5), $fn = 8);   // flared skirt
+            translate([0, 0, ft(21.0)]) cylinder(r1 = ft(TR * 0.55), r2 = ft(0.3), h = ft(15.0), $fn = 8);      // spire
+        }
+        paint("trim") translate([0, 0, ft(35.8)]) { cylinder(r = ft(0.15), h = ft(1.8), $fn = 8); translate([0, 0, ft(0.9)]) sphere(ft(0.45), $fn = 12); }
+    }
+    // windows on the five faces outside the L (NW round to SE), operator's bay
+    for (k = [0 : 4]) let (n = 135 + 45 * k)
+        translate([ft(TX + 7.52 * cos(n)), ft(TY + 7.52 * sin(n)), 0]) rotate([0, 0, n + 90]) rotate([90, 0, 0]) window(3.0, 6.0, 4.0);
+}
+depot(blocks = BLKS, pavs = PAVS, wins = WINS, doors = DOORS, chims = CHIMS);
+turret();
+// platforms along both tracks
+paint("platform") { fbox(-14, -14, 0, 86, 12, 0.5); fbox(-14, -2, 0, 12, 72, 0.5); }
