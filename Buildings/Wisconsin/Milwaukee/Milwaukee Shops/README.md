@@ -7,7 +7,14 @@ An OpenSCAD model of the Chicago, Milwaukee, St. Paul & Pacific shops west of th
   - `ERA` = 1947 (default) or a later year such as 1965 (Diesel House era). Each building appears from the year it was built.
   - `INTERIOR` = true makes the buildings hollow, with floors, columns, cranes, tracks, pits and rolling stock inside.
 - `buildings/` - one file per building, named by its company number and year (CD = car department, LD = locomotive department, SD = store department). Each file opens on its own with its interior. Shared parts are in `shops_lib.scad`.
-- `render_shops.py` - Blender script for the renders.
+- Detailed buildings (rev 9) - twelve buildings have their own folder with a `*_detail.scad` and a README: LD-1 and RH-2 roundhouses, LD-3 Diesel House, LD-34, LD-35, LD-36, LD-37, CD-9, CD-25/26, CD-50, CD-70, CD-76. The site file uses these in place of the simple versions.
+- `track_lib.scad`, `track_data.scad` - the track, traced from the 1944 plot plan (curves no sharper than about 180 ft radius), joined at the switches and cut back where buildings stand in each era. Tracks run in through 14 x 18 ft doors and carry on inside. Turnouts have point rails, frogs, guard rails, switch stands and bumpers. `TRACK_DETAIL` turns the ironwork on or off.
+- `Transfer tables and wash rack/` - the two transfer table pits (car side and locomotive side) with tables, trolley wire and pit rails, and the diesel wash rack (1950 on).
+- `tools/` - the scripts that trace and join the track (`track_trace/`) and build the kits (`make_building_kits.py`).
+- `render_shops.py`, `render_detail.py` - Blender scripts for the site and building renders.
+
+## Kits
+Each detailed building has `Kit/<scale>/OpenSCAD/<name>_<HO|O|G>.scad` - one stand-alone file in millimetres, centred on the origin, set by `PART` (all, brick, roof, glass ...) and `ERA`. They are made by `tools/make_building_kits.py`; edit the detail file, not the kit. In HO most buildings are 0.4 to 2.3 m long (CD-50 is 3.6 m) and the roundhouses about 1.35 m across, so they suit a layout centrepiece or a cut-down version. O and G are display sizes.
 
 ## Sources
 - Battey & Childs plot plan "Proposed Improvements, C.M.St.P.&P. R.R. Milwaukee Shops", 14 Oct 1944 - the plant as it stood in 1944 and the postwar building program.

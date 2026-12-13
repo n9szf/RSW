@@ -96,5 +96,5 @@ def _rs(t,ds=4.0):
 def fmt(s): s=_rs(s); return "["+",".join(f"[{x:.1f},{y:.1f}]" for x,y in s)+"]"
 P=R+"/track_data.scad"; old=open(P).read()
 hdr=old[:old.index("TRACKS_1944 = [")]; east="TRACKS_EAST = [\n"+",\n".join(f"[{a},{min(b,2999)},{fmt(s_)}]" for a,b,s_ in resE)+"];\n"
-hdr=hdr.replace("//  TRACKS_EAST:","//  Rev 9c: track stops 5 ft short of building walls, roundhouse stall rings, turntable and\n//    transfer pits (no track runs into the side of a building). Each piece carries the years it\n//    is drawn: [first_year, last_year, points]. A building built after 1944 (LD-3 1950, LD-34 1951,\n//    CD-76 1946 ...) cuts the track only from its first year.\n//  TRACKS_EAST:")
+hdr=hdr if "Rev 9c" in hdr else hdr.replace("//  TRACKS_EAST:","//  Rev 9c: track stops 5 ft short of building walls, roundhouse stall rings, turntable and\n//    transfer pits (no track runs into the side of a building). Each piece carries the years it\n//    is drawn: [first_year, last_year, points]. A building built after 1944 (LD-3 1950, LD-34 1951,\n//    CD-76 1946 ...) cuts the track only from its first year.\n//  TRACKS_EAST:")
 open(P,"w").write(hdr+"TRACKS_1944 = [\n"+",\n".join(f"[{a},{min(b,2999)},{fmt(s)}]" for a,b,s in res)+"];\n"+east)

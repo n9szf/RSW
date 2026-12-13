@@ -74,6 +74,7 @@ $fn      = 48;
 include <buildings/shops_lib.scad>
 include <track_lib.scad>
 include <track_data.scad>
+use <Transfer tables and wash rack/xfer_wash_detail.scad>   // rev 9e: detailed transfer tables and the wash rack
 use <buildings/K14_building_west_of_forge.scad>
 use <buildings/K00_small_building_west_of_RH2.scad>
 use <buildings/CD50_freight_car_shop_1929.scad>
@@ -207,6 +208,7 @@ module ground() {
     if (PART=="all" || PART=="ground") difference() {
         translate([SITE_X0, SITE_Y0, -2]) cube([SITE_X1-SITE_X0, SITE_Y1-SITE_Y0, 2]);
         for (t = TT_PITS) translate([t[0], t[1], -3]) cylinder(r=t[2], h=4, $fn=96);
+        transfer_pit_holes(ERA);
     }
 }
 
@@ -234,12 +236,30 @@ function T(p) = [1.025*p[0] + 238.5, 1.019*p[1] - 732.8];
 //      drawn as ballast, ties and rails by track_lib.scad. TRACK_DETAIL = false: rails only.
 TRACK_DETAIL = true;
 module track_line(p0, p1) track_straight(p0, p1, PART, TRACK_DETAIL);     // straight shop stubs only
+// ---- rev 9e: track doors (TRACK_DOORS from track_data.scad: [first, last, x, y, heading into the building])
+DOOR_W = 14;  DOOR_H = 18;     // ESTIMATE: typical shop track door
+module door_cuts() {
+    for (d = TRACK_DOORS) if (ERA >= d[0] && ERA <= d[1])
+        translate([d[2], d[3], 0]) rotate([0, 0, d[4]]) translate([-1.5, -DOOR_W/2, -0.5]) cube([5.5, DOOR_W, DOOR_H + 0.5]);
+}
+module door_portals() {
+    for (d = TRACK_DOORS) if (ERA >= d[0] && ERA <= d[1]) translate([d[2], d[3], 0]) rotate([0, 0, d[4]]) {
+        if ((PART=="all" || PART=="glass") && !INTERIOR) translate([$preview ? -0.6 : 3.8, -DOOR_W/2, 0]) cube([0.3, DOOR_W, DOOR_H]);   // dark opening
+        if (PART=="all" || PART=="steel") {
+            translate([-1.6, -DOOR_W/2 - 1, DOOR_H]) cube([1.2, DOOR_W + 2, 1.4]);                       // lintel
+            for (s = [-1, 1]) translate([-1.6, s*(DOOR_W/2 + 0.5) - 0.5, 0]) cube([1.2, 1, DOOR_H]);      // jambs
+            translate([-1.2, -DOOR_W/2 - 7.6, 0]) cube([0.4, 7, DOOR_H]);                                 // door leaf, slid open
+        }
+    }
+}
 module tracks() {
     if (PART=="all" || PART=="track" || PART=="ties" || PART=="ballast" || PART=="steel") {
         // rev 9c: each piece is [first_year, last_year, points]; pieces stop short of buildings
         track_set([for (t = TRACKS_1944) if (ERA >= t[0] && ERA <= t[1]) t[2]], PART, TRACK_DETAIL);
         track_set([for (t = TRACKS_EAST) if (ERA >= t[0] && ERA <= t[1]) t[2]], PART, TRACK_DETAIL);   // Davies / Lapham fan (E)
         if (TRACK_DETAIL) track_furniture(TRACK_FURNITURE, ERA, PART);   // rev 9d: bumpers at stub ends, switch stands
+        if (TRACK_DETAIL) track_switches(TRACK_SWITCHES, ERA, PART);     // rev 9e: switch points, frogs, guard rails
+        if (INTERIOR) translate([0, 0, 0.45]) track_set([for (t = TRACKS_INSIDE) if (ERA >= t[0] && ERA <= t[1]) t[2]], PART, false);   // rails set in the shop floors
         // straight shop stubs (not on the plan at this size):
         // E-W car transfer pit: N-S stall tracks into CD-70, and into CD-76 from 1946
         for (sx=[-1910 : 45 : -1340]) track_line([sx, -1107], [sx, -995]);
@@ -322,7 +342,10 @@ module all_buildings() {
 scale(SCALE) {
     ground(); river(); tracks(); viaduct();
     for (p = PROPOSED) proposed(p);
-    for (t = TRANSFER_TABLES) transfer_table(t);
+    transfer_tables_detail(PART, ERA);   // rev 9e (replaces the simple transfer_table boxes)
+    wash_rack_detail(PART, ERA);
     stacks(); fuel_tanks(); gantries();
-    all_buildings();
+    if ($preview) all_buildings();                       // (OpenSCAD preview cannot cut the whole site: doors shown as dark panels)
+    else difference() { all_buildings(); door_cuts(); } // rev 9e: track doors cut where a track meets a wall end-on
+    door_portals();
 }

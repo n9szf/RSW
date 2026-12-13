@@ -47,11 +47,14 @@ VIEWS = {   # metres; DNR frame: x east (0 = west face of 35th St viaduct), y no
     "aerial_looking_east": ((-1259.8, -406.8, 430), (-316.8, -243.8, 0), 35, None),
     "from_viaduct_west":   ((11, -162.3, 32), (-357.8, -233.6, 0), 30, None),   # on the 35th St viaduct deck
     "car_shops": ((-501.3, -610.6, 110), (-521.8, -223.4, 0), 30, None),
-    "eye_level_shops": ((-357.8, -417.0, 1.7), (-521.8, -162.3, 8), 28, None),
+    "eye_level_shops": ((-385.6, -344.4, 1.8), (-518.2, -350.5, 3.0), 28, None),     # rev 9f: along the car transfer pit
     "roundhouses": ((-50.3, -294.7, 75), (-122.0, -85.8, 0), 30, None),
     "plan":                ((-337.3, -335.5, 1500), (-337.3, -335.49, 0), 50, 1150),
     "track_south_loop":    ((-609.6, -716.3, 45.7), (-655.3, -563.9, 0), 35, None),   # rev 9 track close-up
     "track_ladder_rh1":    ((-76.2, -45.7, 36.6), (-167.6, -24.4, 0), 35, None),
+    "transfer_table_car":  ((-440.0, -400.0, 40.0), (-493.5, -350.5, 0), 35, None),    # rev 9e
+    "transfer_table_loco": ((-91.4, -158.5, 73.2), (-231.6, -158.5, 0), 35, None),   # rev 9f: down the pit from the east
+    "wash_rack":           ((9.1, -253.0, 21.3), (-29.9, -213.4, 1.5), 35, None),   # rev 9f: rack moved to x -98 ft
 }
 
 BACKEND = []
@@ -76,6 +79,9 @@ def args():
     p.add_argument("--gpu", action="store_true", help="render on the GPU (aurora: CUDA)")
     p.add_argument("--era", type=int, default=1947)
     p.add_argument("--interior", action="store_true", help="hollow buildings with interiors (buildings/*.scad)")
+    p.add_argument("--glb", default="", help="also write the site as a .glb (metres, Y up) to this path")
+    p.add_argument("--glb_skip", default="", help="parts left out of the .glb, comma list (e.g. ties)")
+    p.add_argument("--draco", action="store_true", help="Draco-compress the .glb")
     return p.parse_args(argv)
 
 def find_openscad():
@@ -209,7 +215,28 @@ def main():
     osc = find_openscad(); pick_backend(osc); log(f"backend: {BACKEND or 'default'}")
     export_parts(osc)
     sc = build_scene(a)
+    if a.glb:
+        skip = {"Shops_" + p for p in a.glb_skip.split(",") if p}
+        bpy.ops.object.select_all(action="DESELECT")
+        for ob in sc.objects:
+            ob.select_set(ob.name.startswith("Shops_") and ob.name not in skip)
+        kw = dict(filepath=a.glb, export_format="GLB", use_selection=True, export_apply=True, export_yup=True)
+        if a.draco:   # Draco mesh compression - the RSW viewer has the decoder (lib/draco)
+            kw.update(export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=6,
+                      export_draco_position_quantization=14, export_draco_normal_quantization=8)
+        try:
+            try: bpy.ops.export_scene.gltf(**kw)
+            except Exception as e:
+                if not a.draco: raise
+                log(f"Draco export failed ({e}) - writing it uncompressed")
+                for k in list(kw):
+                    if k.startswith("export_draco"): kw.pop(k)
+                bpy.ops.export_scene.gltf(**kw)
+            log(f"glb saved {a.glb} ({os.path.getsize(a.glb)/1e6:.1f} MB)")
+        except Exception as e:
+            log(f"GLB export FAILED: {e}")
     os.makedirs(OUT_DIR, exist_ok=True)
+    if a.views == "none": log("no views asked"); return
     names = [v for v in a.views.split(",") if v] or list(VIEWS)
     if a.test: names = names[:2]
     done = []

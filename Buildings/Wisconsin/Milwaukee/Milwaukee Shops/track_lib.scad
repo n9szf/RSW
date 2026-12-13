@@ -85,3 +85,29 @@ module track_furniture(F, year, part="all") {
         else switch_stand(f[3], f[4], f[5], part);
     }
 }
+
+// ---------- switch ironwork (rev 9e) ----------
+// s = [first, last, Px, Py, heading toward frog, Fx, Fy, frog heading, G1x, G1y, h1, G2x, G2y, h2]
+module switch_ironwork(s, part="all") {
+    // points end: switch rods between the rails and two long headblock ties
+    translate([s[2], s[3], 0]) rotate([0, 0, s[4]]) {
+        if (_sh(part, "steel")) for (x = [1.5, 5.5, 9.5]) translate([x, -RAIL_C, RAIL_Z - 0.05]) cube([0.3, 2*RAIL_C, 0.3]);
+        if (_sh(part, "track")) for (sd = [-1, 1]) hull() {                        // point rails, planed to a taper
+            translate([0, sd*(RAIL_C - 0.3) - 0.04, RAIL_Z]) cube([0.2, 0.08, RAIL_H]);
+            translate([16, sd*(RAIL_C - 0.3) - 0.12, RAIL_Z]) cube([0.3, 0.25, RAIL_H]);
+        }
+        if (_sh(part, "ties")) for (x = [-1.0, 1.0]) translate([x - TIE_W/2, -8, TIE_Z]) cube([TIE_W, 16, TIE_H]);
+    }
+    // frog: cast V where the inner rails cross
+    if (_sh(part, "track")) translate([s[5], s[6], RAIL_Z]) rotate([0, 0, s[7]]) hull() {
+        translate([-4, -0.15, 0]) cube([0.3, 0.3, RAIL_H + 0.04]);
+        translate([7, -1.3, 0]) cube([0.4, 2.6, RAIL_H + 0.04]);
+    }
+    // guard rails opposite the frog, 2 in inside the running rails
+    if (_sh(part, "track")) for (g = [[s[8], s[9], s[10]], [s[11], s[12], s[13]]])
+        translate([g[0], g[1], RAIL_Z]) rotate([0, 0, g[2]]) {
+            translate([-5.5, -0.12, 0]) cube([11, 0.24, RAIL_H]);
+            for (e = [-1, 1]) translate([e*5.5, 0, 0]) rotate([0, 0, e*12]) translate([e > 0 ? 0 : -1.6, -0.12, 0]) cube([1.6, 0.24, RAIL_H]);   // flared ends
+        }
+}
+module track_switches(S, year, part="all") { for (s = S) if (year >= s[0] && year <= s[1]) switch_ironwork(s, part); }

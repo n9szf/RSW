@@ -19,3 +19,10 @@ first argument. `fit.py` holds the plan-to-site fit (0.603 ft a pixel, 0.48 deg)
 
 Known gaps: about 80-85% of the plan's track was picked up; some yard tracks are missing or
 broken where rails cross at frogs. Track east of x = 430 (beyond the plan) is an estimate.
+
+Later steps (rev 9b-9e), run after `emit.py` in this order:
+7. `extend.py`, `connect.py`/`connect2.py`, `fixsw.py`, `connect3.py`, `fixsw2.py` - carry dead ends on to the
+   track they were heading for (avoiding buildings), and make every switch leave its parent tangentially.
+8. `bldgclip.py` - cuts the track where buildings stand, era by era (TRACKS_1944 with year ranges).
+9. `doors.py` - finds where tracks meet building walls, writes TRACK_DOORS (14 x 18 ft doors) and the inside runs TRACKS_INSIDE.
+10. `furn.py` - bumpers at stub ends, switch stands, and TRACK_SWITCHES (points, frog and guard rail places).
