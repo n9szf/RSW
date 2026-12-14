@@ -54,6 +54,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+DEPOT_INTERIOR = false;   // this station draws its own interior (builder interiors added 13 Dec 2026)
 FLOOR = 1.3;    // ESTIMATE floor above the platform (door sill in the photo)
 WAIN  = -0.8;   // no belt course in the photos: put the belt on the water table
 INTERIOR = true;   // best-guess rooms and fittings (no plan)

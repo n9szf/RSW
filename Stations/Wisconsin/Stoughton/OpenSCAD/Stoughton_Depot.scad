@@ -49,6 +49,7 @@ COL_LAMP  = "#F2E6B8";
 COL_PORC  = "#ECECE6";   // toilets and basins
 COL_IRON  = "#3A3836";   // stoves, stove pipe, baggage scale
 include <../../../_common/rsw_depot.scad>
+DEPOT_INTERIOR = false;   // this station draws its own interior (builder interiors added 13 Dec 2026)
 
 // colours (photos 2007-2024, restoration said to match original)
 COL_STUC  = "#D6CBB4";   // cream cement plaster

@@ -55,6 +55,7 @@ COL_CONC = "#B3AEA2"; COL_RAIL = "#5A4A40"; COL_TIES = "#4A3A2C";
 COL_BALL = "#77736B"; COL_FLOOR = "#8F8A80"; COL_GROUND = "#6A6354"; COL_IRON = "#2B2B2B";
 COL_WOOD = "#7A5E44";
 include <../../../_common/rsw_depot.scad>
+DEPOT_INTERIOR = false;   // this station draws its own interior (builder interiors added 13 Dec 2026)
 FLOOR = 0;
 
 PART  = "all";

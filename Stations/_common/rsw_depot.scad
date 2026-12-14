@@ -24,6 +24,14 @@
 //   bays   : [x, side, w, d, blk]         three-sided operator's bay
 //   chims  : [x, y, top_z]
 //   plat   : [x0, len, wid, height] platform along the track side (0 = none)
+//   rooms  : [x0, len, kind]  rooms along the main block, x0 relative to the block start (Tom 13 Dec 2026:
+//            every building gets an interior). kind 0 general waiting room, 1 agent / ticket office,
+//            2 baggage and express, 3 freight room, 4 women's waiting room, 5 living quarters, 6 empty / store.
+//            [] = a best-guess layout from the block length (ESTIMATE): waiting room at x = 0 (the
+//            passenger end), agent's office next, baggage / freight room at the far end.
+//  Switches: DEPOT_INTERIOR = true hollows the walls (cut window and door openings), lays a floor and draws
+//            partitions, benches, ticket counter, stove and freight-room fittings.  DEPOT_ROOF = false
+//            leaves off roofs and ceilings so the rooms can be seen from above (viewer 'inside' models).
 // =====================================================================
 
 PAINT = "";
@@ -48,6 +56,9 @@ function ft(v) = v * 304.8 / SCALE;
 module fbox(x, y, z, l, w, h) { translate([ft(x), ft(y), ft(z)]) cube([ft(l), ft(w), ft(h)]); }
 
 FLOOR = 1.5;    // floor above grade (ft) unless a station sets it
+DEPOT_INTERIOR = true;   // hollow walls + rooms and furniture (Tom 13 Dec 2026); a station that draws its own interior sets false
+DEPOT_ROOF = true;       // false = no roofs or ceilings, to look into the rooms
+WALL = 0.75;        // wall thickness (ft) when DEPOT_INTERIOR
 WAIN  = 4;      // wainscot / belt height above the floor
 
 // ---- roofs -----------------------------------------------------------
@@ -102,7 +113,7 @@ module bracket(d, h) rotate([90, 0, 90])
 // ---- the building blocks -------------------------------------------------
 module block(b) {
     x0 = b[0]; l = b[1]; y0 = b[2]; w = b[3]; plate = b[4]; rise = b[5]; kind = b[6]; ov = b[7]; sid = b[8];
-    wall_paint(sid) fbox(x0, y0, 0.5, l, w, plate - 0.5);
+    if (!DEPOT_INTERIOR) wall_paint(sid) fbox(x0, y0, 0.5, l, w, plate - 0.5);
     if (sid == 0) paint("trim") {                                   // belt course, water table, corner boards
         fbox(x0 - 0.15, y0 - 0.15, FLOOR + WAIN - 0.2, l + 0.3, w + 0.3, 0.35);
         fbox(x0 - 0.15, y0 - 0.15, 0.5, l + 0.3, w + 0.3, 0.4);
@@ -119,15 +130,15 @@ module block(b) {
             translate([s ? ft(x0 + l) : ft(x0), ft(y), ft(soffit - h)]) rotate([0, 0, s ? -90 : 90]) bracket(d, h);
     }
     paint("foundation") fbox(x0, y0, 0, l, w, 0.5);
-    roof(x0, l, y0, w, plate, rise, kind, ov);
-    gable_ends(x0, l, y0, w, plate, rise, kind, sid);
+    if (DEPOT_ROOF) { roof(x0, l, y0, w, plate, rise, kind, ov);
+                     gable_ends(x0, l, y0, w, plate, rise, kind, sid); }
 }
 module pavilion(p) {
     x0 = p[0]; l = p[1]; y0 = p[2]; w = p[3]; plate = p[4]; nx = p[8]; ny = p[9];
     paint("trim") for (i = [0 : nx - 1], j = [0 : ny - 1])
         fbox(x0 + 0.3 + i * (l - 1.6) / max(nx - 1, 1), y0 + 0.3 + j * (w - 1.6) / max(ny - 1, 1), 0, 1, 1, plate);
     paint("trim") { fbox(x0, y0, plate - 1, l, 0.8, 1); fbox(x0, y0 + w - 0.8, plate - 1, l, 0.8, 1); }
-    roof(x0, l, y0, w, plate, p[5], p[6], p[7]);
+    if (DEPOT_ROOF) roof(x0, l, y0, w, plate, p[5], p[6], p[7]);
 }
 
 // ---- openings ------------------------------------------------------------
@@ -172,13 +183,80 @@ module bay(B, x, side, w, d, plate, sid) {
 }
 
 // ---- the whole depot -------------------------------------------------------
-module depot(blocks, pavs = [], wins = [], doors = [], bays = [], chims = [], plat = 0, main = 0) {
+module depot(blocks, pavs = [], wins = [], doors = [], bays = [], chims = [], plat = 0, main = 0, rooms = []) {
     B = blocks[main];
     for (b = blocks) block(b);
+    if (DEPOT_INTERIOR) {
+        difference() {                                              // hollow walls of all blocks together
+            for (b = blocks) wall_paint(b[8]) fbox(b[0], b[2], 0.5, b[1], b[3], b[4] - 0.5);
+            for (b = blocks) fbox(b[0] + WALL, b[2] + WALL, FLOOR, b[1] - 2 * WALL, b[3] - 2 * WALL,
+                                  b[4] - FLOOR - (DEPOT_ROOF ? 0.4 : -0.2));
+            for (o = wins)  on_face(blocks[o[5] == undef ? main : o[5]], o[0], o[1])
+                translate([-ft(o[2]) / 2, ft(o[4]), -ft(WALL + 0.5)]) cube([ft(o[2]), ft(o[3]), ft(WALL + 0.6)]);
+            for (o = doors) on_face(blocks[o[5] == undef ? main : o[5]], o[0], o[1])
+                translate([-ft(o[2]) / 2, ft(FLOOR), -ft(WALL + 0.5)]) cube([ft(o[2]), ft(o[3]), ft(WALL + 0.6)]);
+        }
+        for (b = blocks) paint("doors") fbox(b[0] + WALL, b[2] + WALL, FLOOR - 0.05, b[1] - 2 * WALL, b[3] - 2 * WALL, 0.05);
+        interior(blocks[main], rooms);
+    }
     for (p = pavs) pavilion(p);
     for (o = wins)  on_face(blocks[o[5] == undef ? main : o[5]], o[0], o[1]) window(o[2], o[3], o[4]);
     for (o = doors) on_face(blocks[o[5] == undef ? main : o[5]], o[0], o[1]) door(o[2], o[3], o[4]);
     for (o = bays)  let (K = blocks[o[4] == undef ? main : o[4]]) bay(K, o[0], o[1], o[2], o[3], K[4], K[8]);
     for (c = chims) paint("chimney") { fbox(c[0] - 0.8, c[1] - 0.8, 4, 1.6, 1.6, c[2] - 4); fbox(c[0] - 1, c[1] - 1, c[2] - 0.5, 2, 2, 0.5); }
     if (plat != 0) paint("platform") fbox(plat[0], B[2] + B[3], 0, plat[1], plat[2], plat[3]);
+}
+
+// ---- interiors (Tom 13 Dec 2026) ---------------------------------------------------------
+// Best-guess fittings of a Milwaukee Road country depot: plaster partitions, wood floor, benches,
+// coal stove, agent's desk with telegraph table, ticket counter, safe, baggage cart, freight scale,
+// crates.  Colours use the existing paints (stucco = plaster, doors = wood, trim = iron) so the
+// coloured GLB export needs no change.  Every interior is an ESTIMATE unless a plan says otherwise.
+function default_rooms(l) = l <= 30 ? [[0, l * 0.62, 0], [l * 0.62, l * 0.38, 1]]
+                          : l <= 50 ? [[0, l * 0.45, 0], [l * 0.45, l * 0.25, 1], [l * 0.70, l * 0.30, 3]]
+                          :           [[0, l * 0.40, 0], [l * 0.40, l * 0.18, 1], [l * 0.58, l * 0.14, 2], [l * 0.72, l * 0.28, 3]];
+module interior(B, rooms = []) {
+    x0 = B[0]; l = B[1]; y0 = B[2]; w = B[3]; plate = B[4];
+    R = len(rooms) > 0 ? rooms : default_rooms(l);
+    yi = y0 + WALL; wi = w - 2 * WALL; hi = plate - FLOOR - 0.4;
+    for (i = [0 : len(R) - 1]) {
+        r = R[i]; rx = x0 + r[0]; rl = r[1];
+        if (i > 0) paint("stucco") {                                     // partition with a doorway in the middle
+            fbox(rx - 0.2, yi, FLOOR, 0.4, wi / 2 - 1.75, hi);
+            fbox(rx - 0.2, yi + wi / 2 + 1.75, FLOOR, 0.4, wi / 2 - 1.75, hi);
+            fbox(rx - 0.2, yi + wi / 2 - 1.75, FLOOR + 7.5, 0.4, 3.5, max(hi - 7.5, 0.1));
+        }
+        room(r[2], rx + (i > 0 ? 0.2 : WALL), rl - (i > 0 ? 0.2 : WALL) - (i == len(R) - 1 ? WALL : 0.2), yi, wi, i == 0, i == len(R) - 1);
+        if (i < len(R) - 1 && (r[2] == 0 || r[2] == 4) && R[i + 1][2] == 1)    // ticket window shelf into the office
+            paint("doors") fbox(rx + rl - 0.9, yi + wi / 2 - 4, FLOOR + 3.4, 0.9, 2.2, 0.15);
+    }
+}
+module bench(x, y, l, back = 1) {                                      // along x, seat 1.5 ft deep
+    paint("doors") { fbox(x, y, FLOOR, l, 1.5, 1.4); fbox(x, back ? y + 1.3 : y, FLOOR, l, 0.2, 3); }
+}
+module room(kind, x, l, y, w, first, last) {
+    if (kind == 0 || kind == 4) {                                       // waiting rooms
+        bench(x + 1, y, min(l - 2, 14), 0);                             // along the town wall, back to the wall
+        bench(x + 1, y + w - 1.5, min(l - 2, 14), 1);                   // along the track wall
+        if (l > 16 && w > 14) { bench(x + 4, y + w / 2 - 1.5, l - 8, 0); bench(x + 4, y + w / 2, l - 8, 1); }
+        paint("trim") { fbox(x + l / 2 - 1, y + w / 2 + (l > 16 ? 3.5 : -1), FLOOR, 2, 2, 3.2);   // coal stove
+                        fbox(x + l / 2 - 0.3, y + w / 2 + (l > 16 ? 4.2 : -0.3), FLOOR + 3.2, 0.6, 0.6, 5); }
+    }
+    if (kind == 1) paint("doors") {                                     // agent / ticket office
+        fbox(x + l / 2 - 2.5, y + w - 2.6, FLOOR, 5, 2.4, 2.6);          // agent's desk at the track-side bay
+        fbox(x + l / 2 - 1.5, y + w - 5, FLOOR, 1.5, 1.5, 1.6);          // chair
+        fbox(x + 0.2, y + w / 2 - 4, FLOOR, 2.2, 6, 3.4);                // ticket counter at the waiting room
+        fbox(x + l - 3, y + 0.2, FLOOR, 2.5, 1.2, 6.5);                  // ticket case / pigeonholes
+        paint("trim") fbox(x + l - 3, y + w / 2, FLOOR, 2.2, 2.2, 3.2);  // safe
+    }
+    if (kind == 2 || kind == 3) {                                       // baggage / freight
+        paint("trim") fbox(x + 1.5, y + w / 2 - 2.5, FLOOR, 4, 5, 0.3);  // platform scale
+        paint("trim") fbox(x + 1.5, y + w / 2 - 2.5, FLOOR, 0.4, 0.4, 4.5);
+        paint("doors") for (i = [0 : max(0, floor((l - 8) / 4))]) fbox(x + 7 + i * 4, y + 0.6 + (i % 2) * 1.5, FLOOR, 3, 2.5, 2 + (i % 3) * 0.8);
+        if (kind == 2) paint("doors") { fbox(x + l / 2 - 1.5, y + w - 4.5, FLOOR + 1, 7, 3, 0.4);    // baggage cart
+                                        fbox(x + l / 2 - 1.5, y + w - 4.5, FLOOR, 0.4, 3, 1); }
+    }
+    if (kind == 5) paint("doors") {                                     // agent's living quarters
+        fbox(x + 2, y + 2, FLOOR, 4, 3, 2.5); fbox(x + l - 7, y + w - 5, FLOOR, 6.5, 4.5, 2);
+    }
 }

@@ -47,6 +47,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+DEPOT_INTERIOR = false;   // this station draws its own interior (builder interiors added 13 Dec 2026)
 FLOOR = 1.0;     // floor above grade (cement steps; B-1628)
 WAIN  = 2.4;     // belt 3.4 ft above grade
 AS_BUILT = true; // true: layout reversed as built (waiting room west); false: as drawn

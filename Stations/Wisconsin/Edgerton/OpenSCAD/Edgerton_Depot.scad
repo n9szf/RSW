@@ -48,6 +48,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+DEPOT_INTERIOR = false;   // this station draws its own interior (builder interiors added 13 Dec 2026)
 PRESENT = false;
 INTERIOR = true;        // best-guess 1907 rooms and furniture (see INTERIOR below)
 CUTAWAY = false;        // true: leave off the roofs and ceilings to look inside

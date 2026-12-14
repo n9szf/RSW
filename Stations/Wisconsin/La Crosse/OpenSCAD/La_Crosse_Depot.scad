@@ -39,6 +39,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+DEPOT_INTERIOR = false;   // this station draws its own interior (builder interiors added 13 Dec 2026)
 
 // COLOURS from photos 03 (1974), 04 (2025) and 05 (2026), shades averaged between sun
 // and shade.  Quoins are drawn with the "doors" paint (dark brown) because the builder's

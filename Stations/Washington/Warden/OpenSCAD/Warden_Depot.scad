@@ -66,6 +66,7 @@ COL_WAIN   = ERA == 1 ? "#5B3F2A" : ERA == 2 ? "#55585A" : "#E6DFC8";   // wains
 COL_SIGN   = "#ECE8DC";  COL_LETTER = "#1E1E1E";
 COL_LINING = "#D8CCA6";  COL_FLOOR = "#9C7A52";  COL_FURN = "#6B4A2E";  COL_IRON = "#2B2B2B";  COL_BED = "#E4E0D4";
 include <../../../_common/rsw_depot.scad>
+DEPOT_INTERIOR = false;   // this station draws its own interior (builder interiors added 13 Dec 2026)
 
 FLOOR = 1.8;  WAIN = 3.5;
 COL_BODY  = ERA == 1 ? "#D8C48E" : ERA == 2 ? "#BDBDB6" : "#E6DFC8";    // buff / standard light gray / cream

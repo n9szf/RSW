@@ -30,6 +30,7 @@
 SCALE = 29;
 COL_WAIN  = "#7B8183";   // darker gray V-ceiling wainscot
 include <../../../_common/rsw_depot.scad>
+DEPOT_INTERIOR = false;   // this station draws its own interior (builder interiors added 13 Dec 2026)
 // colours from the photo (station values win over the builder's)
 COL_BODY  = "#C3C5BD";   // pale gray siding
 COL_TRIM  = "#DCDDD4";   // light trim, corner boards, frames
