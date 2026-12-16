@@ -24,6 +24,12 @@
 //   - ERA 1 = Milwaukee standard light gray / dark gray trim (Tom's default for depots, 24 Nov 2026).
 //     ERA 2 = as photographed 1961-66: cream body with white trim (colour read off one faded slide).
 //
+//  INTERIOR (backfill 15 Dec 2026, ESTIMATE - no plan found): INTERIOR = true draws a wood floor,
+//   plaster partitions and the shared builder's fittings: agent's office at the west end with the bay
+//   (desk, ticket counter and case, safe) 0-12 ft, waiting room 12-25 ft (benches, stove), agent's living
+//   quarters 25-40 ft (the agent lived here - fenced yard at the east end). DEPOT_ROOF = false takes the
+//   roof off to look in. Kit parts are unchanged.
+//
 //  x along the track, x = 0 WEST end (bay end), y = 0 town (south) side, track (north) side +y, feet.
 //  SCALE: 29 = G, 48 = O, 87 = HO.
 //  PART: "all" (assembled, coloured) or a kit part laid flat for printing:
@@ -37,6 +43,7 @@ SECTION = 0;
 BED     = 240;      // usable print bed, mm
 ERA     = 2;
 NAME    = "BOYLSTON";
+INTERIOR = true;    // rooms and fittings (ESTIMATE); assembled model only
 COL_SHING  = ERA == 2 ? "#D9D2BC" : "#B2B2AB";   // gable shingles (set before the include)
 COL_SKIRT  = ERA == 2 ? "#CFC8B2" : "#55585A";   // vertical-board skirt below the floor line
 COL_SIGN   = "#ECE8DC";  COL_LETTER = "#1E1E1E";
@@ -198,7 +205,22 @@ module body(with_bay = true) {
     boards();
     paint("foundation") FT() cube([L, W, 0.5]);
 }
-module assembled() { body(); main_roof(); chimneys(); brackets(); platform(); }
+module assembled() { body(); if (DEPOT_ROOF) main_roof(); chimneys(); brackets(); platform(); if (INTERIOR) interior_b(); }
+
+// ---- interior (ESTIMATE, 15 Dec 2026): office | waiting | living quarters ----------------------
+BROOMS = [[0, 12, 1], [12, 13, 0], [25, 15, 5]];
+module interior_b() {
+    yi = TW; wi = W - 2 * TW; hi = PLATE - FLOOR - 0.3;
+    paint("doors") fbox(TW, TW, FLOOR - 0.1, L - 2 * TW, W - 2 * TW, 0.1);            // wood floor
+    for (i = [0 : len(BROOMS) - 1]) let (r = BROOMS[i], rx = r[0]) {
+        if (i > 0) paint("stucco") {                                                  // partitions, doorway in the middle
+            fbox(rx - 0.2, yi, FLOOR, 0.4, wi / 2 - 1.5, hi);
+            fbox(rx - 0.2, yi + wi / 2 + 1.5, FLOOR, 0.4, wi / 2 - 1.5, hi);
+            fbox(rx - 0.2, yi + wi / 2 - 1.5, FLOOR + 7.2, 0.4, 3, hi - 7.2);
+        }
+        room(r[2], rx + (i > 0 ? 0.2 : TW), r[1] - (i > 0 ? 0.2 : TW) - (i == len(BROOMS) - 1 ? TW : 0.2), yi, wi, i == 0, i == len(BROOMS) - 1);
+    }
+}
 
 // ---- kit: lay parts flat and cut them to the print bed ------------------------------------
 module tiles(ex, ey) {

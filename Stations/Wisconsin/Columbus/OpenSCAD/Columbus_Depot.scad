@@ -28,6 +28,9 @@
 //  Town side (rev 4b, IMG_2918-2923, 2938): two short diamond lights, red door with diamond
 //   transom and sidelight, annex with two diamond windows, office door, diamond triplet with fluted
 //   mullions, one more diamond window. The overhead door at the east end is a later change - left out.
+//  Tom's photos 4 Jul 2023 (20230704_112023-112211, sent 15 Dec 2026, rev 5): the track-side window
+//   between the east porch and the baggage door has the diamond upper sash too; the baggage double
+//   door is BLACK with an X brace in each leaf's upper half (drawn dark gray - the builder has no black).
 //  ESTIMATE: toilet annex height, porch ceiling, exact window spacing on the town side,
 //   lookout size (4x7 in) and spacing (3 ft), diamond sashes only where photographed (town side).
 //  COLOURS: Tom's own photos (Research Library / RSW / Stations / Wisconsin / Columbus /
@@ -207,6 +210,19 @@ module diamond_upper(w, h, sill) {
 }
 paint("sash") for (o = WINS) if (len([for (d = DIA_SIDES) if (d == o[1]) 1]) > 0)
     on_face(BLOCKS[o[5] == undef ? 0 : o[5]], o[0], o[1]) diamond_upper(o[2], o[3], o[4]);
+// track-side east single window also has the diamond sash (20230704_112118, rev 5)
+paint("sash") on_face(BLOCKS[1], 74, 1) diamond_upper(3, 6.7, 4.3);
+
+// ---- baggage double door, track side (20230704_112118, 112128): black, X brace in each leaf's upper half ----
+// dark gray "roof" paint stands in for black (no black paint in the builder); braces stand 1 in proud
+paint("roof") {
+    fbox(90.5 - 3.25, YT + 0.12, FLOOR, 6.5, 0.1, 8.5);
+    for (k = [0, 1]) let (x0 = 90.5 - 3.25 + k * 3.25 + 0.25, w = 2.75, z0 = FLOOR + 4.6, h = 3.6)
+        for (m = [0, 1]) hull() {
+            fbox(m ? x0 + w - 0.3 : x0, YT + 0.2, z0, 0.3, 0.1, 0.3);
+            fbox(m ? x0 : x0 + w - 0.3, YT + 0.2, z0 + h - 0.3, 0.3, 0.1, 0.3);
+        }
+}
 
 // ---- diamond lattice, w x h ft, n diamonds across, diamond height / width = tall ----
 module lattice(w, h, n, tall, t = MUNTIN) let (cw = w / n, a = atan(tall)) intersection() {

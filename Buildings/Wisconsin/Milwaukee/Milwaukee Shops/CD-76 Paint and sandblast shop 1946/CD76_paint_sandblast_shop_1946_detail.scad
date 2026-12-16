@@ -31,7 +31,23 @@ module bldg_cd76_paint_sandblast_shop_1946_detail(part="all", era=1947, interior
         // ---- detail (detail_lib.scad) ----
         dress_rect(-1638, -1276, 287, 125, 30, "steel", part, []);
         poly_trusses([[-1638,-1338.5],[-1351.0,-1338.5],[-1351.0,-1213.5],[-1638,-1213.5]], 30, 20, part, interior);
+        if (interior) cd76_rev10(part, era);   // rev 10 contents (detail_lib props)
     }
+}
+
+
+// ---- rev 10 (15 Dec 2026): contents by building name and use - best guess, low polygon ----
+
+module cd76_rev10(part, era) {
+    if (dshow(part, "steel")) {
+        for (s = [-1, 1]) translate([-1540, -1276 + s*11 - 0.2, 0.5]) cube([110, 0.4, 20]);    // spray booth walls round the middle track
+        translate([-1540, -1287, 20.5]) cube([110, 22, 0.4]);
+        for (x = [-1530 : 20 : -1440]) translate([x, -1288.5, 12]) rotate([90, 0, 0]) difference() { cylinder(d=5, h=1.5, center=true, $fn=16); cylinder(d=4.4, h=2, center=true, $fn=16); }   // exhaust fans
+        difference() { translate([-1636, -1312, 0.5]) cube([80, 24, 18]); translate([-1635.5, -1311.5, 0]) cube([79, 23, 18]); translate([-1640, -1307, 0]) cube([10, 14, 16]); }   // sandblast room
+    }
+    if (dshow(part, "concrete")) translate([-1635, -1311, 0.55]) cube([78, 22, 0.25]);           // grit on the floor
+    for (x = [-1420 : 15 : -1370]) barrel_group(x, -1335, 6, part);                             // paint drums
+    if (dshow(part, "steel")) for (x = [-1620 : 50 : -1370]) hanging_lamp(x, -1240, 30, 8, part);
 }
 
 bldg_cd76_paint_sandblast_shop_1946_detail(PART, ERA, INTERIOR);

@@ -25,3 +25,13 @@ Wall and ridge heights where not written on the sheet, window count and spacing,
 ## Colours (photos, 24 Nov 2026)
 railpictures.net (Greg Mross) colour photo before the 1993 move: pale yellow body #D2BC82, maroon-brown trim and wainscot #6E4040, green shingles #4F5C4C, red brick chimney. This was a later repaint; the Milwaukee Road standard was light gray with dark gray trim (the builder default).
 Photos: RSW/reference/Station photos web/Monroe/ (index.csv there lists the source of each).
+
+## Colours and details from Tom's photo (15 Dec 2026)
+Colour slide, winter, late 1960s (MILW caboose, 1960s cars): `reference/Station photos web/Monroe/08 Monroe depot winter late 1960s (Tom).png`.
+- Milwaukee Road era colours (white-balanced on the snow): light tan body #BCA48F, dark maroon-brown trim, brackets and board wainscot #5E4A48, dark gray shingles #4F5058, red brick chimney. These replace the 1989 repaint colours above. The model now uses them.
+- Seen in the photo: deep curved brackets under the flared eaves all round, the gabled wall dormer sided like the walls, one big brick chimney at the roof peak, MONROE board under the eave on the track side, a bench on the platform, and a separate gabled building with its own chimney joined by a low canopy to the west (probably the baggage/freight house - not modelled yet, TDQ).
+- Rooms (shared-builder interior): women's waiting 0-19.5 ft, office with the octagonal bay 19.5-30.5 ft, general waiting 30.5-50.5 ft, baggage 50.5-62.5 ft (the sheet gives the office 11 ft and baggage 12 ft; the split of the waiting rooms is ESTIMATE).
+- Now HAND-BUILT: in CUSTOM in `_common/generator/make_depots.py`, so the generator leaves it alone.
+
+## Where it is now (Tom, 15 Dec 2026)
+Tom: the depot was moved to the place in this map link: https://maps.apple/p/DqAz3f909k.oE6 (Claude could not open Apple Maps links). This agrees with the 1993 move by Historic Monroe to 21st St and WI 69, where it is the National Historic Cheesemaking Center. Still stands: yes (moved).

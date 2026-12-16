@@ -38,11 +38,14 @@ module ld01_roundhouse_detail(part="all", era=1947, interior=true) {
     if (era >= 1880 && era <= 1985) {
         stand = era < 1960 ? [[0, RH1_NB-1]] : [[22, 40]];
         rh_detail(RH1[0], RH1[1], RH1_N, RH1_A0, RH1_NB, RH1_RI, RH1_RO, RH1_RP, stand, true, part, interior, "cream", era);
+        if (interior) rh_rev10(RH1[0], RH1[1], RH1_N, RH1_A0, RH1_RI, RH1_RO, era < 1960 ? [0 : RH1_NB-1] : [22 : 40], era, part);   // rev 10
+        if (interior && dshow(part, "track")) translate([RH1[0], RH1[1], 0]) rotate([0, 0, RH1_A0 + 6*360/RH1_N])
+            rotate_extrude(angle=3*360/RH1_N, $fn=24) translate([RH1_RI + 44, 0.52]) square([5, 0.06]);   // drop pit across three stalls (E)
         // engines: steam to 1955, then diesels; after the cutback units also stand on the open tracks
         if (dshow(part, "cars")) translate([RH1[0], RH1[1], 0]) {
-            for (i = [3, 9, 16, 26, 31, 37]) rotate([0, 0, RH1_A0 + (i+0.5)*360/RH1_N])
+            for (i = [3, 9, 16, 26, 31, 37]) if (!interior) rotate([0, 0, RH1_A0 + (i+0.5)*360/RH1_N])
                 if (interior || era >= 1960) { if (era < 1955) steam_loco(RH1_RO-8, 0, 90, 180); else diesel(RH1_RI+10, 0, 56); }
-            if (era >= 1960) for (i = [2, 5, 7, 12, 14, 19]) rotate([0, 0, RH1_A0 + (i+0.5)*360/RH1_N]) diesel(RH1_RI+6, 0, 56);
+            if (era >= 1960 && !interior) for (i = [2, 5, 7, 12, 14, 19]) rotate([0, 0, RH1_A0 + (i+0.5)*360/RH1_N]) diesel(RH1_RI+6, 0, 56);
         }
     }
 }

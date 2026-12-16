@@ -14,6 +14,12 @@ What it does
   4. Writes DONE - Milwaukee Shops renders.txt with start/finish times.
 
 --test : 960x540, 16 samples, first two views only (quick camera check)
+--engine eevee : render in EEVEE (the movie engine) instead of Cycles
+--clean : plain colours, no grime (the .glb export always uses plain colours)
+--outdir / --tag : where the pictures go and a suffix for their names
+
+rev 10 (15 Dec 2026): procedural grime on every material from grime.py, by era
+(1947 working soot; 1975 faded, rust, weeds, boarded and broken panes).
 """
 import bpy, sys, os, glob, shutil, subprocess, time, math, argparse
 from mathutils import Vector
@@ -23,7 +29,7 @@ SCAD = os.path.join(HERE, "milwaukee_shops.scad")
 STL_DIR = os.path.join(HERE, "_stl")
 OUT_DIR = os.path.join(HERE, "Renders", "Shops")
 FT = 0.3048
-TITLE = "Milwaukee Road Shops, Menomonee Valley - {era}, layout rev 9 (DNR outlines, 1944 plan track and buildings, 1975 map; detailed LD-1, LD-3, LD-34..37, RH-2, CD-9, 25, 50, 70, 76)"
+TITLE = "Milwaukee Road Shops, Menomonee Valley - {era}, layout rev 10 grime (DNR outlines, 1944 plan track and buildings, 1975 map; detailed LD-1, LD-3, LD-34..37, RH-2, CD-9, 25, 50, 70, 76)"
 
 PARTS = {  # part -> (base colour RGB, roughness, metallic, transmission)
     "ground":  ((0.20, 0.19, 0.17), 0.95, 0.0, 0.0),   # cinders
@@ -40,6 +46,9 @@ PARTS = {  # part -> (base colour RGB, roughness, metallic, transmission)
     "stacks":  ((0.36, 0.30, 0.25), 0.90, 0.0, 0.0),
     "water":   ((0.08, 0.12, 0.11), 0.05, 0.0, 0.0),
     "viaduct": ((0.45, 0.45, 0.43), 0.80, 0.0, 0.0),
+    "wood":    ((0.30, 0.22, 0.14), 0.85, 0.0, 0.0),   # rev 10: turntable decks, plank screens
+    "green":   ((0.16, 0.30, 0.18), 0.70, 0.0, 0.0),   # rev 10: turntable cab roofs
+    "loco":    ((0.045, 0.043, 0.040), 0.55, 0.2, 0.0), # rev 10: steam locomotives (engine black)
 }
 
 # name: (camera location m, target m, lens mm, ortho_scale or None)
@@ -55,6 +64,9 @@ VIEWS = {   # metres; DNR frame: x east (0 = west face of 35th St viaduct), y no
     "transfer_table_car":  ((-440.0, -400.0, 40.0), (-493.5, -350.5, 0), 35, None),    # rev 9e
     "transfer_table_loco": ((-91.4, -158.5, 73.2), (-231.6, -158.5, 0), 35, None),   # rev 9f: down the pit from the east
     "wash_rack":           ((9.1, -253.0, 21.3), (-29.9, -213.4, 1.5), 35, None),   # rev 9f: rack moved to x -98 ft
+    "ld36_northeast":      ((-91.4, -115.8, 51.8), (-189.0, -189.0, 6.1), 30, None),  # rev 10: rebuilt LD-36 over the loco transfer pit
+    "ld36_south":          ((-196.0, -262.0, 38.0), (-189.6, -205.0, 8.0), 30, None), # rev 10: aisle, annex and the 150 ft chimney
+    "turntable_rh1":       ((-182.9, -36.6, 27.4), (-211.2, -60.0, 0.0), 35, None),   # rev 10: turntable deck, cab, power arch
 }
 
 BACKEND = []
@@ -82,6 +94,10 @@ def args():
     p.add_argument("--glb", default="", help="also write the site as a .glb (metres, Y up) to this path")
     p.add_argument("--glb_skip", default="", help="parts left out of the .glb, comma list (e.g. ties)")
     p.add_argument("--draco", action="store_true", help="Draco-compress the .glb")
+    p.add_argument("--engine", default="cycles", choices=["cycles", "eevee"])
+    p.add_argument("--clean", action="store_true", help="no grime, plain colours")
+    p.add_argument("--outdir", default="", help="picture folder (default Renders/Shops)")
+    p.add_argument("--tag", default="", help="suffix for picture names")
     return p.parse_args(argv)
 
 def find_openscad():
@@ -122,7 +138,19 @@ def export_parts(osc):
         if r.returncode != 0 or not os.path.exists(out):
             log(r.stderr[-800:]); raise SystemExit(f"OpenSCAD failed on {part}")
 
+
+# ---------------------------------------------------------------- grime (rev 10, 15 Dec 2026)
+# "It was a shop: very dirty."  The grime itself lives in grime.py next to this
+# script (also used by render_shops_movie.py): soot darkest high up and under
+# eaves, streaks, splash band, brick coursing, oily cinders; 1975 faded with
+# rust, weeds and broken / boarded / painted panes.
+sys.path.insert(0, HERE)
+import grime
+
+GRIME_ON = True
 def material(name, rgb, rough, metal, trans):
+    if GRIME_ON:
+        return grime.grime_material(name, rgb, rough, metal, grime.KIND.get(name, "plain"), ERA)
     m = bpy.data.materials.new("RSW_" + name); m.use_nodes = True
     b = m.node_tree.nodes.get("Principled BSDF")
     b.inputs["Base Color"].default_value = (*rgb, 1)
@@ -167,6 +195,23 @@ def build_scene(a):
     gp = bpy.context.active_object; gp.name = "Valley_floor"
     gp.data.materials.append(material("valley", (0.16, 0.17, 0.12), 0.95, 0.0, 0.0))
     # render settings
+    w_, h_ = (960, 540) if a.test else map(int, a.res.lower().split("x"))
+    if a.engine == "eevee":
+        for eng in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
+            try: sc.render.engine = eng; break
+            except Exception: pass
+        ee = sc.eevee
+        for k, v in (("taa_render_samples", 16 if a.test else min(a.samples, 64)),
+                     ("use_shadows", True), ("use_raytracing", False),
+                     ("shadow_ray_count", 2), ("shadow_step_count", 6),
+                     ("fast_gi_method", "GLOBAL_ILLUMINATION"), ("use_fast_gi", True),
+                     ("horizon_quality", 0.5), ("fast_gi_distance", 4.0)):
+            try: setattr(ee, k, v)
+            except Exception: pass
+        sun.data.angle = math.radians(1.5)
+        log("engine: " + sc.render.engine)
+        sc.render.resolution_x, sc.render.resolution_y = w_, h_
+        return _finish(sc, a)
     sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
     if a.gpu:
         try:
@@ -180,11 +225,13 @@ def build_scene(a):
             sc.cycles.device = "GPU"; log("GPU render: " + pr.compute_device_type)
         except Exception as e:
             log("GPU not available, using CPU: %s" % e)
-    w_, h_ = (960, 540) if a.test else map(int, a.res.lower().split("x"))
     sc.render.resolution_x, sc.render.resolution_y = w_, h_
     sc.cycles.samples = 16 if a.test else a.samples
     try: sc.cycles.use_denoising = True
     except Exception: pass
+    return _finish(sc, a)
+
+def _finish(sc, a):
     vts = [i.identifier for i in sc.view_settings.bl_rna.properties["view_transform"].enum_items]
     for vt in ("AgX", "Filmic"):
         if vt in vts: sc.view_settings.view_transform = vt; break
@@ -211,7 +258,10 @@ def add_camera(sc, name, loc, tgt, lens, ortho):
 def main():
     t0 = time.time(); a = args()
     log("start " + time.strftime("%Y-%m-%d %H:%M:%S"))
-    global ERA, INTERIOR; ERA = a.era; INTERIOR = a.interior
+    global ERA, INTERIOR, GRIME_ON, OUT_DIR; ERA = a.era; INTERIOR = a.interior
+    GRIME_ON = not (a.clean or a.glb)     # glTF can't carry procedural grime
+    if a.outdir: OUT_DIR = a.outdir
+    log(f"grime: {'on, ' + ('1975 faded' if ERA >= 1960 else '1947 working soot') if GRIME_ON else 'off'}")
     osc = find_openscad(); pick_backend(osc); log(f"backend: {BACKEND or 'default'}")
     export_parts(osc)
     sc = build_scene(a)
@@ -243,7 +293,7 @@ def main():
     for n in names:
         if n not in VIEWS: log("unknown view " + n); continue
         cam = add_camera(sc, n, *VIEWS[n]); sc.camera = cam
-        out = os.path.join(OUT_DIR, f"Milwaukee_Shops_{ERA}_{n}{'_TEST' if a.test else ''}.png")
+        out = os.path.join(OUT_DIR, f"Milwaukee_Shops_{ERA}_{n}{a.tag}{'_TEST' if a.test else ''}.png")
         sc.render.filepath = out
         t = time.time(); log(f"rendering {n} ...")
         bpy.ops.render.render(write_still=True)

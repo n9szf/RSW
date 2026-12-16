@@ -6,7 +6,9 @@ COLS = json.load(open('/tmp/gen/colours.json'))
 CUSTOM = {'Columbus', 'Milton', 'Mayville', 'Corliss', 'Richland_Center',
           'Winona', 'Red_Wing', 'Great_Falls', 'Mitchell', 'Owatonna', 'Ontonagon', 'Channing', 'St_Maries', 'Fargo', 'Prairie_du_Chien',
           'Sanborn', 'Hastings', 'Crivitz', 'Lanark', 'Deerfield', 'Montevideo', 'Merrill', 'Wausau', 'Wabasha', 'Lewistown', 'Beloit',
-          'Lake_City', 'Ortonville', 'Charles_City', 'Seymour', 'Wolsey', 'Emmetsburg', 'Wausaukee', 'Tama', 'Postville', 'Freeport'}   # nightly buildings 12 Dec 2026 evening (hand-built)   # nightly buildings 12 Dec 2026 (hand-built)   # nightly buildings 11 Dec 2026 (hand-built)   # Milton hand-built from B-1626/B-1628, 10 Dec 2026   # hand-built files - do not overwrite
+          'Lake_City', 'Ortonville', 'Charles_City', 'Seymour', 'Wolsey', 'Emmetsburg', 'Wausaukee', 'Tama', 'Postville', 'Freeport', 'Monroe',
+          'Spencer', 'Olivia', 'Faribault', 'Oshkosh', 'Hettinger', 'Sagola', 'Ringling', 'Bedford', 'Champion', 'Menominee',
+          'Wells', 'Canton', 'Marmarth', 'Lone_Rock', 'Farmington', 'Marengo', 'Mount_Carroll', 'McLaughlin', 'Woonsocket', 'Mapleton'}   # nightly buildings 16 Dec 2026 (hand-built)   # nightly buildings 15 Dec 2026 (hand-built)   # nightly buildings 12 Dec 2026 evening (hand-built)   # nightly buildings 12 Dec 2026 (hand-built)   # nightly buildings 11 Dec 2026 (hand-built)   # Milton hand-built from B-1626/B-1628, 10 Dec 2026   # hand-built files - do not overwrite
 for key, d in S.items():
     if key in CUSTOM: continue
     if key in COLS:

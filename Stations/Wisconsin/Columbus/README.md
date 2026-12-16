@@ -52,3 +52,9 @@ Photos: IMG_9949-9951 (Research Library) and IMG_0849-0852 (sent in chat 26 Nov)
 - East porch entrance (IMG_2926): white frame, red door, diamond sidelights and transom. West porch lined with brick (IMG_2925, 2929).
 - Leaf ornaments along the pediment's raking cornice and small blocks in the frieze (IMG_2930).
 - TILE_ROOF = true at the top of the file gives the 1906 red tile roof.
+
+## Rev 5 (15 Dec 2026) - Tom's photos of 4 Jul 2023
+Photos 20230704_112023 to 112211 (12, all sides; sent in chat 15 Dec) in Research Library / RSW / Stations / Wisconsin / Columbus / Photos (private).
+- Track-side window between the east porch and the baggage door has the diamond upper sash (added).
+- Baggage double door (track side) is black with an X brace in each leaf's upper half (added; drawn dark gray - the builder has no black paint).
+- Confirmed as modelled: brick-lined west porch with a black door, office triplet with fluted mullions, COLUMBUS panel, blind fan in the pediment with leaf ornaments, white beadboard soffits on flat lookouts, fieldstone chimney, two small plain windows on the east end, town-side diamond windows and red door. Overhead door and deck at the east end are later changes (still left out).

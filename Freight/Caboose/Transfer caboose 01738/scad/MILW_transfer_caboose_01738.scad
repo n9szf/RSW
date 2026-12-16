@@ -9,6 +9,21 @@
 //   model of 01731 (same series; BLT 8-57, LT WT 45700); details from Kehoe
 //   "Milwaukee Road's Steel Cabooses" ch.3 and a ctcpix close-up of the end and steps.
 //   Not yet checked against a drawing.
+// v7 (12/15/2026): curved hand rail now sweeps from the post back toward the cab, down to the side
+//   sill (photos, Walthers 01731); flatter roof with a thin edge (TDQ-870); short vent pipe beside
+//   the stack, SMALL_SIDE_WIN option (2010 photo, TDQ-871); as-built option ETRM_TODAY = false adds
+//   poling pockets and marker lamp brackets on the end sills, a T roof walk with signal stands and one
+//   end ladder (TDQ-872 / TDQ-544); interior from the 1966 plan, part "interior" (TDQ-873).
+// v6 (12/15/2026): frame reworked to the 1966 Car and Locomotive Cyclopedia floor plan of the
+//   MILW terminal caboose (TDQ-869): 30 ft 0 3/4 in over end sills, deck plates 8 ft 6 1/2 in,
+//   end sills 9 ft 7 in (A end) and 8 ft 11 in (B end), truck centres 14 ft 4 1/2 in, platforms
+//   9 ft 2 1/4 in (A) and 8 ft 10 1/2 in (B), stairs 2 ft 5 7/8 in, end doors 2 ft 3 1/4 in.
+//   Frame built of C channel (Tom): side sills are channels with the flanges facing out, centre
+//   sill two channels back to back, channel crossbearers.  A end = -X, B end = +X.
+// v5 (12/15/2026): trucks are the printed Andrews truck from the shared truck library
+//   (RSW / export / Trucks / Freight Andrews 5 ft 6 in (transfer caboose)), G and O; HO uses
+//   bought trucks. Body bolster made shallower to clear the sideframe tops, with a centre pad
+//   down to the truck centre plate (22 mm above rail in G) and a pilot hole for the pivot screw.
 // v4 (11/21/2026): Tom - no raised lettering; THE MILWAUKEE ROAD, the road numbers and the
 //   sill stencils will be decals. LETTERING = "decal" (default) leaves them off the model and
 //   the print parts; "raised" puts the old raised letters back.
@@ -26,6 +41,8 @@ PART  = "assembled"; // [assembled, deck, cab, roof, railings, truck, brake_whee
 /* [Options] */
 ETRM_TODAY   = true;   // true = as at East Troy now: no roof walk or roof handles
 WINDOWS_PLATED = false; // true = later FRA-era plated-over side windows
+SMALL_SIDE_WIN = false; // true = small extra window near the A end of the -Y side (2010 photo; check at ETRM - TDQ-871)
+SHOW_INTERIOR  = true;  // interior from the 1966 plan in the assembled view
 SHOW_TRUCKS  = true;    // stand-in trucks in the assembled view
 ROAD_NO      = "01738";  // road number on the cab sides (decal; drawn only when LETTERING = "raised")
 LETTERING    = "decal";  // [decal:Decals - plain sides, raised:Raised printed letters]
@@ -42,31 +59,44 @@ function mmt(inch) = max(mm(inch), MIN_WALL);   // thin parts never below MIN_WA
 function ft(f, i=0) = f*12 + i;                  // feet + inches -> inches
 
 // ---------------- prototype dimensions (inches) - BEST GUESS ----------------
-DECK_L     = ft(26);        // over end sills (photos; forum said 32 ft frame)
-DECK_W     = ft(9,8);       // frame width over side sills
-DECK_T     = 10;            // deck plate + sill depth shown
-SILL_D     = 14;            // side sill (channel) depth below deck
+PLAT_A     = ft(9,2.25);    // A end (-X): cab end sheet to end sill face   (1966 Cyclopedia plan)
+PLAT_B     = ft(8,10.5);    // B end (+X)                                    (plan)
+DECK_L     = ft(12) + PLAT_A + PLAT_B;   // over end sills: 30 ft 0 3/4 in   (plan)
+DECK_W     = ft(8,6.5);     // over deck plates                              (plan)
+END_W_A    = ft(9,7);       // end sill width, A end                         (plan)
+END_W_B    = ft(8,11);      // end sill width, B end                         (plan)
+END_T_A    = 10;            // end sill thickness (along the car), A end     (plan: 10 in to the stair)
+END_T_B    = 6.25;          // B end                                         (plan: 8'10-1/2" less stair and platform)
+PLATE_T    = 2.5;           // deck plate (shown thicker than the 3/8 in prototype, for printing)
+SILL_D     = 12;            // side sill channel depth (web)                 ESTIMATE from photos
+FLANGE_W   = 3.5;           // channel flange width                          ESTIMATE
+CHAN_T     = 0.6;           // channel web / flange thickness (MIN_WALL applies)
+function end_w(e) = e < 0 ? END_W_A : END_W_B;
+function end_t(e) = e < 0 ? END_T_A : END_T_B;
 DECK_TOP   = ft(4);         // top of deck above rail (photos)
-TRUCK_CTR  = ft(12,10);     // truck centres from photos + Walthers (forum drawing reading 14'4-1/2" - TDQ-537)
+TRUCK_CTR  = ft(14,4.5);    // truck centres (1966 Cyclopedia plan; TDQ-537 closed)
 WHEEL_D    = 33;            // wheel diameter
 WHEELBASE  = ft(5,6);       // Andrews tender truck
+TRUCK_PLATE_IN = 22*29/25.4;  // truck centre plate top above rail (library: 22 mm in G, same prototype height in O)
+PILOT_D    = SCALE=="G" ? 2.5 : SCALE=="O" ? 1.6 : 1.8;   // pilot hole: M3 (G), M2 (O), 2-56 (HO bought trucks)
 
 CAB_L      = ft(12);        // cab length (forum, MRHA plans; photos agree)
-CAB_X      = 0;             // cab centred on the deck (Walthers 01731, Kehoe photo)
+CAB_X      = (PLAT_A - PLAT_B)/2;   // cab centre from deck centre: 1 7/8 in toward the B end (plan)
 CAB_W      = ft(8,8);       // cab width
 CAB_WALL_H = ft(6,10);      // deck to eave (photo ratios)
-ROOF_RISE  = 4;             // eave to roof center
+ROOF_RISE  = 2;             // eave to roof centre: nearly flat (photos, TDQ-870)
+ROOF_OVER  = 1.5;           // roof overhang past the walls (photos)
 WALL_T     = 2.5;           // steel sheet + framing, shown thick for printing
 OVERALL_H  = ft(14);        // rail to top of signal stands (ETRM page)
 
-DOOR_W = 26; DOOR_H = ft(6,6);  DOOR_WIN_W = 18; DOOR_WIN_H = 18; DOOR_WIN_SILL = 52;   // closed door with window (photos)
+DOOR_W = 27.25; DOOR_H = ft(6,6);  DOOR_WIN_W = 18; DOOR_WIN_H = 18; DOOR_WIN_SILL = 52;   // closed door with window (photos)
 END_WIN_W = 24; END_WIN_H = 26; END_WIN_SILL = 38;
 SIDE_WIN_W = 27; SIDE_WIN_H = 25; SIDE_WIN_SILL = 32;   // one two-pane window per side (photo)
 SIDE_WIN_X = [0];                  // window centred on the side
 
 RAIL_H   = 36;     // platform railing height above deck (Walthers)
 RAIL_D   = 1.5;    // pipe railing diameter
-STEP_W   = 34; STEP_RISE = 12; STEPS = 3; STEP_D = 11;   // corner stair: 3 grating treads between side plates (C1 / ctcpix photos)
+STEP_W   = 29.875; STEP_RISE = 12; STEPS = 3; STEP_D = 11;   // corner stair 2 ft 5 7/8 in (plan), 3 grating treads (C1 photo = 01738)
 
 WALK_L = CAB_L - 6; WALK_W = 20; WALK_T = 2;
 STAND_H = OVERALL_H - (DECK_TOP + CAB_WALL_H + ROOF_RISE);  // signal stand height above roof
@@ -79,36 +109,53 @@ module pipe(p1, p2, d) {   // pipe between two points (mm)
 }
 
 // =====================================================================
-// DECK (tender frame) - origin: deck top center at z = 0
+// DECK (tender frame, C channel) - origin: deck top center at z = 0
+module channel(len, depth, flange, dir) {   // along X; web in the YZ plane at y = 0, flanges toward +dir*Y; top at z = 0
+    t = mmt(CHAN_T);
+    translate([-len/2, dir > 0 ? 0 : -t, -depth]) cube([len, t, depth]);                 // web
+    for (z = [-depth, -t]) translate([-len/2, dir > 0 ? 0 : -flange, z]) cube([len, flange, t]);   // flanges
+}
 module deck() {
+    L = mm(DECK_L); W = mm(DECK_W); pt = mmt(PLATE_T); sd = mm(SILL_D); fw = mm(FLANGE_W);
+    yw = W/2 - fw;                           // side sill web, flanges reach the deck edge
     difference() {
         union() {
-            translate([0,0,-mm(DECK_T)]) box(mm(DECK_L), mm(DECK_W), mm(DECK_T));
-            // side sills
-            for (s=[-1,1]) translate([0, s*(mm(DECK_W)/2 - mmt(3)/2), -mm(SILL_D)])
-                box(mm(DECK_L), mmt(3), mm(SILL_D));
-            // end sills with coupler pockets
-            for (e=[-1,1]) translate([e*(mm(DECK_L)/2 - mmt(6)/2), 0, -mm(SILL_D+4)])
-                box(mmt(6), mm(DECK_W), mm(SILL_D+4));
-            // center sill
-            translate([0,0,-mm(SILL_D+6)]) box(mm(DECK_L)-mm(24), mm(24), mm(SILL_D+6));
-            // bolsters
-            for (e=[-1,1]) translate([e*mm(TRUCK_CTR)/2,0,-mm(SILL_D+4)])
-                box(mm(14), mm(DECK_W)-mm(10), mm(SILL_D+4));
+            // deck plates
+            translate([0,0,-pt]) box(L, W, pt);
+            // side sills: C channel, flanges facing out
+            for (s=[-1,1]) translate([0, s*yw, -pt]) channel(L - 2*mm(6), sd, fw, s);
+            // centre sill: two channels back to back
+            for (s=[-1,1]) translate([0, s*mm(6.5), -pt]) channel(L - 2*mm(6), sd + mm(2), mm(3), s);
+            // crossbearers (channel) between centre sill and side sills
+            for (x=[-mm(CAB_L)/2 + mm(CAB_X), mm(CAB_L)/2 + mm(CAB_X), -mm(110), mm(110)])
+                for (s=[-1,1]) translate([x, s*(mm(6.5) + yw)/2, -pt]) rotate([0,0,90])
+                    channel(yw - mm(6.5) - 0.2, mm(8), mm(3), 1);
+            // end sills: deep tender castings, wider than the deck, ends tapered underneath
+            for (e=[-1,1]) translate([e*(L/2 - mm(end_t(e))/2), 0, 0])
+                hull() {
+                    translate([0,0,-pt]) box(mm(end_t(e)), mm(end_w(e)), pt);
+                    translate([0,0,-pt - sd - mm(6)]) box(mm(end_t(e)), mm(end_w(e)) - mm(16), sd + mm(6));
+                }
+            // body bolsters: shallow enough to clear the truck sideframe tops (32 in above rail),
+            // with a centre pad down to the truck centre plate
+            for (e=[-1,1]) translate([e*mm(TRUCK_CTR)/2,0,-pt - sd])
+                box(mm(14), 2*yw, sd);
+            for (e=[-1,1]) translate([e*mm(TRUCK_CTR)/2,0,-mm(DECK_TOP - TRUCK_PLATE_IN)])
+                box(mm(14), mm(40), mm(DECK_TOP - TRUCK_PLATE_IN));
             // tread-plate texture (raised strips) on the open platforms
-            for (e=[-1,1]) let(x0 = CAB_X + e*CAB_L/2, x1 = e*(DECK_L/2 - 8))
+            for (e=[-1,1]) let(x0 = CAB_X + e*CAB_L/2, x1 = e*(DECK_L/2 - end_t(e)))
                 for (i=[0:5]) translate([mm(x0 + (i+0.5)*(x1-x0)/6), 0, 0])
-                    box(mmt(1), mm(DECK_W)-mm(8), mmt(0.5));
+                    box(mmt(1), W - mm(8), mmt(0.5));
         }
-        // coupler pocket openings
-        for (e=[-1,1]) translate([e*mm(DECK_L)/2, 0, -mm(SILL_D)])
-            box(mm(14), mm(10), mm(8));
-        // stair notches: side sill and frame cut away over each corner stair, deck plate kept (990025 / C1 photos)
+        // coupler pocket openings in the end sills
+        for (e=[-1,1]) translate([e*L/2, 0, -pt - sd])
+            box(mm(2*end_t(e)) + 1, mm(10), mm(8));
+        // stair notches: side sill cut away over each corner stair, deck plate kept (990025 / C1 photos)
         for (e=[-1,1]) for (s=[-1,1]) let(xo = step_x(e)[0], xi = step_x(e)[1])
-            translate([(xo+xi)/2, s*(mm(DECK_W)/2 - mm(STEP_D)/2 + mm(1)), -mm(SILL_D) - mm(8)])
-                box(abs(xo-xi) - 2*mmt(1.2), mm(STEP_D) + mm(2), mm(SILL_D) + mm(8) - mm(2));
-        // bolster mounting holes (2 mm screw / pin)
-        for (e=[-1,1]) translate([e*mm(TRUCK_CTR)/2,0,-mm(SILL_D+10)]) cylinder(d=2.2, h=mm(SILL_D+20));
+            translate([(xo+xi)/2, s*(W/2 - mm(STEP_D)/2 + mm(1)), -pt - sd - mm(8)])
+                box(abs(xo-xi) - 2*mmt(1.2), mm(STEP_D) + mm(2), sd + mm(8) - 0.01);
+        // truck pivot screw pilot holes (into the centre pad)
+        for (e=[-1,1]) translate([e*mm(TRUCK_CTR)/2,0,-mm(DECK_TOP - TRUCK_PLATE_IN) - 1]) cylinder(d=PILOT_D, h=mm(DECK_TOP - TRUCK_PLATE_IN - 4), $fn=16);
     }
     corner_steps();
 }
@@ -117,7 +164,7 @@ module deck() {
 // with the car side, two solid black side plates hang from the deck down to the bottom
 // tread; the end-side plate tapers in toward the bottom. Three open-grating treads
 // (light galvanised in the photos) sit between them; the front is open.
-function step_x(e) = [e*(mm(DECK_L)/2 - mm(3)), e*(mm(DECK_L)/2 - mm(3) - mm(STEP_W))];  // [end plate, inner plate]
+function step_x(e) = [e*(mm(DECK_L)/2 - mm(end_t(e))), e*(mm(DECK_L)/2 - mm(end_t(e)) - mm(STEP_W))];  // [end plate, inner plate]: stair starts at the end sill
 module corner_steps() {          // black side plates and back
     pl = mmt(1.2);
     for (e=[-1,1]) for (s=[-1,1]) {
@@ -168,6 +215,8 @@ module cab_shell() {
             translate([e*mm(CAB_L)/2, e*mm(16), mm(DOOR_WIN_SILL)]) box(4*t, mm(DOOR_WIN_W), mm(DOOR_WIN_H));
             translate([e*mm(CAB_L)/2, -e*mm(22), mm(END_WIN_SILL)]) box(4*t, mm(END_WIN_W), mm(END_WIN_H));
         }
+        // small extra side window near the A end, -Y side (2010 photo)
+        if (SMALL_SIDE_WIN) translate([-mm(CAB_L)/2 + mm(14), -mm(CAB_W)/2, mm(44)]) box(mm(12), 4*t, mm(14));
         // side windows
         if (!WINDOWS_PLATED)
             for (s=[-1,1]) for (x=SIDE_WIN_X)
@@ -198,7 +247,7 @@ module cab_shell() {
     for (e=[-1,1]) for (s=[-1,1])
         translate([e*(mm(CAB_L)/2), s*(mm(CAB_W)/2), 0]) box(mmt(2), mmt(2), h);
     // ladders on each end (right side of door)
-    if (!ETRM_TODAY) for (e=[-1,1]) cab_ladder(e);
+    if (!ETRM_TODAY) cab_ladder(-1);    // one end ladder, A end (HO 990025)
     // grab irons beside doors
     for (e=[-1,1]) for (k=[-1,1])
         translate([e*(mm(CAB_L)/2 + mmt(2)), e*mm(16) + k*(mm(DOOR_W)/2 + mm(4)), mm(30)])
@@ -214,11 +263,33 @@ module cab_ladder(e) {
     for (k=[-1,1]) translate([e*(mm(CAB_L)/2 + mm(2.5)), y + k*mm(8), mm(12)]) box(mm(5), mmt(1.2), mmt(1.2));
 }
 
+// ---------------- interior (1966 Cyclopedia floor plan) ----------------
+// Inside 11 ft 4 1/4 in x 8 ft 0 1/4 in. Plan left = A end (-X), plan top = +Y.  Origin: cab centre, floor.
+module interior() {
+    IL = 136.25; IW = 96.25; x0 = -IL/2; y0 = -IW/2;
+    function P(x, y) = [mm(x0 + x), mm(y0 + y)];   // inches from the A-end wall and the -Y wall
+    translate([0,0,0]) box(mm(IL), mm(IW), mmt(1));                                        // floor
+    translate(concat(P(32, 70), [0])) box(mm(24), mm(16), mm(28));                          // oil stove
+    translate(concat(P(32, 70), [mm(28)])) cylinder(d=mm(6), h=mm(CAB_WALL_H - 28), $fn=16); //   stove pipe
+    translate(concat(P(16, 16), [0])) box(mm(30), mm(28), mm(16));                          // dry hopper
+    translate(concat(P(16, 16), [mm(16)])) cylinder(d=mm(14), h=mm(2), $fn=24);             //   seat ring
+    for (seat = [[P(64, 76), 45], [P(64, 13), 26]])                                       // reversible seats
+        translate(concat(seat[0], [0])) { box(mm(20), mm(seat[1]), mm(17)); translate([mm(8), 0, 0]) box(mm(4), mm(seat[1]), mm(34)); }
+    translate(concat(P(100, 14), [0])) { box(mm(26), mm(26), mm(29)); translate([0,0,mm(29)]) cylinder(d1=mm(8), d2=mm(4), h=mm(12), $fn=16); } // table + lamp
+    translate(concat(P(126, 8), [0])) box(mm(18), mm(14), mm(40));                          // fusee box
+    translate(concat(P(124, 82), [0])) box(mm(22), mm(24), mm(36));                         // 60 gal fuel oil tank
+    translate(concat(P(124, 86), [mm(36)])) cylinder(d=mm(14), h=mm(20), $fn=24);           // water cooler above
+    translate(concat(P(110, 90), [0])) cylinder(d=mm(7), h=mm(26), $fn=16);                 // fire extinguisher
+    for (r = [P(42, 60), P(70, 52), P(70, 34)])                                            // 1 in pipe safety rods
+        translate(concat(r, [0])) cylinder(d=mmt(1.2), h=mm(CAB_WALL_H), $fn=12);
+    translate(concat(P(130, 56), [0])) box(mm(10), mm(26), mm(32));                         // conductor's desk
+}
+
 // ---------------- roof (separate print) ----------------
 module roof() {
-    over = mm(4);
+    over = mm(ROOF_OVER);
     L = mm(CAB_L) + 2*over; W = mm(CAB_W) + 2*over;
-    rise = mm(ROOF_RISE); t = mmt(2);
+    rise = mm(ROOF_RISE); t = mmt(1.5);
     // shallow arched roof from a scaled cylinder segment
     r = (pow(W/2,2) + rise*rise)/(2*rise);
     intersection() {
@@ -228,10 +299,14 @@ module roof() {
         }
         translate([0,0,-t]) box(L, W, rise + 2*t);
     }
-    // roof walk on stand-offs (gone at ETRM today)
+    // drip edge along the eaves
+    for (s=[-1,1]) translate([0, s*(W/2 - mmt(1)/2), -t]) box(L, mmt(1), t + mmt(1));
+    // roof walk on stand-offs, T-shaped: a cross walk at the ladder (A) end (HO 990025) - gone at ETRM today
     if (!ETRM_TODAY) {
-    translate([0,0,rise + mm(3)]) box(mm(WALK_L), mm(WALK_W), mmt(WALK_T));
-    for (x=[-1,0,1]) translate([x*mm(WALK_L)/2.4, 0, rise - t]) box(mmt(3), mm(WALK_W)-mm(4), mm(3)+t);
+        translate([0,0,rise + mm(3)]) box(mm(WALK_L), mm(WALK_W), mmt(WALK_T));
+        translate([-mm(WALK_L)/2 + mm(WALK_W)/2, 0, rise + mm(3)]) box(mm(WALK_W), mm(CAB_W) - mm(8), mmt(WALK_T));
+        for (x=[-1,0,1]) translate([x*mm(WALK_L)/2.4, 0, rise - t]) box(mmt(3), mm(WALK_W)-mm(4), mm(3)+t);
+        for (y=[-1,1]) translate([-mm(WALK_L)/2 + mm(WALK_W)/2, y*(mm(CAB_W)/2 - mm(14)), rise - t]) box(mm(WALK_W)-mm(4), mmt(3), mm(3)+t);
     }
     // smoke jack (stove stack), offset to one side
     stack_h = OVERALL_H - (DECK_TOP + CAB_WALL_H + ROOF_RISE) - 9;
@@ -239,6 +314,11 @@ module roof() {
         cylinder(d=mm(8), h=mm(stack_h));
         translate([0,0,mm(stack_h)]) cylinder(d1=mm(8), d2=mm(13), h=mm(5));
         translate([0,0,mm(stack_h+5)]) cylinder(d=mm(13), h=mm(4));
+    }
+    // short vent pipe beside the stack (2010 photo)
+    translate([mm(CAB_L)/2 - mm(30), -mm(CAB_W)/4, rise - mm(2)]) {
+        cylinder(d=mmt(3.5), h=mm(14));
+        translate([0,0,mm(14)]) cylinder(d=mmt(5), h=mmt(1.5));
     }
     // signal stands at each end of the roof walk + loop handles
     if (!ETRM_TODAY) for (e=[-1,1]) {
@@ -269,10 +349,14 @@ module railings() {   // white pipe rails; the posts are black (rail_posts)
         xh = e*(xe - gap);
         pipe([xc(e), s*ys, h1], [xh, s*ys, h1], d);
         pipe([xc(e), s*ys, h2], [xh, s*ys, h2], d);
-        // hand-hold: the top rail sweeps down from the post to the sill at the step (Walthers 01731)
-        R = gap*0.55;
-        for (a=[0:10:80]) pipe([xh + e*R*sin(a),    s*(ys + mm(2)*a/90),      h1*cos(a)],
-                               [xh + e*R*sin(a+10), s*(ys + mm(2)*(a+10)/90), h1*cos(a+10)], d);
+        // hand-hold: from the top of the post it sweeps back toward the cab and curves down past the
+        // deck edge to the side sill, just outside the side rails (ETRM photos, Walthers 01731)
+        R  = mm(30);                                   // reach back toward the cab
+        zt = h1; zb = -mm(PLATE_T + SILL_D*0.6);       // from post top to the side sill web
+        yo = mm(2.5);                                  // stands just outside the side rails
+        for (a=[0:10:80]) pipe([xh - e*R*sin(a),    s*(ys + yo*min(1, a/30)),      zb + (zt-zb)*cos(a)],
+                               [xh - e*R*sin(a+10), s*(ys + yo*min(1, (a+10)/30)), zb + (zt-zb)*cos(a+10)], d);
+        pipe([xh - e*R, s*(ys + yo), zb], [xh - e*R, s*(mm(DECK_W)/2 - mm(FLANGE_W) + mmt(CHAN_T)), zb], d);   // foot into the sill
         // vertical grab on the end-frame side of the opening
         pipe([e*(xe - mm(4)), s*(ys + mm(1)), mm(4)], [e*(xe - mm(4)), s*(ys + mm(1)), h1], d);
         // grab beside each cab corner
@@ -288,6 +372,17 @@ module rail_posts() {   // black square posts carrying the white rails
         translate([e*x, s*ys, 0]) box(mmt(2.5), mmt(2.5), mm(RAIL_H) + mm(2));
 }
 
+module end_sill_details() {   // as built: poling pockets and side marker lamp brackets on the end sill ends (torched off at ETRM after 2016)
+    for (e=[-1,1]) for (s=[-1,1]) translate([e*(mm(DECK_L)/2 - mm(end_t(e))/2), s*(mm(end_w(e))/2 - mm(5)), -mm(PLATE_T) - mm(8)]) {
+        difference() {   // poling pocket: a cup on the end sill face
+            translate([e*mm(end_t(e))/2, 0, 0]) rotate([0, 90, 0]) cylinder(d=mm(9), h=mm(3), center=true, $fn=24);
+            translate([e*(mm(end_t(e))/2 + mm(1)), 0, 0]) rotate([0, 90, 0]) cylinder(d=mm(6), h=mm(3), center=true, $fn=24);
+        }
+        translate([0, s*mm(6), mm(4)]) box(mm(4), mm(5), mm(2));          // marker lamp bracket
+        translate([0, s*mm(8), mm(6)]) box(mm(4), mmt(1), mm(6));
+    }
+}
+
 module brake_gear() {   // tall black end frames, rail posts, and an upright brake wheel on each end frame
     xe = mm(DECK_L)/2 - mm(5); ys = mm(DECK_W)/2 - mm(5);
     fh = mm(RAIL_H + 12);                     // end frame height
@@ -300,6 +395,7 @@ module brake_gear() {   // tall black end frames, rail posts, and an upright bra
         translate([e*(xe + mm(2)), ys*0.45, fh - mm(14)]) rotate([0,90,0]) cylinder(d=mmt(1.5), h=mm(6), center=true);
     }
     rail_posts();
+    if (!ETRM_TODAY) end_sill_details();
 }
 
 module brake_wheel() {
@@ -309,7 +405,7 @@ module brake_wheel() {
 }
 
 // =====================================================================
-// STAND-IN ANDREWS TRUCK (display only - use the RSW truck library for printing,
+// STAND-IN ANDREWS TRUCK (display only - print the Andrews truck kit from the RSW truck library,
 // or bought trucks in HO: Kadee / Tichy Andrews, Cal Scale brass)
 module truck() {
     wr = mm(WHEEL_D)/2;
@@ -339,6 +435,7 @@ module assembled() {
         color("Black") deck();
         color("Silver") corner_treads();
         translate([mm(CAB_X),0,0]) color("DarkOrange") cab_shell();
+        if (SHOW_INTERIOR) translate([mm(CAB_X),0,0]) color("SlateGray") interior();
         if (LETTERING == "raised") color("DarkRed") lettering();
         color("Black") translate([mm(CAB_X),0,mm(CAB_WALL_H)]) roof();
         color("WhiteSmoke") { railings(); if (LETTERING == "raised") stencils(); }
@@ -348,7 +445,7 @@ module assembled() {
 }
 
 if      (PART=="assembled")   assembled();
-else if (PART=="deck")        translate([0,0,mm(SILL_D+6)]) { deck(); corner_treads(); }
+else if (PART=="deck")        translate([0,0,mm(STEPS*STEP_RISE) + mmt(1.5)]) { deck(); corner_treads(); }   // stands on the bottom stair treads; support the bolster pads
 else if (PART=="cab")         cab_shell();
 else if (PART=="roof")        roof();
 else if (PART=="railings")    railings();
@@ -358,8 +455,11 @@ else if (PART=="lettering")   { if (LETTERING == "raised") lettering(); else ech
 else if (PART=="brake_wheel") brake_wheel();
 // render groups (assembled position, one colour each) - used by the Blender job
 else if (PART=="r_orange")    translate([mm(CAB_X),0,mm(DECK_TOP)]) cab_shell();
-else if (PART=="r_black")     translate([0,0,mm(DECK_TOP)]) { deck(); translate([mm(CAB_X),0,mm(CAB_WALL_H)]) roof(); brake_gear(); }
+else if (PART=="r_black")     translate([0,0,mm(DECK_TOP)]) { deck(); brake_gear(); }
 else if (PART=="r_tread")     translate([0,0,mm(DECK_TOP)]) corner_treads();
+else if (PART=="interior")    interior();
+else if (PART=="r_int")       translate([mm(CAB_X),0,mm(DECK_TOP)]) interior();
+else if (PART=="r_roof")      translate([mm(CAB_X),0,mm(DECK_TOP + CAB_WALL_H)]) roof();
 else if (PART=="r_rail")      translate([0,0,mm(DECK_TOP)]) { railings(); if (LETTERING == "raised") stencils(); }
 else if (PART=="r_trucks")    for (e=[-1,1]) translate([e*mm(TRUCK_CTR)/2,0,0]) truck();
 else if (PART=="r_white")     { if (LETTERING == "raised") translate([0,0,mm(DECK_TOP)]) lettering(); }
@@ -383,7 +483,7 @@ module lettering() {   // 01731 (Walthers) / 01738 (ETRM): THE / MILWAUKEE / ROA
 
 module stencils() {   // white side-sill stencils (Walthers 01731)
     F = "Liberation Sans";
-    for (s=[-1,1]) translate([0, s*(mm(DECK_W)/2 + mmt(0.4)/2), -mm(9)])
+    for (s=[-1,1]) translate([0, s*(mm(DECK_W)/2 - mm(FLANGE_W) + mmt(CHAN_T) + mmt(0.4)/2), -mm(PLATE_T + SILL_D/2 + 1)])
         rotate([90,0,s>0?180:0]) linear_extrude(mmt(0.4), center=true) {
             translate([-mm(88), 0]) resize([mm(22), mm(2.5)]) text("BLT 8-57", size=10, font=F);
             translate([-mm(12), 0]) resize([mm(30), mm(2.5)]) text("LT WT 45700", size=10, font=F);

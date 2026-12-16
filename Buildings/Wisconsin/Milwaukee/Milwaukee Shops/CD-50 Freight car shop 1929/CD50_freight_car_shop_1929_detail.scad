@@ -101,7 +101,28 @@ module bldg_cd50_freight_car_shop_1929_detail(part="all", era=1947, interior=tru
         // ---- detail (detail_lib.scad) ----
         dress_rect(-2287, -709, 212, 1022, 40, "brick", part, ["N", "S"]);
         poly_trusses([[-2287,-1220.0],[-2075.0,-1220.0],[-2075.0,-198.0],[-2287,-198.0]], 40, 20, part, interior);
+        if (interior) cd50_rev10(part, era);   // rev 10 contents (detail_lib props)
     }
+}
+
+
+// ---- rev 10 (15 Dec 2026): contents by building name and use - best guess, low polygon ----
+
+CD50_TX = [-2272, -2242, -2211, -2181, -2151, -2120, -2090];
+module cd50_rev10(part, era) {
+    for (k = [0:5]) {
+        mx = (CD50_TX[k] + CD50_TX[k+1]) / 2;
+        for (y = [-1180 : 130 : -300]) {
+            if (dshow(part, "steel")) {
+                for (e = [0, 30]) translate([mx - 3, y + e, 0.5]) cube([0.4, 0.4, 7]);              // scaffold trestles
+                translate([mx - 0.25, y + 55, 0.5]) { cylinder(d=2, h=3, $fn=8); translate([0, 0, 3]) cylinder(d1=2.4, d2=0.6, h=2, $fn=8); }   // rivet forge
+                translate([mx - 2.5, y + 80, 0.5]) cube([5, 10, 1.6]);                             // steel sheet stack
+            }
+            if (dshow(part, "wood")) translate([mx - 3.6, y - 1, 7.5]) cube([1.6, 32, 0.3]);        // scaffold plank
+        }
+    }
+    if (dshow(part, "steel")) for (y = [-1180 : 60 : -220]) for (x = [-2257, -2166, -2105]) hanging_lamp(x, y, 40, 10, part);
+    for (y = [-1150 : 200 : -350]) barrel_group(-2282, y, 4, part);
 }
 
 bldg_cd50_freight_car_shop_1929_detail(PART, ERA, INTERIOR);

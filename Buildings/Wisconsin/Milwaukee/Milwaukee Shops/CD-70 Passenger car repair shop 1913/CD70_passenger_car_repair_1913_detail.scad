@@ -26,11 +26,28 @@ module bldg_cd70_passenger_car_repair_1913_detail(part="all", era=1947, interior
             if (show(part, "track")) for (ty=[-1068, -1044, -1020]) floor_track([-1950, ty], [-1339, ty]);
             if (show(part, "steel")) for (ty=[-1068, -1044, -1020]) for (sx=[-1915 : 40 : -1355])
                 for (s=[-1,1]) translate([sx, ty+s*8-0.5, 0]) cube([1, 1, 12]);          // scaffold posts
-            if (show(part, "cars")) { coach(-1910, -1068, 80); coach(-1815, -1068, 80); coach(-1720, -1068, 80); coach(-1625, -1068, 80); coach(-1530, -1068, 80); coach(-1910, -1044, 80); coach(-1815, -1044, 80); coach(-1720, -1044, 80); coach(-1625, -1044, 80); coach(-1530, -1044, 80); coach(-1910, -1020, 80); coach(-1815, -1020, 80); coach(-1720, -1020, 80); coach(-1625, -1020, 80); coach(-1530, -1020, 80); }
+            // rev 10: rolling stock moved to cd70_rev10 (coaches on horses, trucks out)
         }
         // ---- detail (detail_lib.scad) ----
         dress_rect(-1930, -1044, 595, 113, 30, "brick", part, []);
         poly_trusses([[-1930,-1100.5],[-1335.0,-1100.5],[-1335.0,-987.5],[-1930,-987.5]], 30, 20, part, interior);
+        if (interior) cd70_rev10(part, era);   // rev 10 contents (detail_lib props)
+    }
+}
+
+
+// ---- rev 10 (15 Dec 2026): contents by building name and use - best guess, low polygon ----
+
+module cd70_rev10(part, era) {
+    if (dshow(part, "wood")) translate([-1928.5, -1099, 0.5]) cube([592, 110, 0.12]);           // dark wood block floor
+    for (t = [0:2]) for (k = [0:5]) {
+        ty = [-1068, -1044, -1020][t]; x = -1910 + k*95;
+        if ((k + t) % 2 == 0) car_on_horses(x, ty, 80, 0, part);
+        else if (dshow(part, "cars")) coach(x, ty, 80);
+    }
+    if (dshow(part, "steel")) {
+        for (x = [-1900 : 95 : -1400]) for (k = [0:3]) translate([x + 85, -1090 + k*0.2, 0.5 + k*1.2]) cube([6, 3, 1.1]);   // seat stacks
+        for (x = [-1900 : 50 : -1360]) for (y = [-1056, -1032]) hanging_lamp(x, y, 30, 8, part);
     }
 }
 

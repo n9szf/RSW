@@ -50,3 +50,6 @@ ERA 2 (default) = restored, 2005 on: red lap siding, dark red shingles, white tr
 - City of Morton, "Historic Morton Depot" (visitmorton.com); Discover Lewis County, "Morton Depot"; The Daily Chronicle, "Morton Depot reaches new home", 17 Oct 2005.
 - Flickr: Dan Haneckow, "Former Milwaukee Road depot, Morton Washington. May 21 2000."; Mark Knoke (sotosoroto), "Morton Depot"; Flight Idle, "Morton Depot 1998" and "Milwaukee depot in Morton, Wa 2012" (not seen: Flickr rate-limited).
 - Google Earth, July 2026 imagery.
+
+## Interior (added 2026-12-16, nightly buildings backfill)
+INTERIOR = true (default) in OpenSCAD / Morton_Depot.scad, drawn in PART "all" only (kit parts unchanged). Ground floor rooms from WB-1098: freight room 0-26'-9", office 26'-9"-37'-9" at the bay, waiting room to the east end; plaster partitions with doorways, plank floor, stair up in the freight room by the office wall (place ESTIMATE), shared-builder fittings (scale, crates, desk, ticket counter, safe, benches, stove). Upstairs floor and partitions for store room, hall, kitchen, dining, sitting and bed room (places ESTIMATE). DEPOT_ROOF = false leaves off the roof and the upstairs floor so the ground floor shows from above. Windows are glazed on the face, not cut through, so the outside looks the same.

@@ -13,9 +13,11 @@
 //  WASH RACK - diesel washer beside the power house (Karske photos "wash rack" 1-4, 1970s):
 //     tall corrugated screen wall along one track, spray pipes over the track on a steel
 //     frame, concrete apron. Placed on the N-S track at x -98, north-east of the power house, 1950 on (rev 9f).
+//  rev 10 (15 Dec 2026): wash rack screens on both sides (corrugated sheet east, planks west),
+//  an oil-house platform off the north end and a stone shed off the south end (both E).
 //  ESTIMATES (E): pit depth 5 ft, number of pit rails, girder depth, cab size, table parking
 //  places; the wash rack's place (x -98, y -640..-760), length 120 ft, screen height 16 ft.
-//  PART: all | concrete | steel | track | glass | roof
+//  PART: all | concrete | steel | track | glass | roof | wood
 // =====================================================================
 include <../track_lib.scad>
 
@@ -100,6 +102,29 @@ module wash_rack_detail(part="all", era=1947) {
                     }
                 }
                 translate([-0.2, 0, 16.2]) cube([0.4, L, 0.4]);                                     // overhead spray pipe
+                for (y = [0 : 10 : L]) translate([-8.7, y - 0.3, 0]) cube([0.6, 0.6, 15]);           // plank screen posts (west)
+            }
+            // rev 10: west screen of horizontal planks (the power-house coal track is 16 ft west)
+            if (_s(part, "wood")) for (z = [1 : 1.2 : 14]) translate([-8.1, 0, z]) cube([0.25, L, 1.0]);
+            // rev 10: oil-house platform off the north end, east side (E): concrete deck at car-floor
+            // height with steps, oil drums, a fill pipe stand and a small corrugated oil house
+            translate([12, L + 6, 0]) {
+                if (_s(part, "concrete")) { cube([14, 34, 3.6]); for (k = [0:2]) translate([-1 - k, 2, 0]) cube([1, 4, 3.6 - k*1.2]); }
+                if (_s(part, "steel")) {
+                    for (i = [0:5]) translate([2 + (i % 3)*2.3, 20 + floor(i/3)*2.3, 3.6]) cylinder(d=2, h=2.9, $fn=10);
+                    translate([1, 4, 3.6]) cube([0.4, 0.4, 12]); translate([-8, 4, 15.2]) cube([9.4, 0.4, 0.4]);   // fill pipe over the track
+                    translate([3, 26, 3.6]) cube([9, 7, 8]);                                                      // oil house
+                }
+                if (_s(part, "roof")) translate([2.5, 25.5, 11.6]) cube([10, 8, 0.5]);
+            }
+            // rev 10: stone shed off the south end, east side (E): rubble stone walls, gable roof
+            translate([13, -32, 0]) {
+                if (_s(part, "concrete")) difference() { cube([18, 14, 11]); translate([1.5, 1.5, 0.5]) cube([15, 11, 12]); translate([7, -1, 0]) cube([4, 3, 7.5]); }
+                if (_s(part, "concrete")) translate([0, 0, 11]) rotate([90, 0, 90]) linear_extrude(1.5) polygon([[0, 0], [14, 0], [7, 4.5]]);
+                if (_s(part, "concrete")) translate([16.5, 0, 11]) rotate([90, 0, 90]) linear_extrude(1.5) polygon([[0, 0], [14, 0], [7, 4.5]]);
+                if (_s(part, "roof")) translate([-1, 0, 0]) rotate([90, 0, 90]) linear_extrude(20) difference() {
+                    polygon([[-1, 10.7], [15, 10.7], [7, 15.8]]); translate([0, -0.7]) polygon([[-1, 10.7], [15, 10.7], [7, 15.8]]); }
+                if (_s(part, "glass")) translate([18.1, 5, 4]) cube([0.2, 4, 3]);
             }
         }
     }

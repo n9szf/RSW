@@ -35,3 +35,6 @@ Note: Candidate_Structures_3.md called the tunnel "No. 46". The number cast in t
 - Cascade Rail Foundation, "Palouse to Cascades Trail Virtual Tour - Boylston", milwelectric.org/?p=1384 (Pat Chester 1966; Rob Leachman 1979).
 - Flickr: Jordan P 340 "Tunnel 45" and "Boylston"; Nicholas D Thomas "the closed Boylston Tunnel"; Blair Kooistra "Train #200, Boylston" and "Boylston Sunset"; Center for Railroad Photography & Art (Bjorklund) Boylston 1978/1979.
 - Wikipedia, "Palouse to Cascades State Park Trail" (tunnel numbers 45-50); geocaching GCR2V8 "Boylston Tunnel (Tunnel 45)"; trailchick.com and washingtongravelriding.home.blog trip reports.
+
+## Interior (backfill 15 Dec 2026)
+INTERIOR = true (default) in OpenSCAD/Boylston_Depot.scad draws a wood floor, plaster partitions and the shared builder's fittings: agent's office with the bay at the west end 0-12 ft (desk, ticket counter and case, safe), waiting room 12-25 ft (benches, stove), agent's living quarters 25-40 ft. All ESTIMATE - no plan found. DEPOT_ROOF = false takes the roof off to look in. Kit parts are unchanged. GLB remade in aurora job nightly_buildings_1215.

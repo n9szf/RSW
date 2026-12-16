@@ -28,6 +28,9 @@
 //     verandah between them with X railings on posts, dark body with white trim and sash.
 //     8617 (1939): the 400 ft platform shed, light paint, low gable roof, closed end walls.
 //
+//  INTERIOR = true (2026-12-16 backfill): waxing room and ski racks below, lunch counter, dining
+//   tables, lounge and fireplaces above - all ESTIMATE; DEPOT_ROOF = false to look in.
+//
 //  ESTIMATE (flag - check against photos)
 //   - Wall height 19 ft to the eave, second floor 10 ft above grade, roof 12/12 (ridge 31 ft),
 //     cross gables 18 ft wide with the ridge at 28 ft, gable places 35-53 ft from each
@@ -338,9 +341,45 @@ module platform(x0, x1) paint("platform") difference() {
 }
 
 // ---- whole scene --------------------------------------------------------------------
+// ---- interior (nightly buildings 2026-12-16, Tom 13 Dec: every building gets an interior) ----------
+// HistoryLink 10060 / 10314: 1st floor waxing room and ski racks; 2nd floor recreation room with a
+// fireplace and a 94 ft lunch counter; 1939: the old lounge became the dining room and a new, larger
+// lounge was built in the new wing. ESTIMATE: every place and size, the counter as 84 ft along the
+// track wall, the link partitions, tables, benches and racks.  DEPOT_ROOF = false leaves off the
+// lodge roof so the 2nd floor shows from above.
+INTERIOR = true;
+DEPOT_ROOF = true;
+module table(x, y, l, w) paint("doors") { translate([x, y, F2 + 2.3]) cube([l, w, 0.2]);
+    for (dx = [0.2, l - 0.5], dy = [0.2, w - 0.5]) translate([x + dx, y + dy, F2]) cube([0.3, 0.3, 2.3]); }
+module interior() {
+    paint("doors") translate([X0 + T, T, 1.5]) cube([X1 - X0 - 2 * T, D - 2 * T, 0.1]);      // 1st floor
+    for (b = BLOCKS) {
+        paint("doors") for (x = [b + 2 : 1.5 : b + 38]) {                                       // ski racks, town wall
+            translate([x, T + 0.1, 1.6]) cube([0.15, 1.6, 6]); }
+        paint("trim") translate([b + 2, T + 0.1, 6.5]) cube([36.3, 1.8, 0.2]);
+        paint("doors") for (x = [b + 50 : 12 : b + 86]) translate([x, D / 2 - 1.5, 1.6]) cube([8, 3, 2.8]);   // waxing benches
+        paint("doors") for (x = [b + 50 : 12 : b + 86]) translate([x, 2.5, 1.6]) cube([8, 1.5, 1.5]);         // seats
+    }
+    if (ERA == 2) paint("walls") for (x = [94, 100]) difference() {                            // link walls, both floors
+        translate([x - 0.2, T, 1.6]) cube([0.4, D - 2 * T, EAVE - 2]);
+        translate([x - 1, D / 2 - 2, 1.5]) cube([2, 4, 7.5]); translate([x - 1, D / 2 - 2, F2]) cube([2, 4, 7.5]); }
+    // 2nd floor
+    c0 = ERA == 2 ? 106 : X0 + 6;
+    paint("doors") translate([c0, D - T - 3.2, F2]) cube([84, 2.2, 3.4]);                       // lunch counter
+    paint("trim") for (x = [c0 + 1 : 2.5 : c0 + 83]) translate([x, D - T - 5, F2]) cylinder(d = 1.1, h = 2.4, $fn = 8);   // stools
+    for (x = [c0 + 2 : 10 : X1 - 12]) table(x, 3.5, 6, 3);                                       // dining tables
+    paint("chimney") translate([X1 - T - 2.5, D / 2 - 3, F2]) cube([2.5, 6, 5]);                  // fireplace (east end)
+    if (ERA == 2) {                                                                             // 1939 lounge, west wing
+        for (x = [10 : 12 : 82], y = [4, 15]) table(x, y, 5, 3);
+        paint("doors") for (x = [12 : 20 : 72]) translate([x, D - T - 2, F2]) cube([12, 1.6, 1.6]);   // settees
+        paint("chimney") translate([6, D / 2 - 3, F2]) cube([3, 6, 5]);                             // fireplace at the west ridge chimney
+    }
+}
+
 module scene() {
     lodge_walls();
-    lodge_roof();
+    if (INTERIOR) interior();
+    if (DEPOT_ROOF) lodge_roof();
     chimneys();
     for (i = [0 : len(GC) - 1]) stair(GC[i], SDIR[i]);
     if (ERA == 2) { verandah_deck(); verandah_posts(); }

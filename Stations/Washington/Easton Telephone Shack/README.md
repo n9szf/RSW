@@ -54,3 +54,6 @@ shack stood at Easton; its exact spot there is not known.
   too small to pick out).
 - Flickr: no photos of the shack found (Dec 2026); The Weed Route's Aug 1980 Easton speeder-trip
   photos show the town and NP water tank only.
+
+## Interior (backfill 15 Dec 2026)
+No interior needed: a line-side telephone shack with its floor already drawn. GLB remade in aurora job nightly_buildings_1215.

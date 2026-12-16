@@ -27,6 +27,10 @@ PARTS = {
     "glass":   ((0.20, 0.25, 0.27), 0.12, 0.0),
     "track":   ((0.14, 0.11, 0.09), 0.70, 0.4),
     "stacks":  ((0.10, 0.10, 0.10), 0.80, 0.2),
+    "wood":    ((0.30, 0.22, 0.14), 0.85, 0.0),    # rev 10: turntable decks, plank screens
+    "green":   ((0.16, 0.30, 0.18), 0.70, 0.0),    # rev 10: turntable cab roofs
+    "water":   ((0.08, 0.12, 0.11), 0.05, 0.0),    # rev 10: flooded turntable pit (1970 on)
+    "loco":    ((0.045, 0.043, 0.040), 0.55, 0.2), # rev 10: steam locomotives (engine black)
 }
 
 BACKEND = []

@@ -34,11 +34,11 @@
   }
  },
  "Monroe": {
-  "note": "railpictures.net (Greg Mross) colour photo before the 1993 move. Pale yellow body, maroon-brown trim and wainscot, green shingles, red brick chimney (a later repaint - the standard was light gray with dark gray trim).",
+  "note": "Tom's colour slide, winter, late 1960s (Milwaukee Road era), white-balanced on snow: light tan body, dark maroon-brown trim and wainscot, dark gray shingles, red brick chimney. (24 Nov colours came from the 1989 repaint.)",
   "set": {
-   "COL_BODY": "#D2BC82",
-   "COL_TRIM": "#6E4040",
-   "COL_ROOF": "#4F5C4C"
+   "COL_BODY": "#BCA48F",
+   "COL_TRIM": "#5E4A48",
+   "COL_ROOF": "#4F5058"
   }
  },
  "Corliss": {

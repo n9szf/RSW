@@ -13,6 +13,16 @@ An OpenSCAD model of the Chicago, Milwaukee, St. Paul & Pacific shops west of th
 - `tools/` - the scripts that trace and join the track (`track_trace/`) and build the kits (`make_building_kits.py`).
 - `render_shops.py`, `render_detail.py` - Blender scripts for the site and building renders.
 
+## Rev 10 (15 Dec 2026) - best guess and best practice
+Research intake is frozen; from here the model is best guess from each building's name and use.
+- **Grime** (`grime.py`, used by `render_shops.py` and `render_shops_movie.py`): coal-smoke soot on every material, darkest high up and under the eaves, streaks running down, a lighter splash band at the foot, brick coursing and re-pointed patches, black roofs, filmed grey glass, oily cinders. `--era 1975` gives the late look: faded soot, rust, weeds, broken, boarded and painted-over panes. `--clean` turns it off; the .glb always uses plain colours.
+- **LD-36** rebuilt from the 1879 machine shop drawing: the east 424 ft is one 112 ft span with a ridge monitor, 19 arched north doors on 22 ft centres onto the transfer pit (18 stalls and the tower door), a south aisle, the 3-storey office block and 5-storey tower at the east end, and the boiler and foundry annex with a 150 ft chimney. West of x -834 stays as the later extension.
+- **Turntables**: wooden deck, side cab with a green roof, power arch, concrete pit wall with a pocket at each stall track; water in the pit from 1970.
+- **Wash rack**: corrugated screen east, plank screen west, an oil-house platform off the north end and a stone shed off the south end.
+- **Interiors** (`detail_lib.scad` shop props): locomotives on blocks with drivers and rods on the floor, lathes, planers, drills, wheel lathes, line shafting (belt era), forges, benches, racks, barrels, wheel set rows, coaches on horses, lamps. Every detailed building is filled by its use (see the handoff list).
+- New parts: `wood` (turntable decks, plank screens, scaffold planks, lumber) and `green` (turntable cab roofs).
+- **Movie**: `render_shops_movie.py` - title, fade in, orbit, through LD-36 and CD-50, back to the start, fade out (2 min 12 s, 1080p, EEVEE). Frames are saved one by one so a stopped job resumes; `--assemble` makes the MP4.
+
 ## Kits
 Each detailed building has `Kit/<scale>/OpenSCAD/<name>_<HO|O|G>.scad` - one stand-alone file in millimetres, centred on the origin, set by `PART` (all, brick, roof, glass ...) and `ERA`. They are made by `tools/make_building_kits.py`; edit the detail file, not the kit. In HO most buildings are 0.4 to 2.3 m long (CD-50 is 3.6 m) and the roundhouses about 1.35 m across, so they suit a layout centrepiece or a cut-down version. O and G are display sizes.
 
@@ -25,4 +35,4 @@ Each detailed building has `Kit/<scale>/OpenSCAD/<name>_<HO|O|G>.scad` - one sta
 - Milwaukee Road Magazine (Mar 1930, May 1947, Jul-Aug 1963) - building 1, the 1947 aerial key, shop interiors.
 
 ## Status
-Building outlines are good to about 40 ft. Heights, roof shapes, interiors (column spacing, cranes, machines) and most of the track layout are best guesses and are marked ESTIMATE in the files. Corrections, photos and drawings are very welcome: ribsideworks@gmail.com, or the Comment button on the RSW 3D viewer (https://n9szf.github.io/RSW/).
+Building outlines are good to about 40 ft. Heights, roof shapes, interiors (column spacing, cranes, machines, contents) and most of the track layout are best guesses and are marked ESTIMATE in the files. Corrections, photos and drawings are very welcome: ribsideworks@gmail.com, or the Comment button on the RSW 3D viewer (https://n9szf.github.io/RSW/).

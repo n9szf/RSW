@@ -22,7 +22,8 @@ module rh02_roundhouse_detail(part="all", era=1947, interior=true) {
     if (era >= 1880 && era <= 1985) {
         stand = era < 1950 ? [[0, 39]] : [[28, 38]];
         rh_detail(-60, -357, 44, 45, 40, 88, era < 1950 ? 175 : 188, 47.5, stand, false, part, interior, "brick", era, 20);
-        if (dshow(part, "cars") && interior) translate([-60, -357, 0])
+        if (interior) rh_rev10(-60, -357, 44, 45, 88, era < 1950 ? 175 : 188, era < 1950 ? [0 : 39] : [28 : 38], era, part);   // rev 10
+        if (false) translate([-60, -357, 0])
             for (i = (era < 1950 ? [2, 8, 15, 22, 30, 36] : [30, 33, 37])) rotate([0, 0, 45 + (i+0.5)*360/44])
                 { if (era < 1955) steam_loco(167, 0, 80, 180); else diesel(98, 0, 56); }
     }

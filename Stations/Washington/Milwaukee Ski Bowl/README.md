@@ -74,3 +74,6 @@ Snoqualmie Tunnel, in the fall of 1937. Ski trains from Seattle and Tacoma ran t
 - Milwaukee Public Library, Milwaukee Road Archives, MilwRoad 8616-8635 (MRB_03524-03529),
   https://content.mpl.org/digital/collection/MilwRoad (in copyright, reference only)
 - Hyak.Net on Flickr, rope tow engine: https://www.flickr.com/photos/hyak/9378656199/
+
+## Interior (added 2026-12-16, nightly buildings backfill)
+INTERIOR = true (default) in OpenSCAD / Milwaukee_Ski_Bowl_Lodge.scad, drawn in PART "all" only (kit parts unchanged). From HistoryLink 10060 / 10314: first floor waxing room with ski racks along the slope-side wall and waxing benches; second floor lunch counter (drawn 84 ft along the track wall) with stools, dining tables and a fireplace at the east end; ERA 2 adds the 1939 lounge in the west wing (tables, settees, fireplace at the west chimney) and link walls with doorways. Every place and size is ESTIMATE (MPL 8618/8627/8633 interior photos would fix them). DEPOT_ROOF = false leaves off the lodge roof to look in.

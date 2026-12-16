@@ -6,6 +6,7 @@
 //  KNOWN (MPL MilwRoad 6318, C.M.&St.P. Puget Sound Lines drawing WB-1098,
 //  "Morton Depot, Morton Wash. T.E. Branch, Plans, Section & Elevation", 25 Feb 1921,
 //  drawn from notes from Anson's office. IN COPYRIGHT - used as reference only.)
+//   INTERIOR = true (2026-12-16 backfill): rooms from WB-1098, fittings ESTIMATE; DEPOT_ROOF = false to look in.
 //   - Outside 24'-0" x 52'-6". 1st floor: freight room 26'-9" (2" plank floor, 6'-0" x 6'-9"
 //     sliding doors), office 11'-0" with a squared operator's bay 11'-0" wide on the track side,
 //     waiting room 13'-11". Stair to the 2nd floor between freight room and office.
@@ -220,8 +221,35 @@ module body(with_bay = true) {
     paint("foundation") FT() translate([0, 0, 0]) cube([L, W, 0.5]);
 }
 
+// ---- interior (nightly buildings 2026-12-16, Tom 13 Dec: every building gets an interior) ----------
+// Rooms from MPL WB-1098 (1921): freight room 26'-9", office 11'-0" at the bay, waiting room 13'-11",
+// stair between freight room and office; 2nd floor store room, hall, kitchen, dining, sitting, bed room.
+// Fittings are the shared builder's (benches, stove, desk, ticket counter, safe, scale, crates).
+// ESTIMATE: the stair's place and run, the 2nd-floor partition places, every fitting.
+// Windows are glazed on the face, not cut through. DEPOT_ROOF = false leaves off the roof AND the
+// 2nd floor so the ground-floor rooms show from above.
+INTERIOR = true;
+XF = 26.75;  XO = XF + 11.0;                 // partitions: freight | office | waiting
+module interior() {
+    paint("doors") fbox(TW, TW, FLOOR - 0.05, L - 2 * TW, W - 2 * TW, 0.05);          // plank floor
+    for (x = [XF, XO]) paint("stucco") {                                               // partitions with a doorway
+        fbox(x - 0.2, TW, FLOOR, 0.4, W / 2 - 1.75 - TW, BELT - 0.6 - FLOOR);
+        fbox(x - 0.2, W / 2 + 1.75, FLOOR, 0.4, W / 2 - 1.75 - TW, BELT - 0.6 - FLOOR);
+        fbox(x - 0.2, W / 2 - 1.75, FLOOR + 7.5, 0.4, 3.5, BELT - 0.6 - FLOOR - 7.5); }
+    paint("doors") for (i = [0 : 13]) fbox(XF - 3.7, TW + 0.2 + i * 0.85, FLOOR + i * (BELT - FLOOR) / 14, 3.5, 0.85, (BELT - FLOOR) / 14);   // stair up (ESTIMATE)
+    room(3, TW, XF - TW - 4, TW, W - 2 * TW, true, false);
+    room(1, XF + 0.2, XO - XF - 0.4, TW, W - 2 * TW, false, false);
+    paint("doors") fbox(XO - 0.9, W / 2 - 4, FLOOR + 3.4, 0.9, 2.2, 0.15);             // ticket window shelf
+    room(0, XO + 0.2, L - TW - XO - 0.2, TW, W - 2 * TW, false, true);
+    if (DEPOT_ROOF) {                                                                  // 2nd floor: living rooms
+        paint("doors") difference() { fbox(TW, TW, BELT - 0.6, L - 2 * TW, W - 2 * TW, 0.6);
+                                       fbox(XF - 3.7, TW + 0.2, BELT - 1, 3.5, 6, 2); }  // stair well
+        paint("stucco") for (x = [9, 17.5, 26.75, 35, 44]) fbox(x - 0.2, TW, BELT, 0.4, W - 2 * TW, PLATE - BELT - 0.4);
+    }
+}
 module assembled() {
-    body(); main_roof(); chimney(); hoods();
+    body(); if (DEPOT_ROOF) main_roof(); chimney(); hoods();
+    if (INTERIOR) interior();
     freight_platform(); platform();
 }
 
