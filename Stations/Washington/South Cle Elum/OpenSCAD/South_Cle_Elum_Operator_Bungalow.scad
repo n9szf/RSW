@@ -27,6 +27,12 @@
 //    the trail), porch 12 x 8 ft, window places on the ends, colours of trim and roof.
 //    Still worth checking: a railbed-side photo, the 1921 station map / 1925 Sanborn - TDQ.
 //
+//  INTERIOR (added 16 Dec 2026, nightly buildings interior backfill): INTERIOR = true hollows the walls
+//    (window and door openings cut), lays a wood floor on the first floor and draws plaster partitions
+//    and furniture: living room (front, east of the front door), front bedroom (east end), kitchen with
+//    range under the kitchen chimney and the back door (back, west), bathroom and back bedroom, stair to
+//    the half storey. ALL ESTIMATE - no plan or interior photo found (NRHP gives no rooms).
+//    DEPOT_ROOF = false leaves the main roof and gable ends off to look in. INTERIOR = false = solid walls.
 //  Built with the shared builder ../../../_common/rsw_depot.scad (paint, fbox, on_face, window).
 //  x along the street, x = 0 EAST end (+x runs west); y = 0 back (street, north) side; front
 //  (railbed, south) side +y. With z up this is a right-handed frame, so a viewer facing the
@@ -34,6 +40,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+INTERIOR = true;         // rooms and furniture (Tom 13 Dec 2026: every building gets an interior)
 
 // colours (estimates; the NRHP says the original colour was red)
 COL_BODY  = "#8C3A2B";   // red shiplap
@@ -119,14 +126,44 @@ module cdoor(w = 3, h = 7) translate([-ft(w) / 2, ft(FLOOR), 0]) {
 
 // ---- body --------------------------------------------------------------------
 paint("foundation") fbox(0, 0, 0, L, W, BASE);                                   // raised basement
+WT = 0.6;                // wall thickness when INTERIOR
+module cutout(x, side, w, h, sill) on_face(B, x, side) translate([-ft(w) / 2, ft(sill), -ft(WT + 0.5)]) cube([ft(w), ft(h), ft(WT + 0.6)]);
 paint("walls") {
-    fbox(0, 0, BASE, L, W, PLATE - BASE);
+    difference() {
+        fbox(0, 0, BASE, L, W, PLATE - BASE);
+        if (INTERIOR) {
+            fbox(WT, WT, FLOOR, L - 2 * WT, W - 2 * WT, PLATE);
+            for (o = [[PX - 3.8, 1], [8, 1], [4, 1], [6, 0], [13.5, 0], [6, 2], [12, 2], [18, 2], [6, 3], [20, 3]])
+                cutout(o[0], o[1], 2.6, 4.4, FLOOR + 2.4);
+            cutout(PX + 2, 1, 3, 7, FLOOR);  cutout(BX, 0, 2.8, 7, FLOOR);
+        }
+    }
     hull() { fbox(-0.25, -0.25, BASE, L + 0.5, W + 0.5, 0.05); fbox(0, 0, BASE + 1.1, L, W, 0.05); }   // flared skirt
-    for (x = [-0.25, L - 0.25]) translate([ft(x), 0, ft(PLATE)]) rotate([90, 0, 90])        // gable ends
+    if (DEPOT_ROOF) for (x = [-0.25, L - 0.25]) translate([ft(x), 0, ft(PLATE)]) rotate([90, 0, 90])        // gable ends
         linear_extrude(ft(0.5)) gable_tri(W, RISE);
 }
+if (INTERIOR) {                                                      // ---- first-floor rooms, ESTIMATE ----
+    hi = PLATE - FLOOR - (DEPOT_ROOF ? 0.4 : -0.2);
+    paint("doors") fbox(WT, WT, FLOOR - 0.05, L - 2 * WT, W - 2 * WT, 0.05);           // wood floor
+    paint("stucco") {
+        fbox(WT, 12 - 0.2, FLOOR, 4, 0.4, hi); fbox(7.5, 12 - 0.2, FLOOR, 7.5, 0.4, hi);           // hall wall, east half
+        fbox(18, 12 - 0.2, FLOOR, 3, 0.4, hi); fbox(24.5, 12 - 0.2, FLOOR, L - WT - 24.5, 0.4, hi);   // kitchen / living wall
+        fbox(12 - 0.2, WT, FLOOR, 0.4, 2.5, hi); fbox(12 - 0.2, 6, FLOOR, 0.4, 6, hi);              // back bedroom / bath
+        fbox(18 - 0.2, WT, FLOOR, 0.4, 2.5, hi); fbox(18 - 0.2, 6, FLOOR, 0.4, 6, hi);              // bath / kitchen
+        fbox(12 - 0.2, 12, FLOOR, 0.4, 4, hi); fbox(12 - 0.2, 19.5, FLOOR, 0.4, W - WT - 19.5, hi); // front bedroom / living
+    }
+    paint("trim")  { fbox(CX - 1.5, 7.5, FLOOR, 3, 2.2, 2.6); fbox(CX - 0.25, 9.2, FLOOR + 2.6, 0.5, 0.5, PLATE - FLOOR - 3.2); }   // kitchen range
+    paint("doors") { fbox(26, 3.5, FLOOR, 3.5, 3, 2.5); fbox(25.5, 3.5, FLOOR, 1.2, 1.2, 1.5); fbox(29.8, 3.5, FLOOR, 1.2, 1.2, 1.5);
+                     fbox(L - WT - 2, 7, FLOOR, 1.8, 4.5, 6); }                                                       // kitchen table, chairs, cupboard
+    paint("glass") { fbox(12.4, WT + 0.2, FLOOR, 5.2, 2.5, 1.8); fbox(16, 8, FLOOR + 2.4, 1.5, 1.5, 0.5); }          // bath tub, basin
+    paint("doors") { fbox(WT + 0.2, 2, FLOOR, 6.5, 4.5, 2); fbox(8, WT + 0.1, FLOOR, 3.2, 1.8, 3.2);
+                     fbox(WT + 0.2, 17, FLOOR, 6.5, 4.5, 2); fbox(7.5, W - WT - 1.9, FLOOR, 3.2, 1.8, 3.2); }         // beds, dressers
+    paint("trim")  { fbox(26, 14, FLOOR, 2, 2, 3.2); fbox(26.7, 14.7, FLOOR + 3.2, 0.6, 0.6, PLATE - FLOOR - 3.8); }  // heating stove
+    paint("doors") { fbox(13, W - WT - 3, FLOOR, 7, 2.4, 2.6); fbox(19, 15, FLOOR, 3, 3, 2.5); fbox(29, 18, FLOOR, 2, 2, 3);
+                     for (i = [0 : 7]) fbox(15 + i * 0.85, 12.2, FLOOR, 0.85, 3, 0.95 + i * 0.95); }                  // settee, table, rocker, stair
+}
 paint("trim") for (x = [-0.15, L - 0.25], y = [-0.15, W - 0.25]) fbox(x, y, BASE + 0.6, 0.4, 0.4, PLATE - BASE - 0.6);   // corner boards
-paint("roof") gable_roof(0, L, 0, W, PLATE, RISE, OVE, OVR);
+if (DEPOT_ROOF) paint("roof") gable_roof(0, L, 0, W, PLATE, RISE, OVE, OVR);
 
 // exposed rafter tails under both eaves, every 2 ft
 paint("trim") for (x = [0.5 : 2 : L], s = [0, 1]) hull() {

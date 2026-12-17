@@ -190,6 +190,14 @@ PAINT_ROOF   = PAINT_SCHEME == "UP" ? HARBOR_MIST_GRAY : PAINT_SCHEME == "MILW" 
 PAINT_SKIRT  = PAINT_SCHEME == "UP" ? HARBOR_MIST_GRAY : MILW_MAROON;  // band along the bottom of the sides
 PAINT_STRIPE = PAINT_SCHEME == "UP" ? UP_RED           : "#1A1A1A";
 PAINT_TRUCK  = PAINT_SCHEME == "MILW" ? "#1C1C1C" : "#C8CACC";   // orange + maroon cars: black trucks (Milwaukee Magazine July 1947: "black truck enamel"); otherwise light gray
+// ---- paint era (TDQ-96, Tom 12/11: "make the red" + 1937 orange window band) ----
+// Shops book pp. 114-119 paintings: the 1935-42 cars AS DELIVERED had red-brown trucks and underbody; c.1948 the standard
+// became gray roof, black underbody and trucks, Dulux Gold lettering (p. 120). The 1937 cars had an ORANGE window band.
+PAINT_ERA  = "auto";        // "auto": cars of ERA_DELIVERED_TRAINS as delivered, the rest c.1948 | "1948": all c.1948 | "delivered": all as delivered
+ERA_DELIVERED_TRAINS = ["1935 Hiawatha", "1937 Hiawatha", "1938 Branch Line", "1939 Hiawatha", "1942 Hiawatha"];
+MILW_BROWN = "#7B3A1E";     // red-brown trucks, underframe and under-floor equipment, as delivered (matched to the paintings)
+MILW_BAND_ORANGE = "auto";  // true = orange window band (1937 cars); "auto" = only the "1937 Hiawatha" cars; false = maroon band
+MILW_BAND_ORANGE_SKIRT_IN = 8;  // with the orange window band: maroon band along the bottom of the sides, this high (p. 115)
 PAINT_WHEEL  = "#D9DCDF";   // printed wheels, painted light silver
 PAINT_AXLE   = "#B5A642";   // brass axle rod
 PAINT_BEARING = "#D01C1F";  // ball bearings shown red in the views, so they are easy to spot
@@ -2083,15 +2091,97 @@ module mr_plat_deck() {           // platform deck (part of the floor)
     }
 }
 
+// ---------- platform railings ----------
+// PLAT_RAIL_STYLE "iron" (Tom 12/13): the 1870s-1900s wrought-iron platform railing of the wooden cars -
+// a top rail, a frieze of rings under it, balusters, a bottom rail, and newel posts with ball caps at the
+// corners and both sides of the centre opening.  "auto" = iron on wooden cars (TRUSS_RODS set), else "plain"
+// (the plain pipe railing the steel cars keep).  HO (SCALE > 60) drops the rings and spaces the balusters wider.
+PLAT_RAIL_STYLE  = "auto";   // "auto" | "iron" | "plain"
+PLAT_RAIL_GAP_IN = 30;       // iron: opening in the end railing for walking between cars (0 = full width);
+                             // an observation / business platform (PLAT_STYLE "business") is always closed at the B end
+RAIL_IRON = PLAT_RAIL_STYLE == "iron" || (PLAT_RAIL_STYLE == "auto" && len(TRUSS_RODS) > 1);
+RI_P   = 1.2;                // top rail and panel thickness, model mm (as the plain railing)
+RI_LW  = max(0.7, inch(1));  // iron bar width, model mm (printable floor 0.7 mm)
+RI_ORN = SCALE < 60;         // rings in the frieze (G and O)
+RI_NQ  = max(1.6, inch(2));  // newel post square, model mm
+
+module mr_iron2d(len, rh) {  // one panel: u = 0..len along the rail, v = 0..rh up from the deck
+    p = RI_P; lw = RI_LW;
+    fz = RI_ORN ? rh - p - max(3 * lw, inch(7)) : rh - p;    // frieze rail under the top rail
+    n  = max(1, round(len / (RI_ORN ? inch(5) : inch(9))));    // baluster bays
+    if (len > 0.5) {
+        translate([0, rh - p]) square([len, p]);                 // top rail
+        square([len, lw]);                                       // bottom rail
+        for (k = [1:1:n - 1]) translate([len * k / n - lw / 2, 0]) square([lw, fz]);   // balusters
+        if (RI_ORN) {
+            translate([0, fz - lw / 2]) square([len, lw]);        // frieze rail
+            for (k = [0:1:n - 1]) translate([len * (k + 0.5) / n, 0]) mr_iron_bay2d(len / n, rh, fz);
+        }
+    }
+}
+module mr_iron_bay2d(bw, rh, fz) {   // ornament of one bay, centred on u = 0: ring in the frieze, picket with a ring below
+    lw = RI_LW; h = rh - RI_P - fz;
+    hh = h + lw / 2;                                  // the frieze ring laps into both rails by lw/4
+    ww = max(2 * lw + 0.4, bw - 0.4);                 // and stays 0.4 mm clear of the next ring (no point contacts)
+    module ring(w, hgt) difference() { scale([w / hgt, 1]) circle(d = hgt, $fn = 28); offset(delta = -lw) scale([w / hgt, 1]) circle(d = hgt, $fn = 28); }
+    translate([0, fz + h / 2]) ring(min(ww, hh * 1.25), hh);
+    d2 = min(bw - 0.4, fz * 0.3); zc = fz * 0.42;     // picket ring
+    translate([0, zc]) ring(d2, d2);
+    translate([-lw / 2, lw / 2]) square([lw, zc - d2 / 2 + lw / 2 - lw / 2]);    // picket stem below the ring
+    translate([-lw / 2, zc + d2 / 2 - lw / 2]) square([lw, fz - (zc + d2 / 2 - lw / 2)]);   // and above it
+}
+module mr_iron_x(x0, x1, y, rh) {   // panel along X (a side), centred on y
+    if (x1 - x0 > 0.5) translate([x0, y + RI_P / 2, 0]) rotate([90, 0, 0]) linear_extrude(RI_P) mr_iron2d(x1 - x0, rh);
+}
+module mr_iron_y(x, y0, y1, rh) {   // panel along Y (an end), centred on x
+    if (y1 - y0 > 0.5) translate([x - RI_P / 2, y0, 0]) rotate([90, 0, 90]) linear_extrude(RI_P) mr_iron2d(y1 - y0, rh);
+}
+module mr_newel(x, y, rh) {         // square newel post with a ball cap
+    q = RI_NQ;
+    translate([x - q / 2, y - q / 2, 0]) cube([q, q, rh + inch(2)]);
+    translate([x, y, rh + inch(2) + q * 0.45]) sphere(d = q * 1.3, $fn = 16);
+}
+module mr_iron_end(xe, xs, y, rh, g) {   // iron railing of one platform, drawn at the B end form
+    q2 = RI_NQ / 2;                      // xe = end rail centre, xs = side post (next to the step), g = half the opening
+    if (g > 0) { mr_iron_y(xe, -y, -g, rh); mr_iron_y(xe, g, y, rh); for (s = [-1, 1]) mr_newel(xe, s * g, rh); }
+    else mr_iron_y(xe, -y, y, rh);
+    for (s = [-1, 1]) {
+        mr_iron_x(xs, xe, s * y, rh);    // side
+        mr_newel(xs, s * y, rh);         // post at the step
+        mr_newel(xe, s * y, rh);         // corner post
+    }
+}
+
+// path along the rounded business / observation platform, +Y half, from the gate post to the centre line:
+// [x, y, heading deg] at arc length s.  Straight side, quarter circle (radius P_RC), straight end.
+function mr_rp_parts() = let(yr = W/2 - 1.6 - RI_P/2, r = P_RC - 1.6 - RI_P/2, xc = L + PLAT - P_RC, cy = W/2 - P_RC,
+                             a1 = max(0, xc - P_STEP), f0 = P_STEP > xc ? asin(min(1, (P_STEP - xc) / r)) : 0)
+                         [yr, r, xc, cy, a1, f0, a1 + r * (90 - f0) * PI / 180 + cy];
+function mr_rp_pt(s) = let(q = mr_rp_parts(), yr = q[0], r = q[1], xc = q[2], cy = q[3], a1 = q[4], f0 = q[5], sa = r * (90 - f0) * PI / 180)
+    (a1 > 0 && s <= a1) ? [P_STEP + s, yr, 0]
+    : s <= a1 + sa ? let(f = f0 + (s - a1) / r * 180 / PI) [xc + r * sin(f), cy + r * cos(f), -f]
+    : [xc + r, cy - (s - a1 - sa), -90];
+module mr_iron_round(rh, fz) {       // balusters and rings along the rounded platform, +Y half
+    S = mr_rp_parts()[6]; lw = RI_LW;
+    n = max(2, round(S / (RI_ORN ? inch(5) : inch(9))));
+    for (k = [1:1:n - 1]) let(q = mr_rp_pt(S * k / n))                                           // balusters
+        translate([q[0], q[1], 0]) rotate([0, 0, q[2]]) translate([-lw / 2, -RI_P / 2, 0]) cube([lw, RI_P, fz]);
+    if (RI_ORN) for (k = [0:1:n - 1]) let(q = mr_rp_pt(S * (k + 0.5) / n))
+        translate([q[0], q[1], 0]) rotate([0, 0, q[2]]) rotate([90, 0, 0]) linear_extrude(RI_P, center = true) mr_iron_bay2d(S / n, rh, fz);
+}
+
 module mr_railing_a(pl = PLATA) {   // A-end railing (basic style), drawn at the B end form and mirrored
     rh = inch(42); p = 1.2; y = W/2 - 1.6; x_end = pl - 1.2; x_step = min(ft(2.5), pl - 6);
     if (pl > 0) mirror([1, 0, 0]) translate([0, 0, FLOOR_T]) {
-        translate([x_end, -y, rh - p]) cube([p, 2*y, p]);
-        translate([x_end, -y, rh * 0.5]) cube([p, 2*y, p * 0.7]);
-        for (yy = [-y : (2*y) / 8 : y + 0.01]) translate([x_end, yy - p/2, 0]) cube([p, p, rh]);
-        for (s = [1, -1]) scale([1, s, 1]) {
-            translate([x_step, y - p, rh - p]) cube([x_end - x_step, p, p]);
-            translate([x_step, y - p, 0]) cube([p, p, rh]);
+        if (RAIL_IRON) mr_iron_end(x_end + p / 2, x_step, y - p / 2, rh, inch(PLAT_RAIL_GAP_IN) / 2);
+        else {
+            translate([x_end, -y, rh - p]) cube([p, 2*y, p]);
+            translate([x_end, -y, rh * 0.5]) cube([p, 2*y, p * 0.7]);
+            for (yy = [-y : (2*y) / 8 : y + 0.01]) translate([x_end, yy - p/2, 0]) cube([p, p, rh]);
+            for (s = [1, -1]) scale([1, s, 1]) {
+                translate([x_step, y - p, rh - p]) cube([x_end - x_step, p, p]);
+                translate([x_step, y - p, 0]) cube([p, p, rh]);
+            }
         }
     }
 }
@@ -2099,15 +2189,26 @@ module mr_railing(a = true) {     // end + side railings, printed separately and
     if (a) mr_railing_a();
     if (PBIZ) {
         rh = inch(42); p = 1.2; n = max(2, PLAT_RAIL_BARS);
+        x_c = L + PLAT - P_RC;        // where the rounded end starts
         translate([0, 0, FLOOR_T]) {
-            for (k = [0:1:n]) translate([0, 0, k == 0 ? 0 : rh * k / n - p]) linear_extrude(p) mr_plat_ring(p, -1.6);   // bars
-            intersection() {                                                                   // posts, ~22 mm apart
-                linear_extrude(rh) mr_plat_ring(p, -1.6);
-                union() {
-                    for (sy = [-1, 1]) translate([P_STEP, sy * W/2 - 4, 0]) cube([p, 8, rh]);            // gate posts
-                    for (yy = [-0.3, -0.1, 0.1, 0.3]) translate([L + PLAT - 5, yy * W - p/2, 0]) cube([6, p, rh]);
-                    for (sy = [-1, 1]) translate([L + PLAT - P_RC, sy * (W/2 - P_RC), 0])            // corner posts at 45 deg
-                        rotate([0, 0, sy * 45]) translate([0, -p/2, 0]) cube([P_RC + 2, p, rh]);
+            if (RAIL_IRON && P_BOW == 0) {                                                 // iron, bent round the rounded end
+                fz = RI_ORN ? rh - p - max(3 * RI_LW, inch(7)) : rh - p;
+                linear_extrude(RI_LW) mr_plat_ring(p, -1.6);                                // bottom rail
+                translate([0, 0, rh - p]) linear_extrude(p) mr_plat_ring(p, -1.6);         // top rail
+                if (RI_ORN) translate([0, 0, fz - RI_LW / 2]) linear_extrude(RI_LW) mr_plat_ring(p, -1.6);   // frieze rail
+                for (sy = [-1, 1]) scale([1, sy, 1]) mr_iron_round(rh, fz);
+                for (sy = [-1, 1]) let(q = mr_rp_pt(0)) mr_newel(q[0], sy * q[1], rh);     // gate posts, at the start of the rail
+            }
+            else {
+                for (k = [0:1:n]) translate([0, 0, k == 0 ? 0 : rh * k / n - p]) linear_extrude(p) mr_plat_ring(p, -1.6);   // bars
+                intersection() {                                                                   // posts, ~22 mm apart
+                    linear_extrude(rh) mr_plat_ring(p, -1.6);
+                    union() {
+                        for (sy = [-1, 1]) translate([P_STEP, sy * W/2 - 4, 0]) cube([p, 8, rh]);            // gate posts
+                        for (yy = [-0.3, -0.1, 0.1, 0.3]) translate([L + PLAT - 5, yy * W - p/2, 0]) cube([6, p, rh]);
+                        for (sy = [-1, 1]) translate([L + PLAT - P_RC, sy * (W/2 - P_RC), 0])            // corner posts at 45 deg
+                            rotate([0, 0, sy * 45]) translate([0, -p/2, 0]) cube([P_RC + 2, p, rh]);
+                    }
                 }
             }
             if (len(PLAT_DRUMHEAD) > 2)                                                        // drumhead on the end rail
@@ -2120,12 +2221,15 @@ module mr_railing(a = true) {     // end + side railings, printed separately and
         x_end = L + PLAT - 1.2;
         x_step = L + ft(2.5);     // steps at the sides next to the body
         translate([0, 0, FLOOR_T]) {
-            translate([x_end, -y, rh - p]) cube([p, 2*y, p]);                          // end top rail
-            translate([x_end, -y, rh * 0.5]) cube([p, 2*y, p * 0.7]);                  // end mid rail
-            for (yy = [-y : (2*y) / 8 : y + 0.01]) translate([x_end, yy - p/2, 0]) cube([p, p, rh]);   // posts
-            for (s = [1, -1]) scale([1, s, 1]) {
-                translate([x_step, y - p, rh - p]) cube([x_end - x_step, p, p]);       // side top rail
-                translate([x_step, y - p, 0]) cube([p, p, rh]);                        // side post
+            if (RAIL_IRON) mr_iron_end(x_end + p / 2, x_step, y - p / 2, rh, inch(PLAT_RAIL_GAP_IN) / 2);
+            else {
+                translate([x_end, -y, rh - p]) cube([p, 2*y, p]);                          // end top rail
+                translate([x_end, -y, rh * 0.5]) cube([p, 2*y, p * 0.7]);                  // end mid rail
+                for (yy = [-y : (2*y) / 8 : y + 0.01]) translate([x_end, yy - p/2, 0]) cube([p, p, rh]);   // posts
+                for (s = [1, -1]) scale([1, s, 1]) {
+                    translate([x_step, y - p, rh - p]) cube([x_end - x_step, p, p]);       // side top rail
+                    translate([x_step, y - p, 0]) cube([p, p, rh]);                        // side post
+                }
             }
         }
     }
@@ -2252,16 +2356,25 @@ MILW_Z1 = MW_FIT ? inch(max([for (w = MW_SRC) w[3] + w[2]]) + MILW_BAND_ABOVE_IN
 function mr_letter_z() = (PAINT_SCHEME == "MILW" && inch(LETTER_Z_IN) < MILW_Z1 + inch(MILW_STRIPE_IN) + inch(1.2))
     ? MILW_Z1 + inch(MILW_STRIPE_IN) + inch(1.5) : inch(LETTER_Z_IN);
 MILW_Z2 = MILW_Z1 + inch(MILW_STRIPE_IN);                                                                // bottom of the letterboard
+// ---- paint era (TDQ-96): worked out here, after the car lib has set CAR_TRAIN ----
+MR_TRAIN       = is_undef(CAR_TRAIN) ? "" : CAR_TRAIN;
+MR_DELIVERED   = PAINT_SCHEME == "MILW" && (PAINT_ERA == "delivered" || (PAINT_ERA == "auto" && len([for (t = ERA_DELIVERED_TRAINS) if (t == MR_TRAIN) 1]) > 0));
+MR_TRUCK_PAINT = MR_DELIVERED ? MILW_BROWN : PAINT_TRUCK;
+MR_FLOOR_PAINT = MR_DELIVERED ? MILW_BROWN : FLOOR_COLOR;
+MR_EQUIP_PAINT = MR_DELIVERED ? MILW_BROWN : "#3A3A3A";
+MR_BAND_ORANGE = PAINT_SCHEME == "MILW" && (MILW_BAND_ORANGE == true || (MILW_BAND_ORANGE == "auto" && MR_TRAIN == "1937 Hiawatha"));
+MR_SKIRT_IN    = MILW_SKIRT_IN > 0 ? MILW_SKIRT_IN : MR_BAND_ORANGE ? MILW_BAND_ORANGE_SKIRT_IN : 0;
+MILW_ZB1       = MR_BAND_ORANGE ? MILW_Z0 : MILW_Z1;   // top of the maroon window band (none when the band is orange)
 module mr_body_milw() {
-    color(MILW_ORANGE) render() intersection() { mr_body_full(); union() { mr_cp_slab(MILW_ZLO, MILW_Z0); mr_cp_slab(MILW_Z1, MILW_Z2); mr_cp_ends(); } }
-    color(MILW_MAROON) render() intersection() { mr_body_full(); difference() { union() { mr_cp_slab(MILW_Z0, MILW_Z1); if (!MILW_3) mr_cp_slab(MILW_Z2, TOP + 60); if (MILW_SKIRT_IN > 0) mr_cp_slab(-60, MILW_SK); } mr_cp_ends(); } }
+    color(MILW_ORANGE) render() intersection() { mr_body_full(); union() { mr_cp_slab(MILW_ZLO, MILW_Z0); mr_cp_slab(MILW_ZB1, MILW_Z2); mr_cp_ends(); } }
+    color(MILW_MAROON) render() intersection() { mr_body_full(); difference() { union() { mr_cp_slab(MILW_Z0, MILW_ZB1); if (!MILW_3) mr_cp_slab(MILW_Z2, TOP + 60); if (MR_SKIRT_IN > 0) mr_cp_slab(-60, MILW_SK); } mr_cp_ends(); } }
     if (MILW_3) color(MILW_UPPER_COLOR) render() intersection() { mr_body_full(); difference() { union() { mr_cp_slab(MILW_Z2, TOP + 60); mr_cp_slab(-60, MILW_ZS); } mr_cp_ends(); } }
 }
 // A third body colour (MILW_UPPER_COLOR set in a car lib): the letterboard, and a band MILW_LOWER_BAND_IN high along the
 // bottom of the sides, take that colour instead of the maroon / orange - e.g. the 1942 "Buy War Bonds" coach 477.
 MILW_3  = MILW_UPPER_COLOR != "";
 MILW_ZS = MILW_3 && MILW_LOWER_BAND_IN > 0 ? inch(MILW_LOWER_BAND_IN) : -60;
-MILW_SK = MILW_SKIRT_IN > 0 ? inch(MILW_SKIRT_IN) - SKIRT_D : -60;   // measured up from the bottom of the skirting   // 1942 maroon skirt (MILW_SKIRT_IN set in a car lib)
+MILW_SK = MR_SKIRT_IN > 0 ? inch(MR_SKIRT_IN) - SKIRT_D : -60;   // measured up from the bottom of the skirting   // 1942 maroon skirt (MILW_SKIRT_IN set in a car lib)
 MILW_ZLO = max(MILW_ZS, MILW_SK);                           // bottom of the orange
 module mr_color_region(c) {
     if (c == "skirt") { mr_cp_slab(-60, CP_ZB); mr_cp_ends(); }
@@ -2275,9 +2388,9 @@ module mr_color_region(c) {
         mr_cp_ends();
     }
     // Milwaukee Road orange + maroon as two print colours (lettering and the gold are paint / decals)
-    else if (c == "milw_orange") { mr_cp_slab(MILW_ZLO > -60 ? mr_lay(MILW_ZLO) : -60, mr_lay(MILW_Z0)); mr_cp_slab(mr_lay(MILW_Z1), mr_lay(MILW_Z2)); mr_cp_ends(); }
+    else if (c == "milw_orange") { mr_cp_slab(MILW_ZLO > -60 ? mr_lay(MILW_ZLO) : -60, mr_lay(MILW_Z0)); mr_cp_slab(mr_lay(MILW_ZB1), mr_lay(MILW_Z2)); mr_cp_ends(); }
     else if (c == "milw_maroon") difference() {
-        union() { mr_cp_slab(mr_lay(MILW_Z0), mr_lay(MILW_Z1)); if (!MILW_3) mr_cp_slab(mr_lay(MILW_Z2), TOP + 60); if (MILW_SKIRT_IN > 0) mr_cp_slab(-60, mr_lay(MILW_SK)); }
+        union() { mr_cp_slab(mr_lay(MILW_Z0), mr_lay(MILW_ZB1)); if (!MILW_3) mr_cp_slab(mr_lay(MILW_Z2), TOP + 60); if (MR_SKIRT_IN > 0) mr_cp_slab(-60, mr_lay(MILW_SK)); }
         mr_cp_ends();
     }
     else if (c == "milw_upper") { if (MILW_3) difference() {
@@ -3631,13 +3744,13 @@ module mr_view(explode = 0, roof_lift = 40, floor_drop = 30,
         mr_diaphragm_paint();
     }
     for (i = [1:1:N_FLOOR]) translate([(i - 1) * explode, 0, -drop]) {
-        if (show_floor) color(FLOOR_COLOR) mr_floor_section(i, false);
+        if (show_floor) color(MR_FLOOR_PAINT) mr_floor_section(i, false);
         if (show_interior && INTERIOR) color(INTERIOR_COLOR) mr_interior_section(i, false);
     }
     translate([0, 0, -drop]) {
         if (show_trucks) mr_coupler_visual();
         if (show_trucks) for (tc = TRUCK_CENTERS_FT)
-            translate([ft(tc), 0, RAIL_TOP]) mr_truck_painted(PAINT_TRUCK, TRUCK_AXLES, TRUCK_WHEELBASE_FT);
+            translate([ft(tc), 0, RAIL_TOP]) mr_truck_painted(MR_TRUCK_PAINT, TRUCK_AXLES, TRUCK_WHEELBASE_FT);
         if (show_track) translate([L/2, 0, RAIL_TOP]) mr_track(L + 100 + explode * N_BODY);
     }
 }
@@ -3679,7 +3792,7 @@ module mr_test_part(part, x0_ft, len_mm) {
             union() {
                 color(BODY_COLOR) mr_body_full();
                 color(ROOF_COLOR) mr_roof_full();
-                color(FLOOR_COLOR) mr_floor_full();
+                color(MR_FLOOR_PAINT) mr_floor_full();
                 color(STEP_COLOR) mr_step_boxes();
                 if (ELEC_BOX) color("#2B2B2B") mr_ebox();
             }
@@ -3715,13 +3828,13 @@ module mr_part(part = "assembly", section = 1) {
             }
             else color(ROOF_COLOR) mr_roof_full();
         }
-        if (SHOW_FLOOR) { color(FLOOR_COLOR) mr_floor_full(); color("#2A2A2A") mr_railing(); }
-        if (SHOW_EQUIPMENT) color("#3A3A3A") mr_equipment();
+        if (SHOW_FLOOR) { color(MR_FLOOR_PAINT) mr_floor_full(); color("#2A2A2A") mr_railing(); }
+        if (SHOW_EQUIPMENT) color(MR_EQUIP_PAINT) mr_equipment();
         if (SHOW_STEPS) color(STEP_COLOR)  mr_step_boxes();
         if (SHOW_INTERIOR && INTERIOR) color(INTERIOR_COLOR) mr_interior_full();
         if (SHOW_TRUCKS && SHOW_TRUCKS_ON_CAR)
             for (tc = TRUCK_CENTERS_FT)
-                translate([ft(tc), 0, RAIL_TOP]) mr_truck_painted(PAINT_TRUCK, TRUCK_AXLES, TRUCK_WHEELBASE_FT);
+                translate([ft(tc), 0, RAIL_TOP]) mr_truck_painted(MR_TRUCK_PAINT, TRUCK_AXLES, TRUCK_WHEELBASE_FT);
         if (SHOW_COUPLERS && SHOW_TRUCKS_ON_CAR) mr_coupler_visual();
         if (SHOW_BODY && painted) {         // paint preview: bands, lettering, gray ends
             mr_paint_bands();
@@ -3747,7 +3860,7 @@ module mr_part(part = "assembly", section = 1) {
             translate([0, 0, lift]) color(PAINT_ROOF) mr_roof_section(i, false);
         }
         for (i = [1:1:N_FLOOR]) translate([(i - 1) * gap * (N_BODY - 1) / max(1, N_FLOOR - 1), 0, -drop]) {
-            color(FLOOR_COLOR) mr_floor_section(i, false);
+            color(MR_FLOOR_PAINT) mr_floor_section(i, false);
             if (INTERIOR) color(INTERIOR_COLOR) mr_interior_section(i, false);
         }
     }

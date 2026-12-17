@@ -8,7 +8,11 @@ CUSTOM = {'Columbus', 'Milton', 'Mayville', 'Corliss', 'Richland_Center',
           'Sanborn', 'Hastings', 'Crivitz', 'Lanark', 'Deerfield', 'Montevideo', 'Merrill', 'Wausau', 'Wabasha', 'Lewistown', 'Beloit',
           'Lake_City', 'Ortonville', 'Charles_City', 'Seymour', 'Wolsey', 'Emmetsburg', 'Wausaukee', 'Tama', 'Postville', 'Freeport', 'Monroe',
           'Spencer', 'Olivia', 'Faribault', 'Oshkosh', 'Hettinger', 'Sagola', 'Ringling', 'Bedford', 'Champion', 'Menominee',
-          'Wells', 'Canton', 'Marmarth', 'Lone_Rock', 'Farmington', 'Marengo', 'Mount_Carroll', 'McLaughlin', 'Woonsocket', 'Mapleton'}   # nightly buildings 16 Dec 2026 (hand-built)   # nightly buildings 15 Dec 2026 (hand-built)   # nightly buildings 12 Dec 2026 evening (hand-built)   # nightly buildings 12 Dec 2026 (hand-built)   # nightly buildings 11 Dec 2026 (hand-built)   # Milton hand-built from B-1626/B-1628, 10 Dec 2026   # hand-built files - do not overwrite
+          'Wells', 'Canton', 'Marmarth', 'Lone_Rock', 'Farmington', 'Marengo', 'Mount_Carroll', 'McLaughlin', 'Woonsocket', 'Mapleton',
+          'Moravia', 'Clinton', 'Amberg', 'Maxwell', 'Ossian', 'Manning', 'Andover', 'Guttenberg', 'Marquette', 'Hartley', 'Panora',
+          'Lohrville', 'Redfield', 'Mauston', 'Lansing', 'Glencoe', 'Jefferson', 'Clear_Lake', 'Racine', 'Inwood',
+          'Storm_Lake', 'Marathon', 'Garner', 'Preston', 'Fayette', 'Adel', 'Delmar', 'Yale', 'Leaf_River', 'Coalmont', 'Worley', 'Clarkia',
+          'Plummer_Junction', 'Iron_River', 'North_Prairie', 'Avalon', 'Rock_Valley', 'Spirit_Lake', 'Sigourney', 'Algona'}   # nightly buildings 16 Dec 2026 evening run (hand-built)   # nightly buildings 16 Dec 2026 second run (hand-built)   # nightly buildings 16 Dec 2026 (hand-built)   # nightly buildings 15 Dec 2026 (hand-built)   # nightly buildings 12 Dec 2026 evening (hand-built)   # nightly buildings 12 Dec 2026 (hand-built)   # nightly buildings 11 Dec 2026 (hand-built)   # Milton hand-built from B-1626/B-1628, 10 Dec 2026   # hand-built files - do not overwrite
 for key, d in S.items():
     if key in CUSTOM: continue
     if key in COLS:

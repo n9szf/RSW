@@ -35,3 +35,11 @@ Colour slide, winter, late 1960s (MILW caboose, 1960s cars): `reference/Station 
 
 ## Where it is now (Tom, 15 Dec 2026)
 Tom: the depot was moved to the place in this map link: https://maps.apple/p/DqAz3f909k.oE6 (Claude could not open Apple Maps links). This agrees with the 1993 move by Historic Monroe to 21st St and WI 69, where it is the National Historic Cheesemaking Center. Still stands: yes (moved).
+
+## Rev 3 (16 Dec 2026) - hand-built details from Tom's photo
+- Gabled wall dormer (10 ft wide, sided, pair of windows) over the octagonal office bay, rising above the flared eave.
+- Deep curved brackets under the eaves every ~6 ft on both long sides and the ends (trim colour), as in the photo.
+- One big brick chimney (about 4 x 2.5 ft) standing well above the peak.
+- The separate gabled building (32 x 20 ft, ridge along the track, its own chimney, freight door on the track side) joined to the depot by a low flat canopy - probably the baggage / freight house.
+- The sheet's openings are mirrored end for end so the model matches the photo (separate building at the left end seen from the track, dormer left of centre, chimney right of it). Which way the 1888 sheet was drawn is not known.
+- ESTIMATE: every size above (scaled from the photo), the separate building's use and openings, the canopy.

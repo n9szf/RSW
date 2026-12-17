@@ -35,11 +35,20 @@
 //        "porches" (both stoops with steps).
 //  QX, QY: -1 = whole part; 0/1 = left/right (QX) or back/front (QY) half, cut at x = 12,
 //        y = 13 (for the G scale print bed). Rib Side Works, 8 Dec 2026. FIRST SHAPE.
+//  INTERIOR (added 16 Dec 2026, nightly buildings interior backfill): INTERIOR = true hollows the walls
+//    (window and door openings cut), lays a wood floor and draws plaster partitions for the four rooms
+//    named on the blueprint - kitchen (back, plan-left end), dining room (front, plan-left), bedroom (back,
+//    plan-right), living room (front, plan-right) - with a kitchen range at the chimney, tables, bed,
+//    dresser, parlour stove. Room sizes (two halves cut at x = 12 and y = 13) and furniture are ESTIMATE;
+//    the pantry and closet are left out. DEPOT_ROOF = false leaves the roof part off to look in.
+//    INTERIOR = false gives the old solid walls (print kits).
 // =====================================================================
 SCALE = 29;
 PART  = "all";
 QX = -1;  QY = -1;
 include <../../../_common/rsw_depot.scad>
+INTERIOR = true;                // rooms and furniture (Tom 13 Dec 2026: every building gets an interior)
+DEPOT_INTERIOR = !INTERIOR;     // the builder's block() then draws solid walls only when INTERIOR is off
 
 W = 24;  D = 26;                // front width (x) and depth (y)
 FLOOR = 2.0;                    // ESTIMATE: floor above grade on pile heads
@@ -85,7 +94,8 @@ module truss_2d() {
 module body() {
     // walls via the builder: kind 5 = no roof (the roof is its own print part)
     block([0, W, 0, D, PLATE, RISE, 5, OV, 0]);
-    gable_ends(0, W, 0, D, PLATE, RISE, 2, 0);
+    if (INTERIOR) hollow_walls();
+    if (DEPOT_ROOF) gable_ends(0, W, 0, D, PLATE, RISE, 2, 0);
     // skirt of beaded "ceiling" boards from grade to the floor, flush with the siding
     paint("walls") difference() {
         fbox(-0.05, -0.05, 0, W + 0.1, D + 0.1, FLOOR);
@@ -103,6 +113,34 @@ module body() {
     // x = 0 end (side 2, plan right): bedroom 9'6", living room 20' from the back
     for (y = [5.5, 18.5]) on_face(B, y, 3) win22();
     for (y = [9.5, 20])   on_face(B, y, 2) win22();
+}
+// ---- interior (16 Dec 2026, ESTIMATE layout from the blueprint's room names) ----------
+WT = 0.6;                                                           // wall thickness
+module cutout(x, side, w, h, sill) on_face(B, x, side) translate([-ft(w) / 2, ft(sill), -ft(WT + 0.5)]) cube([ft(w), ft(h), ft(WT + 0.6)]);
+module hollow_walls() {
+    wall_paint(0) difference() {
+        fbox(0, 0, 0.5, W, D, PLATE - 0.5);
+        fbox(WT, WT, FLOOR, W - 2 * WT, D - 2 * WT, PLATE);
+        for (x = [W - 5.5, W - 14.5]) cutout(x, 1, SW, SH, SILL);
+        cutout(4, 1, 2.67, 6.67, FLOOR);  cutout(W - 6, 0, 2.67, 6.67, FLOOR);
+        for (x = [W - 14.5, W - 21]) cutout(x, 0, 1.3, 2.6, FLOOR + 4.2);
+        for (y = [5.5, 18.5]) cutout(y, 3, SW, SH, SILL);
+        for (y = [9.5, 20])   cutout(y, 2, SW, SH, SILL);
+    }
+    paint("doors") fbox(WT, WT, FLOOR - 0.05, W - 2 * WT, D - 2 * WT, 0.05);           // wood floor
+    hi = PLATE - FLOOR - (DEPOT_ROOF ? 0.4 : -0.2);
+    paint("stucco") {                                                                // plaster partitions with doorways
+        fbox(12 - 0.2, WT, FLOOR, 0.4, 4.5, hi);  fbox(12 - 0.2, 7.5, FLOOR, 0.4, 10, hi);  fbox(12 - 0.2, 20.5, FLOOR, 0.4, D - WT - 20.5, hi);
+        fbox(WT, 13 - 0.2, FLOOR, 3, 0.4, hi);    fbox(6.5, 13 - 0.2, FLOOR, 5.3, 0.4, hi);
+        fbox(12.2, 13 - 0.2, FLOOR, 5.3, 0.4, hi); fbox(20.5, 13 - 0.2, FLOOR, W - WT - 20.5, 0.4, hi);
+    }
+    paint("trim")  { fbox(14.5, 8.8, FLOOR, 3, 2.2, 2.6); fbox(14.8, 10.2, FLOOR + 2.6, 0.5, 0.5, PLATE - FLOOR - 3.2); }   // kitchen range
+    paint("doors") { fbox(20, 3, FLOOR, 3.2, 5, 2.5); fbox(13, WT + 0.1, FLOOR, 5, 2, 3); }                           // work table, sink cupboard
+    paint("doors") { fbox(16, 17, FLOOR, 5, 3.5, 2.5); for (c = [[15, 18], [21.2, 18], [17.5, 15.7], [17.5, 20.7]]) fbox(c[0], c[1], FLOOR, 1.4, 1.4, 1.5);
+                     fbox(22.6, 21, FLOOR, 1.6, 4, 3); }                                                             // dining table, chairs, sideboard
+    paint("doors") { fbox(WT + 0.2, 2, FLOOR, 6.5, 4.5, 2); fbox(WT + 0.2, 2, FLOOR, 0.3, 4.5, 4); fbox(8, WT + 0.1, FLOOR, 3.5, 1.8, 3.2); }   // bed, dresser
+    paint("trim")  { fbox(9, 15, FLOOR, 2, 2, 3.2); fbox(9.7, 15.7, FLOOR + 3.2, 0.6, 0.6, PLATE - FLOOR - 3.8); }    // parlour stove
+    paint("doors") { fbox(WT + 0.2, 16, FLOOR, 2.4, 6, 2.6); fbox(4.5, 18, FLOOR, 3, 3, 2.5); fbox(5, 22.5, FLOOR, 2, 2, 3); }   // settee, table, rocker
 }
 module roofpart() {
     roof(0, W, 0, D, PLATE, RISE, 2, OV);
@@ -141,6 +179,6 @@ module cut() {
 }
 cut() {
     if (PART == "all" || PART == "body")    body();
-    if (PART == "all" || PART == "roof")    roofpart();
+    if ((PART == "all" && DEPOT_ROOF) || PART == "roof") roofpart();
     if (PART == "all" || PART == "porches") porches();
 }

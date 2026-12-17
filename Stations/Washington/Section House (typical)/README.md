@@ -29,3 +29,6 @@ Item 9 of the Washington list. A **typical** building, labelled as such: the com
 - Chimney height.
 - Colours: RSW Milwaukee Road light gray with dark gray trim (depot default), not confirmed for dwellings.
 - Whether section foremen got this exact plan, or the 1912 four-room section house standard.
+
+## Interior (added 16 Dec 2026)
+INTERIOR = true (default) in OpenSCAD/Section_House_Typical.scad: hollow walls with the openings cut, wood floor, plaster partitions for the four rooms on the blueprint (kitchen, dining room, bedroom, living room), kitchen range at the chimney, tables, bed, dresser, parlour stove. Room sizes and furniture ESTIMATE; pantry and closet left out. DEPOT_ROOF = false leaves the roof off; INTERIOR = false gives solid walls for the print kits (the Kit files are unchanged).
