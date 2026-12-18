@@ -1,0 +1,44 @@
+{
+  "car": "50 ft 6 in merchandise 50475-50499 (1941)",
+  "family_master": "MILW_steel_box_family.scad",
+  "CAR": "merch",
+  "scales": {
+    "G": {
+      "file": "scad/MILW_merch_50475_G.scad",
+      "parts": [
+        "body",
+        "roof",
+        "underframe",
+        "running_board",
+        "door",
+        "brake_wheel"
+      ],
+      "note": "Long parts print in sections (_1, _2, _3) on a 350 mm bed; GIGA=true prints them whole. Glue sections with the splice plate."
+    },
+    "O": {
+      "file": "scad/MILW_merch_50475_O.scad",
+      "parts": [
+        "body",
+        "roof",
+        "underframe",
+        "running_board",
+        "door",
+        "brake_wheel"
+      ]
+    },
+    "HO": {
+      "file": "scad/MILW_merch_50475_HO.scad",
+      "parts": [
+        "body",
+        "roof",
+        "underframe",
+        "running_board",
+        "door",
+        "brake_wheel"
+      ],
+      "trucks": "bought HO trucks"
+    }
+  },
+  "trucks": "high-speed swing motion 5 ft 10 in wb (use Barber stand-in)",
+  "paint": "MILW boxcar red unless noted; lettering white (decal or LETTERING=\"raised\")"
+}

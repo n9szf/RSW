@@ -24,6 +24,11 @@
 //     town-side dormers (copied from the track side), every opening away from the track side,
 //     floor height, name boards, chimney size, ALL colours (1916 photo is black and white).
 //
+//  INTERIOR (added 17 Dec 2026, nightly interior backfill - ALL ESTIMATE, no plan or interior photo found):
+//   rooms from the east end: baggage and express 0-20 ft (east end door, track door at 14.5),
+//   ticket office 20-34 ft (ticket window into the waiting room, desk, safe), general waiting room
+//   34-62 ft (town double doors, track door, benches, stove), women's waiting room 62-76 ft,
+//   men's smoking room 76-90 ft. Plank floor, plaster partitions with doorways.
 //  x along the track, x = 0 EAST end (x grows to the west), y = 0 town (north) side,
 //  track (south) side +y, feet. Seen from the track, west is on the left as in the 1916 photo.
 //  SCALE: 29 = G, 48 = O, 87 = HO.
@@ -37,11 +42,13 @@ PART    = "all";
 SECTION = 0;
 BED     = 240;      // usable print bed, mm
 PAINT   = "";
+INTERIOR = true;    // (17 Dec 2026 interior backfill) floor, partitions and furniture in PART "all" - rooms ESTIMATE
+DEPOT_ROOF = true;  // false leaves off the roof and dormers, to look in from above
 
 // colours: ESTIMATE (1916 photo shows a mid-dark body with white trim and a dark roof)
 COL = [["walls", "#7A6A50"], ["wainscot", "#6A5A42"], ["trim", "#ECE6D6"], ["roof", "#4E4A45"],
        ["glass", "#33464F"], ["doors", "#5A3E2A"], ["foundation", "#A7A398"], ["platform", "#8A7B66"],
-       ["chimney", "#8E4A36"], ["sash", "#ECE6D6"], ["sign", "#ECE6D6"], ["letters", "#1E1E1E"]];
+       ["chimney", "#8E4A36"], ["sash", "#ECE6D6"], ["sign", "#ECE6D6"], ["letters", "#1E1E1E"], ["floor", "#8A6440"], ["plaster", "#D9D2BC"], ["furniture", "#5A3E2A"], ["iron", "#2E2E2E"]];
 function col(n) = COL[search([n], COL)[0]][1];
 module paint(n) if (PAINT == "" || PAINT == n) color(col(n)) children();
 module FT() scale(304.8 / SCALE) children();
@@ -225,12 +232,45 @@ module platform() {
     }
 }
 
+
+// ---- interior (17 Dec 2026 backfill, rooms ESTIMATE) ---------------------------------------
+PARTS_X = [20, 34, 62, 76];                  // partitions (x), doorway in each near the track side
+module bench(x, y, l, along = true) paint("furniture") translate([x, y, FL]) {
+    if (along) { cube([l, 1.5, 1.5]); translate([0, 1.3, 0]) cube([l, 0.2, 3]); }
+    else { cube([1.5, l, 1.5]); translate([1.3, 0, 0]) cube([0.2, l, 3]); }
+}
+module stove(x, y) paint("iron") translate([x, y, FL]) { cylinder(r = 1.1, h = 3.6, $fn = 16); translate([0, 0, 3.6]) cylinder(r = 0.25, h = E - FL - 3.6, $fn = 8); }
+module interior() {
+    paint("floor") translate([T, T, FL]) cube([L - 2 * T, W - 2 * T, 0.1]);
+    paint("plaster") for (x = PARTS_X) difference() {
+        translate([x - 0.2, T, FL]) cube([0.4, W - 2 * T, E - FL]);
+        translate([x - 1, W - T - 5.5, FL - 0.1]) cube([2, 3.5, 7.5]);           // doorway
+        if (x == 34) translate([x - 1, 9, FL + 3.4]) cube([2, 3, 2.4]);         // ticket window
+    }
+    // baggage and express 0-20: trunks, a four-wheel cart, scale
+    paint("furniture") { for (i = [0 : 3]) translate([3 + i * 3, 3, FL]) cube([2.4, 1.6, 1.6 + (i % 2) * 0.6]);
+                         translate([6, 14, FL]) cube([7, 3, 2.2]); }
+    paint("iron") translate([2, 22, FL]) cube([3, 3, 0.6]);
+    // ticket office 20-34: counter at the window, desk, safe, chair
+    paint("furniture") { translate([30.5, 5, FL]) cube([3, 10, 3.4]); translate([22, 2, FL]) cube([5, 2.5, 2.6]);
+                         translate([23.5, 5, FL]) cube([1.5, 1.5, 1.6]); }
+    paint("iron") translate([22, 22, FL]) cube([2.5, 2.5, 3.5]);
+    // general waiting room 34-62: back-to-back benches, wall benches, stove
+    for (x = [37, 53]) bench(x, 11, 8);
+    for (x = [37, 53]) bench(x, 15, 8);
+    bench(35, T, 6); bench(55, T, 6); stove(48, 22);
+    // women's waiting 62-76 and men's smoking room 76-90: wall benches and a stove each
+    bench(64, T, 10); bench(L - T - 1.5, 4, 14, false); bench(78, T, 10);
+    stove(69, 18); stove(83, 18);
+}
+
 // ---- assembly and kit layout ---------------------------------------------------------------
 module assembled() {
     base();
     long_wall(1) w_track();  long_wall(0) w_town();
     end_wall(0) e_east();    end_wall(1) e_west();
-    roof();  porch();  platform();
+    if (DEPOT_ROOF) roof();  porch();  platform();
+    if (INTERIOR) interior();
 }
 BEDFT = BED * SCALE / 304.8 * 0.98;
 GAP = 10 * SCALE / 304.8;

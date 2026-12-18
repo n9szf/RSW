@@ -43,6 +43,11 @@
 //   - Sign colours (white letters, red herald panel, dark steel) and lamp spacing.
 //   - Track places.
 //
+//  INTERIOR (added 17 Dec 2026, nightly interior backfill - ALL ESTIMATE, no plan or interior photo seen):
+//   concrete floors; motor-generator room (front): two 2,000 kW GE motor-generator sets on concrete
+//   bases (motor, two DC generators, exciter in line), slate switchboard on the high-tension wall,
+//   travelling crane on rails along the side walls, dispatcher's desk by the vestibule;
+//   high-tension room (rear): six transformers in two banks, oil switch cells along the rear wall.
 //  Units: drawn in FEET, scaled by 304.8 / SCALE to mm.
 //  Axes: y = 0 is the REAR (north) wall, +y toward the track (south).
 //        x = 0 is the EAST end, +x WEST (right-handed). z = 0 is grade.
@@ -66,6 +71,8 @@ BED   = 240;
 LAMPS = true;
 SIGN  = true;          // the rooftop sign: drawn as PROPOSED (MPL 8479); not yet confirmed as built
 SCENE = true;          // poles and rails around the building in PART "all"
+INTERIOR = true;       // (17 Dec 2026, interior backfill) machines inside, PART "all" only - all ESTIMATE
+DEPOT_ROOF = true;     // false leaves off the roof inserts and the sign, to look in from above
 
 S = 304.8 / SCALE;
 
@@ -201,6 +208,41 @@ module walls() {
                           translate([VX0 - 0.3, VY0 - 0.3, 0]) cube([VL + 0.3, VW + 0.6, 0.8]); }
 }
 
+
+// ---- interior (17 Dec 2026 backfill, ESTIMATE) ----
+module mg_set(x, y) {      // one motor-generator set, axis along y (toward the track)
+    paint("stone") translate([x - 5, y, FLOOR_T]) cube([10, 26, 1.5]);
+    z = FLOOR_T + 1.5;
+    paint("steel") {
+        translate([x, y + 4, z + 4]) rotate([-90, 0, 0]) cylinder(r = 3.6, h = 7);        // synchronous motor
+        for (k = [0, 1]) translate([x, y + 12 + k * 6.5, z + 3.6]) rotate([-90, 0, 0]) cylinder(r = 3.2, h = 5.5);   // DC generators
+        translate([x, y + 1, z + 2.5]) rotate([-90, 0, 0]) cylinder(r = 1.6, h = 3);       // exciter
+        translate([x - 0.4, y + 1, z + 2.1]) cube([0.8, 24, 0.8]);                         // shaft
+        for (yy = [y + 3, y + 11, y + 24.5]) translate([x - 2.5, yy, z]) cube([5, 0.8, 2.6]);  // pedestals
+    }
+}
+module interior() {
+    paint("stone") { translate([HX0 + WT, HY0 + WT, FLOOR_T - 0.05]) cube([HL - 2 * WT, HW - 2 * WT, 0.1]);
+                     translate([MX0 + WT, MY0, FLOOR_T - 0.05]) cube([ML - 2 * WT, MW - WT, 0.1]); }
+    mg_set(MX0 + 18, MY0 + 7); mg_set(MX0 + 42, MY0 + 7);
+    // slate switchboard on the high-tension (north) wall of the M-G room
+    paint("sash") translate([MX0 + 8, MY0 + 0.1, FLOOR_T]) cube([44, 1.2, 8]);
+    paint("steel") for (i = [0 : 10]) translate([MX0 + 9.5 + i * 4, MY0 + 1.3, FLOOR_T + 5]) cube([1.2, 0.3, 1.2]);
+    // travelling crane: rails on the side walls, one bridge
+    paint("steel") { for (x = [MX0 + WT, MX0 + ML - WT - 1]) translate([x, MY0 + 1, MH - 7]) cube([1, MW - WT - 2, 0.8]);
+                     translate([MX0 + WT, MY0 + 22, MH - 6.2]) cube([ML - 2 * WT, 1.6, 1.4]);
+                     translate([MX0 + 30, MY0 + 21.5, MH - 8]) cube([2.5, 2.6, 1.8]); }
+    // dispatcher's desk and chair by the vestibule
+    paint("trim") { translate([MX0 + 2, MY0 + 26, FLOOR_T]) cube([5, 2.5, 2.6]); translate([MX0 + 3.5, MY0 + 29, FLOOR_T]) cube([1.5, 1.5, 1.6]); }
+    // high-tension room: two banks of three transformers, oil switch cells on the rear wall
+    paint("sash") for (b = [0, 1]) for (i = [0 : 2]) translate([HX0 + 14 + b * 36 + i * 8, HY0 + 14, FLOOR_T]) {
+        cube([5.5, 6, 11]); for (k = [0 : 2]) translate([k * 2 + 0.6, 2.4, 11]) cylinder(r = 0.35, h = 3);
+    }
+    paint("brick") for (i = [0 : 9]) translate([HX0 + 4 + i * 7.6, HY0 + WT, FLOOR_T]) difference() {
+        cube([6.8, 5, 12]); translate([0.4, 0.4, 0.4]) cube([6, 5, 11.2]); }
+    paint("steel") for (i = [0 : 9]) translate([HX0 + 7.4 + i * 7.6, HY0 + WT + 2.5, FLOOR_T + 1]) cylinder(r = 1, h = 5);
+}
+
 // ---- roof inserts (tar and gravel, flat) ----
 module roof_ht() paint("roof") translate([HX0 + WT + 0.05, HY0 + WT + 0.05, Z_H - RT]) cube([HL - 2 * WT - 0.1, HW - 2 * WT - 0.1, RT]);
 module roof_mg() paint("roof") translate([MX0 + WT + 0.05, MY0 + 0.05, Z_L - RT]) cube([ML - 2 * WT - 0.1, MW - WT - 0.1, RT]);
@@ -319,7 +361,8 @@ module scene() {
 
 // ---- assembly, scaling, tiling ----
 module part_feet() {
-    if (PART == "all")     { walls(); roof_ht(); roof_mg(); details(); if (SIGN) sign_placed(); if (SCENE) scene(); }
+    if (PART == "all")     { walls(); if (DEPOT_ROOF) { roof_ht(); roof_mg(); if (SIGN) sign_placed(); } details(); if (SCENE) scene();
+                             if (INTERIOR) interior(); }
     if (PART == "walls")   walls();
     if (PART == "roof_ht") translate([0, 0, -(Z_H - RT)]) roof_ht();
     if (PART == "roof_mg") translate([0, 0, -(Z_L - RT)]) roof_mg();

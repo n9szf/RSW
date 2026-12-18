@@ -1,0 +1,27 @@
+{
+  "title": "Barber stabilized 50-ton freight truck, 5 ft 6 in wheelbase, 33 in wheels",
+  "slug": "RSW_Truck_Barber",
+  "review": {
+    "verified": false,
+    "code": "TDQ-FC-07",
+    "note": "Drawn 17 Dec 2026 from the side view on MPL Freight Equipment Diagrams ca. 1940 p.22 (1944 rib side box cars 21188-22187). Same running gear, bolster fit and pivot screw as the Bettendorf truck. Not printed yet."
+  },
+  "picture": "Pictures/RSW_Truck_Barber_G.png",
+  "docs": [],
+  "scales": {
+    "G": {
+      "scad": "OpenSCAD/RSW_Truck_Barber_G.scad",
+      "mode": "parts",
+      "var": "part",
+      "printers": [["P1S", "As drawn - Pair of trucks for one car. Printed wheels on 3 mm brass axles in F683ZZ bearings."]],
+      "parts": [["truck_sideframe", 4], ["truck_bolster", 2], ["truck_wheel", 8], ["bearing_coupon", 1]]
+    },
+    "O": {
+      "scad": "OpenSCAD/RSW_Truck_Barber_O.scad",
+      "mode": "parts",
+      "var": "part",
+      "printers": [["P1S", "As drawn - Pair of trucks for one car. Printed wheels on 2 mm brass axles in MR52ZZ bearings (not printed yet)."]],
+      "parts": [["truck_sideframe", 4], ["truck_bolster", 2], ["truck_wheel", 8], ["bearing_coupon", 1]]
+    }
+  }
+}

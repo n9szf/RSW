@@ -198,7 +198,7 @@ module depot(blocks, pavs = [], wins = [], doors = [], bays = [], chims = [], pl
             for (o = doors) on_face(blocks[o[5] == undef ? main : o[5]], o[0], o[1])
                 translate([-ft(o[2]) / 2, ft(FLOOR), -ft(WALL + 0.5)]) cube([ft(o[2]), ft(o[3]), ft(WALL + 0.6)]);
         }
-        for (b = blocks) paint("doors") fbox(b[0] + WALL, b[2] + WALL, FLOOR - 0.05, b[1] - 2 * WALL, b[3] - 2 * WALL, 0.05);
+        for (b = blocks) paint("doors") fbox(b[0] + WALL, b[2] + WALL, FLOOR - 0.05, b[1] - 2 * WALL, b[3] - 2 * WALL, 0.06);   // top 0.01 ft above the wall cut (17 Dec: coplanar faces rendered black)
         interior(blocks[main], rooms);
     }
     for (p = pavs) pavilion(p);

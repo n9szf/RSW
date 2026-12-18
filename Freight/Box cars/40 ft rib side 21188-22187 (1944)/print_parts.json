@@ -1,0 +1,144 @@
+{
+  "title": "Milwaukee Road 40'-6\" rib side box car 21188-22187 (built Milwaukee Shops 1944)",
+  "slug": "MILW_ribside_box_21188",
+  "review": {
+    "verified": false,
+    "code": "TDQ-953 to TDQ-962",
+    "note": "Drawn 17 Dec 2026 from MPL Freight Equipment Diagrams ca. 1940 (p.19 / p.22). Not printed yet. Trucks: print RSW_Truck_Barber (G, O); HO uses bought trucks. Couplers: Kadee, shim to gauge. Lettering: decals."
+  },
+  "picture": "renders/MILW_ribside_box_21188_G_34.png",
+  "docs": [],
+  "scales": {
+    "G": {
+      "scad": "scad/MILW_ribside_box_21188_G.scad",
+      "mode": "parts",
+      "var": "PART",
+      "printers": [
+        [
+          "P1S",
+          "Two-piece body, roof, floor and running board on a 350 mm bed; glue with the splice plates. On the Giga set GIGA = true and print body, roof, underframe, running_board in one piece."
+        ]
+      ],
+      "parts": [
+        [
+          "body_1",
+          1
+        ],
+        [
+          "body_2",
+          1
+        ],
+        [
+          "roof_1",
+          1
+        ],
+        [
+          "roof_2",
+          1
+        ],
+        [
+          "underframe_1",
+          1
+        ],
+        [
+          "underframe_2",
+          1
+        ],
+        [
+          "running_board_1",
+          1
+        ],
+        [
+          "running_board_2",
+          1
+        ],
+        [
+          "door",
+          2
+        ],
+        [
+          "brake_wheel",
+          1
+        ],
+        [
+          "splice",
+          4
+        ]
+      ]
+    },
+    "O": {
+      "scad": "scad/MILW_ribside_box_21188_O.scad",
+      "mode": "parts",
+      "var": "PART",
+      "printers": [
+        [
+          "P1S",
+          "One-piece body, roof and floor."
+        ]
+      ],
+      "parts": [
+        [
+          "body",
+          1
+        ],
+        [
+          "roof",
+          1
+        ],
+        [
+          "underframe",
+          1
+        ],
+        [
+          "running_board",
+          1
+        ],
+        [
+          "door",
+          2
+        ],
+        [
+          "brake_wheel",
+          1
+        ]
+      ]
+    },
+    "HO": {
+      "scad": "scad/MILW_ribside_box_21188_HO.scad",
+      "mode": "parts",
+      "var": "PART",
+      "printers": [
+        [
+          "P1S",
+          "One-piece body, roof and floor. Fine details at 0.8 mm minimum - a resin printer does better. Bought HO trucks and Kadee couplers."
+        ]
+      ],
+      "parts": [
+        [
+          "body",
+          1
+        ],
+        [
+          "roof",
+          1
+        ],
+        [
+          "underframe",
+          1
+        ],
+        [
+          "running_board",
+          1
+        ],
+        [
+          "door",
+          2
+        ],
+        [
+          "brake_wheel",
+          1
+        ]
+      ]
+    }
+  }
+}

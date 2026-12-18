@@ -1,0 +1,35 @@
+{
+  "car": "34 ft hopper 94000-95499 (1937, 1942)",
+  "family_master": "MILW_open_car_family.scad",
+  "CAR": "hopper34",
+  "scales": {
+    "G": {
+      "file": "scad/MILW_hopper_94000_G.scad",
+      "parts": [
+        "body",
+        "underframe",
+        "brake_wheel"
+      ],
+      "note": "Long parts print in sections (_1, _2, _3) on a 350 mm bed; GIGA=true prints them whole. Glue sections with the splice plate."
+    },
+    "O": {
+      "file": "scad/MILW_hopper_94000_O.scad",
+      "parts": [
+        "body",
+        "underframe",
+        "brake_wheel"
+      ]
+    },
+    "HO": {
+      "file": "scad/MILW_hopper_94000_HO.scad",
+      "parts": [
+        "body",
+        "underframe",
+        "brake_wheel"
+      ],
+      "trucks": "bought HO trucks"
+    }
+  },
+  "trucks": "Bettendorf",
+  "paint": "MILW boxcar red unless noted; lettering white (decal or LETTERING=\"raised\")"
+}

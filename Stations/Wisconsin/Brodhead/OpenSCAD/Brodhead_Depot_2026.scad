@@ -23,4 +23,5 @@ COL_STUC  = "#D8CDB2";
 // Same list as _common/rsw_depot.scad, repeated here so make_glb.py finds the colours
 // (it reads one include level; module paint(n) itself comes from rsw_depot.scad).
 PAINTS = [["walls", COL_BODY], ["stucco", COL_STUC], ["brick", COL_BRICK], ["stone", COL_STONE], ["trim", COL_TRIM],
-          ["roof", COL_ROOF], ["glass", COL_GLASS], ["doors", COL_DOOR], ["foundation", COL_FOUND], ["platform", COL_PLAT], ["chimney", COL_BRICK], ["sash", COL_SASH]];
+          ["roof", COL_ROOF], ["glass", COL_GLASS], ["doors", COL_DOOR], ["foundation", COL_FOUND], ["platform", COL_PLAT], ["chimney", COL_BRICK], ["sash", COL_SASH],
+          ["floor", COL_FLOOR], ["plaster", COL_PLAST], ["wood", COL_WOOD], ["iron", COL_IRON], ["lamp", COL_LAMP]];

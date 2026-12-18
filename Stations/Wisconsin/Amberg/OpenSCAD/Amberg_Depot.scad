@@ -17,7 +17,7 @@
 //  KNOWN: the items above.  ESTIMATE: length 48 ft and width 24 ft (scaled roughly off
 //  photo 1; about half the building survives at the museum), plate 14 ft, roof pitch
 //  about 0.9 in 1, the room split (24 + 24), every opening position and size, chimney
-//  place, dock and mast sizes.  Colours: orange and maroon by Tom's choice (photos are sepia).
+//  place, dock and mast sizes.  Colours: M&N two-tone gray (Ken Jones, 17 Dec); exact shades ESTIMATE.
 //
 //  x along the track: x = 0 SOUTH end, x = 48 NORTH end.  y = 0 town side, track +y.
 //  SCALE 29 G, 48 O, 87 HO.  DEPOT_INTERIOR = true by default; DEPOT_ROOF = false to look in.
@@ -26,12 +26,14 @@ SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 FLOOR = 3;                 // floor at freight-dock height (photo 1) - ESTIMATE
 WAIN = 2.2;                // belt rail at the window-sill line, as in the winter agent photo (was mid-window)
-// Colours (Tom 16 Dec 2026): Milwaukee Road orange and maroon, as the passenger fleet -
-// orange #D8642F (branch cars, matched to the Mendota photos), maroon #741C1F (fleet maroon).
-// Body and battens orange; belt, corner boards, brackets, gable truss, barge boards,
-// sash and the sign lettering maroon; dark roof.  The 1910 photos are sepia - this is Tom's choice, not a photo match.
-COL_BODY = "#D8642F";
-COL_TRIM = "#741C1F";
+// Colours (rev 2g, 17 Dec 2026): Milwaukee & Northern two-tone gray - light gray body and
+// battens, dark gray trim, sash, truss and barge boards. Ken Jones (Amberg Historical Society,
+// 17 Dec): the depot was always left in the M&N gray after the Milwaukee Road took it over;
+// the museum's Cedarville flag stop has the same colours. Shades are the builder's MR grays (ESTIMATE).
+// (Rev 2 to 2f were orange #D8642F / maroon #741C1F by Tom's choice - dropped.)
+COL_BODY = "#BDBDB6";
+COL_TRIM = "#55585A";
+COL_GLASS = "#C9D8DE";       // clear window glass, faint tint (rev 2h): see-through in the GLB (alpha) and renders (transmission)
 
 L = 48;  W = 24;  PLATE = 15;  RISE = 0.9;  OV = 3;
 // The builder drops the eave OV*RISE below the plate, so on this steep roof the soffit sits at
@@ -47,9 +49,12 @@ BAYX = 17;  BAYW = 9.5;  BAYD = 2.8;                      // bay stays inside th
 SOFFIT = PLATE - OV * RISE - 0.6;                          // underside of the boxed eave
 CHIM  = [[SPLIT - 3.5, 7, PLATE + 9]];                   // one chimney, town slope near the partition (ESTIMATE)
 
+difference() {                                             // rev 2h: wall opened into the agent's bay
 depot(blocks = [BLK], wins = WINS, doors = DOORS, bays = [], chims = [],     // chimney drawn below (hung, rev 2f)
       plat = [-24, L + 40, 14, 0.4],                       // plank platform, runs well north (photo 1)
-      rooms = [[0, SPLIT, 6], [SPLIT, L - SPLIT, 3]]);     // room 0 fitted below (agent + waiting in one room)
+      rooms = [[0, SPLIT, 6], [SPLIT, L - SPLIT, 3]]);
+    if (DEPOT_INTERIOR) fbox(BAYX - BAYW / 2 + 0.6, W - 1.2, FLOOR, BAYW - 1.2, 1.5, SOFFIT - 0.8 - FLOOR);
+}     // room 0 fitted below (agent + waiting in one room)
 
 
 // ---- board and batten -------------------------------------------------------------------
@@ -102,7 +107,18 @@ BSILL = FLOOR + 2.5;  BWH = SOFFIT - 1.0 - BSILL;        // tall sash up to the 
 // place a child drawn in the face plane (x along the face from p0, y up, z out)
 module on_seg(p0, p1, along) translate([ft(p0[0]), ft(p0[1]), 0]) rotate([0, 0, atan2(p1[1] - p0[1], p1[0] - p0[0])])
     translate([ft(along), 0, 0]) rotate([90, 0, 0]) children();
-wall_paint(0) translate([0, 0, ft(0.5)]) linear_extrude(ft(SOFFIT - 0.5)) polygon([for (q = BP) [ft(q[0]), ft(q[1])]]);
+BPI = [[BAYX + BAYW / 2 - 0.6, W - 0.2], [BAYX + BF / 2 - 0.35, W + BAYD - 0.5],
+       [BAYX - BF / 2 + 0.35, W + BAYD - 0.5], [BAYX - BAYW / 2 + 0.6, W - 0.2]];   // inside face of the bay walls
+wall_paint(0) difference() {
+    translate([0, 0, ft(0.5)]) linear_extrude(ft(SOFFIT - 0.5)) polygon([for (q = BP) [ft(q[0]), ft(q[1])]]);
+    if (DEPOT_INTERIOR) {                                    // hollow it and cut the window openings (rev 2h)
+        translate([0, 0, ft(FLOOR)]) linear_extrude(ft(SOFFIT - 0.6 - FLOOR)) polygon([for (q = BPI) [ft(q[0]), ft(q[1])]]);
+        for (b = BWIN) on_seg(BP[1], BP[2], BF / 2 - b[0]) translate([ft(-b[1] / 2), ft(BSILL), ft(-1.5)]) cube([ft(b[1]), ft(BWH), ft(3)]);
+        for (k = [0, 2]) on_seg(BP[k], BP[k + 1], norm(BP[k + 1] - BP[k]) / 2)
+            translate([ft(-BSW / 2), ft(BSILL), ft(-1.5)]) cube([ft(BSW), ft(BWH), ft(3)]);
+    }
+}
+if (DEPOT_INTERIOR) paint("doors") translate([0, 0, ft(FLOOR - 0.05)]) linear_extrude(ft(0.06)) polygon([for (q = BPI) [ft(q[0]), ft(q[1])]]);   // bay floor
 paint("foundation") translate([0, 0, 0]) linear_extrude(ft(0.5)) polygon([for (q = BP) [ft(q[0]), ft(q[1])]]);
 for (k = [0 : 2]) let (p0 = BP[k], p1 = BP[k + 1], len = norm(p1 - p0)) {
     // battens, skipping the windows on the front (k = 1)

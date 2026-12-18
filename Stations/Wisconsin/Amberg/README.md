@@ -26,8 +26,11 @@ Town: The town was called Pike until 1890, when it was renamed for William Amber
 - Rev 2d (same day, Tom, from the winter agent photo): the agent's bay is drawn in the station file now (walls to the soffit, battens, corner boards, belt and water table, a pair of tall sash windows on the front); flat maroon casings round every window (side boards, head board, drip cap, sill) and door (over the transom on passenger doors); belt rail lowered to the window-sill line (WAIN 2.2) - it crossed the middle of the windows.
 - Rev 2e (same day, Tom): side windows in both angled faces of the bay. The bay is now 9.5 ft wide and 2.8 ft deep; to keep it under the eave the overhang is 3 ft and the plate 15 ft (eave soffit still about 11.7 ft). Eave brackets now show (builder draws them for overhangs of 2 ft or more).
 - Rev 2f (same day, Tom): hung chimney - the brick starts on a wooden shelf about 12.5 ft up, hung from the roof by two boards, instead of a brick column from the floor; black iron stove with a round stovepipe rising, an elbow, and a run into a thimble in the chimney's side (ESTIMATE).
+- Rev 2g (17 Dec 2026): repainted Milwaukee & Northern two-tone gray - light gray body #BDBDB6, dark gray trim #55585A (Tom, after Ken Jones, 17 Dec: the depot was always left in the M&N gray after the Milwaukee Road took it over; the museum's Cedarville flag stop has the same colours; the museum is now re-siding three sides in gray and keeping board-and-batten on the front). Orange and maroon dropped. Roof-off GLB added (Blender/GLB/stations/Amberg_Depot_inside.glb) and four close inside views (5 agent's corner, 6 bay over the counter, 7 stove and hung chimney, 8 freight room).
+- Rev 2h (17 Dec, Tom): clear window glass - COL_GLASS #C9D8DE; GLB glass alpha 0.18; renders use full transmission (was dark #3F5866, read as solid).
+- Rev 2h b (17 Dec): main wall opened into the agent's bay and the bay hollowed, with a floor and real window openings, so it shows from inside. Shared builder: floor 0.01 ft thicker so its top no longer sits level with the wall cut (that coplanar face rendered black). Rendered on Shops (aurora stuck): Blender/Renders/Stations/Amberg rev2h b, copied to Nightly as 'Amberg rev2 1216 - 1..8' and Fleet/Amberg_Depot.png. GLBs built in the chat.
 - Raised freight dock across the north end; plank platform along the track, running well north; train-order semaphore (two blades, lamp, ladder) on a 38 ft mast at the track edge in front of the agent's bay; telegraph insulator bar under the track-side eave.
-- Paint (Tom, 16 Dec): Milwaukee Road orange #D8642F body and battens, maroon #741C1F trim, sash, truss, barge boards and sign lettering; dark roof; cream sign board. Tom's choice - the 1910 photos are sepia.
+- Paint (16 Dec, superseded 17 Dec by rev 2g gray): orange #D8642F / maroon #741C1F, Tom's choice while the colours were unknown.
 - Shared builder fix the same day: the belt course and water table were solid slabs that floored over every interior; now rings round the walls (affects all depots' inside views).
 
 ## Interior
@@ -60,12 +63,12 @@ Research Library\RSW\Stations\Wisconsin\Amberg\Photos (private):
 3. Agent with a child and sled, winter - track side close up: tall windows, order-board bracket, downspout, cinder platform, freight dock beyond.
 
 ## Files
-- OpenSCAD / Amberg_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections. Colours via PAINTS (orange and maroon, set in the station file).
+- OpenSCAD / Amberg_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections. Colours via PAINTS (M&N two-tone gray, set in the station file).
 - Notes / Book page - Amberg.md, Notes / Story.json (viewer)
-- Renders and GLB (rev 2): aurora job amberg_rev2f_1216 (replaces the rev2 to rev2e jobs) - Blender / Renders / Stations / Nightly / 'Amberg rev2 1216 - 1..4'. First shape: aurora job nightly_buildings_1216b (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Amberg_Depot.glb, viewer picture Blender / Renders / Fleet / Amberg_Depot.png).
+- Renders and GLB (rev 2): aurora Shops run 'Render Amberg rev2h b.bat' (17 Dec); aurora jobs amberg_rev2g_1217 / rev2h_1217 are stale - do not use their results - Blender / Renders / Stations / Nightly / 'Amberg rev2 1216 - 1..4'. First shape: aurora job nightly_buildings_1216b (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Amberg_Depot.glb, viewer picture Blender / Renders / Fleet / Amberg_Depot.png).
 
 ## Estimates in the model
-ESTIMATE: length 48 ft and width 24 ft (roughly from photo 1; about half survives), plate 15 ft, roof pitch, the 24 + 24 room split, every opening, chimney place, dock and mast sizes, colours are Tom's orange-and-maroon choice (the photos are sepia).
+ESTIMATE: length 48 ft and width 24 ft (roughly from photo 1; about half survives), plate 15 ft, roof pitch, the 24 + 24 room split, every opening, chimney place, dock and mast sizes, colours M&N two-tone gray per Ken Jones; exact shades ESTIMATE.
 
 ## Open questions
 - Original full length / width (TDQ-897, TDQ-918). Room layout answered by Ken: two rooms (TDQ-915).
