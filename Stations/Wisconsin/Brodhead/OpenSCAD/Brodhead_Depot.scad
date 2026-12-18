@@ -323,7 +323,7 @@ module lining(x0, x1, z0, z1, t) difference() {
     for (o = WINS)  face(o[0], o[1]) translate([-ft(o[2]) / 2, ft(o[4]), -ft(1.5)]) cube([ft(o[2]), ft(o[3]), ft(1.6)]);
     for (o = DOORS) face(o[0], o[1]) translate([-ft(o[2]) / 2, ft(FLOOR - 0.1), -ft(1.5)]) cube([ft(o[2]), ft(o[3]), ft(1.6)]);
     for (g = PGAPS) fbox(g[0] - 0.6, g[1], FLOOR - 0.1, 1.2, g[2] - g[1], 7.6);
-    if (ERA < 2000 && x0 < BAY[0] && x1 > BAY[0]) fbox(BAY[0] - BAY[1] / 2 + 0.6, W - 1.5, FLOOR - 0.1, BAY[1] - 1.2, 2, 5);
+    if (ERA < 2000 && x0 < BAY[0] && x1 > BAY[0]) fbox(BAY[0] - BAY[1] / 2 + 0.6, W - 1.5, FLOOR - 0.1, BAY[1] - 1.2, 2, BAY_TOP - FLOOR + 0.2);   // the bay opening, full height (18 Dec)
 }
 // doorways in the partitions [x, y0, y1]
 PGAPS = [[P1, 2.2, 5.7], [P3, 21, 24.5], [P4, 11, 17]];
@@ -389,7 +389,7 @@ module interior() {
         wall_x(P4, [[11, 17, FLOOR - 0.1, FLOOR + 8.5]], 0.3);                                       // baggage | freight (rough boards)
     }
     paint("plaster") { liner(IW, P1 - 0.2, top - 0.02); liner(P1 + 0.2, P2 - 0.2, top - 0.02); liner(P2 + 0.2, P3 - 0.2, top - 0.02); }
-    paint("wood") {                                                    // baggage and freight rooms: plain boards to the plate
+    paint("floor") {                                                   // baggage and freight rooms: plain fir boards to the plate
         lining(P3 + 0.2, P4 - 0.15, FLOOR, top - 0.02, 0.05); lining(P4 + 0.15, L - IW, FLOOR, PLATE - 0.02, 0.05);
     }
     paint("wood") {                                                    // wainscot and chair rail in the finished rooms

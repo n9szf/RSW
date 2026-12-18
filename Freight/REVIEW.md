@@ -1,6 +1,6 @@
-# Shops-built freight cars - review (first drafts, 17 Dec 2026)
+# Shops-built freight cars - review (17 cars, first drafts, 17-18 Dec 2026)
 
-Fifteen Milwaukee Road freight cars built at the Milwaukee Shops, modelled from the freight car diagram book (ca. 1940).
+Seventeen Milwaukee Road freight cars built at the Milwaukee Shops, modelled from the freight car diagram book (ca. 1940).
 Each folder has stand-alone OpenSCAD files for G (1:29), O (1:48) and HO (1:87), a README and print_parts.json.
 
 Known for every car: stand-in trucks (real ones to come from the truck library - TDQ-990); lettering is the rib side box car style, a guess for these classes (TDQ-991);
@@ -10,6 +10,8 @@ All fifteen together: [freight_renders_1217.jpg](freight_renders_1217.jpg)
 
 | Car | What it is | Open questions | Files |
 |---|---|---|---|
+| [40 ft rib side 18000-21187 (1939-40)](Box%20cars/40%20ft%20rib%20side%2018000-21187%20%281939-40%29/Pictures/ribside_18000_review.jpg) | 40'-6" rib side box car, Milwaukee 1939-40 (FC-01), with decal sheets | TDQ-953 to 964 | [folder](Box%20cars/40%20ft%20rib%20side%2018000-21187%20%281939-40%29) |
+| [40 ft rib side 21188-22187 (1944)](Box%20cars/40%20ft%20rib%20side%2021188-22187%20%281944%29/Pictures/ribside_21188_review.jpg) | 40'-6" rib side box car, 1944, taller (FC-02), with decal sheets | TDQ-953 to 964 | [folder](Box%20cars/40%20ft%20rib%20side%2021188-22187%20%281944%29) |
 | [50 ft 6 in box 50000-50474 (1941)](Box%20cars/50%20ft%206%20in%20box%2050000-50474%20%281941%29/Pictures/box50_review.jpg) | 50'-6" box car, Milwaukee 1941, ribbed sides, 6 ft door | TDQ-989, 991 | [folder](Box%20cars/50%20ft%206%20in%20box%2050000-50474%20%281941%29) |
 | [50 ft 6 in merchandise 50475-50499 (1941)](Box%20cars/50%20ft%206%20in%20merchandise%2050475-50499%20%281941%29/Pictures/merch_review.jpg) | Merchandise car for passenger/express trains, 1941 | TDQ-998 | [folder](Box%20cars/50%20ft%206%20in%20merchandise%2050475-50499%20%281941%29) |
 | [40 ft 6 in auto 6000-6499 (1937)](Automobile%20cars/40%20ft%206%20in%20auto%206000-6499%20%281937%29/Pictures/auto40_37_review.jpg) | 40'-6" auto car 1937, flat sheet sides, Hutchins roof | TDQ-999 | [folder](Automobile%20cars/40%20ft%206%20in%20auto%206000-6499%20%281937%29) |
@@ -30,4 +32,4 @@ Pictures: 3/4 view on top, side view below, G scale, rendered on aurora.
 
 Not modelled yet: 1951 DSDX refrigerator car (no diagram - TDQ-992); FC-03 rib side variants (none found in the diagram book).
 
-Earlier: 40'-6" rib side box cars 18000-21187 and 21188-22187 (Box cars folder), TDQ-953 to 964.
+Colour checks against the Morning Sun Color Guide Vol 2: TDQ-1024 to 1029.
