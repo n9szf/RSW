@@ -34,7 +34,7 @@
 //  x along the track from the WEST end, y = 0 town (south) side, +y north = track.
 //  SCALE: 29 = G, 48 = O, 87 = HO.
 //
-//  Rev 3 (17 Dec 2026): INTERIOR.  SHOW_INTERIOR (off by default, so prints are unchanged), SHOW_CEILING,
+//  Rev 3 (17 Dec 2026): INTERIOR.  18 Dec: board lining inside the brick walls; gable windows off with the roof.  SHOW_INTERIOR (off by default, so prints are unchanged), SHOW_CEILING,
 //  SHOW_ROOF.  Brodhead_Depot_inside.scad = roof and ceiling off (G) for the 3D viewer.
 //   KNOWN: the agent's office from the Brodhead Historical Society photo "Interior of the Brodhead Depot"
 //   (item 9576, undated, c.1905-15; private reference): beadboard walls and ceiling, vertical-board
@@ -312,10 +312,14 @@ module wall_x(x, gaps = [], t = 0.4) difference() {
     fbox(x - t / 2, IW, FLOOR, t, W - 2 * IW, (x < P4 + 0.1 && SHOW_CEILING ? CEIL : PLATE) - FLOOR);
     for (g = gaps) fbox(x - t, g[0], g[2], 2 * t, g[1] - g[0], g[3] - g[2]);
 }
-// board wainscot 4 ft high round a room, cut at its doors and windows
-module wainscot(x0, x1) difference() {
-    fbox(x0, IW, FLOOR, x1 - x0, W - 2 * IW, 4.1);
-    fbox(x0 + 0.1, IW + 0.1, FLOOR - 0.1, x1 - x0 - 0.2, W - 2 * IW - 0.2, 4.3);
+// board lining round a room from z0 to z1 (t thick), cut at its doors and windows.
+// wainscot = the 4 ft varnished boards; liner = painted beadboard above it (the outside walls are brick
+// veneer on a frame, so inside they are boarded like the office in the photo - not bare brick)
+module wainscot(x0, x1) lining(x0, x1, FLOOR, FLOOR + 4.1, 0.1);
+module liner(x0, x1, z1) lining(x0, x1, FLOOR + 4.0, z1, 0.05);
+module lining(x0, x1, z0, z1, t) difference() {
+    fbox(x0, IW, z0, x1 - x0, W - 2 * IW, z1 - z0);
+    fbox(x0 + t, IW + t, z0 - 0.1, x1 - x0 - 2 * t, W - 2 * IW - 2 * t, z1 - z0 + 0.2);
     for (o = WINS)  face(o[0], o[1]) translate([-ft(o[2]) / 2, ft(o[4]), -ft(1.5)]) cube([ft(o[2]), ft(o[3]), ft(1.6)]);
     for (o = DOORS) face(o[0], o[1]) translate([-ft(o[2]) / 2, ft(FLOOR - 0.1), -ft(1.5)]) cube([ft(o[2]), ft(o[3]), ft(1.6)]);
     for (g = PGAPS) fbox(g[0] - 0.6, g[1], FLOOR - 0.1, 1.2, g[2] - g[1], 7.6);
@@ -383,6 +387,10 @@ module interior() {
         wall_x(P2, [[9.5, 12.5, FLOOR + 3.6, FLOOR + 6.6]]);                                         // office | men's: ticket window
         wall_x(P3, [[21, 24.5, FLOOR - 0.1, FLOOR + 7.5]]);                                          // men's | baggage
         wall_x(P4, [[11, 17, FLOOR - 0.1, FLOOR + 8.5]], 0.3);                                       // baggage | freight (rough boards)
+    }
+    paint("plaster") { liner(IW, P1 - 0.2, top - 0.02); liner(P1 + 0.2, P2 - 0.2, top - 0.02); liner(P2 + 0.2, P3 - 0.2, top - 0.02); }
+    paint("wood") {                                                    // baggage and freight rooms: plain boards to the plate
+        lining(P3 + 0.2, P4 - 0.15, FLOOR, top - 0.02, 0.05); lining(P4 + 0.15, L - IW, FLOOR, PLATE - 0.02, 0.05);
     }
     paint("wood") {                                                    // wainscot and chair rail in the finished rooms
         wainscot(IW, P1 - 0.2); wainscot(P1 + 0.2, P2 - 0.2); wainscot(P2 + 0.2, P3 - 0.2);
@@ -456,12 +464,12 @@ module interior() {
 walls();
 for (o = WINS) face(o[0], o[1]) seg_window(o[2], o[3], o[4]);
 for (o = DOORS) face(o[0], o[1]) seg_door(o[2], o[3], o[4]);
-for (dx = [-GDX, 0, GDX]) face(W / 2 + dx, 2) {
+if (SHOW_ROOF) for (dx = [-GDX, 0, GDX]) face(W / 2 + dx, 2) {
     paint("glass") translate([0, 0, ft(0.45)]) linear_extrude(ft(0.06)) rnd_shape(GW, GH);
     paint("brick") linear_extrude(ft(0.25)) difference() { offset(delta = ft(0.35)) rnd_shape(GW, GH); rnd_shape(GW, GH); }
 }
-paint("stone") face(W / 2, 2) translate([-ft(3.6), ft(GZ - 0.35), 0]) cube([ft(7.2), ft(0.35), ft(0.3)]);
-if (!ADDN) face(W / 2, 3) { paint("glass") translate([0, 0, ft(0.45)]) linear_extrude(ft(0.06)) rnd_shape(2.4, GH);
+if (SHOW_ROOF) paint("stone") face(W / 2, 2) translate([-ft(3.6), ft(GZ - 0.35), 0]) cube([ft(7.2), ft(0.35), ft(0.3)]);
+if (!ADDN && SHOW_ROOF) face(W / 2, 3) { paint("glass") translate([0, 0, ft(0.45)]) linear_extrude(ft(0.06)) rnd_shape(2.4, GH);
                             paint("brick") linear_extrude(ft(0.25)) difference() { offset(delta = ft(0.35)) rnd_shape(2.4, GH); rnd_shape(2.4, GH); } }
 if (ERA < 2000) op_bay();
 if (SHOW_ROOF) gable_roof(0, L, 0, W, PLATE, RISE, OV, RAKE);
