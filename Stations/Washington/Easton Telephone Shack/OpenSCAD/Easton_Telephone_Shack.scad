@@ -37,10 +37,11 @@ PAINT = "";
 LETTERS = 1;        // 1 = raised letters on the sign; 0 = plain board for a decal
 
 COLS = [["walls", "#8D969C"], ["trim", "#7C858B"], ["roof", "#55585A"], ["sign", "#EFEEE8"],
-        ["letters", "#1A1A1A"], ["glass", "#2E3A40"], ["sash", "#7C858B"], ["doors", "#858E94"],
+        ["letters", "#1A1A1A"], ["glass", "#BFD6E0"], ["sash", "#7C858B"], ["doors", "#858E94"],
         ["iron", "#2B2B2B"], ["deck", "#868C90"], ["ties", "#4A3A2C"], ["floor", "#6E6A62"]];
 function col(n) = [for (c = COLS) if (c[0] == n) c[1]][0];
-module paint(n) { if (PAINT == "") color(col(n)) children(); else if (PAINT == n) children(); }
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+module paint(n) { if (PAINT == "") color(col(n), n == "glass" ? GLASS_ALPHA : 1) children(); else if (PAINT == n) children(); }
 module FT() scale(304.8 / SCALE) children();
 function ft(v) = v * 304.8 / SCALE;
 

@@ -68,12 +68,13 @@ CEIL     = true;    // hall ceiling on (false = lifted out, for a cutaway)
 
 // colours: ESTIMATE from present-day colour photos (brick dark red, cream terra cotta, red tile)
 COL = [["brick", "#7E3427"], ["stone", "#DAD3C2"], ["granite", "#9C9A93"], ["tile", "#9A4530"],
-       ["vroof", "#3B3F44"], ["glass", "#2E3E46"], ["sash", "#2F4B3B"], ["doors", "#3A2A1E"],
+       ["vroof", "#3B3F44"], ["glass", "#BFD6E0"], ["sash", "#2F4B3B"], ["doors", "#3A2A1E"],
        ["awning", "#26382E"], ["clock", "#EFEBDF"], ["hands", "#1E1E1E"], ["base", "#8E8A80"],
        ["flat", "#5A5650"], ["plaster", "#E4D9C2"], ["wainscot", "#3F6A55"], ["gilt", "#B39250"],
        ["floor", "#ECE8DE"], ["floorband", "#34312C"], ["oak", "#B98A4E"]];
 function col(n) = COL[search([n], COL)[0]][1];
-module paint(n) if (PAINT == "" || PAINT == n) color(col(n)) children();
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+module paint(n) if (PAINT == "" || PAINT == n) color(col(n), n == "glass" ? GLASS_ALPHA : 1) children();
 module FT() scale(304.8 / SCALE) children();
 
 // ---- main sizes (feet) ------------------------------------------------------------------------

@@ -67,7 +67,7 @@ COL_BRICK = "#9A4B35";   // red pressed brick (photos)
 COL_TRIM  = "#6E5A4A";   // brick corbels read darker in photos; concrete sills set below
 COL_STONE = "#B0A898";   // concrete sills, caps and water table
 COL_SASH  = "#3B3D3C";   // dark steel sash
-COL_GLASS = "#3F5866";
+COL_GLASS = "#BFD6E0";  // Tom 18 Dec 2026: clear, see-through glass
 COL_DOOR  = "#5B4128";
 COL_ROOF  = "#4A4744";   // dark composition / tar roofing
 COL_STEEL = "#555B5E";
@@ -80,7 +80,8 @@ PAINTS = [["brick", COL_BRICK], ["trim", COL_TRIM], ["stone", COL_STONE], ["sash
           ["wood", COL_WOOD], ["white", COL_WHITE], ["foundation", COL_FOUND], ["rail", COL_RAIL],
           ["machine", "#3F4A45"], ["tank", "#5C6360"], ["slate", "#2B2B2D"], ["concrete", "#9C978C"],
           ["crane", "#7A6A2E"], ["copper", "#9A6A44"]];   // interior colours (estimates)
-module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0]) children(); }
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0], n == "glass" ? GLASS_ALPHA : 1) children(); }
 
 $fn = 32;
 

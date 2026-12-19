@@ -70,7 +70,7 @@ CUT     = 0;       // "" draws everything; a paint name draws only that paint (B
 COL_BRICK  = "#7B4332";   // dark red-brown face brick (1929 photo, ESTIMATE of hue)
 COL_TRIM   = "#BDB5A3";   // stone / cement-block sills, belt, coping
 COL_SASH   = "#3F3B33";
-COL_GLASS  = "#3F5866";
+COL_GLASS  = "#BFD6E0";  // Tom 18 Dec 2026: clear, see-through glass
 COL_DOOR   = "#5B4A39";
 COL_FOUND  = "#A8A398";
 COL_ROOF   = "#3B3936";
@@ -85,7 +85,8 @@ PAINTS = [["brick", COL_BRICK], ["trim", COL_TRIM], ["sash", COL_SASH], ["glass"
           ["doors", COL_DOOR], ["foundation", COL_FOUND], ["roof", COL_ROOF], ["iron", COL_IRON],
           ["sign", COL_SIGN], ["letters", COL_LETTER], ["chimney", COL_BRICK], ["platform", COL_PLAT],
           ["floor", COL_FLOOR], ["plaster", COL_PLAST], ["furniture", COL_FURN]];
-module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0]) children(); }
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0], n == "glass" ? GLASS_ALPHA : 1) children(); }
 function ft(v) = v * 304.8 / SCALE;
 module FT() scale(304.8 / SCALE) children();
 module box(x, y, z, l, w, h) translate([x, y, z]) cube([l, w, h]);    // in feet, inside FT()

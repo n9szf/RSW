@@ -52,11 +52,12 @@ $drop    = 0;          // extra post length below grade (the scene sets it for b
 
 // ---- colours (ESTIMATE: unpainted, weathered board, tar-paper roofs) ----
 PAINTS = [["walls", "#7A6A58"], ["whitewash", "#D9D6CC"], ["trim", "#5A4C3E"], ["roof", "#3C3A38"],
-          ["glass", "#3F5866"], ["sash", "#4A4038"], ["doors", "#5E4E3E"], ["foundation", "#8C8478"],
+          ["glass", "#BFD6E0"], ["sash", "#4A4038"], ["doors", "#5E4E3E"], ["foundation", "#8C8478"],
           ["posts", "#5C4E40"], ["chimney", "#8E4A36"], ["iron", "#2B2B2B"], ["brick", "#8E4A36"],
           ["floor", "#9C7A52"], ["lining", "#A8916E"], ["furniture", "#6B4A2E"], ["bedding", "#8E8C7E"],
           ["coal", "#1C1C1C"], ["water", "#2E4650"]];
-module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0]) children(); }
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0], n == "glass" ? GLASS_ALPHA : 1) children(); }
 function ft(v) = v * 304.8 / SCALE;
 module FT() scale(304.8 / SCALE) children();
 

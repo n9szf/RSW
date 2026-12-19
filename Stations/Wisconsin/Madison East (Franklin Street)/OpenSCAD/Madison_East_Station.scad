@@ -48,7 +48,8 @@ awn_h = 9.5;   awn_out = 6;                   // awning roof round the depot    
 x_add = bag_l + drive;   x_dep = x_add + add_l;   xc = x_dep + dep_l / 2;
 y_add = (dep_w - add_w) / 2;
 
-brick = "#B9AE98"; brick2 = "#A59A84"; stucco = "#8F8C84"; stone = "#D8D2C0"; slate = "#4A4E52"; trim = "#2F4A3A"; glass = "#5B7C93"; sash = "#EDE7D6"; pave = "#77706A"; metal = "#5E6B5E";
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+brick = "#B9AE98"; brick2 = "#A59A84"; stucco = "#8F8C84"; stone = "#D8D2C0"; slate = "#4A4E52"; trim = "#2F4A3A"; glass = "#BFD6E0"; sash = "#EDE7D6"; pave = "#77706A"; metal = "#5E6B5E";
 
 module box(x0, y0, z0, l, w, h) { translate([f(x0), f(y0), f(z0)]) cube([f(l), f(w), f(h)]); }
 module on_wall(x, y, side) { translate([f(x), f(y), 0]) rotate([90, 0, side ? 180 : 0]) children(); }   // side 0 faces -y (track), 1 faces +y (street)
@@ -56,7 +57,7 @@ module on_end(x, y, side) { translate([f(x), f(y), 0]) rotate([90, 0, side ? 90 
 module win2d(w, h, arch = false) { if (arch) { translate([-w / 2, 0]) square([w, h - w / 2]); translate([0, h - w / 2]) circle(d = w, $fn = 48); } else translate([-w / 2, 0]) square([w, h]); }
 module pane(w, h, sill, arch = false, nx = 2, ny = 2) {      // a window drawn at the origin of a wall, proud by a hair
     translate([0, f(sill), f(0.02)]) {
-        color(glass) linear_extrude(f(0.1)) win2d(f(w), f(h), arch);
+        color(glass, GLASS_ALPHA) linear_extrude(f(0.1)) win2d(f(w), f(h), arch);
         color(trim) linear_extrude(f(0.3)) difference() { win2d(f(w), f(h), arch); offset(-f(0.25)) win2d(f(w), f(h), arch); }
         color(sash) for (k = [1 : 1 : nx - 1]) translate([-f(w) / 2 + k * f(w) / nx - f(0.1), 0, 0]) cube([f(0.2), f(h) - (arch ? f(w) * 0.07 : 0), f(0.25)]);
         color(sash) for (k = [1 : 1 : ny - 1]) translate([-f(w) / 2, k * f(arch ? h - w / 2 : h) / ny - f(0.1), 0]) cube([f(w), f(0.2), f(0.25)]);
@@ -124,7 +125,7 @@ module depot() {
     // ticket office bay, track side
     translate([f(xc), 0, 0]) { color(stone) linear_extrude(f(2.5)) polygon([[-f(6.5), 0], [f(6.5), 0], [f(3.6), -f(3.6)], [-f(3.6), -f(3.6)]]);
         color(brick) translate([0, 0, f(2.5)]) linear_extrude(f(9)) polygon([[-f(6.5), 0], [f(6.5), 0], [f(3.6), -f(3.6)], [-f(3.6), -f(3.6)]]);
-        color(glass) translate([0, 0, f(4)]) linear_extrude(f(6)) polygon([[-f(6.1), -f(0.5)], [f(6.1), -f(0.5)], [f(3.5), -f(3.75)], [-f(3.5), -f(3.75)]]); }
+        color(glass, GLASS_ALPHA) translate([0, 0, f(4)]) linear_extrude(f(6)) polygon([[-f(6.1), -f(0.5)], [f(6.1), -f(0.5)], [f(3.5), -f(3.75)], [-f(3.5), -f(3.75)]]); }
     // ground floor openings, from the floor plan: 3 ft x 7 ft 6 in windows in pairs, a door to each waiting room
     for (s = [0, 1], sg = [-1, 1]) {
         for (c = [27, 11.3], d = [-1.9, 1.9]) on_wall(xc + sg * c + d, s ? dep_w : 0, s) pane(3, 7.5, 3.5, false, 1, 2);
@@ -133,7 +134,7 @@ module depot() {
     for (d = [-3, 3]) on_wall(xc + d, dep_w, 1) pane(2.5, 4, 6.5, false, 1, 2);                               // toilets: high windows, street side
     for (y = [4.2, dep_w - 4.2]) on_end(x_dep + dep_l, y, 1) pane(3, 7.5, 3.5, false, 1, 2);                  // men's waiting room end: a window each side of the arch
     // men's waiting room end: half-round window in a stone arch, a tall window each side (1940s photo)
-    on_end(x_dep + dep_l, dep_w / 2, 1) { translate([0, f(5.5), f(0.02)]) { color(glass) linear_extrude(f(0.1)) intersection() { circle(d = f(8.5), $fn = 60); translate([-f(5), 0]) square(f(10)); }
+    on_end(x_dep + dep_l, dep_w / 2, 1) { translate([0, f(5.5), f(0.02)]) { color(glass, GLASS_ALPHA) linear_extrude(f(0.1)) intersection() { circle(d = f(8.5), $fn = 60); translate([-f(5), 0]) square(f(10)); }
         color(sash) { translate([-f(0.12), 0, 0]) cube([f(0.24), f(4.2), f(0.3)]); translate([-f(4.25), 0, 0]) cube([f(8.5), f(0.3), f(0.3)]); }
         color(stone) linear_extrude(f(0.35)) intersection() { difference() { circle(d = f(11), $fn = 60); circle(d = f(8.5), $fn = 60); } translate([-f(6), -f(0.01)]) square(f(12)); }
         color(stone) translate([-f(5.5), -f(0.7), 0]) cube([f(11), f(0.7), f(0.5)]); } }                                        // big arched window, men's waiting room end (photo)

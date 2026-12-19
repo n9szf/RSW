@@ -78,10 +78,11 @@ S = 304.8 / SCALE;
 
 // ---- colours (estimates) ----
 PAINTS = [["brick", "#8E3E30"], ["trim", "#6E4A3E"], ["stone", "#B0A898"], ["sash", "#3B3D3C"],
-          ["glass", "#3F5866"], ["doors", "#5B4128"], ["roof", "#3E3C3A"], ["steel", "#3A3C3E"],
+          ["glass", "#BFD6E0"], ["doors", "#5B4128"], ["roof", "#3E3C3A"], ["steel", "#3A3C3E"],
           ["porcelain", "#7A3B26"], ["wood", "#6B5B4A"], ["letters", "#E9E4D6"], ["herald", "#A3262A"],
           ["lamps", "#F3E6A6"], ["foundation", "#A8A398"], ["rail", "#5A4A3E"]];
-module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0]) children(); }
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0], n == "glass" ? GLASS_ALPHA : 1) children(); }
 $fn = 24;
 
 // ---- plan (feet) ----

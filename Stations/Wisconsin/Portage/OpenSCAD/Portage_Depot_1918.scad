@@ -46,7 +46,7 @@ COL_ROOF  = "#4E4A46";
 COL_DOOR  = "#3E2A1C";
 COL_FOUND = "#9E9A92";   // concrete foundation (B-2337)
 COL_PLAT  = "#7A5A48";   // brick platform (B-2336 "new brick platform")
-COL_GLASS = "#3F5866";
+COL_GLASS = "#BFD6E0";  // Tom 18 Dec 2026: clear, see-through glass
 PAINTS = [["walls", COL_BRICK], ["stucco", COL_STUC], ["brick", COL_BRICK], ["stone", COL_STONE], ["trim", COL_TRIM],
           ["roof", COL_ROOF], ["glass", COL_GLASS], ["doors", COL_DOOR], ["foundation", COL_FOUND], ["platform", COL_PLAT],
           ["chimney", COL_BRICK], ["sash", COL_SASH]];

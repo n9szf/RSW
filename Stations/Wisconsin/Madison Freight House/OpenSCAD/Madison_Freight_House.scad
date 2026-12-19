@@ -43,14 +43,15 @@ plat_w  = 7;                                    // out platform, track side (val
 two_l   = 53;   two_eave = 26;  two_ridge = 34.8;   // two-storey office block                     MEASURED
 front_l = 33;   front_eave = 15; front_ridge = 23;  // one-storey front office                     MEASURED
 
-body = "#6B3A2E"; trimc = "#E6E0CF"; roofc = "#3E4144"; conc = "#B9B5AA"; glass = "#5B7C93"; wood = "#8A7A62"; doorc = "#54302A";
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+body = "#6B3A2E"; trimc = "#E6E0CF"; roofc = "#3E4144"; conc = "#B9B5AA"; glass = "#BFD6E0"; wood = "#8A7A62"; doorc = "#54302A";
 
 module box(x0, y0, z0, l, w, h) { translate([f(x0), f(y0), f(z0)]) cube([f(l), f(w), f(h)]); }
 module on_wall(x, y, side) { translate([f(x), f(y), 0]) rotate([90, 0, side ? 180 : 0]) children(); }     // 0 = team side (faces -y), 1 = track side
 module on_end(x, y, side) { translate([f(x), f(y), 0]) rotate([90, 0, side ? 90 : -90]) children(); }      // 0 faces -x, 1 faces +x
 module window(w, h, sill, nx = 2, ny = 2) {
     translate([-f(w) / 2, f(sill), f(0.02)]) {
-        color(glass) cube([f(w), f(h), f(0.1)]);
+        color(glass, GLASS_ALPHA) cube([f(w), f(h), f(0.1)]);
         color(trimc) { for (k = [0 : nx]) translate([k * f(w) / nx - f(0.12), 0, 0]) cube([f(0.24), f(h), f(0.25)]);
             for (k = [0 : ny]) translate([0, k * f(h) / ny - f(0.12), 0]) cube([f(w), f(0.24), f(0.25)]);
             translate([-f(0.35), -f(0.35), 0]) cube([f(w) + f(0.7), f(0.35), f(0.35)]); translate([-f(0.35), f(h), 0]) cube([f(w) + f(0.7), f(0.45), f(0.35)]);
@@ -63,7 +64,7 @@ module freight_door() {                         // sliding door with a row of sm
         color(trimc) { for (x = [-f(0.4), f(door_w)]) translate([x, 0, 0]) cube([f(0.4), f(door_h + 2.2), f(0.3)]); translate([-f(0.4), f(door_h), 0]) cube([f(door_w) + f(0.8), f(0.35), f(0.3)]); translate([-f(0.4), f(door_h + 1.9), 0]) cube([f(door_w) + f(0.8), f(0.35), f(0.3)]);
             for (k = [1 : 5]) translate([k * f(door_w) / 6 - f(0.08), f(door_h), 0]) cube([f(0.16), f(1.9), f(0.25)]);
             for (a = [0, 1]) hull() { translate([a ? f(door_w) - f(0.3) : 0, 0, f(0.2)]) cube([f(0.3), f(0.3), f(0.08)]); translate([a ? 0 : f(door_w) - f(0.3), f(door_h) - f(0.3), f(0.2)]) cube([f(0.3), f(0.3), f(0.08)]); } }
-        color(glass) translate([0, f(door_h + 0.35), 0]) cube([f(door_w), f(1.55), f(0.1)]);
+        color(glass, GLASS_ALPHA) translate([0, f(door_h + 0.35), 0]) cube([f(door_w), f(1.55), f(0.1)]);
     }
 }
 module gable_roof(x0, l, eave, ridge, o, oe) {  // ridge along x; wide eaves
@@ -123,7 +124,7 @@ module office() {                               // two-storey block, then the on
     for (x = [x2 + 6, x2 + 14.5, x2 + 23], s = [0, 1]) on_wall(x, s ? W : 0, s) window(3, 6, floor_h + 2.5);
     // street end: five openings below with the door and stairs, windows in both gables (1919 photo)
     for (y = [5, 12, 26.5, 34]) on_end(x3, y, 1) window(3, 6, floor_h + 2.5);
-    on_end(x3, 19.5, 1) translate([0, 0, f(0.02)]) { color(doorc) translate([-f(1.6), f(floor_h), 0]) cube([f(3.2), f(7.2), f(0.2)]); color(glass) translate([-f(1.1), f(floor_h + 3.6), f(0.2)]) cube([f(2.2), f(3), f(0.05)]); }
+    on_end(x3, 19.5, 1) translate([0, 0, f(0.02)]) { color(doorc) translate([-f(1.6), f(floor_h), 0]) cube([f(3.2), f(7.2), f(0.2)]); color(glass, GLASS_ALPHA) translate([-f(1.1), f(floor_h + 3.6), f(0.2)]) cube([f(2.2), f(3), f(0.05)]); }
     on_end(x3, W / 2, 1) window(2.6, 3.4, front_eave + 2.2, 1, 2);
     for (y = [9, 12.6, 27.4, 31]) on_end(x2, y, 1) window(2.8, 5, 19.5);
     on_end(x2, W / 2, 1) window(2.4, 3, two_eave + 3.2, 1, 2);

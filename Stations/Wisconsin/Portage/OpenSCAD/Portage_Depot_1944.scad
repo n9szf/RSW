@@ -57,7 +57,7 @@ COL_ROOF  = "#3A3836";   // tar and gravel
 COL_DOOR  = "#5A3B24";   // ESTIMATE oak doors
 COL_FOUND = "#9E9A92";
 COL_PLAT  = "#7A5A48";   // brick platform
-COL_GLASS = "#3F5866";
+COL_GLASS = "#BFD6E0";  // Tom 18 Dec 2026: clear, see-through glass
 PAINTS = [["walls", COL_BRICK], ["stucco", COL_STUC], ["brick", COL_BRICK], ["stone", COL_STONE], ["trim", COL_TRIM],
           ["roof", COL_ROOF], ["glass", COL_GLASS], ["doors", COL_DOOR], ["foundation", COL_FOUND], ["platform", COL_PLAT],
           ["chimney", COL_BRICK], ["sash", COL_SASH], ["glassbrick", COL_GBLK], ["transite", COL_TRAN],

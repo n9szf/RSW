@@ -47,3 +47,7 @@ Size, wall height, siding, roofing and the main doors and sash of each building,
 - Flickr (leads for the later yard): blair.kooistra "WAM arrives Tideflats, December 11, 1976" https://www.flickr.com/photos/120320833@N02/34397189246/ and "Milwaukee Road, Tacoma, WA" https://www.flickr.com/photos/120320833@N02/54129313475/ ; Lever_Frame "Milwaukee in Tacoma" https://www.flickr.com/photos/23688072@N06/50681357516/
 - Google Earth, Milwaukee Way, Tacoma (imagery 17 Sept 2025).
 - MPL rights: the ICC photos are marked No Copyright - United States; reproductions through MPLArchives@milwaukee.gov.
+
+## Interior (nightly buildings 2026-12-18, interior backfill)
+INTERIOR = true (PART "all"): fittings in all nine buildings (walls were already hollow with openings and floors): yard office counter, desks, train-order table, stove; car inspectors' lockers, bench, desk; welding bench, cylinders and table; forges, anvils and quench tubs in both blacksmith shops; shelving in the store houses; carpenter benches, saw table, lumber rack; Milwaukee Lunch counter with stools, back bar, range, tables and chairs. All ESTIMATE. DEPOT_ROOF = false leaves off roofs and roof-top extras. Kit files unchanged. GLB built at SCALE 29 in the job copy (file default stays 87).
+GLB Tacoma_Tideflats_Shops.glb (new name) and viewer picture in aurora job nightly_buildings_1218.

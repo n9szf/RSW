@@ -53,7 +53,7 @@ PAINTS = [
     ["trim",      ERA == "inn" ? "#F2F2EE" : "#55585A"],
     ["sash",      ERA == "inn" ? "#F2F2EE" : "#55585A"],
     ["doors",     ERA == "inn" ? "#7A2A26" : "#4A2E1C"],
-    ["glass",     "#3F5866"],
+    ["glass",     "#BFD6E0"],
     ["roof",      ERA == "inn" ? "#C9C7BF" : "#4E4A46"],
     ["chimney",   "#8E4A36"],
     ["foundation","#8E8A84"],
@@ -66,7 +66,8 @@ PAINTS = [
     ["furniture", "#5E3F24"],
     ["fixture",   "#EDEDE8"],      // tubs, basins
     ["stove",     "#232323"]];
-module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0]) children(); }
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0], n == "glass" ? GLASS_ALPHA : 1) children(); }
 
 module FT() scale(304.8 / SCALE) children();
 function ft(v) = v * 304.8 / SCALE;

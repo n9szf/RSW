@@ -68,7 +68,7 @@ COL_BRICK = "#8C4A36";   // estimate: dark red pressed brick (photos)
 COL_STONE = "#B9B2A3";   // concrete coping, sills, lintels
 COL_FOUND = "#A8A398";
 COL_SASH  = "#3B3D3C";
-COL_GLASS = "#3F5866";
+COL_GLASS = "#BFD6E0";  // Tom 18 Dec 2026: clear, see-through glass
 COL_DOOR  = "#5B4128";
 COL_ROOF  = "#4A4744";   // tar and gravel
 COL_STEEL = "#5E6266";
@@ -81,7 +81,8 @@ COL_COPPER= "#B0703C";
 PAINTS = [["brick", COL_BRICK], ["stone", COL_STONE], ["foundation", COL_FOUND], ["sash", COL_SASH],
           ["glass", COL_GLASS], ["doors", COL_DOOR], ["roof", COL_ROOF], ["steel", COL_STEEL],
           ["insulator", COL_INSUL], ["tank", COL_TANK], ["machine", COL_MACH], ["floor", COL_FLOOR], ["slate", COL_SLATE], ["copper", COL_COPPER]];
-module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0]) children(); }
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0], n == "glass" ? GLASS_ALPHA : 1) children(); }
 
 function ft(v) = v * 304.8 / SCALE;
 T  = SCALE >= 80 ? 1.6 : SCALE >= 40 ? 2.4 : 3.2;     // printed wall thickness, mm

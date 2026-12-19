@@ -49,7 +49,7 @@ COL_BRICK = "#B9A57C";   // buff chimney (photo)
 COL_FOUND = "#9E9A92";   // concrete base
 // Interior 1899 (all ESTIMATE - no inside photo before the 2000s): varnished oak wainscot,
 // benches and counters, buff plaster walls, varnished beadboard ceiling, pine floor, black iron stoves.
-COL_GLASS = "#3F5866";   // builder colours repeated so make_glb.py finds them in this file
+COL_GLASS = "#BFD6E0";  // Tom 18 Dec 2026: clear, see-through glass   // builder colours repeated so make_glb.py finds them in this file
 COL_STUC  = "#D8CDB2";
 COL_STONE = "#9A8F7E";
 COL_PLAT  = "#8E8A84";

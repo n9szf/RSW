@@ -43,14 +43,15 @@ COL_ROOF  = "#4E4A46";   // dark shingles
 COL_STUC  = "#D8CDB2";   // stucco / cement plaster
 COL_BRICK = "#8E4A36";
 COL_STONE = "#9A8F7E";
-COL_GLASS = "#3F5866";
+COL_GLASS = "#BFD6E0";   // light clear glass (Tom 18 Dec 2026; was #3F5866 dark blue)
 COL_DOOR  = "#4A2E1C";
 COL_FOUND = "#A8A398";
 COL_PLAT  = "#8E8A84";
 COL_SASH  = COL_TRIM;    // window sash and frames (set per depot when photos show a different colour)
 PAINTS = [["walls", COL_BODY], ["stucco", COL_STUC], ["brick", COL_BRICK], ["stone", COL_STONE], ["trim", COL_TRIM],
           ["roof", COL_ROOF], ["glass", COL_GLASS], ["doors", COL_DOOR], ["foundation", COL_FOUND], ["platform", COL_PLAT], ["chimney", COL_BRICK], ["sash", COL_SASH]];
-module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0]) children(); }
+GLASS_ALPHA = 0.15;      // see-through glass in OpenSCAD (Tom 18 Dec 2026); the GLB glass is see-through too (make_glb P_LOOK)
+module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0], n == "glass" ? GLASS_ALPHA : 1) children(); }
 
 function ft(v) = v * 304.8 / SCALE;
 module fbox(x, y, z, l, w, h) { translate([ft(x), ft(y), ft(z)]) cube([ft(l), ft(w), ft(h)]); }

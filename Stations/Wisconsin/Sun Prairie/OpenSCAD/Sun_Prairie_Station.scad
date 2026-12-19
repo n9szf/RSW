@@ -61,14 +61,15 @@ chimneys = [47, 79.5];  vents = [55.4, 92];                  // MEASURED
 high_win = [17, 5.5, 2.2, 10.5];                             // small freight room window, track side [x, w, h, sill] MEASURED
 
 body = "#8C7B5A"; band = "#6E5E44"; trimc = "#E6E0CF"; roofc = "#4A4E52"; conc = "#B9B5AA";
-glass = "#5B7C93"; doorc = "#54302A"; brick = "#8E4A36";   // ESTIMATE - Milwaukee Road depot colours to confirm
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+glass = "#BFD6E0"; doorc = "#54302A"; brick = "#8E4A36";   // ESTIMATE - Milwaukee Road depot colours to confirm
 
 module box(x0, y0, z0, l, w, h) { translate([f(x0), f(y0), f(z0)]) cube([f(l), f(w), f(h)]); }
 module on_wall(x, side) { translate([f(x), side ? f(W) : 0, 0]) rotate([90, 0, side ? 180 : 0]) children(); }
 
 module window(w, h, sill) {             // two-sash window, 4 lights in the top sash
     translate([-f(w) / 2, f(sill), f(0.02)]) {
-        color(glass) cube([f(w), f(h), f(0.1)]);
+        color(glass, GLASS_ALPHA) cube([f(w), f(h), f(0.1)]);
         color(trimc) {
             translate([-f(0.4), -f(0.4), 0]) cube([f(w) + f(0.8), f(0.4), f(0.4)]);          // sill
             translate([-f(0.4), f(h), 0]) cube([f(w) + f(0.8), f(0.5), f(0.35)]);            // head
@@ -87,9 +88,9 @@ module door(w, h, type) {
             translate([-f(0.4), f(h), 0]) cube([f(w) + f(0.8), f(0.35), f(0.3)]);
             if (type != 2) translate([-f(0.4), f(h + 1.4), 0]) cube([f(w) + f(0.8), f(0.4), f(0.35)]);
             if (type >= 1) translate([f(w) / 2 - f(0.08), 0, 0]) cube([f(0.16), f(h), f(0.3)]);   // centre stile of a double door
-            if (type == 0) translate([f(0.4), f(h) * 0.55, f(0.1)]) color(glass) cube([f(w - 0.8), f(h) * 0.38, f(0.15)]);
+            if (type == 0) translate([f(0.4), f(h) * 0.55, f(0.1)]) color(glass, GLASS_ALPHA) cube([f(w - 0.8), f(h) * 0.38, f(0.15)]);
         }
-        if (type != 2) color(glass) translate([0, f(h + 0.35), 0]) cube([f(w), f(1.05), f(0.1)]);   // transom
+        if (type != 2) color(glass, GLASS_ALPHA) translate([0, f(h + 0.35), 0]) cube([f(w), f(1.05), f(0.1)]);   // transom
     }
 }
 module walls() {

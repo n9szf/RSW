@@ -53,11 +53,12 @@ INTERIOR = true;   // office partitions, stairs, vault, posts, shed framing, fre
 // ---- colours (ESTIMATE) - PAINT = "" draws all; PAINT = "<name>" only that paint (Blender export)
 PAINT = "";
 PAINTS = [["brick", "#8A3B2C"], ["trim", "#B8B0A0"], ["wood", "#B39A6A"], ["roof", "#3D3C3A"],
-          ["glass", "#2E3A40"], ["doors", "#5B3B25"], ["platform", "#7F786C"], ["floor", "#8C7356"],
+          ["glass", "#BFD6E0"], ["doors", "#5B3B25"], ["platform", "#7F786C"], ["floor", "#8C7356"],
           ["plaster", "#E4DCC8"], ["woodwork", "#6E4A2C"], ["posts", "#A08156"], ["steel", "#3A3B3C"],
           ["vault", "#7C7A74"], ["freight", "#B08F5E"],
           ["sign", "#1D1D1D"], ["letters", "#F0EDE4"], ["skylight", "#9BA3A6"]];
-module paint(n) { if (PAINT == "" || PAINT == n) color([for (q = PAINTS) if (q[0] == n) q[1]][0]) children(); }
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+module paint(n) { if (PAINT == "" || PAINT == n) color([for (q = PAINTS) if (q[0] == n) q[1]][0], n == "glass" ? GLASS_ALPHA : 1) children(); }
 GLASS = PART == "all";      // glazing only in the assembled model
 
 // ---- main sizes ----------------------------------------------------------------------

@@ -39,6 +39,14 @@
 //     shop annex place, the B&B shop shed roof (falls to the rear 1'6"), the yard scene layout.
 //   - ALL colours. ERA 1 (1916) is a weathered grey-brown guess; ERA 2 (1977) follows MPL 7937.
 //
+//  INTERIOR (nightly buildings 2026-12-18, Interior backfill list C): the walls were already hollow with the
+//   openings cut and a floor in each building. INTERIOR = true (PART "all") adds the fittings, all ESTIMATE
+//   (no interior photo or plan): yard office - clerks' counter, desks, train-order table, stove; car
+//   inspectors - lockers, benches, desk, stove; welding shop - work bench, gas cylinders, welding table;
+//   B&B and corrugated-iron blacksmith shops - forge with hood, anvil, quench tub, bench; store houses -
+//   shelving and a counter; carpenter shop - work benches, saw table, lumber rack, stove; Milwaukee Lunch
+//   - lunch counter with stools and back bar, range, tables and chairs. DEPOT_ROOF = false leaves off the
+//   roofs and roof-top ventilators, pipes and chimneys so the rooms can be seen from above (viewer 'inside').
 //  Units feet. x along the building (long side), y = 0 front (photo side), track side -y.
 //  SCALE: 29 = G, 48 = O, 87 = HO.
 //  BLDG: "yardoffice", "carinsp", "weld", "bbsmith", "storesm", "storelg", "carp", "lunch", "corr",
@@ -56,6 +64,8 @@ BED     = 240;      // usable print bed, mm
 ERA     = 2;
 PAINT   = "";
 $fn     = 24;
+INTERIOR   = true;    // fittings inside each building (18 Dec 2026), PART "all" only
+DEPOT_ROOF = true;    // false = no roofs or roof-top extras, to look in from above
 
 function mm(x) = x * SCALE / 304.8;          // model millimetres -> feet
 T   = max(0.35, mm(1.6));                     // wall thickness
@@ -345,12 +355,43 @@ module building(n) {
     for (b = B) translate([b[0], b[1], 0]) {
         paint("foundation") translate([T, T, 0]) floor_flat(b);
         for (s = [0:3]) wall_place(b, s) translate([-wu0(b, s) + wu0(b, s), 0, 0]) wall_local(b, s);
-        roof_place(b);
+        if (DEPOT_ROOF) roof_place(b);
     }
-    for (e = d[2]) let(b = B[e[1]])
+    if (INTERIOR && PART == "all") inside(n);
+    for (e = d[2]) if (DEPOT_ROOF || e[0] == "box") let(b = B[e[1]])
         translate([e[2], e[3], e[0] == "box" ? 0 : (e[0] == "chim" ? ru(b, b[3] / 2) + RT : rtop(b, e[3] - b[1]))])
             extra_shape(e);
     for (p = d[3]) paint("platform") translate([p[0], p[1], 0]) platform_flat(p);
+}
+
+// ---- interior fittings (18 Dec 2026, every size and place ESTIMATE) -------------------------
+module fb(x, y, z, l, w, h) translate([x, y, z]) cube([l, w, h]);
+FZ = 0.4;                                             // floor top
+module stove(x, y) paint("iron") { translate([x, y, FZ]) cylinder(d = 1.6, h = 2.8); translate([x, y, FZ]) cylinder(d = 0.5, h = 8); }
+module desk(x, y, r = 0) translate([x, y, 0]) rotate(r) paint("doors") { fb(0, 0, FZ + 2.4, 4.5, 2.5, 0.2); fb(0, 0, FZ, 1.2, 2.5, 2.4); fb(3.3, 0, FZ, 1.2, 2.5, 2.4); }
+module chair(x, y) paint("doors") { fb(x, y, FZ + 1.5, 1.4, 1.4, 0.15); fb(x, y + 1.25, FZ + 1.5, 1.4, 0.15, 1.5); for (a = [0, 1.25], c = [0, 1.25]) fb(x + a, y + c, FZ, 0.15, 0.15, 1.5); }
+module bench_w(x, y, l) paint("doors") { fb(x, y, FZ + 2.7, l, 2.5, 0.25); for (k = [0.2, l - 0.5]) fb(x + k, y, FZ, 0.3, 2.5, 2.7); }
+module shelves(x, y, l, h = 6) paint("doors") { for (z = [0.3 : 1.6 : h]) fb(x, y, FZ + z, l, 1.5, 0.12); for (k = [0, l - 0.15]) fb(x + k, y, FZ, 0.15, 1.5, h); }
+module forge(x, y) { paint("chimney") fb(x, y, FZ, 3.5, 3.5, 2.6); paint("iron") { fb(x + 0.3, y + 0.3, FZ + 2.6, 2.9, 2.9, 0.3); translate([x + 1.75, y + 1.75, FZ + 4.5]) cylinder(d1 = 3.4, d2 = 1.2, h = 1.6); translate([x + 1.75, y + 1.75, FZ + 6]) cylinder(d = 1.17, h = 4); } }
+module anvil(x, y) paint("iron") { fb(x, y, FZ, 1.2, 1.2, 1.8); fb(x - 0.5, y + 0.3, FZ + 1.8, 2.4, 0.6, 0.6); }
+module tub(x, y) paint("doors") difference() { translate([x, y, FZ]) cylinder(d = 2.2, h = 1.8); translate([x, y, FZ + 0.3]) cylinder(d = 1.8, h = 2); }
+module inside(n) {
+    if (n == "yardoffice") { paint("doors") fb(14, 5, FZ, 1.3, 6.5, 3.4); desk(2, 8.5); desk(20, 8.5); desk(28, 8.5);
+        chair(3.5, 6.5); chair(21.5, 6.5); chair(29.5, 6.5); paint("doors") fb(30, 1.2, FZ + 2.6, 5, 2.4, 0.2); stove(17, 3); }
+    if (n == "carinsp") { for (k = [0 : 5]) paint("galv") fb(2 + k * 1.6, 14.2, FZ, 1.5, 1.5, 6);
+        bench_w(14, 13.5, 10); paint("doors") fb(4, 6, FZ + 1.4, 8, 1.2, 0.2); desk(24, 12.5); chair(25.5, 10.5); stove(17, 7); }
+    if (n == "weld") { bench_w(3, 16.5, 12); paint("iron") { fb(18, 8, FZ, 5, 4, 2.6); for (k = [0 : 3]) translate([26 + (k % 2) * 1.1, 13 + floor(k / 2) * 1.1, FZ]) cylinder(d = 0.8, h = 4.8); } anvil(10, 8); }
+    if (n == "bbsmith") { forge(14, 9); anvil(10, 8); tub(8, 11); bench_w(1.5, 1, 4); }
+    if (n == "corr") { forge(1, 5.5); anvil(6.5, 4); tub(9.5, 7.5); }
+    if (n == "storesm") { shelves(1, 13, 13, 4.8); paint("doors") fb(4, 6, FZ, 6, 2, 3.2); }
+    if (n == "storelg") { for (x = [4 : 14 : 70]) { shelves(x, 21.5, 11); shelves(x, 8, 11); shelves(x, 9.6, 11); } paint("doors") fb(76, 4, FZ, 2, 12, 3.4); stove(80, 12); }
+    if (n == "carp") { for (x = [10, 38, 66]) bench_w(x, 20.5, 14); paint("doors") { fb(48, 9, FZ, 5, 3, 2.8); for (z = [1, 3.5, 6]) fb(2, 21.3, FZ + z, 6, 2, 0.3); }
+        paint("galv") translate([50.5, 10.5, FZ + 2.8]) cylinder(d = 2.4, h = 0.08); stove(30, 12); }
+    if (n == "lunch") { paint("doors") { fb(3, 6.5, FZ, 20, 1.6, 3.4); fb(3, 9.7, FZ, 20, 1.6, 6); }
+        paint("iron") for (x = [4 : 2.5 : 22]) { translate([x, 4.8, FZ]) cylinder(d = 0.25, h = 2.2); translate([x, 4.8, FZ + 2.2]) cylinder(d = 1.1, h = 0.2); }
+        paint("iron") fb(26, 9.6, FZ, 4, 2.2, 2.8); stove(28, 3);
+        for (x = [52, 62], y = [5, 14]) { paint("doors") { translate([x, y, FZ]) cylinder(d = 0.4, h = 2.4); translate([x, y, FZ + 2.4]) cylinder(d = 3.2, h = 0.15); } chair(x - 3, y - 0.7); chair(x + 1.7, y - 0.7); }
+        stove(70, 18); }
 }
 
 // ---- kit pieces --------------------------------------------------------------------------

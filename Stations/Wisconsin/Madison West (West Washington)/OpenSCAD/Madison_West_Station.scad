@@ -126,15 +126,16 @@ MORTAR = "#FFFFFF";   // mortar joints WHITE for checking (Tom 12/10; was blue 1
 BAND_P = 1.6;   // the brick is laid in banded rustication: a sunk joint every 1.6 ft (photos)
 slate = "#4A4E52";
 trim = "#2F4A3A";
-glass = "#1E2A33";
+glass = "#BFD6E0";
 pave = "#8E5A45";
 metal = "#5E6B5E";
 T = main_w;   // y of the track-side wall
 
 // ---------------- helpers ----------------
 PAINTS = [["brick", brick], ["band", band], ["stone", stone], ["slate", slate], ["trim", trim], ["glass", glass], ["frame", frame], ["mortar", MORTAR], ["pave", pave], ["metal", metal], ["signred", "#7A2A2A"], ["signcream", "#E8E0C8"], ["plaster", plaster], ["wood", wood], ["oak", oak], ["floor", floorc], ["lamp", lampw], ["board", board]];
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
 module paint(c) {
-    if (PAINT == "") color(c) children();
+    if (PAINT == "") color(c, c == glass ? GLASS_ALPHA : 1) children();
     else if ([for (p = PAINTS) if (p[0] == PAINT) p[1]][0] == c) children();
 }
 module box(x0, y0, z0, l, w, h) { translate([f(x0), f(y0), f(z0)]) cube([f(l), f(w), f(h)]); }

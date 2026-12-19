@@ -47,13 +47,14 @@ INTERIOR = true;
 
 // colours: ESTIMATE (photos are black and white)
 COL = [["terracotta", "#E2DAC6"], ["granite", "#9C978E"], ["storefront", "#3A2D22"], ["doors", "#46352A"],
-       ["glass", "#2E3C44"], ["fascia", "#26221F"], ["letters", "#D9C27A"], ["sash", "#3A2D22"],
+       ["glass", "#BFD6E0"], ["fascia", "#26221F"], ["letters", "#D9C27A"], ["sash", "#3A2D22"],
        ["floor", "#BDB5A5"], ["inlay", "#4E443A"], ["wainscot", "#4A3526"], ["plaster", "#8E8370"],
        ["ceiling", "#D6CCB4"], ["wood", "#4A3526"], ["marble", "#2B2826"], ["frame", "#A88A4A"],
        ["painting", "#61727A"], ["metal", "#2C2C2A"], ["globes", "#F2EEE4"], ["sidewalk", "#A9A59B"],
        ["party", "#7E6E5E"], ["roofing", "#3E3B38"], ["paper", "#E8E1CF"]];
 function col(n) = COL[search([n], COL)[0]][1];
-module paint(n) if (PAINT == "" || PAINT == n) color(col(n)) children();
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+module paint(n) if (PAINT == "" || PAINT == n) color(col(n), n == "glass" ? GLASS_ALPHA : 1) children();
 module FT() scale(304.8 / SCALE) children();
 
 // ---- main sizes (feet) ----------------------------------------------------------------------

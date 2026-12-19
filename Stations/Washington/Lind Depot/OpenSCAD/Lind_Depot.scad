@@ -73,11 +73,12 @@ COL_SASH  = COL_TRIM;
 COL_DOOR  = ERA == 2 ? "#5A666C" : "#55585A";
 COL_ROOF  = ERA == 2 ? "#6E4E3C" : "#4E4A46";
 PAINTS = [["walls", COL_BODY], ["wainscot", COL_WAIN], ["trim", COL_TRIM], ["roof", COL_ROOF],
-          ["glass", "#3F5866"], ["doors", COL_DOOR], ["foundation", "#A8A398"], ["platform", "#8A7E6E"],
+          ["glass", "#BFD6E0"], ["doors", COL_DOOR], ["foundation", "#A8A398"], ["platform", "#8A7E6E"],
           ["chimney", "#8E4A36"], ["sash", COL_SASH], ["sign", "#ECE8DC"], ["letters", "#1E1E1E"],
           ["wu", "#2D5A9E"], ["lining", "#D8CCA6"], ["floor", "#9C7A52"], ["furniture", "#6B4A2E"],
           ["iron", "#2B2B2B"], ["fabric", "#7A5A48"], ["linen", "#E4E0D4"]];
-module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0]) children(); }
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+module paint(n) { if (PAINT == "" || PAINT == n) color([for (p = PAINTS) if (p[0] == n) p[1]][0], n == "glass" ? GLASS_ALPHA : 1) children(); }
 function ft(v) = v * 304.8 / SCALE;
 module FT() scale(304.8 / SCALE) children();
 

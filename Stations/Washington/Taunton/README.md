@@ -35,3 +35,7 @@ Today's outdoor transformers and lattice steel are later utility work and are le
 - MPL Milwaukee Road drawings: the MPL digital collection search (content.mpl.org) found nothing for Taunton on 8 Dec 2026, so ask Greg through the MPL request queue for substation drawings (Coast/Columbia Division, Westinghouse stations: Taunton, Doris, Kittitas).
 - The ICC valuation records (1920s).
 - Bigbend Railroad History (2009 trip with Fred Hyde) has interior photos.
+
+## Interior (nightly buildings 2026-12-18, interior backfill)
+INTERIOR = true: hollow brick walls (1.3 ft) with the window and door openings cut and doorways between the rooms, concrete floors; motor-generator room with two MG sets on bases, slate operating board with the breaker gallery, travelling crane; high-tension room with the two indoor transformers and seven oil-switch cells; annex office (desk, chair, stove). Water table and belt course made rings. All interior sizes ESTIMATE. DEPOT_ROOF = false leaves off the roof deck, roofs, bushings and arresters.
+GLB Taunton_Substation.glb (new name) and viewer picture in aurora job nightly_buildings_1218.

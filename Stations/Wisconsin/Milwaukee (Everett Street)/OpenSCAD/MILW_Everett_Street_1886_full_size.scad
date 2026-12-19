@@ -5,7 +5,7 @@
 // 2nd-floor offices and hotel rooms with lettered frosted-glass doors, 3rd-floor and tower stairs, ladders, clock floor and machinery,
 // simple furnishings and gas lamps.  Not yet: train shed, power house, carved ornament.
 $fn = 24;
-r_brick = "#8a3b2a"; r_stone = "#b39d7e"; r_roof = "#3b4049"; r_glass = "#1c2836"; r_wood = "#5b3a22"; r_metal = "#2c2c2c";
+r_brick = "#8a3b2a"; r_stone = "#b39d7e"; r_roof = "#3b4049"; r_glass = "#BFD6E0"; r_wood = "#5b3a22"; r_metal = "#2c2c2c";
 r_ground = "#77705f"; r_white = "#e8e2d0"; r_floor = "#6b5a46";
 module pxz(p, y0, y1) translate([0, y1, 0]) rotate([90, 0, 0]) linear_extrude(y1 - y0) polygon(p);
 module pyz(p, x0, x1) translate([x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(x1 - x0) polygon(p);
@@ -2482,7 +2482,8 @@ module ground() {
 PART = "all";                // "all" or one group name, for per-colour STL export
 U = 1;                       // 1 = feet (preview); 304.8 = millimetres for the Blender STL export
 SHOW_GROUND = true;
-module grp(name, c) if (PART == "all" || PART == name) color(c) children();
+GLASS_ALPHA = 0.15;  // Tom 18 Dec 2026: clear, see-through glass
+module grp(name, c) if (PART == "all" || PART == name) color(c, name == "r_glass" ? GLASS_ALPHA : 1) children();
 scale(U) {
   grp("r_brick", r_brick) difference() { render() union() { walls(); chimneys(); } render() union() { room_voids(0.5); voids(0); dormer_voids(); all_cuts(); } }
   grp("r_plaster", "#cdbb98") { difference() { render() room_voids(0.5); render() union() { room_voids(0); all_cuts(); } } int_r_plaster(); }
