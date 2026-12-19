@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rib Side Works - Dashboard</title>
+<!-- RSW dashboard (Claude 12/11). Data: dashboard.json, rebuilt every night by Processed/make_dashboard.py.
+     Source of this page on Shops: RSW/Blender/GLB/dashboard.html (copied to the site by publish_github.py). -->
+<style>
+:root{--bg:#1b2128;--card:#222b33;--card2:#1a222a;--line:#34404c;--ink:#e8e4d8;--ink2:#aeb6be;--gold:#f0b35a;
+  --add:#c98a2e;--close:#4f8fcf;--good:#4caf6a;--warn:#e0a030;--bad:#e05a4f;--grid:#2c3640}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--gold);text-decoration:none} a:hover{text-decoration:underline}
+header{padding:18px 20px 10px;border-bottom:1px solid var(--line);background:#0f2238}
+header h1{margin:0;font-size:24px;color:var(--gold);letter-spacing:.2px}
+header .sub{color:var(--ink2);font-size:14px;margin-top:4px}
+header nav{margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:16px 16px 40px}
+h2{font-size:19px;color:var(--gold);margin:28px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-size:13px;color:var(--ink2);font-weight:400}
+h3{font-size:15px;margin:0 0 8px;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile .n{font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile .l{color:var(--ink2);font-size:13px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--ink2);font-weight:600;font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid #2a333c;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.code{font-weight:700;color:var(--gold);white-space:nowrap}
+.muted{color:var(--ink2)} .small{font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid;white-space:nowrap;font-weight:600}
+.s-active{color:var(--good);border-color:#4caf6a66} .s-recent{color:#9fc3e6;border-color:#4f8fcf66}
+.s-quiet{color:var(--warn);border-color:#e0a03066} .s-done{color:var(--ink2);border-color:#555}
+.ok{color:var(--good)} .bad{color:var(--bad)} .warnc{color:var(--warn)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.filters button{font:inherit;font-size:13px;padding:4px 10px;border-radius:14px;border:1px solid #3d6188;background:#1b3352;color:var(--ink);cursor:pointer}
+.filters button.on{background:#b8641f;border-color:#d98a3f}
+.order{margin:0;padding-left:22px} .order li{margin:3px 0} .order li.focus{color:var(--gold);font-weight:600}
+.meter{height:12px;border-radius:6px;background:#2b343d;overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;background:var(--close);border-radius:6px 0 0 6px}
+.chart{position:relative} .chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--ink2);margin:2px 0 6px} .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.pie{display:flex;gap:18px;align-items:center;flex-wrap:wrap} .pie .chart{width:220px;flex:0 0 220px}
+.pie table{width:auto;flex:1;min-width:200px} .sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:#0b0f14ee;border:1px solid #556;border-radius:6px;padding:6px 9px;font-size:13px;display:none;white-space:nowrap;z-index:3}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.thumbs a{display:block;background:var(--card2);border:1px solid var(--line);border-radius:8px;overflow:hidden;color:var(--ink);font-size:12.5px}
+.thumbs a:hover{border-color:var(--gold);text-decoration:none}
+.thumbs img,.thumbs .ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#2b343d}
+.names{columns:4 220px;column-gap:18px;font-size:13.5px} .names a{display:block;padding:2px 0;break-inside:avoid}
+.thumbs span{display:block;padding:4px 7px 6px}
+details summary{cursor:pointer;color:var(--gold);font-size:14px;margin-top:8px}
+.scroll{max-height:420px;overflow:auto}
+footer{color:var(--ink2);font-size:13px;margin-top:34px;border-top:1px solid var(--line);padding-top:12px}
+#err{display:none;background:#4a1f1c;border:1px solid var(--bad);padding:12px;border-radius:8px;margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rib Side Works &middot; Dashboard</h1>
+  <div class="sub" id="sub">Modelling the Milwaukee Road in OpenSCAD - work in progress</div>
+  <nav><a href="./">3D viewer</a><a href="https://github.com/n9szf/RSW">OpenSCAD files on GitHub</a>
+    <a href="https://github.com/n9szf/RSW/releases/tag/3d-models">3D downloads</a><a href="mailto:ribsideworks@gmail.com">Email RSW</a></nav>
+</header>
+<main>
+<div id="err"></div>
+
+<div class="tiles" id="tiles"></div>
+
+<h2>Work <small id="focus"></small></h2>
+<div class="grid2">
+  <div class="card"><h3>Order of work</h3><ol class="order" id="order"></ol>
+    <p class="small muted" style="margin:10px 0 0">Open items (TDQs) are the questions and to-dos for each model. Anyone can comment on a model from the 3D viewer.</p></div>
+  <div class="card"><h3>Areas of work</h3>
+    <div class="filters" id="afilt"></div>
+    <div class="scroll"><table id="areas"><thead><tr><th>Area</th><th>State</th><th class="num">Open</th><th class="num">Last activity</th></tr></thead><tbody></tbody></table></div>
+    <p class="small muted" style="margin:8px 0 0"><b>Active</b>: something added or closed in the last week. <b>Quiet</b>: open items, nothing for 3 weeks or more.</p></div>
+</div>
+
+<h2>Open items (TDQs) <small id="tdqsub"></small></h2>
+<div class="grid2">
+  <div class="card"><h3>Added and closed per week</h3>
+    <div class="legend"><span><i style="background:var(--add)"></i>Added</span><span><i style="background:var(--close)"></i>Closed</span></div>
+    <div class="chart" id="weeks"><div class="tip"></div></div>
+    <details><summary>Table view</summary><table id="weekstab"><thead><tr><th>Week of</th><th class="num">Added</th><th class="num">Closed</th></tr></thead><tbody></tbody></table></details></div>
+  <div class="card"><h3>Open items over time</h3>
+    <div class="chart" id="trend"><div class="tip"></div></div><p class="small muted" id="trendnote" style="margin:6px 0 0"></p></div>
+</div>
+<div class="grid2" style="margin-top:12px">
+  <div class="card"><h3>Newest open items</h3><div class="scroll"><table id="newest"><tbody></tbody></table></div></div>
+  <div class="card"><h3>Recently closed</h3><div class="scroll"><table id="closed"><tbody></tbody></table></div></div>
+</div>
+<div class="card" style="margin-top:12px"><h3 id="oldh">Oldest open items</h3><div class="scroll"><table id="oldest"><tbody></tbody></table></div></div>
+
+<h2>Models <small id="modsub"></small></h2>
+<div class="grid2">
+  <div class="card"><h3>By kind</h3><table id="kinds"><thead><tr><th>Kind</th><th class="num">Models</th><th class="num">With picture</th><th>Largest groups</th></tr></thead><tbody></tbody></table>
+    <p class="small muted" id="kits" style="margin:8px 0 0"></p></div>
+  <div class="card"><h3 id="newh">New this week</h3><div id="newm"></div>
+    <details id="chgd"><summary id="chgs">Changed this week</summary><div class="thumbs" id="chg" style="margin-top:8px"></div></details></div>
+</div>
+<div class="card" style="margin-top:12px"><h3 id="missh">Models still without a picture</h3><p class="small muted" style="margin:0 0 8px">Pictures are made on the render server; these are next in line. Click a name to look at the 3D model.</p><div class="names" id="miss"></div></div>
+
+<h2 id="bh">Buildings <small id="bsub"></small></h2>
+<div class="grid2">
+  <div class="card"><h3>Milwaukee Road stations</h3>
+    <div class="pie"><div class="chart" id="bpie"><div class="tip"></div></div>
+      <table id="blegend"><tbody></tbody></table></div>
+    <p class="small muted" style="margin:10px 0 0">From the station indexes of the 1910, 1943 and 1953 public timetables. <b>Unable</b>: flag stops with no building, or nothing could be found.</p></div>
+  <div class="card"><h3 id="blasth">Last night's buildings</h3><div class="scroll"><table id="blast"><tbody></tbody></table></div>
+    <details><summary>By state</summary><table id="bstates"><thead><tr><th>State</th><th class="num">Done</th><th class="num">To do</th><th class="num">Unable</th></tr></thead><tbody></tbody></table></details></div>
+</div>
+
+<h2>Systems <small>nightly upload, site size, render server</small></h2>
+<div class="grid2">
+  <div class="card"><h3>Nightly upload to GitHub (02:00)</h3>
+    <div class="scroll"><table id="runs"><thead><tr><th>Night</th><th>Result</th><th class="num">Min</th><th class="num">Models</th><th class="num">MB</th><th class="num">Picture fails</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="card"><h3>Viewer site size</h3><div id="size"></div>
+    <h3 style="margin-top:16px">Render server (aurora)</h3><div id="aurora"></div></div>
+</div>
+
+<footer id="foot">This page is rebuilt every night from the Rib Side Works project files. Questions or corrections: <a href="mailto:ribsideworks@gmail.com">ribsideworks@gmail.com</a>.</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => (n ?? 0).toLocaleString('en-US');
+const day = iso => { if (!iso) return '-'; const d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}); };
+const ago = n => n == null ? '' : n === 0 ? 'today' : n === 1 ? '1 day ago' : n + ' days ago';
+const modelLink = m => './?model=' + encodeURIComponent(m.name);
+const STATE = {active: ['●', 'Active'], recent: ['◐', 'Recent'], quiet: ['○', 'Quiet'], done: ['✓', 'All closed']};
+
+fetch('dashboard.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error('dashboard.json: HTTP ' + r.status); return r.json(); })
+  .then(draw).catch(e => { $('err').style.display = 'block'; $('err').textContent = 'The dashboard data did not load (' + e.message + '). It is made by the nightly upload.'; });
+
+function draw(D) {
+  if (D.buildings) try { drawBuildings(D.buildings); } catch (e) { console.error(e); } else $("bh").style.display = "none";
+  const T = D.tdq || {}, M = D.models || {}, S = D.systems || {};
+  const lastRun = (S.runs || [])[0];
+  $('sub').textContent = 'Updated ' + D.made + ' (Central) · rebuilt every night';
+  $('focus').textContent = 'Current focus: ' + D.focus;
+
+  // ---- tiles
+  const tiles = [
+    [fmt(T.open), 'open items (TDQs)'],
+    [fmt(T.closed_7d), 'closed in the last 7 days'],
+    [fmt(T.added_7d), 'added in the last 7 days'],
+    [fmt(M.total), '3D models on the viewer'],
+    [fmt((M.total || 0) - (M.missing_count || 0)), 'models with a picture'],
+    lastRun ? [`<span class="${lastRun.ok ? 'ok' : 'bad'}">${lastRun.ok ? '✓ OK' : '✕ Problems'}</span>`, 'last nightly upload, ' + day(lastRun.start.slice(0, 10))] : ['-', 'last nightly upload'],
+  ];
+  $('tiles').innerHTML = tiles.map(([n, l]) => `<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+
+  // ---- work order
+  $('order').innerHTML = (D.work_order || []).map(([a, b], i) => `<li class="${i === 0 ? 'focus' : ''}">${esc(a)}${b ? ' <span class="muted">- ' + esc(b) + '</span>' : ''}${i === 0 ? ' ◀ now' : ''}</li>`).join('');
+
+  // ---- areas with filters
+  const areas = T.areas || []; let filt = 'open';
+  const counts = {open: areas.filter(a => a.open).length, active: 0, recent: 0, quiet: 0, done: 0};
+  areas.forEach(a => counts[a.state]++);
+  const fl = [['open', 'With open items'], ['active', 'Active'], ['recent', 'Recent'], ['quiet', 'Quiet'], ['done', 'All closed']];
+  function drawAreas() {
+    $('afilt').innerHTML = fl.map(([k, t]) => `<button data-k="${k}" class="${k === filt ? 'on' : ''}">${t} (${counts[k]})</button>`).join('');
+    $('afilt').querySelectorAll('button').forEach(b => b.onclick = () => { filt = b.dataset.k; drawAreas(); });
+    const rows = areas.filter(a => filt === 'open' ? a.open : a.state === filt);
+    $('areas').tBodies[0].innerHTML = rows.map(a => `<tr><td>${esc(a.sec)}${a.sub ? ' <span class="muted">›</span> ' + esc(a.sub) : ''}</td>
+      <td><span class="chip s-${a.state}">${STATE[a.state][0]} ${STATE[a.state][1]}</span></td>
+      <td class="num">${a.open}${a.high ? ' <span class="warnc" title="high priority">!' + a.high + '</span>' : ''}</td>
+      <td class="num" title="${a.last || ''}">${a.last ? day(a.last) : '-'}</td></tr>`).join('') || '<tr><td class="muted">None</td></tr>';
+  }
+  drawAreas();
+
+  // ---- TDQ lists
+  $('tdqsub').textContent = `${fmt(T.open)} open · ${fmt(T.done)} closed in this list · next code TDQ-${T.next_free ?? '?'}`;
+  const tdqRow = (i, right) => `<tr><td class="code">TDQ-${i.code}</td><td>${esc(i.text)}<div class="small muted">${esc(i.area)}${i.high ? ' · <span class="warnc">high priority</span>' : ''}</div></td><td class="num small muted">${right(i)}</td></tr>`;
+  $('newest').tBodies[0].innerHTML = (T.newest || []).map(i => tdqRow(i, i => day(i.added))).join('');
+  $('closed').tBodies[0].innerHTML = (T.closed || []).map(i => tdqRow(i, i => '✓ ' + day(i.done))).join('') || '<tr><td class="muted">None yet</td></tr>';
+  $('oldest').tBodies[0].innerHTML = (T.oldest || []).map(i => tdqRow(i, i => i.age + ' days')).join('');
+  $('oldh').textContent = `Oldest open items (${T.old || 0} open for more than ${T.stale_days || 60} days)`;
+
+  // ---- charts
+  const W = T.weeks || [];
+  $('weekstab').tBodies[0].innerHTML = W.map(w => `<tr><td>${day(w.week)}</td><td class="num">${w.added}</td><td class="num">${w.closed}</td></tr>`).join('');
+  bars($('weeks'), W);
+  const tr = (D.trend || []).filter(r => r.open != null);
+  if (tr.length >= 2) { line($('trend'), tr); $('trendnote').textContent = 'One point per night since ' + day(tr[0].day) + '.'; }
+  else { $('trend').insertAdjacentHTML('beforeend', `<div class="tile" style="text-align:center"><div class="n">${fmt(T.open)}</div><div class="l">open today</div></div>`);
+         $('trendnote').textContent = 'The trend line starts filling in from tonight - one point per night.'; }
+
+  // ---- models
+  $('modsub').textContent = `${fmt(M.total)} on the 3D viewer${M.release_only ? ' · ' + M.release_only + ' too big for the viewer (download only)' : ''}`;
+  $('kinds').tBodies[0].innerHTML = (M.kinds || []).map(k => `<tr><td>${esc(k.name)}</td><td class="num">${fmt(k.models)}</td>
+    <td class="num ${k.pictures < k.models ? 'warnc' : ''}">${fmt(k.pictures)}</td>
+    <td class="small muted">${k.groups.slice(0, 3).map(([g, n]) => esc(g) + ' (' + n + ')').join(', ')}${k.groups.length > 3 ? ', +' + (k.groups.length - 3) + ' more' : ''}</td></tr>`).join('');
+  const K = M.kits || {};
+  $('kits').textContent = `Printable OpenSCAD kit files: G scale ${fmt(K.G)}, O scale ${fmt(K.O)}, HO scale ${fmt(K.HO)}.`;
+  const thumbs = list => list.map(m => `<a href="${modelLink(m)}" title="${esc(m.kind)} · ${esc(m.group)}">${m.thumb ? `<img loading="lazy" src="${esc(m.thumb)}" alt="">` : '<div class="ph"></div>'}<span>${esc(m.title)}<br><span class="muted">${esc(m.kind)}</span></span></a>`).join('');
+  $('newh').textContent = `New this week (${M.new_count || 0})`;
+  $('newm').innerHTML = (M.new || []).length ? `<div class="thumbs">${thumbs(M.new)}</div>`
+    : `<p class="muted small">${M.history_since === D.today ? 'Counting starts tonight - new models will show here from tomorrow.' : 'No new models in the last 7 days.'}</p>`;
+  $('chgs').textContent = `Changed this week (${M.recent_count || 0}${(M.recent_count || 0) > (M.recent || []).length ? ', newest ' + (M.recent || []).length + ' shown' : ''})`;
+  $('chg').innerHTML = thumbs(M.recent || []);
+  $('missh').textContent = `Models still without a picture (${M.missing_count || 0}${(M.missing_count || 0) > (M.missing_pictures || []).length ? ', first ' + (M.missing_pictures || []).length + ' shown' : ''})`;
+  $('miss').innerHTML = (M.missing_pictures || []).map(m => `<a href="${modelLink(m)}">${esc(m.title)} <span class="muted">· ${esc(m.kind)}</span></a>`).join('') || '<p class="muted small">Every model has a picture.</p>';
+
+  // ---- systems
+  $('runs').tBodies[0].innerHTML = (S.runs || []).map(r => `<tr><td>${day(r.start.slice(0, 10))} <span class="muted small">${r.start.slice(11)}</span></td>
+    <td>${r.ok ? '<span class="ok">✓ OK</span>' : '<span class="bad" title="' + esc((r.problems || []).join(' | ')) + '">✕ Problems</span>'}</td>
+    <td class="num">${r.minutes ?? ''}</td><td class="num">${fmt(r.pages_models)}</td><td class="num">${fmt(r.pages_mb)}</td>
+    <td class="num ${r.compress && r.compress.failed ? 'warnc' : ''}">${r.compress ? r.compress.failed : ''}</td></tr>`
+    + ((r.problems || []).length ? `<tr><td colspan="6" class="small bad">${esc(r.problems[0])}</td></tr>` : '')).join('') || '<tr><td class="muted">No runs logged</td></tr>';
+  const mb = (lastRun && lastRun.pages_mb) || S.site_mb || 0, lim = S.site_limit_mb || 1000;
+  $('size').innerHTML = `<div class="meter" role="img" aria-label="${mb} of ${lim} MB"><i style="width:${Math.min(100, mb / lim * 100).toFixed(1)}%"></i></div>
+    <div class="small">${fmt(mb)} MB of GitHub's ${fmt(lim)} MB limit (${Math.round(mb / lim * 100)}%) · upload budget ${fmt(S.budget_mb)} MB</div>`;
+  const A = S.aurora || {};
+  $('aurora').innerHTML = `<div class="small">${A.done_7d || 0} jobs finished in the last 7 days${A.failed_7d ? ` · <span class="bad">${A.failed_7d} failed</span>` : ''} · ${A.waiting || 0} waiting to be picked up</div>
+    ${(A.recent || []).length ? `<table style="margin-top:6px"><tbody>${A.recent.slice(0, 6).map(j => `<tr><td class="small">${esc(j.job)}</td><td class="small ${j.state === 'DONE' ? 'ok' : 'bad'}">${j.state === 'DONE' ? '✓ done' : '✕ failed'}</td><td class="num small muted">${esc(j.when)}</td></tr>`).join('')}</tbody></table>` : ''}`;
+}
+
+// ---- grouped bar chart: added vs closed per week, with hover
+function bars(el, W) {
+  const w = 560, h = 210, L = 30, R = 6, Tp = 8, B = 26, iw = w - L - R, ih = h - Tp - B;
+  const max = Math.max(1, ...W.map(x => Math.max(x.added, x.closed))); const top = Math.ceil(max / 20) * 20 || 10;
+  const y = v => Tp + ih - v / top * ih, g = iw / W.length, bw = Math.min(16, (g - 10) / 2);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="TDQs added and closed per week">`;
+  for (let t = 0; t <= top; t += top / 4) s += `<line x1="${L}" x2="${w - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 5}" y="${y(t) + 4}" fill="var(--ink2)" font-size="11" text-anchor="end">${t}</text>`;
+  const bar = (x, v, c) => { const yy = y(v), hh = Tp + ih - yy; if (hh <= 0) return '';
+    const r = Math.min(4, hh, bw / 2); return `<path d="M${x},${Tp + ih}V${yy + r}Q${x},${yy} ${x + r},${yy}H${x + bw - r}Q${x + bw},${yy} ${x + bw},${yy + r}V${Tp + ih}Z" fill="${c}"/>`; };
+  W.forEach((d, i) => { const cx = L + g * i + g / 2;
+    s += bar(cx - bw - 1, d.added, 'var(--add)') + bar(cx + 1, d.closed, 'var(--close)');
+    if (i % 2 === W.length % 2 || W.length < 7) s += `<text x="${cx}" y="${h - 8}" fill="var(--ink2)" font-size="11" text-anchor="middle">${day(d.week)}</text>`;
+    s += `<rect class="hit" data-i="${i}" x="${L + g * i}" y="${Tp}" width="${g}" height="${ih}" fill="transparent"/>`; });
+  s += `<line x1="${L}" x2="${w - R}" y1="${Tp + ih}" y2="${Tp + ih}" stroke="#4a5866"/></svg>`;
+  el.insertAdjacentHTML('afterbegin', s);
+  const tip = el.querySelector('.tip');
+  el.querySelectorAll('.hit').forEach(r => { r.onmousemove = e => { const d = W[+r.dataset.i], b = el.getBoundingClientRect();
+      tip.innerHTML = `<b>Week of ${day(d.week)}</b><br>Added ${d.added} · Closed ${d.closed}`; tip.style.display = 'block';
+      tip.style.left = Math.min(e.clientX - b.left + 12, b.width - 170) + 'px'; tip.style.top = (e.clientY - b.top - 40) + 'px'; };
+    r.onmouseleave = () => tip.style.display = 'none'; });
+}
+
+// ---- line chart: open TDQs per night, crosshair tooltip
+function line(el, P) {
+  const w = 560, h = 210, L = 38, R = 8, Tp = 10, B = 26, iw = w - L - R, ih = h - Tp - B;
+  const vs = P.map(p => p.open), span = Math.max(...vs) - Math.min(...vs) || 10;
+  const st = [5, 10, 20, 25, 50, 100, 200].find(v => v * 4 >= span * 1.2) || 500;
+  const lo = Math.floor((Math.min(...vs) - span * .1) / st) * st, hi = lo + st * Math.ceil((Math.max(...vs) - lo) / st);
+  const x = i => L + (P.length === 1 ? iw / 2 : i / (P.length - 1) * iw), y = v => Tp + ih - (v - lo) / (hi - lo || 1) * ih;
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Open TDQs per night">`;
+  for (let t = lo; t <= hi; t += st) { s += `<line x1="${L}" x2="${w - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 5}" y="${y(t) + 4}" fill="var(--ink2)" font-size="11" text-anchor="end">${t}</text>`; }
+  s += `<path d="${P.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(p.open).toFixed(1)).join('')}" fill="none" stroke="var(--close)" stroke-width="2" stroke-linejoin="round"/>`;
+  [0, P.length - 1].forEach(i => s += `<text x="${x(i)}" y="${h - 8}" fill="var(--ink2)" font-size="11" text-anchor="${i ? 'end' : 'start'}">${day(P[i].day)}</text>`);
+  const li = P.length - 1; s += `<circle cx="${x(li)}" cy="${y(P[li].open)}" r="4" fill="var(--close)" stroke="var(--card)" stroke-width="2"/>`;
+  s += `<line id="xh" y1="${Tp}" y2="${Tp + ih}" stroke="#8894a0" stroke-dasharray="3 3" visibility="hidden"/><rect class="hit" x="${L}" y="${Tp}" width="${iw}" height="${ih}" fill="transparent"/></svg>`;
+  el.insertAdjacentHTML('afterbegin', s);
+  const tip = el.querySelector('.tip'), xh = el.querySelector('#xh'), svg = el.querySelector('svg');
+  el.querySelector('.hit').onmousemove = e => { const b = svg.getBoundingClientRect(), sx = (e.clientX - b.left) / b.width * w;
+    const i = Math.max(0, Math.min(li, Math.round((sx - L) / iw * li))), p = P[i];
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<b>${day(p.day)}</b><br>${p.open} open · ${p.models ?? '-'} models`; tip.style.display = 'block';
+    tip.style.left = Math.min(e.clientX - b.left + 12, b.width - 160) + 'px'; tip.style.top = (e.clientY - b.top - 40) + 'px'; };
+  el.querySelector('.hit').onmouseleave = () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); };
+}
+
+// ---- buildings pie (Tom 12/11): done / to do / unable, hover for numbers
+function drawBuildings(B) {
+  const parts = [['Done', B.done, 'var(--good)'], ['To do', B.todo, '#5b7a99'], ['Unable', B.unable, 'var(--bad)']];
+  const tot = B.total || 1, el = $('bpie'), tip = el.querySelector('.tip');
+  const pct = n => (100 * n / tot).toFixed(n && n / tot < .01 ? 1 : 0) + '%';
+  $('bsub').textContent = `${fmt(B.done)} of ${fmt(B.total)} done` + (B.nights ? ` \u00b7 ${B.nights} nightly run${B.nights == 1 ? '' : 's'}` : '');
+  let a = -Math.PI / 2, s = '<svg viewBox="-110 -110 220 220" role="img" aria-label="Buildings done, to do and unable">';
+  parts.forEach(([l, n, c], i) => { if (!n) return; const f = n / tot, b = a + f * 2 * Math.PI;
+    const p = f >= 1 ? '<circle r="100" fill="' + c + '" data-i="' + i + '"/>' :
+      `<path data-i="${i}" fill="${c}" stroke="#222b33" stroke-width="1.5" d="M0 0L${100 * Math.cos(a)} ${100 * Math.sin(a)}A100 100 0 ${f > .5 ? 1 : 0} 1 ${100 * Math.cos(b)} ${100 * Math.sin(b)}Z"/>`;
+    s += p; a = b; });
+  el.insertAdjacentHTML('afterbegin', s + '</svg>');
+  el.querySelectorAll('[data-i]').forEach(x => { const [l, n] = parts[+x.dataset.i];
+    x.onmousemove = e => { const r = el.getBoundingClientRect(); tip.style.display = 'block'; tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; tip.textContent = `${l}: ${fmt(n)} (${pct(n)})`; };
+    x.onmouseleave = () => tip.style.display = 'none'; });
+  $('blegend').querySelector('tbody').innerHTML = parts.map(([l, n, c]) => `<tr><td><span class="sw" style="background:${c}"></span>${l}</td><td class="num">${fmt(n)}</td><td class="num muted">${pct(n)}</td></tr>`).join('') +
+    `<tr><td><b>Total</b></td><td class="num"><b>${fmt(B.total)}</b></td><td></td></tr>`;
+  const RES = {done: '<span class="ok">modelled</span>', unable: '<span class="bad">unable</span>', todo: '<span class="muted">in progress</span>'};
+  $('blasth').textContent = B.last_night ? `Last night's buildings (${day(B.last_night)})` : "Last night's buildings";
+  $('blast').querySelector('tbody').innerHTML = B.last && B.last.length ? B.last.map(x => `<tr><td>${esc(x.station)}, ${esc(x.state)}</td><td class="num">${esc(x.year)}</td><td>${esc(x.stands)}</td><td>${RES[x.result] || ''}</td></tr>`).join('')
+    : '<tr><td class="muted">The nightly building run starts 11 Dec 2026 at 9:19 pm Central.</td></tr>';
+  $('bstates').querySelector('tbody').innerHTML = (B.states || []).map(x => `<tr><td>${esc(x.state)}</td><td class="num">${fmt(x.done)}</td><td class="num">${fmt(x.todo)}</td><td class="num">${fmt(x.unable)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
