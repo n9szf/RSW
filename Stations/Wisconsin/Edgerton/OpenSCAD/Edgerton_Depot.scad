@@ -1,6 +1,8 @@
 // =====================================================================
 //  MILWAUKEE ROAD - EDGERTON, WIS. PASSENGER DEPOT (1906-07)
 //  HAND-BUILT - do not overwrite with the album generator.
+//  Rib Side Works, 20 Dec 2026 - rev 6a: knee brackets and pavilion side brackets turned 90 deg
+//  to stand out from the wall (they lay flat along it).
 //  Rib Side Works, 20 Dec 2026 - rev 6: Tom's photos IMG_1766-1797 (20 Dec 2026): name boards
 //  moved to the two ends (pavilion east end beam, west end wall; none on the track side);
 //  brickwork - pilaster piers 1 in proud between recessed window panels with toothed edges and
@@ -269,7 +271,9 @@ module gutter() paint("foundation") {
 
 // ---- brackets: knee brackets under the flat soffit (photos IMG_8919-8921) -------------------
 // drawn in x-z: x outward from the wall, z down from the soffit: a wall leg, a long top arm
-// running past the curved brace, scroll-cut ends (as small steps)
+// running past the curved brace, scroll-cut ends (as small steps).  The profile points +x, so
+// each wall's brackets are turned to point straight out from that wall (fixed 20 Dec, Tom: they
+// were lying flat along the wall).
 module bracket(out, bh, s = 0) {
     rotate([90, 0, 0]) linear_extrude(ft(0.45), center = true) {
         translate([0, -ft(bh)]) square([ft(0.5), ft(bh)]);                          // leg
@@ -285,9 +289,9 @@ module bracket(out, bh, s = 0) {
 BR_TRACK = [9.5, 17.5, 26.8, 36.2, 44, 59, 67.5, 74, 81, 87.5, 94.5];   // on the piers between openings
 BR_TOWN  = [4.5, 18, 26.8, 36.7, 42.5, 59.2, 67.5, 74, 81, 87.5, 94.5];
 module brackets() paint("trim") {
-    for (x = BR_TOWN)  translate([ft(x), 0, ft(SOFFIT)]) rotate([0, 0, 180]) bracket(3.6, 3.6);
-    for (x = BR_TRACK) translate([ft(x), ft(W), ft(SOFFIT)]) bracket(3.6, 3.6);
-    for (y = [3.5, 8, 16, 20.5]) translate([0, ft(y), ft(SOFFIT)]) rotate([0, 0, 90]) bracket(3.6, 3.6);   // west end
+    for (x = BR_TOWN)  translate([ft(x), 0, ft(SOFFIT)]) rotate([0, 0, -90]) bracket(3.6, 3.6);
+    for (x = BR_TRACK) translate([ft(x), ft(W), ft(SOFFIT)]) rotate([0, 0, 90]) bracket(3.6, 3.6);
+    for (y = [3.5, 8, 16, 20.5]) translate([0, ft(y), ft(SOFFIT)]) rotate([0, 0, 180]) bracket(3.6, 3.6);   // west end
 }
 
 // ---- pavilion (sheet + photos IMG_8914-8917) ---------------------------------------------
@@ -323,7 +327,7 @@ module portico() {
         for (y = [-0.3, W - 0.5]) fbox(L, y, BEAM0, PL - 2.4, 0.8, SOFFIT - BEAM0);                  // beams up to the soffit
         fbox(L + PL - 2.6, -0.3, BEAM0, 0.8, W + 0.6, SOFFIT - BEAM0);
         fbox(L, 0.5, CEIL, PL - 2.6, W - 1, 0.1);                                                    // beadboard ceiling
-        for (k = [0 : 2], y = [0, W]) translate([ft(PXS[k]), ft(y), ft(SOFFIT)]) rotate([0, 0, y < W / 2 ? 180 : 0]) bracket(OV - 0.8, 1.6);
+        for (k = [0 : 2], y = [0, W]) translate([ft(PXS[k]), ft(y), ft(SOFFIT)]) rotate([0, 0, y < W / 2 ? -90 : 90]) bracket(OV - 0.8, 1.6);
         for (yy = [W / 2 - 6, W / 2 + 6]) translate([ft(L + PL - 2.2), ft(yy), ft(SOFFIT)]) bracket(OV - 0.8, 1.6);
     }
 }
