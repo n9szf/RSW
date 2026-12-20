@@ -21,6 +21,9 @@
 //    drawing mentions a "30 x 50 extension made Feb 1909").
 //  ESTIMATE: colours; window sizes; the stairs and porch.
 //
+//  INTERIOR (19 Dec 2026, interior backfill): plank floor at car-floor height, freight piled in the
+//    freight room, platform scales, hand trucks; office counters and desks.  All fittings ESTIMATE.
+//
 //  Layout: x = feet along the track from the far end of the freight
 //  room. y = 0 is the team (wagon) side, the track side is +y. z = 0 is
 //  the ground; the floor is 4 ft up, at car-floor height.
@@ -30,6 +33,8 @@ SCALE = 29;
 ERA   = 1920;      // 1903 = as first drawn (small office in the end of the house)
                    // 1920 = with the two-storey office block and front office (alteration drawings, 1919 photo)
 SHOW  = "all";     // all, house, office, platform
+INTERIOR = true;   // 19 Dec 2026 (interior backfill): hollow walls, door and window openings, plank floor, fittings
+ROOF     = true;   // false = no roofs (and no upper floor in the office block), to look into the rooms
 function f(ft) = ft * 304.8 / SCALE;
 
 house_l = 166;  W = 40;                         // 1903 building                                   KNOWN
@@ -88,10 +93,16 @@ module piers(x0, x1) {                          // concrete piers and the skirt 
 module house() {
     l = ERA < 1910 ? house_l : room_l;
     piers(0, l);
-    color(body) box(0, 0, floor_h, l, W, eave_h - floor_h);
-    color(trimc) { for (x = [0, l - 0.4], y = [-0.08, W - 0.32]) box(x, y, floor_h, 0.4, 0.4, eave_h - floor_h); box(0, -0.1, floor_h, l, W + 0.2, 0.5); }
+    color(body) difference() { box(0, 0, floor_h, l, W, eave_h - floor_h);
+        if (INTERIOR) { box(0.5, 0.5, floor_h, l - (ERA < 1910 ? 1 : 0.5), W - 1, eave_h - floor_h - (ROOF ? 0.3 : -1));
+            for (x = team_doors) box(x - door_w / 2, -1, floor_h, door_w, 2, door_h + 2.2);
+            for (x = track_doors) box(x - door_w / 2, W - 1, floor_h, door_w, 2, door_h + 2.2);
+            if (ERA < 1910) { for (x = [154, 161], y = [-1, W - 1]) box(x - 1.5, y, floor_h + 2.5, 3, 2, 6);
+                for (y = [6, 20, 27, 34]) box(house_l - 1, y - 1.5, floor_h + 2.5, 2, 3, 6); box(house_l - 1, 11.4, floor_h, 2, 3.2, 7.2); } } }
+    if (INTERIOR) freight_inside(l);
+    color(trimc) { for (x = [0, l - 0.4], y = [-0.08, W - 0.32]) box(x, y, floor_h, 0.4, 0.4, eave_h - floor_h); difference() { box(0, -0.1, floor_h, l, W + 0.2, 0.5); if (INTERIOR) box(0.5, 0.5, floor_h - 0.1, l - 1, W - 1, 0.7); } }
     for (x = [0, l]) gable_wall(x, eave_h, ridge_h);
-    gable_roof(0, l, eave_h, ridge_h, ov, ov_end);
+    if (ROOF) gable_roof(0, l, eave_h, ridge_h, ov, ov_end);
     braces(4, l - 3, eave_h, ov);
     for (x = team_doors) on_wall(x, 0, 0) freight_door();
     for (x = track_doors) on_wall(x, W, 1) freight_door();
@@ -109,13 +120,15 @@ module stairs(x, y) { color(wood) { for (k = [0 : 5]) box(x + k * 0.9, y - 2.5, 
 module office() {                               // two-storey block, then the one-storey front office
     x1 = room_l;  x2 = room_l + two_l;  x3 = x2 + front_l;
     piers(x1, x3);
-    color(body) { box(x1, 0, floor_h, two_l, W, two_eave - floor_h); box(x2, 0, floor_h, front_l, W, front_eave - floor_h); }
+    color(body) difference() { union() { box(x1, 0, floor_h, two_l, W, two_eave - floor_h); box(x2, 0, floor_h, front_l, W, front_eave - floor_h); }
+        if (INTERIOR) office_cuts(x1, x2, x3); }
+    if (INTERIOR) office_inside(x1, x2, x3);
     color(trimc) { for (x = [x1, x2 - 0.4, x3 - 0.4], y = [-0.08, W - 0.32]) box(x, y, floor_h, 0.4, 0.4, (x < x2 ? two_eave : front_eave) - floor_h);
-        box(x1, -0.1, floor_h, x3 - x1, W + 0.2, 0.5); box(x1, -0.1, 14.6, two_l, W + 0.2, 0.4); }
+        difference() { box(x1, -0.1, floor_h, x3 - x1, W + 0.2, 0.5); if (INTERIOR) box(x1 - 0.5, 0.5, floor_h - 0.1, x3 - x1, W - 1, 0.7); } if (ROOF || !INTERIOR) box(x1, -0.1, 14.6, two_l, W + 0.2, 0.4); else ring_belt(x1); }
     for (x = [x1, x2]) gable_wall(x, two_eave, two_ridge);
     gable_wall(x3, front_eave, front_ridge);
-    gable_roof(x1, two_l, two_eave, two_ridge, 4, 3);
-    gable_roof(x2, front_l, front_eave, front_ridge, 4, 3);
+    if (ROOF) { gable_roof(x1, two_l, two_eave, two_ridge, 4, 3);
+                gable_roof(x2, front_l, front_eave, front_ridge, 4, 3); }
     // upper floor: six windows a side; below: windows and a door
     for (k = [0 : 5], s = [0, 1]) on_wall(x1 + 5.5 + k * 8.4, s ? W : 0, s) window(3, 5.5, 17.5);
     for (x = [x1 + 6, x1 + 40], s = [0, 1]) on_wall(x, s ? W : 0, s) window(3, 6, floor_h + 2.5);
@@ -131,6 +144,49 @@ module office() {                               // two-storey block, then the on
     color(wood) { box(x3, 14, floor_h - 0.4, 6, 11, 0.4); for (y = [14, 24.7]) for (x = [x3 + 0.2, x3 + 5.5]) box(x, y, floor_h, 0.3, 0.3, 3.2); for (y = [14, 24.7]) box(x3, y, floor_h + 3, 6, 0.3, 0.25); }
     translate([f(x3 + 6), 0, 0]) stairs(0, 19.5);
     color("#7A4A3A") box(x1 + 30, W / 2 - 1, two_ridge - 3, 2, 2, 6);
+}
+
+// ---------------- interior (19 Dec 2026, interior backfill) - all fittings ESTIMATE ----------------
+plank = "#9C7A52"; iron = "#2A2A2A"; crate = "#B08A58"; plaster = "#E4DCC8";
+module ring_belt(x1) { difference() { box(x1, -0.1, 14.6, two_l, W + 0.2, 0.4); box(x1 + 0.5, 0.5, 14.5, two_l - 1, W - 1, 0.6); } }
+module crates(x, y, nx, ny, nz) { color(crate) for (i = [0 : nx - 1], j = [0 : ny - 1], k = [0 : nz - 1]) box(x + i * 3.2, y + j * 2.7, floor_h + k * 2.2, 3, 2.5, 2.1); }
+module barrels(x, y, n) { color("#7A5A3A") for (i = [0 : n - 1]) translate([f(x + i * 2.4), f(y), f(floor_h)]) cylinder(d = f(2.1), h = f(3), $fn = 16); }
+module scale_(x, y) { color(iron) { box(x, y, floor_h, 5, 4, 0.25); box(x + 4.4, y + 1.5, floor_h, 0.5, 1, 4.5); box(x + 3.2, y + 1.7, floor_h + 4.2, 2, 0.5, 0.25); } }
+module truck(x, y) { color(iron) { box(x, y, floor_h + 0.4, 0.3, 1.8, 4); box(x, y, floor_h, 1.6, 1.8, 0.3); } }
+module desk(x, y, z) { color(plank) { box(x, y, z, 5, 2.5, 2.5); box(x + 1.5, y + 3, z, 1.5, 1.5, 1.6); } }
+module freight_inside(l) {
+    color(plank) box(0.5, 0.5, floor_h - 0.05, l - 1, W - 1, 0.06);                       // plank floor
+    for (k = [0 : 5]) { crates(6 + k * 24, W / 2 - 2.7, 2 + k % 2, 2, 1 + (k % 3 > 0 ? 1 : 0)); barrels(6 + k * 24 + 9, W / 2 + 4, 2 + k % 2); }
+    scale_(40, 5); scale_(100, W - 9);
+    for (x = [20, 62, 120]) truck(x, 6);
+    if (ERA < 1910) color(plaster) difference() { box(room_l - 0.2, 0.5, floor_h, 0.4, W - 1, eave_h - floor_h - 0.3); box(room_l - 1, W / 2 - 1.5, floor_h, 2, 3, 7.5); }   // 1903 office partition
+    if (ERA < 1910) { desk(152, 4, floor_h); desk(158, W - 9, floor_h); color(plank) box(150, 14, floor_h, 2, 12, 3.6); }
+}
+module office_cuts(x1, x2, x3) {
+    box(x1 - 1, 0.5, floor_h, x2 - x1 + 0.6, W - 1, two_eave - floor_h - (ROOF ? 0.3 : -1));
+    box(x2 + 0.4, 0.5, floor_h, front_l - 0.9, W - 1, front_eave - floor_h - (ROOF ? 0.3 : -1));
+    box(x2 - 0.5, W / 2 - 1.75, floor_h, 1.5, 3.5, 7.5);                                    // doorway, block to front office
+    for (k = [0 : 5], y = [-1, W - 1]) box(x1 + 5.5 + k * 8.4 - 1.5, y, 17.5, 3, 2, 5.5);
+    for (x = [x1 + 6, x1 + 40], y = [-1, W - 1]) box(x - 1.5, y, floor_h + 2.5, 3, 2, 6);
+    box(x1 + 22 - 1.8, -1, floor_h, 3.6, 2, 7.5); box(x1 + 31 - door_w / 2, -1, floor_h, door_w, 2, door_h + 2.2);
+    for (x = [x2 + 6, x2 + 14.5, x2 + 23], y = [-1, W - 1]) box(x - 1.5, y, floor_h + 2.5, 3, 2, 6);
+    for (y = [5, 12, 26.5, 34]) box(x3 - 1, y - 1.5, floor_h + 2.5, 2, 3, 6);
+    box(x3 - 1, 19.5 - 1.6, floor_h, 2, 3.2, 7.2);
+}
+module office_inside(x1, x2, x3) {
+    color(plank) { box(x1 - 0.5, 0.5, floor_h - 0.05, x3 - x1, W - 1, 0.06); }
+    // ground floor of the block: freight claims / cashier - counter across, desks, safe
+    color(plank) box(x1 + 12, 6, floor_h, 2, W - 12, 3.6);
+    desk(x1 + 18, 4, floor_h); desk(x1 + 18, W - 10, floor_h); desk(x1 + 34, 4, floor_h); desk(x1 + 34, W - 10, floor_h);
+    color(iron) box(x1 + 46, W - 5, floor_h, 3, 3, 4.5);
+    // stair to the upper floor  ESTIMATE
+    color(plank) for (k = [0 : 10]) box(x1 + 2 + k * 1, 1, floor_h + k * 1, 1, 3.5, 1);
+    // upper floor (clerks) - shown with the roof on only through the windows
+    if (ROOF) for (k = [0 : 3]) desk(x1 + 6 + k * 11, 6, 15); 
+    // front office: public counter and desks
+    color(plank) box(x2 + 22, 4, floor_h, 2, W - 8, 3.6);
+    for (k = [0 : 2]) { desk(x2 + 4 + k * 6, 4, floor_h); desk(x2 + 4 + k * 6, W - 10, floor_h); }
+    color(iron) translate([f(x2 + 12), f(W / 2), f(floor_h)]) cylinder(d = f(2), h = f(3.5), $fn = 20);   // stove
 }
 module platform() {                             // "out platform" along the track side, at floor height
     l = ERA < 1910 ? house_l : room_l;

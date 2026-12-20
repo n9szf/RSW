@@ -22,6 +22,9 @@ The earlier depot (gable roof, board and batten) was moved to 121 Storck St as a
 - Notes / Slinger_Depot_review.png: track side, town side and two corner views.
 - Blender / GLB / stations / Slinger_Depot.glb: made by 'Make station GLBs.bat'.
 
+## Interior (added 19 Dec 2026, nightly interior backfill)
+INTERIOR = true (default) hollows the walls with the openings cut and draws the rooms from the sheet-74 plan: freight and baggage 24-3 | smoking 11-11 | office 12-6 | general waiting 19-4, with the shared builder's benches, stoves, ticket counter and case, desk, safe, scale, crates and cart (fittings ESTIMATE). Office bay and toilet annex stay closed. DEPOT_ROOF = false takes the roofs off; INTERIOR = false gives the old solid model.
+
 ## Estimates in the model (see the .scad header)
 Floor height (1 ft), town-side and end windows, toilet-annex windows, pilaster spacing, column and pedestal sizes, colours (default light gray body, dark gray trim - no colour photo yet). Eave overhang (5 ft), roof pitch (6 in 12) and the pavilion roof size are scaled from the sheet, not written on it.
 

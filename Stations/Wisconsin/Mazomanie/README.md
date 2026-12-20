@@ -1,0 +1,57 @@
+# Mazomanie, WI - Milwaukee Road depot
+
+**HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task (afternoon 50-building test run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
+
+## Built
+1857 by the Milwaukee & Mississippi RR, after a fire destroyed the first depot that year; remodelled 1880, shortened 1943. Plan: none found (Milwaukee & Mississippi RR, pre-standard plan; Greek Revival). Modelled as built.
+
+## Still standing?
+yes - 102 Brodhead St, Mazomanie, WI; village library and Mazomanie Historical Society research centre
+
+## What is known
+- Size: unknown - modelled 50 x 24 ft ESTIMATE; storeys 2; roof gable; material frame.
+- Colour: unknown (default gray used).
+- Changes: Rebuilt 1857 after fire; remodelled 1880; shortened 1943 (freight room removed); closed 1973; restored 1993; dates 1857/1880/1945 also given by WHRC.
+- Interior found: Upstairs rooms once housed and fed the crews of the wood train and the emergency repair train based at Mazomanie (marker). Original freight room and sheltered platforms removed. Now the village library and the Mazomanie Historical Society research centre.
+- MPL drawings are private (in copyright) - modelling only.
+
+## History
+The Milwaukee & Mississippi Railroad, the first line across Wisconsin, reached Mazomanie on 7 June 1856. Chief engineer Edward Brodhead picked the spot as a place to fuel, water and service locomotives. The first depot burned in 1857 and was replaced that same year by the two-storey frame building that still stands. It is believed to be Wisconsin's oldest wooden depot. Trains of wood for the engines and an emergency repair train were based here, and their crews lived and ate on the depot's upper floor. John B. Stickney was the agent from 1856 to 1909 and was also village president. The building was remodelled in 1880 and shortened in 1943, when the freight room and covered platforms came off. After 116 years of service the Milwaukee Road closed the depot in 1973. It was restored in 1993 and is now the village library.
+
+Town: Mazomanie takes its name from a Ho-Chunk leader whose name means 'Iron Walker', which the railroad's promoters liked as a fit for a railroad town. (Wikipedia, Mazomanie, Wisconsin https://en.wikipedia.org/wiki/Mazomanie)
+
+## Interior
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (description): waiting room 0-17.3 ft, agent / ticket office 17.3-29.3 ft, freight room 29.3-50 ft.
+Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+
+## ESTIMATE
+size 50 x 24 ft, plate 20 ft, roof, every opening, room lengths, colours (default gray).
+
+## Sources
+Company documents first, then government records, then web (marked).
+- MPL MilwRoad search 'Mazomanie' - only name-index/personnel pages
+- Wisconsin Historical Society / National Register - Mazomanie Downtown Historic District (depot contributing, listed 1992), via WHRC https://whrc-wi.org/Depot1/mazo.htm (web)
+- HMdb, 'The Mazomanie Depot' marker https://www.hmdb.org/m.asp?m=89992 (web)
+- HMdb, 'The Railroad in Mazomanie' marker https://www.hmdb.org/m.asp?m=90034 (web)
+- SAH Archipedia, Mazomanie Historic Downtown https://sah-archipedia.org/node/21290 (web)
+- Wikipedia, Mazomanie (web)
+
+## MPL items
+- none found
+
+## Photos (not downloaded - links only)
+- Depot and marker (modern) (about 2015; HMdb contributor photo): https://www.hmdb.org/Photos3/335/Photo335514.jpg
+- Depot (modern) (about 2015; HMdb contributor photo): https://www.hmdb.org/Photos3/335/Photo335515.jpg
+- Depot (modern) (about 2015; HMdb contributor photo): https://www.hmdb.org/Photos3/335/Photo335519.jpg
+- Depot (modern) (about 2015; HMdb contributor photo): https://www.hmdb.org/Photos3/335/Photo335707.jpg
+
+## Historical society
+Mazomanie Historical Society. Contact: none found. Status: see notes/Buildings/Historical society contacts.csv.
+
+## Files
+- OpenSCAD / Mazomanie_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
+- Notes / Book page - Mazomanie.md, Notes / Story.json (viewer)
+- Renders and GLB: aurora job nightly_buildings_1219pm (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Mazomanie_Depot.glb, viewer picture Blender / Renders / Fleet / Mazomanie_Depot.png).
+
+## Open question
+Building dimensions and a pre-1943 photo showing the freight room and platforms.

@@ -1,6 +1,6 @@
 // =====================================================================
 //  MILWAUKEE ROAD - COLEMAN, WIS. PASSENGER STATION (1915)
-//  Rib Side Works, 10 Dec 2026.  HAND-BUILT FIRST SHAPE MODEL from the album sheet - not cut
+//  Rib Side Works, 10 Dec 2026; colours from the 1940s postcard 19 Dec 2026.  HAND-BUILT FIRST SHAPE MODEL from the album sheet - not cut
 //  into print sections.  Not in the generator (do not let make_depots.py overwrite it).
 //  SOURCE (in copyright, private reference - Research Library / RSW / Stations / Standard
 //   depots / Album of Depot Plans 1919): Album Sheet No. 37, Engineering Dept., Chicago
@@ -9,15 +9,25 @@
 //   wainscot, wood-shingle gable roof with a wood ridge; freight and baggage room 19 x 55
 //   (left on the track side), smoking room 12 x 19, ticket office 12 ft 6 x 16 with a
 //   three-sided bay, waiting room 19 x 20 ft 6, passage; two brick chimneys.
+//  PHOTO (19 Dec 2026): MNRHS postcard ca. 1940s (reference / Station photos web / Coleman /
+//   01 depot-Coleman1ws.jpg): white (or very pale) body and trim, dark shingle roof, two brick
+//   chimneys, raised floor.  Black-and-white, so the white could be a pale cream - ESTIMATE.
+//   The end wall in the photo does NOT match either end on the sheet (different windows) and
+//   its gable has a king post and collar tie the sheet does not show.  Shape kept to the
+//   sheet (Tom's rule); see README.  Depot gone - no road trip possible.
 //  ESTIMATE: eave 12.2 and ridge 20.4 ft above grade (scaled), roof about 8.8 in 12, eave
-//   overhang 1.2 ft, window sizes, floor 1.5 ft; colours are the RSW default (light gray
-//   body, dark gray trim, dark roof) - no colour evidence.
+//   overhang 1.2 ft, window sizes, floor 1.5 ft; exact white shade.
 //  Shared builder ../../../_common/rsw_depot.scad (y = 0 town side, track side +y, feet).
 //  x is measured from the LEFT end of the track-side elevation as drawn; the model is mirrored
 //  so the track side reads like the sheet.  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+// Colours from the ca. 1940s postcard (black-and-white - ESTIMATE shade)
+COL_BODY = "#E8E5DC";   // white siding
+COL_TRIM = "#DCD8CD";   // white trim, a shade darker so the belt and corner boards read
+COL_SASH = "#E8E5DC";   // white sash
+COL_ROOF = "#45423F";   // dark shingles
 FLOOR = 1.5;
 WAIN  = 2.5;
 L = 102;

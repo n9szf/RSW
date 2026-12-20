@@ -33,9 +33,18 @@
 //  freight room is on the left seen from the track (see the note there).
 //  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side,
 //  track side +y, feet).  SCALE: 29 = G, 48 = O, 87 = HO.  PAINT = "<name>" draws one paint.
+//
+//  INTERIOR (backfill 19 Dec 2026, nightly buildings): INTERIOR = true hollows the walls with
+//   the window and door openings cut, lays the floor and draws the rooms FROM THE PLAN (freight
+//   and baggage 24-3 | smoking 11-11 | office 12-6 | general waiting 19-4) with the shared
+//   builder's fittings (benches, stoves, ticket counter and case, agent's desk, safe, scale,
+//   crates, cart - ESTIMATE).  DEPOT_ROOF = false leaves off the roofs to look in.  The office
+//   bay and toilet annex stay closed boxes (ESTIMATE).  INTERIOR = false gives the old solid model.
 // =====================================================================
 SCALE = 29;
+INTERIOR = true;
 include <../../../_common/rsw_depot.scad>
+DEPOT_INTERIOR = INTERIOR;
 
 FLOOR = 1.0;          // ESTIMATE: floor above grade
 WAIN  = 3.2;          // belt about 4 ft 2 above grade, as scaled from the elevation
@@ -95,11 +104,11 @@ module pier(x, y, twin = true, ped = 3.4) {
 
 module pavilion_slinger() {
     // roof: hip at the far end, near end runs into the main roof
-    paint("roof") hull() {
+    if (DEPOT_ROOF) paint("roof") hull() {
         fbox(L - 12, PY0, EAVE, PRX1 - (L - 12), PY1 - PY0, 0.6);
         fbox(L - 12, (PY0 + PY1) / 2 - 0.05, EAVE + RISE * (PY1 - PY0) / 2, PRX1 - (PY1 - PY0) / 2 - (L - 12), 0.1, 0.6);
     }
-    paint("trim") fbox(L, PY0, SOFFIT, PRX1 - L, PY1 - PY0, 0.6);            // boxed soffit and fascia
+    if (DEPOT_ROOF) paint("trim") fbox(L, PY0, SOFFIT, PRX1 - L, PY1 - PY0, 0.6);            // boxed soffit and fascia
     // beams on the piers and frieze
     paint("trim") {
         for (y = PIER_Y) fbox(L, y - 0.6, SOFFIT - 1.6, PIER_X[1] + 0.6 - L, 1.2, 1.6);
@@ -110,10 +119,28 @@ module pavilion_slinger() {
     paint("platform") fbox(L, -1, 0, PX1 - L + 1, W + 1, 0.5);            // pavilion floor
 }
 
+// openings of the main block, for cutting the hollow walls (same positions as drawn below)
+SL_WINS  = [[28.3, 1, 3, 6.5, 4.5], [57.6, 1, 3, 6.5, 4.5], [63.9, 1, 3, 6.5, 4.5],
+            [28.5, 0, 3, 6.5, 4.5], [57.8, 0, 3, 6.5, 4.5], [62.6, 0, 3, 6.5, 4.5],
+            [8, 2, 3.5, 2.5, 9], [16, 2, 3.5, 2.5, 9], [8, 3, 3, 6.5, 4.5], [16, 3, 3, 6.5, 4.5]];
+SL_DOORS = [[11.9, 1, 5.8, 7.8], [34.1, 1, 3, 7], [52.2, 1, 3, 7], [11.6, 0, 5.8, 7.8]];
+// rooms FROM THE PLAN, sheet feet from the freight end: freight and baggage | smoking | office | general waiting
+SL_ROOMS = [[0, 24.25, 3], [24.25, 11.9, 0], [36.15, 12.5, 1], [48.65, 21.85, 0]];
+
 module slinger_depot() {
     B = [0, L, 0, W, PLATE, RISE, 5, OV, 0];
     block(B);                                            // walls, belt, water table, corner boards (roof drawn below)
-    roof(0, L, 0, W, PLATE, RISE, 0, OV);                // hip roof with boxed eave all round
+    if (DEPOT_ROOF) roof(0, L, 0, W, PLATE, RISE, 0, OV);                // hip roof with boxed eave all round
+    if (INTERIOR) {                                      // hollow walls with openings, floor, rooms (19 Dec 2026)
+        difference() {
+            wall_paint(0) fbox(0, 0, 0.5, L, W, PLATE - 0.5);
+            fbox(WALL, WALL, FLOOR, L - 2 * WALL, W - 2 * WALL, PLATE - FLOOR - (DEPOT_ROOF ? 0.4 : -0.2));
+            for (o = SL_WINS)  on_face(B, o[0], o[1]) translate([-ft(o[2]) / 2, ft(o[4]), -ft(WALL + 0.5)]) cube([ft(o[2]), ft(o[3]), ft(WALL + 0.6)]);
+            for (o = SL_DOORS) on_face(B, o[0], o[1]) translate([-ft(o[2]) / 2, ft(FLOOR), -ft(WALL + 0.5)]) cube([ft(o[2]), ft(o[3]), ft(WALL + 0.6)]);
+        }
+        paint("doors") fbox(WALL, WALL, FLOOR - 0.05, L - 2 * WALL, W - 2 * WALL, 0.06);
+        interior(B, SL_ROOMS);
+    }
     wall_trim(0, L, 0, W);
     lean(TOI[0], TOI[1], -TOI[2], TOI[2]);               // toilet annex (town side)
     lean(BAY[0], BAY[1], W, BAY[2]);                     // office bay (track side)

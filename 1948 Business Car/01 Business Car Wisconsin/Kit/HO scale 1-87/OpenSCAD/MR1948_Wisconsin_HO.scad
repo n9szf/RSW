@@ -48,7 +48,7 @@ EQUIP_FIX       = "pin";   // [pin, screw]
 // UP = Armour Yellow + Harbor Mist Gray; MILW = orange + maroon; none = plain, as printed in one colour
 PAINT_SCHEME   = "MILW";   // [UP, MILW, MILW1935, none]
 SHOW_LETTERING = false;
-CAR_NAME_PICK  = "";
+CAR_NAME_PICK  = "";   // "" = Wisconsin (as drawn), or "Milwaukee" for the sister car
 
 /* [Hidden] */
 
@@ -545,6 +545,8 @@ END_DOOR_PORT_Z_IN = 57;
 
 // ---- added by build_tree.py (new options; edit as needed) ----
 EXTRA_TEXT = [["Wisconsin", 41.0, 28, 6.5, 0]];   // script name under the windows (photos)
+// ---- the two A-4666 cars (Tom 12/19); set CAR_NAME_PICK = "Milwaukee" to show or print the sister car ----
+CAR_NAMES = ["Wisconsin", "Milwaukee"];
 
 
 // ---- added by build_tree.py (new options; edit as needed) ----

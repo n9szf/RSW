@@ -21,6 +21,9 @@
 //  Valuation notes: slate roof, metal ridges and hips with finials,
 //    common brick walls, stone water table and sills.
 //
+//  INTERIOR (19 Dec 2026, interior backfill): INTERIOR = true by default; ROOF = false takes roofs, deck,
+//    dormers and awnings off to look in.  Room split from the 1917 plan; fittings ESTIMATE.
+//
 //  Layout: x = feet along the track from the far end of the new baggage
 //  building. y = 0 is the track-side wall of the depot, the street side
 //  is +y. z = 0 is the platform.
@@ -32,6 +35,8 @@ ERA   = 1945;      // 1925 = after the 1917 work: tall Victorian roof with gable
                    //        FRANKLIN ST sign and the railroad's sign board on the roof. (When the roof was
                    //        rebuilt is not known - between the two photos, about 1925 to 1940.)
 SHOW  = "all";     // all, depot, addition, baggage, sheds, platform
+INTERIOR = true;   // 19 Dec 2026 (interior backfill): hollow walls with the openings cut, wood floor, rooms and fittings
+ROOF     = true;   // false = no roofs, deck, dormers, chimneys or awnings, to look into the rooms (roof-off view)
 SHEDS = ERA < 1940;   // shelter shed at the depot end, toward the street (gone by the 1940s photo)
 // Built 1886 (Victorian Gothic), replacing an 1869 station; demolished 1952. 501 East Wilson Street.
 function f(ft) = ft * 304.8 / SCALE;
@@ -95,13 +100,16 @@ module end_dormer(e) {                        // gabled dormer on each end slope
     color(slate) translate([f(x + (e ? 0.9 : -0.9)), f(dep_w / 2), f(wall_h + 1)]) rotate([90, 0, e ? 90 : -90]) translate([0, 0, -f(7)]) linear_extrude(f(7.2)) polygon([[-f(4.6), -f(0.3)], [0, f(6.5)], [f(4.6), -f(0.3)], [f(4.6), f(0.2)], [0, f(7)], [-f(4.6), f(0.2)]]);
 }
 module depot() {
-    color(stone) box(x_dep - 0.3, -0.3, 0, dep_l + 0.6, dep_w + 0.6, 2.5);                 // stone water table
-    color(brick) box(x_dep, 0, 2.5, dep_l, dep_w, wall_h - 2.5);
+    color(stone) ring(x_dep - 0.3, -0.3, 0, dep_l + 0.6, dep_w + 0.6, 2.5);                // stone water table
+    if (!INTERIOR) color(brick) box(x_dep, 0, 2.5, dep_l, dep_w, wall_h - 2.5);
+    else { color(brick) difference() { box(x_dep, 0, 2.5, dep_l, dep_w, wall_h - 2.5); dep_cuts(); }
+           depot_inside(); }
     // decorated frieze band above the awning (shown as a raised band with blocks)
-    color(brick2) box(x_dep - 0.25, -0.25, 13.2, dep_l + 0.5, dep_w + 0.5, 3.2);
-    color(stone) { box(x_dep - 0.4, -0.4, 13, dep_l + 0.8, dep_w + 0.8, 0.4); box(x_dep - 0.8, -0.8, wall_h - 0.6, dep_l + 1.6, dep_w + 1.6, 0.6);
+    color(brick2) ring(x_dep - 0.25, -0.25, 13.2, dep_l + 0.5, dep_w + 0.5, 3.2);
+    color(stone) { ring(x_dep - 0.4, -0.4, 13, dep_l + 0.8, dep_w + 0.8, 0.4); ring(x_dep - 0.8, -0.8, wall_h - 0.6, dep_l + 1.6, dep_w + 1.6, 0.6);
         n = round(dep_l / 2); for (k = [0 : n], s = [0, 1]) box(x_dep + k * dep_l / n - 0.25, s ? dep_w + 0.2 : -0.5, 13.9, 0.5, 0.3, 1.8); }
-    if (ERA < 1940) {
+    if (!ROOF) { }
+    else if (ERA < 1940) {
         // main roof: steep hip with a flat deck, centre gables, dormers, finials
         color(slate) hull() { box(x_dep - 1.2, -1.2, wall_h, dep_l + 2.4, dep_w + 2.4, 0.3); box(x_dep + 5, 5.5, deck_h - 0.1, dep_l - 10, dep_w - 11, 0.1); }
         color(metal) box(x_dep + 4.8, 5.3, deck_h, dep_l - 9.6, dep_w - 10.6, 0.3);
@@ -124,7 +132,8 @@ module depot() {
     }
     // ticket office bay, track side
     translate([f(xc), 0, 0]) { color(stone) linear_extrude(f(2.5)) polygon([[-f(6.5), 0], [f(6.5), 0], [f(3.6), -f(3.6)], [-f(3.6), -f(3.6)]]);
-        color(brick) translate([0, 0, f(2.5)]) linear_extrude(f(9)) polygon([[-f(6.5), 0], [f(6.5), 0], [f(3.6), -f(3.6)], [-f(3.6), -f(3.6)]]);
+        color(brick) translate([0, 0, f(2.5)]) difference() { linear_extrude(f(9)) polygon([[-f(6.5), 0], [f(6.5), 0], [f(3.6), -f(3.6)], [-f(3.6), -f(3.6)]]);
+            if (INTERIOR) translate([0, 0, -f(2.3)]) linear_extrude(f(10.4)) polygon([[-f(5.6), f(0.5)], [f(5.6), f(0.5)], [f(3.2), -f(2.7)], [-f(3.2), -f(2.7)]]); }
         color(glass, GLASS_ALPHA) translate([0, 0, f(4)]) linear_extrude(f(6)) polygon([[-f(6.1), -f(0.5)], [f(6.1), -f(0.5)], [f(3.5), -f(3.75)], [-f(3.5), -f(3.75)]]); }
     // ground floor openings, from the floor plan: 3 ft x 7 ft 6 in windows in pairs, a door to each waiting room
     for (s = [0, 1], sg = [-1, 1]) {
@@ -138,7 +147,8 @@ module depot() {
         color(sash) { translate([-f(0.12), 0, 0]) cube([f(0.24), f(4.2), f(0.3)]); translate([-f(4.25), 0, 0]) cube([f(8.5), f(0.3), f(0.3)]); }
         color(stone) linear_extrude(f(0.35)) intersection() { difference() { circle(d = f(11), $fn = 60); circle(d = f(8.5), $fn = 60); } translate([-f(6), -f(0.01)]) square(f(12)); }
         color(stone) translate([-f(5.5), -f(0.7), 0]) cube([f(11), f(0.7), f(0.5)]); } }                                        // big arched window, men's waiting room end (photo)
-    if (ERA < 1940) {
+    if (!ROOF) { }
+    else if (ERA < 1940) {
         // awning roof on brackets, all round except where the addition joins
         color(slate) difference() {
             hull() { box(x_dep - awn_out + 4, -awn_out, awn_h, dep_l + awn_out * 2 - 4, dep_w + 2 * awn_out, 0.3); box(x_dep, -0.2, awn_h + 3.4, dep_l + 0.2, dep_w + 0.4, 0.2); }
@@ -153,16 +163,86 @@ module depot() {
         awn_brackets(x_dep + 1, x_dep + dep_l - 1, 8, 0);
     }
 }
+
+// ---------------- interior (19 Dec 2026, interior backfill) ----------------
+// Rooms KNOWN from the 1917 floor plan: women's and men's waiting rooms about 22 ft 6 in each with the
+// ticket office between (men's room at the arched-window end, +x); old baggage room = waiting room
+// since 1917; 1917 baggage building (baggage room, office at the street end by the office door).
+// Fittings, colours, floor level, toilet sizes and the doorways between rooms are ESTIMATE.
+FLR = 0.3;                                    // floor above the platform (doors sit at 0.2)  ESTIMATE
+wood = "#8A6440"; plaster = "#E4DCC8"; iron = "#2A2A2A";
+module ring(x0, y0, z0, l, w, h) { if (!INTERIOR) box(x0, y0, z0, l, w, h);
+    else difference() { box(x0, y0, z0, l, w, h); box(x0 + 1.05, y0 + 1.05, z0 - 0.1, l - 2.1, w - 2.1, h + 0.2); } }
+module cut(x, y, side, w, h, sill) {           // opening through a 1 ft wall; side 0 track (-y), 1 street, 2 -x end, 3 +x end
+    if (side < 2) box(x - w / 2, y - 1.5, sill, w, 3, h);
+    else box(x - 1.5, y - w / 2, sill, 3, w, h); }
+module dep_cuts() {
+    box(x_dep + 1, 1, 2.4, dep_l - 2, dep_w - 2, wall_h - 2.4 - (ROOF ? 0.5 : -1));
+    for (s = [0, 1], sg = [-1, 1]) { for (c = [27, 11.3], d = [-1.9, 1.9]) cut(xc + sg * c + d, s ? dep_w : 0, s, 3, 7.5, 3.5);
+        cut(xc + sg * 17.8, s ? dep_w : 0, s, 4.5, 9.5, 0.2); }
+    for (d = [-3, 3]) cut(xc + d, dep_w, 1, 2.5, 4, 6.5);
+    for (y = [4.2, dep_w - 4.2]) cut(x_dep + dep_l, y, 3, 3, 7.5, 3.5);
+    cut(x_dep + dep_l, dep_w / 2, 3, 8.5, 4.25, 5.5);
+    cut(xc, 0, 0, 11, 6, 4);                                                   // into the bay
+    cut(x_dep, dep_w / 2, 2, 5, 8, 0.2);                                       // doorway to the 1917 waiting room (old baggage room)  ESTIMATE
+}
+module add_cuts() {
+    box(x_add - 1, y_add + 0.8, 0.2, add_l + 1, add_w - 1.6, add_eave);
+    for (x = [x_add + 5, x_add + 12.5, x_add + 20]) { cut(x, y_add, 0, 3, 7.5, 3.5); cut(x, y_add + add_w, 1, 3, 7.5, 3.5); }
+}
+module bag_cuts() {
+    y0 = y_add;
+    box(0.8, y0 + 0.8, 0.2, bag_l - 1.6, bag_w - 1.6, bag_h - 0.2 - (ROOF ? 1.2 : -1));
+    cut(7, y0, 0, 7, 2.6, 8.2); cut(20, y0, 0, 9, 9, 0.3); for (x = [30, 36]) cut(x, y0, 0, 3, 6.5, 4); cut(42.5, y0, 0, 3, 7.5, 0.3);
+    cut(40, y0 + bag_w, 1, 3, 7.5, 0.3); cut(33, y0 + bag_w, 1, 3.5, 3, 7); cut(21, y0 + bag_w, 1, 9, 9, 0.3); cut(8, y0 + bag_w, 1, 7.5, 2.6, 8.2);
+    for (y = [y0 + 6, y0 + 16]) cut(0, y, 2, 7, 2.6, 8.2);
+}
+module bench(x, y, l, along = true) { color(wood) if (along) { box(x, y, FLR, l, 1.5, 1.4); box(x, y + 1.3, FLR, l, 0.2, 3.2); }
+                                       else { box(x, y, FLR, 1.5, l, 1.4); box(x + 1.3, y, FLR, 0.2, l, 3.2); } }
+module stove(x, y) { color(iron) { translate([f(x), f(y), f(FLR)]) cylinder(d = f(2), h = f(3.5), $fn = 24); translate([f(x), f(y), f(FLR + 3.5)]) cylinder(d = f(0.6), h = f(6), $fn = 12); } }
+module partition(x, door = true) { color(plaster) difference() { box(x - 0.2, 1, FLR, 0.4, dep_w - 2, wall_h - FLR - (ROOF ? 0.5 : 0));
+    if (door) box(x - 1, dep_w / 2 + 2, FLR - 0.1, 2, 3.5, 7.6); } }
+module depot_inside() {
+    xa = x_dep + 22.5; xb = x_dep + dep_l - 22.5;                              // office between xa and xb   KNOWN (plan)
+    color(wood) box(x_dep + 1, 1, 0, dep_l - 2, dep_w - 2, FLR);                // wood floor
+    partition(xa); partition(xb);
+    // women's waiting room (x_dep .. xa)
+    bench(x_dep + 2, dep_w - 2.8, 8); bench(x_dep + 12, dep_w - 2.8, 8); bench(x_dep + 2, 1.2, 16, true);
+    stove(x_dep + 11, dep_w / 2);
+    // men's waiting room (xb .. end)
+    bench(xb + 2, dep_w - 2.8, 8); bench(xb + 12, dep_w - 2.8, 8); bench(xb + 6, 1.2, 12, true);
+    stove(xb + 11, dep_w / 2);
+    // ticket office: counters with ticket windows into both waiting rooms, agent's desk in the bay, safe, ticket case
+    color(wood) { box(xa + 0.2, 3, FLR, 2, 9, 3.5); box(xb - 2.2, 3, FLR, 2, 9, 3.5);
+        box(xc - 3, -1.5, FLR, 6, 2.5, 2.6);                                     // telegraph table in the bay
+        box(xc - 2, 6, FLR, 4, 1.2, 6.5); }                                      // ticket case
+    color(iron) box(xc + 4, 9, FLR, 2.5, 2.5, 3.5);                              // safe
+    // toilets on the street side of the office (high windows)  ESTIMATE
+    color(plaster) for (d = [-1, 1]) difference() { box(xc + (d < 0 ? -6.5 : 0.2), dep_w - 7, FLR, 6.3, 6, 8); box(xc + (d < 0 ? -6.1 : 0.6), dep_w - 6.6, FLR - 0.1, 5.5, 5.2, 9); box(xc + (d < 0 ? -4.5 : 2), dep_w - 7.5, FLR - 0.1, 2.4, 1, 7); }
+    // 1917 waiting room in the old baggage room
+    color(wood) box(x_add, y_add + 0.8, 0, add_l, add_w - 1.6, FLR);
+    for (x = [x_add + 1.5, x_add + 12]) bench(x, y_add + add_w - 2.5, 9);
+    bench(x_add + 4, y_add + 1, 16);
+}
+module bag_inside() {
+    y0 = y_add;
+    color(plaster) difference() { box(36.5, y0 + 0.8, 0.3, 0.4, bag_w - 1.6, bag_h - 1.5 - (ROOF ? 0.2 : 0)); box(36, y0 + bag_w / 2 - 1.5, 0.2, 1.5, 3, 7.5); }   // office partition  ESTIMATE
+    color(wood) { box(4, y0 + 2, 0.3, 7, 3, 1.2); box(4, y0 + 2, 1.5, 7, 0.3, 3); for (k = [0 : 3]) box(14 + k * 3.5, y0 + bag_w - 4, 0.3, 3, 2, 2.2);   // baggage cart, trunks
+        box(39, y0 + 1.5, 0.3, 5, 2.5, 2.6); }                                   // office desk
+    color(iron) { box(28, y0 + 8, 0.3, 4, 3, 0.4); box(31.5, y0 + 8, 0.3, 0.4, 0.4, 4); }   // platform scale
+}
+
 module awn_brackets(x0, x1, n, s) {
     color(trim) for (x = [x0 : (x1 - x0) / n : x1]) translate([f(x), f(s ? dep_w : 0), f(awn_h)]) rotate([90, 0, s ? -90 : 90]) translate([0, 0, -f(0.2)]) linear_extrude(f(0.4)) polygon([[0, 0], [f(awn_out - 0.5), 0], [f(awn_out - 0.5), -f(0.5)], [f(0.5), -f(5)], [0, -f(5)]]);
 }
 
 // ---------------- old baggage room, waiting room since 1917 ----------------
 module addition() {
-    color(stone) box(x_add, y_add - 0.3, 0, add_l, add_w + 0.6, 2.5);
-    color(brick) { box(x_add, y_add, 2.5, add_l, add_w, add_eave - 2.5);
+    color(stone) ring(x_add, y_add - 0.3, 0, add_l, add_w + 0.6, 2.5);
+    color(stone) if (INTERIOR) box(x_add + 0.8, y_add + 0.8, 0, add_l, add_w - 1.6, 0.3);
+    color(brick) { difference() { box(x_add, y_add, 2.5, add_l, add_w, add_eave - 2.5); if (INTERIOR) add_cuts(); }
         translate([f(x_add), f(y_add), f(add_eave)]) rotate([90, 0, 90]) linear_extrude(f(0.8)) polygon([[0, 0], [f(add_w), 0], [f(add_w) / 2, f(add_ridge - add_eave)]]); }
-    color(slate) translate([f(x_add - 0.8), f(y_add), f(add_eave)]) rotate([90, 0, 90]) linear_extrude(f(add_l + 0.8))
+    if (ROOF) color(slate) translate([f(x_add - 0.8), f(y_add), f(add_eave)]) rotate([90, 0, 90]) linear_extrude(f(add_l + 0.8))
         polygon([[-f(1.5), -f(0.7)], [f(add_w) / 2, f(add_ridge - add_eave) + f(0.5)], [f(add_w) + f(1.5), -f(0.7)], [f(add_w) + f(1.5), -f(1.2)], [-f(1.5), -f(1.2)]]);
     for (x = [x_add + 5, x_add + 12.5, x_add + 20]) { on_wall(x, y_add, 0) pane(3, 7.5, 3.5, false, 1, 2); on_wall(x, y_add + add_w, 1) pane(3, 7.5, 3.5, false, 1, 2); }
     on_end(x_add, dep_w / 2, 0) pane(3, 2, add_eave + 3.5, false, 3, 1);                                      // louvre in the gable
@@ -171,9 +251,12 @@ module addition() {
 // ---------------- 1917 baggage building ----------------
 module baggage() {
     y0 = y_add;
-    color(stone) box(-0.2, y0 - 0.2, 0, bag_l + 0.4, bag_w + 0.4, 2.2);                                       // concrete base
-    color(stucco) box(0, y0, 2.2, bag_l, bag_w, bag_h - 2.2);
-    color(metal) { box(-0.7, y0 - 0.7, bag_h - 0.9, bag_l + 1.4, bag_w + 1.4, 0.9); box(-0.3, y0 - 0.3, bag_h - 1.5, bag_l + 0.6, bag_w + 0.6, 0.6); }   // metal cornice
+    color(stone) box(-0.2, y0 - 0.2, 0, bag_l + 0.4, bag_w + 0.4, INTERIOR ? 0.3 : 2.2);                    // concrete base (floor when INTERIOR)
+    if (INTERIOR) color(stone) ring(-0.2, y0 - 0.2, 0, bag_l + 0.4, bag_w + 0.4, 2.2);
+    color(stucco) difference() { box(0, y0, 2.2, bag_l, bag_w, bag_h - 2.2); if (INTERIOR) bag_cuts(); }
+    color(metal) { ring(-0.7, y0 - 0.7, bag_h - 0.9, bag_l + 1.4, bag_w + 1.4, 0.9); ring(-0.3, y0 - 0.3, bag_h - 1.5, bag_l + 0.6, bag_w + 0.6, 0.6); }   // metal cornice
+    if (ROOF && INTERIOR) color(metal) box(0.5, y0 + 0.5, bag_h - 1.2, bag_l - 1, bag_w - 1, 0.4);                  // flat roof deck
+    if (INTERIOR) bag_inside();
     color(brick2) { box(bag_l - 4.5, y0 + bag_w - 4, 0, 3.5, 3.5, 23); }  color(stone) box(bag_l - 4.8, y0 + bag_w - 4.3, 23, 4.1, 4.1, 0.6);              // chimney
     // track side: high window strip, baggage doors, two windows, office door
     on_wall(7, y0, 0) pane(7, 2.6, 8.2, false, 4, 1);
@@ -187,7 +270,7 @@ module baggage() {
     on_wall(8, y0 + bag_w, 1) pane(7.5, 2.6, 8.2, false, 4, 1);
     for (y = [y0 + 6, y0 + 16]) on_end(0, y, 0) pane(7, 2.6, 8.2, false, 4, 1);
     // roof over the driveway between the two buildings
-    color(slate) box(bag_l, y0 - 3, bag_h - 2.2, drive, bag_w + 3, 0.6);
+    if (ROOF) color(slate) box(bag_l, y0 - 3, bag_h - 2.2, drive, bag_w + 3, 0.6);
     color(trim) box(bag_l, y0 - 3, bag_h - 3.2, drive, 0.6, 1);
 }
 

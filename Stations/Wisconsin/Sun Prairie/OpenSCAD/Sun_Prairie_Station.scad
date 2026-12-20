@@ -28,6 +28,16 @@
 //  ESTIMATE: colours (Milwaukee Road depot colours, to confirm), the
 //    bracket count under the eaves, the end overhang, door panels.
 //
+//  INTERIOR (backfill 19 Dec 2026, nightly buildings): INTERIOR = true hollows the walls with
+//    every window and door opening cut, lays the floors (concrete in the freight room, maple
+//    elsewhere) and draws the rooms FROM THE PLAN B-1610 / album sheet 104: freight and baggage
+//    0-47.5 ft | smoking room 47.5-64 | ticket office 64-80.5 with the bay and a passage behind
+//    it | general waiting room (1914 new portion) 80.5-104.  Room ends rounded to the drawn sizes;
+//    fittings (benches, stoves, ticket counter and window, agent's desk, telegraph table in the
+//    bay, safe, freight scale, crates, baggage cart, trunks) are ESTIMATE.
+//    DEPOT_ROOF = false leaves off roof, gable fill, brackets and chimneys to look in.
+//    INTERIOR = false gives the old solid model.
+//
 //  Layout: x = feet along the track from the freight-room end.
 //  y = 0 is the TOWN side, the track side is +y (y = 25).
 //  z = 0 is the grade.
@@ -35,6 +45,9 @@
 
 SCALE = 29;        // 29 = G (1:29), 48 = O (1:48), 87 = HO (1:87)
 SHOW  = "all";     // all, building, roof, platform
+INTERIOR = true;    // hollow walls, floors, rooms and fittings (19 Dec 2026)
+DEPOT_ROOF = true;  // false = no roof, to look into the rooms
+WALL = 0.75;        // wall thickness when INTERIOR (ESTIMATE)
 function f(ft) = ft * 304.8 / SCALE;
 
 L = 104;  W = 25;                       // KNOWN
@@ -93,13 +106,27 @@ module door(w, h, type) {
         if (type != 2) color(glass, GLASS_ALPHA) translate([0, f(h + 0.35), 0]) cube([f(w), f(1.05), f(0.1)]);   // transom
     }
 }
+module cut_openings() {                  // wall openings for the hollow walls (same positions as openings())
+    module hole(x, side, w, h, sill) on_wall(x, side) translate([-f(w) / 2, f(sill), -f(WALL + 0.3)]) cube([f(w), f(h), f(WALL + 0.6)]);
+    for (x = town_windows)  hole(x, 0, win_w, win_h, win_sill);
+    for (x = track_windows) if (abs(x - bay_x) > bay_w / 2) hole(x, 1, win_w, win_h, win_sill);
+    for (d = doors) hole(d[0], d[3], d[1], d[2], floor_h);
+    hole(high_win[0], 1, high_win[1], high_win[2], high_win[3]);
+    hole(bay_x, 1, bay_w - 1.5, win_h, win_sill);                                   // into the bay
+    for (e = [0, 1]) for (yy = [7, 18]) translate([e ? f(L) : 0, f(yy), 0]) rotate([90, 0, e ? 90 : -90])
+        translate([-f(win_w) / 2, f(win_sill), -f(WALL + 0.3)]) cube([f(win_w), f(win_h), f(WALL + 0.6)]);
+}
 module walls() {
     difference() {
         union() {
             color(body) box(0, 0, 0.5, L, W, lap_top - 0.5);
             color(band) box(0, 0, lap_top, L, W, plate_h - lap_top);
-            color(body) translate([0, 0, f(plate_h)]) rotate([90, 0, 90]) linear_extrude(f(L))
+            if (DEPOT_ROOF) color(body) translate([0, 0, f(plate_h)]) rotate([90, 0, 90]) linear_extrude(f(L))
                 polygon([[0, 0], [f(W), 0], [f(W) / 2, f(ridge_h - plate_h)]]);       // gable fill under the roof
+        }
+        if (INTERIOR) {
+            box(WALL, WALL, floor_h, L - 2 * WALL, W - 2 * WALL, plate_h - floor_h + (DEPOT_ROOF ? -0.4 : 1));
+            cut_openings();
         }
     }
     // battens on the upper band, every 1.5 ft, both sides and both ends
@@ -123,6 +150,44 @@ module bay() {                           // operator's bay on the track side
     for (a = [-1, 0, 1]) translate([f(xb + a * (bay_w / 2 - 1.2)), f(W + bay_d * (a == 0 ? 1 : 0.55)) + f(0.05), 0])
         rotate([90, 0, 180 + a * 35]) window(2.4, win_h, win_sill);
 }
+// ---- interior (19 Dec 2026) - rooms from the plan, fittings ESTIMATE ----
+plaster = "#E8E2D0"; wood = "#9A6B3E"; iron = "#2E2E2E"; maple = "#C8A06A";
+ROOMS = [[0, 47.5, "freight"], [47.5, 16.5, "smoking"], [64, 16.5, "office"], [80.5, 23.5, "waiting"]];
+module bench(x, y, l, back) { color(wood) { box(x, y, floor_h, l, 1.5, 1.4); box(x, back ? y + 1.3 : y, floor_h, l, 0.2, 3); } }
+module stove(x, y) { color(iron) { box(x - 1, y - 1, floor_h, 2, 2, 3); translate([f(x), f(y), f(floor_h + 3)]) cylinder(r = f(0.25), h = f(plate_h - floor_h - 3.4), $fn = 12); } }
+module interior() {
+    yi = WALL; wi = W - 2 * WALL; hi = plate_h - floor_h - 0.4;
+    color(conc) box(WALL, WALL, floor_h - 0.06, 47.5 - WALL, wi, 0.07);                 // freight room: concrete
+    color(maple) box(47.5, WALL, floor_h - 0.06, L - 47.5 - WALL, wi, 0.07);            // maple floors
+    for (r = [for (i = [1 : len(ROOMS) - 1]) ROOMS[i]]) color(plaster) {               // partitions with a doorway
+        box(r[0] - 0.2, yi, floor_h, 0.4, wi / 2 - 1.75, hi);
+        box(r[0] - 0.2, yi + wi / 2 + 1.75, floor_h, 0.4, wi / 2 - 1.75, hi);
+        box(r[0] - 0.2, yi + wi / 2 - 1.75, floor_h + 7.5, 0.4, 3.5, hi - 7.5);
+    }
+    // ticket office: 17 ft 6 deep from the track side, passage behind it (town side)
+    color(plaster) { box(64, W - WALL - 17.5 - 0.2, floor_h, 16.5, 0.4, hi); }
+    color(wood) {
+        box(64.5, W - WALL - 17.3, floor_h, 6, 2, 3.4);                                  // ticket counter at the window
+        box(bay_x - 3, W - WALL - 2, floor_h, 6, 2, 2.6);                                // telegraph table in the bay
+        box(76, W - WALL - 14, floor_h, 4, 2.5, 2.6);                                    // agent's desk
+        box(71, W - WALL - 17.1, floor_h, 4, 1.2, 6);                                    // ticket case
+    }
+    color(iron) box(78.5, W - WALL - 9, floor_h, 1.5, 2, 3);                            // safe
+    stove(72, W - WALL - 9);
+    // smoking room and general waiting room: benches round the walls, a stove each
+    for (r = [[47.5, 16.5], [80.5, 23.5]]) {
+        bench(r[0] + 1, yi, r[1] - 2, 0); bench(r[0] + 1, W - WALL - 1.5, r[1] - 5.5, 1);
+        stove(r[0] + r[1] / 2, W / 2);
+    }
+    // freight and baggage room: scale, crates, trunks, baggage cart
+    color(iron) box(20, 8, floor_h, 4, 5, 0.3);
+    color(wood) { box(4, 2, floor_h, 3, 3, 3); box(7.5, 2, floor_h, 3, 3, 2); box(4, 2, floor_h + 3, 2.5, 2.5, 2.5);
+                  box(28, W - 6, floor_h, 3, 2, 2); box(32, W - 6, floor_h, 2.5, 1.8, 1.6);
+                  box(34, 9, floor_h + 1.2, 8, 3.5, 0.3); }
+    color(iron) for (x = [35, 41]) translate([f(x), f(9), f(floor_h + 0.6)]) rotate([-90, 0, 0]) cylinder(r = f(0.6), h = f(3.5), $fn = 12);
+    stove(12, W / 2);
+}
+
 module brackets() {                      // row of shaped brackets under the eaves (the drawings show them close-set)
     color(trimc) for (x = [0.6 : 1.33 : L - 0.4]) for (s = [0, 1])
         translate([f(x), s ? f(W) : 0, f(eave_h - 1.2)]) rotate([0, 0, s ? 0 : 180]) rotate([90, 0, 90])
@@ -144,6 +209,6 @@ module platform() {
     for (d = doors) if (d[3] == 0 && d[4] == 0) color(conc) box(d[0] - 2.5, -2.5, 0, 5, 2.5, floor_h - 0.25);
 }
 
-if (SHOW == "all" || SHOW == "building") { walls(); openings(); bay(); brackets(); }
-if (SHOW == "all" || SHOW == "roof") roof();
+if (SHOW == "all" || SHOW == "building") { walls(); openings(); bay(); if (DEPOT_ROOF) brackets(); if (INTERIOR) interior(); }
+if ((SHOW == "all" || SHOW == "roof") && DEPOT_ROOF) roof();
 if (SHOW == "all" || SHOW == "platform") platform();
