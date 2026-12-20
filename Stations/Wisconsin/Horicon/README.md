@@ -15,6 +15,11 @@ Source drawing: Album sheet 86, built 1914 (drawn Apr 10 1917). Private referenc
 ## Files
 - OpenSCAD / Horicon_Depot.scad: shape model from the sheet, shared builder (Stations / _common / rsw_depot.scad). SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections yet.
 - Notes / Horicon_Depot_review.png: town side, track side, west and east corners.
+- Notes / Horicon_Depot_inside.png: roof off, inside from the floor plan.
+
+## Inside (26 Nov)
+Hollow walls with see-through windows; freight room (scale, coal bin, stove), general waiting room through the wing, toilets, passage, ticket office with counter, smoking room, benches as drawn. Set SHOW_ROOF = false to lift the roof off, INTERIOR = false for the old solid model.
+ESTIMATE: ceiling 11 ft, doorways in the partitions, bench and counter sizes, inside colours (wood floor and benches, walls body colour).
 - Blender / GLB / stations / Horicon_Depot.glb: made by 'Make station GLBs.bat'.
 
 ## Estimates in the model

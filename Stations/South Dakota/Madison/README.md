@@ -43,6 +43,7 @@ Company documents first, then government records, then web (marked).
 
 ## Historical society
 Lake County Historical Society / Lake County Museum (https://www.lakecountymuseum.org/museum-info). Contact: email - history@lakecountymuseum.org (shown at https://www.lakecountymuseum.org/museum-info). Status: see notes/Buildings/Historical society contacts.csv.
+Reply 2026-12-20 (Julie Breu, Lake County Museum): the Chamber of Commerce has the building and its history; no photos or plans sent. Chamber of Commerce not contacted (left for Tom).
 
 ## Files
 - OpenSCAD / Madison_SD_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.

@@ -18,7 +18,10 @@ An L in the angle between the two tracks, 68 ft along each: general waiting room
 - Blender / GLB / stations / Corliss_Depot.glb: made by 'Make station GLBs.bat'.
 
 ## Modelled as
-As built. RSW default colours (light gray body, dark gray trim, dark roof) - no colour evidence for the as-built scheme. No interior.
+As built, in the colours the Caledonia Historical Society restored it to (20 Dec 2026, Tom's pick): golden-yellow body and wainscot, dark brown casings, corner boards and water table, white sash, gray shingles, brown scroll ornaments on a yellow turret frieze. Taken from daylight photos 20 and 24 in reference / Station photos web / Corliss. The society aimed for the original colours; whether that matches 1901 is an ESTIMATE until the c.1900-1915 WHS photos are checked. Pre-move Amtrak-era photos (faded tan, white) not used. No interior.
+
+## Changes
+- 20 Dec 2026: restored colours; turret frieze now body colour with simplified scroll-and-swag ornaments; trimmed the waiting-room eave corner that poked through the turret's front face.
 
 ## Estimates in the model
-Eave 13, ridge 22.4, turret walls 19 and spire tip 37 ft above grade (scaled from the side elevation); roof slope; pavilion posts; openings except on the drawn south side; ridge cresting and carved panels left off; floor 1.5 ft. Modelled in plan coordinates (both tracks shown), not mirrored.
+Eave 13, ridge 22.4, turret walls 19 and spire tip 37 ft above grade (scaled from the side elevation); roof slope; pavilion posts; openings except on the drawn south side; ridge cresting left off; frieze ornaments simplified; floor 1.5 ft. Modelled in plan coordinates (both tracks shown), not mirrored.

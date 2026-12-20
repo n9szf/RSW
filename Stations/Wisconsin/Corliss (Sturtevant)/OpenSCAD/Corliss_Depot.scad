@@ -20,8 +20,14 @@
 //  ESTIMATE (scaled from the side elevation, about +/- 1 ft): eave 13 ft, main ridge 22.4 ft,
 //   turret walls to 19 ft and spire tip 37 ft above grade; turret 15 ft across; roof slope
 //   about 6.6 in 12, 3 ft eaves; pavilion posts; every window and door position except those
-//   on the drawn (south) side; ridge cresting and the carved panels left off;
-//   colours RSW default (light gray body, dark gray trim, dark roof); floor 1.5 ft.
+//   on the drawn (south) side; ridge cresting left off; floor 1.5 ft.
+//  COLOURS (20 Dec 2026, Tom: use the restored scheme): from daylight photos of the depot as
+//   restored by the Caledonia Historical Society at Linwood Park (web photos 20 and 24 in
+//   reference/Station photos web/Corliss), who set out to return it to its original colours:
+//   golden-yellow body and wainscot, dark brown casings, corner boards and water table,
+//   white sash, gray shingles, brown scroll ornaments on a yellow turret frieze.
+//   ESTIMATE that this matches 1901; the c.1900-1915 WHS photos (black and white) are not yet
+//   checked.  Pre-move photos (Amtrak era) show faded tan / white - not used.
 //  Shared builder ../../../_common/rsw_depot.scad, used here in PLAN coordinates (not the
 //  usual one-track layout): x east along the east-west track (track at y < 0), y north along
 //  the north-south track (track at x < 0); the office corner is at the origin.
@@ -29,6 +35,12 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+// restored colours (see header) - these override the builder defaults
+COL_BODY = "#D09A44";   // golden yellow siding
+COL_TRIM = "#4E3830";   // dark brown casings, corner boards, water table
+COL_SASH = "#ECE8DC";   // white sash
+COL_ROOF = "#5C5E60";   // gray shingles
+COL_DOOR = "#4E3830";
 FLOOR = 1.5;
 WAIN  = 2.2;
 RISE = 0.55;  OV = 3.0;  EAVE = 13.0;  PL = EAVE + OV * RISE;
@@ -68,7 +80,7 @@ module turret() {
         paint("walls") cylinder(r = ft(TR - 0.1), h = ft(18.0), $fn = 8);
         paint("trim") {
             translate([0, 0, ft(FLOOR + WAIN - 0.2)]) cylinder(r = ft(TR + 0.05), h = ft(0.35), $fn = 8);   // belt
-            translate([0, 0, ft(14.8)]) cylinder(r = ft(TR + 0.1), h = ft(3.2), $fn = 8);                // frieze band (carved panels left off)
+            translate([0, 0, ft(14.8)]) cylinder(r = ft(TR + 0.1), h = ft(0.25), $fn = 8);               // belt under the frieze
             translate([0, 0, ft(18.0)]) cylinder(r = ft(TR + 1.6), h = ft(0.5), $fn = 8);                // eave
         }
         paint("roof") {
@@ -77,11 +89,28 @@ module turret() {
         }
         paint("trim") translate([0, 0, ft(35.8)]) { cylinder(r = ft(0.15), h = ft(1.8), $fn = 8); translate([0, 0, ft(0.9)]) sphere(ft(0.45), $fn = 12); }
     }
+    // frieze: body colour with a brown scroll-and-swag ornament on each outer face (simplified)
+    translate([ft(TX), ft(TY), 0]) rotate([0, 0, 22.5]) paint("walls") translate([0, 0, ft(15.05)]) cylinder(r = ft(TR + 0.1), h = ft(2.95), $fn = 8);
+    for (k = [0 : 4]) let (n = 135 + 45 * k)
+        translate([ft(TX + (7.5 + 0.12) * cos(n)), ft(TY + (7.5 + 0.12) * sin(n)), ft(16.2)]) rotate([0, 0, n + 90]) rotate([90, 0, 0]) paint("trim") {
+            for (sx = [-1, 1]) translate([ft(sx * 1.9), 0, 0]) cylinder(r = ft(0.45), h = ft(0.15), $fn = 16);   // scrolls
+            translate([0, ft(-0.3), 0]) difference() {                                                            // swag
+                scale([1, 0.45, 1]) cylinder(r = ft(1.9), h = ft(0.15), $fn = 32);
+                translate([0, ft(0.25), -1]) scale([1, 0.45, 1]) cylinder(r = ft(1.75), h = ft(0.15) + 2, $fn = 32);
+                translate([-ft(3), 0, -1]) cube([ft(6), ft(2), ft(0.15) + 2]);
+            }
+            translate([-ft(1.9), ft(0.35), 0]) cube([ft(3.8), ft(0.22), ft(0.15)]);                                // ribbon bar
+        }
     // windows on the five faces outside the L (NW round to SE), operator's bay
     for (k = [0 : 4]) let (n = 135 + 45 * k)
         translate([ft(TX + 7.52 * cos(n)), ft(TY + 7.52 * sin(n)), 0]) rotate([0, 0, n + 90]) rotate([90, 0, 0]) window(3.0, 6.0, 4.0);
 }
-depot(blocks = BLKS, pavs = PAVS, wins = WINS, doors = DOORS, chims = CHIMS);
+// the waiting room's outside-corner eave (and belt) poked through the turret's front face
+// (20 Dec fix): cut the depot away in the corner quadrant the turret fills.
+difference() {
+    depot(blocks = BLKS, pavs = PAVS, wins = WINS, doors = DOORS, chims = CHIMS);
+    fbox(-12, -12, 1.0, 12.4, 12.4, 18.0);
+}
 turret();
 // platforms along both tracks
 paint("platform") { fbox(-14, -14, 0, 86, 12, 0.5); fbox(-14, -2, 0, 12, 72, 0.5); }
