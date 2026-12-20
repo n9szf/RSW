@@ -1,6 +1,12 @@
 // =====================================================================
 //  MILWAUKEE ROAD - EDGERTON, WIS. PASSENGER DEPOT (1906-07)
 //  HAND-BUILT - do not overwrite with the album generator.
+//  Rib Side Works, 20 Dec 2026 - rev 6: Tom's photos IMG_1766-1797 (20 Dec 2026): name boards
+//  moved to the two ends (pavilion east end beam, west end wall; none on the track side);
+//  brickwork - pilaster piers 1 in proud between recessed window panels with toothed edges and
+//  a recessed band every ~5-6 courses, flared flat (fan) arches of upright bricks over the
+//  openings, stone lug sills on the higher windows, a sloped stone water table, mottled
+//  iron-spot brick texture in the GLB (TEXTURES).  West window wide and low (photo).
 //  Rib Side Works, 26 Nov 2026 - rev 4: details and colours from Tom's photos (IMG_8914-8924,
 //  Sep 2026): flat beadboard soffit under the eaves, knee brackets with a long top arm,
 //  pavilion with flat beadboard ceiling, round tan columns, gray-capped brick piers, curved
@@ -69,7 +75,10 @@ PAINTS = [["walls", COL_BODY], ["stucco", COL_STUC], ["brick", COL_BRICK], ["sto
           // interior (best guess, 1907)
           ["plaster", "#E4D8BC"], ["wainscot", "#7A4E2C"], ["floor", "#B4864F"], ["ceiling", "#A87C4A"],
           ["oak", "#8A5A30"], ["iron", "#2B2B2B"], ["brass", "#B8923A"], ["tile", "#ECEBE4"], ["board", "#161616"],
-          ["sign_board", "#2E3846"], ["sign_letters", "#ECEAE2"]];
+          ["sign_board", "#2E3846"], ["sign_letters", "#ECEAE2"],
+          ["arch", "#553429"], ["mortar", "#D9CDB0"]];          // fan arches (upright bricks) and their joints
+// GLB: paint -> tiling picture in Blender/art/textures, tile size in real feet [across, up] (make_glb.py)
+TEXTURES = [["brick", "brick_ironspot", 4.0, 2.2222], ["chimney", "brick_ironspot", 4.0, 2.2222]];
 FLOOR = 1.2;
 
 L = 98;  W = 24;  PL = 30;             // building length, depth, pavilion length (sheet)
@@ -98,8 +107,8 @@ W1907 = concat(
     [for (x = PAIRS) [x, 1, 3.8, WH, SILL]],
     [[22.6, 0, 3, WH, SILL], [33.7, 0, 3.6, WH, SILL], [39.7, 0, 3.6, WH, SILL]],  // town: coal room, smoking
     [for (x = PAIRS) [x, 0, 3.8, WH, SILL]],
-    [[47, 0, 2, 2.5, 7, 1], [54.5, 0, 2, 2.5, 7, 1]],                              // lavatory bay (ESTIMATE)
-    [[11.8, 2, 3.5, 3, 8]],                                                        // west end (NRHP: high window)
+    [[47, 0, 2, 3.0, 6.2, 1], [54.5, 0, 2, 3.0, 6.2, 1]],                          // lavatory bay: lug sills ~10 courses above the belt (photos 20 Dec; size ESTIMATE)
+    [[12, 2, 5.0, 3.0, 5.5]],                                                      // west end: one wide, low window, centred (photo 20 Dec; size ESTIMATE)
     [[9.2, 3, 3.8, WH, SILL], [14.6, 3, 3.8, WH, SILL]]);                          // east end pair
 W1939 = concat(
     [[21.2, 1, 3.6, WH, SILL], [32.3, 1, 3.6, WH, SILL]],
@@ -125,16 +134,23 @@ D1939 = [[13.6, 1, 5.5, DH, 1],
 module stone_courses() paint("stone") {
     for (b = [[0, L, 0, W], [LX0, LL, -LD, LD]]) {
         fbox(b[0] - 0.2, b[2] - 0.2, 0, b[1] + 0.4, b[3] + 0.4, 1.0);               // concrete base
-        fbox(b[0] - 0.25, b[2] - 0.25, SILL - 0.45, b[1] + 0.5, b[3] + 0.5, 0.45);  // belt course = sills
+        hull() { fbox(b[0] - 0.2, b[2] - 0.2, 0.95, b[1] + 0.4, b[3] + 0.4, 0.05);  // sloped stone water table (photos 20 Dec)
+                 fbox(b[0] - 0.03, b[2] - 0.03, 1.14, b[1] + 0.06, b[3] + 0.06, 0.05); }
+        fbox(b[0] - 0.3, b[2] - 0.3, SILL - 0.45, b[1] + 0.6, b[3] + 0.6, 0.45);    // belt course = sills (stands past the corner pilasters)
     }
 }
 // rusticated brick pilasters at the corners and at the baggage/smoking partition (sheet)
 PILS = [[0, 1.9], [25.8, 2.0], [96.1, 1.9]];
-module pilasters() paint("brick") for (p = PILS) {
+// recessed band every ~5-6 courses (1.2 ft) on the pilasters and piers (photos 20 Dec)
+BANDS = [for (z = [SILL + 0.9 : 1.2 : WALLTOP - 0.6]) z];  BAND_H = 0.17;
+module pilasters() paint("brick") for (p = PILS) difference() {
     for (y = [-0.25, W]) fbox(p[0], y, 0.5, p[1], 0.25, WALLTOP - 0.5);
-    for (z = [SILL + 0.3 : 0.9 : WALLTOP - 1.5], y = [-0.33, W + 0.25]) fbox(p[0] - 0.08, y, z, p[1] + 0.16, 0.08, 0.45);
+    for (z = BANDS) fbox(p[0] - 1, -1, z, p[1] + 2, W + 2, BAND_H);
 }
-module end_pilasters() paint("brick") for (x = [-0.25, L], y = [0, W - 1.9]) fbox(x, y, 0.5, 0.25, 1.9, WALLTOP - 0.5);
+module end_pilasters() paint("brick") difference() {
+    for (x = [-0.25, L], y = [0, W - 1.9]) fbox(x, y, 0.5, 0.25, 1.9, WALLTOP - 0.5);
+    for (z = BANDS) fbox(-1, -1, z, L + 2, W + 2, BAND_H);
+}
 
 // ---- office bay, track side, cut corners --------------------------------------------
 BAYPTS = [[BX - BW / 2, W], [BX + BW / 2, W], [BX + BC, W + BD], [BX - BC, W + BD]];
@@ -170,17 +186,59 @@ module diamond_window(w, h) {
     }
 }
 
-// ---- brick detail (photo 13) ----------------------------------------------------------
-QD = 0.08;                                   // how far the detail stands out (ft)
-module jamb_quoins(w, z0, z1) paint("brick") {
-    n = floor((z1 - z0) / 0.9);
-    for (i = [0 : n - 1], sd = [-1, 1]) let (len = i % 2 ? 1.1 : 0.7)
-        translate([sd > 0 ? ft(w / 2 + 0.3) : -ft(w / 2 + 0.3 + len), ft(z0 + i * 0.9), 0]) cube([ft(len), ft(0.8), ft(QD)]);
-    translate([-ft(w / 2 + 0.6), ft(z1 + 0.15), 0]) cube([ft(w + 1.2), ft(0.8), ft(QD)]);     // soldier course
+// ---- brickwork (Tom's photos IMG_1766-1797, 20 Dec 2026) ------------------------------------
+// Each wall is a recessed panel at every opening between pilaster piers that stand QD (1 in)
+// proud, from the belt course to the soffit; the panel edges step in and out every 3 courses
+// (toothed); a recessed band every 1.2 ft across the piers.  Over each opening a flared flat
+// arch of upright bricks, about 5 courses (two tiers, joints staggered), one brick wider than
+// the opening each side at the top.  Higher windows have their own stone lug sills.
+QD = 0.08;  COURSE = 0.2222;  ARCH_H = 1.1;  ARCH_FL = 0.6;  BRICK = 0.67;
+function face_span(B, s) = s <= 1 ? [B[0], B[0] + B[1]] : [B[2], B[2] + B[3]];
+function sgn_u(s) = (s == 0 || s == 3) ? 1 : -1;          // local u direction along the face (see on_face)
+// openings on a face: [centre, w, bottom, head, arch base, isdoor, door type]
+function face_ops(WINS, DOORS, bi, s) = concat(
+    [for (o = WINS)  if (o[1] == s && (o[5] == undef ? 0 : o[5]) == bi) [o[0], o[2], o[4], o[4] + o[3], o[4] + o[3] + 0.5, false, -1]],
+    [for (o = DOORS) if (o[1] == s && (o[5] == undef ? 0 : o[5]) == bi)
+        let (hd = FLOOR + o[3] + (o[4] == 2 ? 0 : 1.3)) [o[0], o[2], FLOOR, hd, hd + 0.35, true, o[4]]]);
+// faces with piers: [block, side, [excluded spans]]
+FACES = [[0, 0, [[LX0, LX0 + LL]]], [0, 1, [[BX - BW / 2, BX + BW / 2]]], [0, 2, []], [0, 3, []],
+         [1, 0, []], [1, 2, []], [1, 3, []]];
+module panel_2d(u, w, z0, z1) {                       // recessed panel with toothed edges
+    hw = w / 2 + 0.35;  n = ceil((z1 - z0) / (3 * COURSE));
+    translate([ft(u - hw), ft(z0 - 0.01)]) square([ft(2 * hw), ft(z1 - z0 + 0.01)]);
+    for (i = [0 : n - 1]) if (i % 2 == 1) translate([ft(u - hw - 0.17), ft(z0 + i * 3 * COURSE)]) square([ft(2 * hw + 0.34), ft(min(3 * COURSE, z1 - z0 - i * 3 * COURSE))]);
 }
-module opening_details(B, list, isdoor) for (o = list) if (o[1] <= 1 && o[5] == undef)
-    on_face(B, o[0], o[1]) let (z0 = isdoor ? FLOOR : o[4], z1 = isdoor ? FLOOR + o[3] + (o[4] == 2 ? 0 : 1.3) : o[4] + o[3])
-        if (!(isdoor && o[4] == 2)) jamb_quoins(o[2], z0, z1);
+module pier_layer(B, s, ops, excl) {
+    sp = face_span(B, s);  c = (sp[0] + sp[1]) / 2;  g = sgn_u(s);  hl = (sp[1] - sp[0]) / 2 + QD;
+    top = B[4];
+    paint("brick") on_face(B, c, s) linear_extrude(ft(QD)) difference() {
+        translate([-ft(hl), ft(SILL)]) square([ft(2 * hl), ft(top - SILL)]);
+        for (o = ops) panel_2d(g * (o[0] - c), o[1], o[2], o[4]);
+        for (e = excl) translate([ft(min(g * (e[0] - c), g * (e[1] - c))), ft(SILL - 1)]) square([ft(abs(e[1] - e[0])), ft(top)]);
+        for (z = BANDS) translate([-ft(hl + 1), ft(z)]) square([ft(2 * hl + 2), ft(BAND_H)]);
+    }
+}
+// a flared flat arch, drawn on a face (x along, y up, z out), base at z = zb, centred on 0
+module fan_arch(w, zb) {
+    hb = w / 2;  ht = hb + ARCH_FL;  f = hb * ARCH_H / ARCH_FL;      // focus below the base
+    n = max(4, round(w / 0.24));
+    paint("arch") linear_extrude(ft(QD + 0.03)) polygon([[-ft(hb), ft(zb)], [ft(hb), ft(zb)], [ft(ht), ft(zb + ARCH_H)], [-ft(ht), ft(zb + ARCH_H)]]);
+    paint("mortar") linear_extrude(ft(QD + 0.045)) {
+        translate([-ft(hb + ARCH_FL / 2), ft(zb + ARCH_H / 2 - 0.012)]) square([ft(2 * hb + ARCH_FL), ft(0.025)]);   // between the two tiers
+        for (tier = [0, 1], k = [1 : n - 1]) let (x0 = -hb + (k + tier * 0.5) * w / n, z0 = tier * ARCH_H / 2, z1 = z0 + ARCH_H / 2,
+                                                   xa = x0 * (f + z0) / f, xb = x0 * (f + z1) / f)
+            if (k + tier * 0.5 < n) hull() { translate([ft(xa - 0.012), ft(zb + z0)]) square([ft(0.025), ft(0.01)]);
+                                             translate([ft(xb - 0.012), ft(zb + z1 - 0.01)]) square([ft(0.025), ft(0.01)]); }
+    }
+}
+module lug_sill(w, z) paint("stone") translate([-ft(w / 2 + BRICK), ft(z - 0.35), 0]) cube([ft(w + 2 * BRICK), ft(0.35), ft(0.25)]);
+module brickwork(WINS, DOORS) for (F = FACES) let (B = BLOCKS[F[0]], ops = face_ops(WINS, DOORS, F[0], F[1])) {
+    pier_layer(B, F[1], ops, F[2]);
+    for (o = ops) on_face(B, o[0], F[1]) {
+        if (o[6] != 2) fan_arch(o[1], o[4]);
+        if (!o[5] && o[2] > SILL + 0.5) lug_sill(o[1], o[2]);
+    }
+}
 // stone steps at the passenger doors (sheet elevation)
 module steps(list) paint("stone") for (d = list) if (d[1] == 1 && d[4] != 2 && d[0] > 30) {
     fbox(d[0] - d[2] / 2 - 1, W, 0, d[2] + 2, 1.7, 0.6);
@@ -286,21 +344,26 @@ module signal_tower() {
     paint("doors") for (s = [-1, 1]) translate([ft(BX + s * 0.35), ft(W - 2), ft(RIDGE_HI + 6.5)])
         rotate([0, s > 0 ? -60 : 240, 0]) cube([ft(4.5), ft(0.12), ft(0.7)]);
 }
-// ---- station name boards (Tom's photo 26 Nov): dark board, white raised serif letters,
-// white frame, hung from the eave soffit near its outer edge on the track side.
-// Size and positions ESTIMATE (two boards, one toward each end).
-SIGN_X = [17, 84];  SIGN_W = 10;  SIGN_H = 1.8;
-module name_board(xc) {
-    yb = W + OV - 1.2;  z0 = SOFFIT - 0.35 - SIGN_H;
-    paint("sign_board") fbox(xc - SIGN_W / 2, yb, z0, SIGN_W, 0.15, SIGN_H);
+// ---- station name boards (Tom's photos 26 Nov and 20 Dec, IMG_1787-1791): dark board, white raised
+// serif letters, white frame.  ONE on each end: the east end of the pavilion (flat on the end beam,
+// under the soffit, between the corner brackets) and the west (baggage) end wall (hung under the
+// soffit between two knee brackets).  None on the track side.  Size about 7 x 1.8 ft, ESTIMATE;
+// how far the west board hangs out from the wall ESTIMATE.  Placed after the mirror (final x).
+SIGN_W = 7;  SIGN_H = 1.8;
+module sign_local(w, h) {                    // board front at local z = 0 facing +z, letters read along +x
+    paint("sign_board") translate([-ft(w / 2), -ft(h / 2), -ft(0.15)]) cube([ft(w), ft(h), ft(0.15)]);
     paint("sign_letters") {
-        difference() { fbox(xc - SIGN_W / 2 - 0.08, yb - 0.02, z0 - 0.08, SIGN_W + 0.16, 0.2, SIGN_H + 0.16);
-                       fbox(xc - SIGN_W / 2 + 0.06, yb - 0.1, z0 + 0.06, SIGN_W - 0.12, 0.4, SIGN_H - 0.12); }   // frame
-        for (face = [1, -1]) translate([ft(xc), ft(face > 0 ? yb + 0.2 : yb - 0.05), ft(z0 + SIGN_H / 2)])
-            rotate([90, 0, 0]) mirror([face > 0 ? 0 : 1, 0, 0]) linear_extrude(ft(0.05))
-                text("Edgerton", size = ft(1.05), font = "Times New Roman:style=Bold", halign = "center", valign = "center");
+        translate([0, 0, -ft(0.17)]) linear_extrude(ft(0.2)) difference() {
+            square([ft(w + 0.16), ft(h + 0.16)], center = true); square([ft(w - 0.12), ft(h - 0.12)], center = true); }   // frame
+        linear_extrude(ft(0.05)) text("Edgerton", size = ft(1.0), font = "Times New Roman:style=Bold", halign = "center", valign = "center");
     }
-    paint("iron") for (dx = [-SIGN_W / 2 + 0.8, SIGN_W / 2 - 0.8]) fbox(xc + dx - 0.04, yb + 0.03, z0 + SIGN_H, 0.08, 0.08, 0.35);   // hangers
+}
+module end_boards() {
+    zc = SOFFIT - 0.05 - SIGN_H / 2;                                              // east: flat on the end beam
+    multmatrix([[0, 0, -1, ft(PL + L - 126.2 - 0.15)], [-1, 0, 0, ft(W / 2)], [0, 1, 0, ft(zc)], [0, 0, 0, 1]]) sign_local(SIGN_W, SIGN_H);
+    zw = SOFFIT - 0.35 - SIGN_H / 2;  xw = L + PL + 1.2;                          // west: hung 1.2 ft out from the wall
+    multmatrix([[0, 0, 1, ft(xw + 0.15)], [1, 0, 0, ft(W / 2)], [0, 1, 0, ft(zw)], [0, 0, 0, 1]]) sign_local(SIGN_W, SIGN_H);
+    paint("iron") for (dy = [-SIGN_W / 2 + 0.8, SIGN_W / 2 - 0.8]) fbox(xw + 0.03, W / 2 + dy - 0.04, zw + SIGN_H / 2, 0.08, 0.08, 0.35);   // hangers
 }
 module platform_curb() paint("stone") fbox(-8, W + 12, 0, L + PL + 14, 1.2, 0.9);
 
@@ -536,8 +599,7 @@ module shell(WINS, DOORS) {
     pilasters();
     end_pilasters();
     office_bay();
-    opening_details(BLOCKS[0], WINS, false);
-    opening_details(BLOCKS[0], DOORS, true);
+    brickwork(WINS, DOORS);
     steps(DOORS);
     if (!CUTAWAY) { roofs(); gutter(); }
     brackets();
@@ -545,7 +607,6 @@ module shell(WINS, DOORS) {
     if (!CUTAWAY) chimney(26.9, 12, 32.8, INTERIOR ? 14.5 : 4);             // boiler flue, west of the steep roof (inside: flue in the partition)
     if (!CUTAWAY) chimney(54.4, 12, PRESENT ? RIDGE_HI + 1.3 : 32.4, INTERIOR ? 14 : 4);   // on the ridge over the office (cut down by 2008)
     platform_curb();
-    for (x = SIGN_X) name_board(x);
     if (!PRESENT && !CUTAWAY) signal_tower();
 }
 module edgerton() {
@@ -556,3 +617,4 @@ module edgerton() {
     } else shell(WINS, DOORS);
 }
 translate([ft(L + PL), 0, 0]) mirror([1, 0, 0]) edgerton();
+end_boards();

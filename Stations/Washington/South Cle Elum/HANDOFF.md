@@ -35,3 +35,11 @@ Every model is one OpenSCAD file in `OpenSCAD/`, built with the shared builder `
 - Renders follow the Shops .bat rule: Claude edits render_cle_elum.py and writes the .bat, Tom double-clicks it. Several chats have edited render_cle_elum.py, so edit a fresh copy with exact insertions.
 - Work order puts buildings after the passenger cars, Boxcab, electrics and caboose (TDQ-726), so South Cle Elum waits its turn unless Tom moves it up.
 - First job in RSW: file TDQs for items 1-7 (under a new "South Cle Elum, Washington" heading, starting at the current Next free code), then build kits when buildings come up.
+
+## Update 20 Dec 2026 (RSW chat)
+- **Roundhouse** kits are done (9 Dec, another chat): Kit / South_Cle_Elum_Roundhouse_G/_O/_HO.scad and STL / G, O, HO (make_roundhouse_kit.py). Eight buildings still to kit (TDQ-777).
+- **Album sheets:** sheets 24 and 27 (standard freight houses) are in RSW/upload. Sheet 146 "Cle Elum, Wash. 1918" is in the album index but NOT in MPL's online scans - it has to be asked of MPL (TDQ-778, TDQ-780). notes/Album_of_Depot_Plans_download_list.md links are one page off for sheets 24 and 27 (real MPL pages 6196, 6199).
+- **Depot photos and satellite** filed in RSW / reference / Stations / South Cle Elum / Depot (INDEX.txt): CWU 1912, c1915, 1920; 2012 Commons colour; yard view; Esri z19 satellite (0.203 m/px); two photos of caboose 01988.
+- **Depot model rev 2** (OpenSCAD/South_Cle_Elum_Depot.scad; rev 1 kept in wip/; review picture Notes/South_Cle_Elum_Depot_rev2_review.jpg): one gable dormer per slope over the bay, bay at 21 ft from the west end, own bell-cast roof (eave above the window heads), maroon panelled wainscot, orange/maroon colours. The HO STL in the folder is out of date. Tom: "as we learn more, we will fix them."
+- **TDQ-1157:** the shared builder rsw_depot.scad draws a mirror image when the town is north of the track; the rev 2 depot matches the photo only when flipped.
+- Open: TDQ-777 to TDQ-784 and TDQ-1157. Kits wait for buildings in the work order (TDQ-726).

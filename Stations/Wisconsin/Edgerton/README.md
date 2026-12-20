@@ -3,12 +3,13 @@
 Milwaukee Road (C.M.&St.P.) depot, 1906-07. Stands at 20 S. Main St. (NRHP 98000283); now the Edgerton Depot - Chamber of Commerce information center and history museum.
 
 ## HAND-BUILT - do not regenerate
-OpenSCAD\Edgerton_Depot.scad is hand-built (rev 5, 26 Nov 2026: rev 4 outside + best-guess 1907 interior). Do not overwrite it with the album generator.
+OpenSCAD\Edgerton_Depot.scad is hand-built (rev 6, 20 Dec 2026: rev 4 outside + best-guess 1907 interior + name boards and brickwork from the 20 Dec photos). Do not overwrite it with the album generator.
 
 ## Sources
 - Album sheet 58, drawing A-7532, Chicago June 19 1906, J. A. Lindstrand architect: track side elevation, pavilion end elevation, floor plan, half sections. Private reference (in copyright): Research Library / RSW / Stations / Standard depots / Album of Depot Plans 1919 (also in Research Library / RSW / Stations / Wisconsin / Edgerton / MPL drawings).
 - NRHP nomination 98000283 (1997): materials and the 1939 alterations. Text + 1891 and 1909 Sanborn maps are in reference / Station photos web / Edgerton (file 01, really a PDF).
 - Tom's photos IMG_8914-8924 (Sep 2026): Research Library / RSW / Stations / Wisconsin / Edgerton / Photos (private) - pavilion, soffits, brackets, bay brickwork, colours.
+- Tom's photos IMG_1766-1797 (20 Dec 2026): Photos (private) / 2026-12-20 - name boards on both ends, brickwork close-ups, west end, steps, waiting room.
 - Wikipedia photos 13 (track side) and 14 (town side), 3840 px.
 
 ## Model (rev 4)
@@ -16,10 +17,11 @@ OpenSCAD\Edgerton_Depot.scad is hand-built (rev 5, 26 Nov 2026: rev 4 outside + 
 - Roof from the sheet: one 1/4-pitch hip over the whole 128 ft (eave about 12.5 ft, overhang about 8 ft, ridge 22.5 ft) with a 1/2-pitch hip rising out of it over the smoking room, office and waiting room (ridge 27.7 ft). Flat gray beadboard soffit under the eaves; knee brackets with a long top arm on the piers between openings (Tom's photos).
 - Office bay (track side): 14 ft, 3 ft out, cut corners, diamond sash in front and on both cut corners. Lavatory bay (town side): about 15 x 5 ft, under the eave.
 - Pavilion: round tapered tan wooden columns on brick piers about 5 ft high (concrete base block, gray-painted moulded cap) - one at the building, a pair midway, three at each outer corner; beams on the post lines, flat beadboard ceiling, curved brackets out to the eave.
-- Brick detail: quoins and soldier courses at the openings, rusticated pilasters and bay corners, concrete belt course at the sills; diamond upper sash in the bay windows.
+- Brick detail (rev 6, photos 20 Dec): pilaster piers 1 in proud between recessed window panels, panel edges toothed every 3 courses, a recessed band every ~5-6 courses; flared flat (fan) arches of upright bricks over the openings (paints arch + mortar); stone lug sills on the higher windows; continuous stone belt course; sloped stone water table; rusticated corner pilasters and bay corners; diamond upper sash in the bay windows. In the GLB the brick and chimney carry a mottled iron-spot brick picture (TEXTURES line; Blender/art/textures/brick_ironspot.jpg).
+- Name boards (rev 6): one on each end - flat on the pavilion's east end beam, and hung under the soffit on the west end wall; none on the track side. About 7 x 1.8 ft (ESTIMATE).
 - PRESENT = false gives 1907 as built (default, with the roof semaphore - NRHP, shape ESTIMATE); PRESENT = true gives the building after the 1939 remodel and the museum entrance.
 - Colours (Tom's photos): brick #5B3A2E, concrete #B8AB94, gray paint (soffits, brackets, caps) #9A968C, columns #7E6247, sash and doors slate #4C5664, roof dark gray #5A5C5E.
-- ESTIMATE: lavatory bay windows, sash detail, semaphore, 1907 colours.
+- ESTIMATE: lavatory bay windows (sills now about 10 courses above the belt), west window size, name board size, sash detail, semaphore, 1907 colours.
 
 ## Interior (rev 5, best guess for 1907)
 - INTERIOR = true (default) cuts the rooms out of the shell and opens every window and door through the walls; CUTAWAY = true leaves off the roofs and ceilings to look in.

@@ -28,10 +28,21 @@
 //   - The north (bay) side is put on the TRACK side.
 //   - Colours: RSW default light gray body, dark gray trim (1867 colours unknown - the
 //     tswrites article notes it may have been red early on and peeling paint showed crimson).
+//  ERA (Tom 20 Dec 2026): 1867 as built (this file's default) or 1939, the last year the
+//  cupola is known to be there.  Brookfield_Depot_1939.scad sets ERA = 1939 and includes this
+//  file, so each era gets its own GLB.  1939 adds:
+//   - Brick-paved platform all round the building (tswrites: a c.1907 photo shows the brick
+//     loading area round the depot).  Widths ESTIMATE: 12 ft track side, 8 ft town side and ends.
+//   - "BROOKFIELD" name boards high on both gable ends (the signs on its ends read Brookfield).
+//     Board size and height ESTIMATE; dark board, letters not drawn.
+//   - Colours: light gray body, dark gray trim - the RSW default, and what Jim Scribbins
+//     remembered for the 1940s-50s, the nearest account to 1939.  1939 itself not seen.
+//   - Shape otherwise the same as 1867 (cupola, bay, hoods, freight door, two chimneys).
 //  Shared builder ../../../_common/rsw_depot.scad (y = 0 town side, track side +y, feet).
 //  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
+ERA = 1867;                    // 1867 or 1939 (see above)
 include <../../../_common/rsw_depot.scad>
 FLOOR = 2.0;
 WAIN  = 1.5;
@@ -111,8 +122,23 @@ module cupola() {
     paint("trim") translate([ft(CX), ft(W / 2), ft(zr + 3.0)]) { cylinder(r = ft(0.12), h = ft(3.5), $fn = 8); translate([0, 0, ft(1.2)]) sphere(ft(0.35), $fn = 12); }
 }
 
+// 1939: brick platform all round (ESTIMATE widths), drawn as four strips clear of the walls
+PT = 12;  PS = 8;  PE = 8;  PH = 0.6;
+module brick_platform() paint("brick") {
+    fbox(-PE, W, 0, L + 2 * PE, PT, PH);                  // track side (the bay stands on it)
+    fbox(-PE, -PS, 0, L + 2 * PE, PS, PH);                // town side
+    fbox(-PE, 0, 0, PE, W, PH);                           // west end
+    fbox(L, 0, 0, PE, W, PH);                             // east end
+}
+// 1939: name boards high on both gable ends, above the frieze (ESTIMATE 12 x 1.4 ft)
+module name_boards() paint("trim") {
+    fbox(-0.45, W / 2 - 6, 15.3, 0.3, 12, 1.4);
+    fbox(L + 0.15, W / 2 - 6, 15.3, 0.3, 12, 1.4);
+}
+
 translate([ft(L), 0, 0]) mirror([1, 0, 0]) {
-    depot(blocks = BLKS, wins = WINS, doors = DOORS, chims = CHIMS, plat = [-8, L + 16, 12, 0.6]);
+    depot(blocks = BLKS, wins = WINS, doors = DOORS, chims = CHIMS, plat = ERA >= 1939 ? 0 : [-8, L + 16, 12, 0.6]);
+    if (ERA >= 1939) { brick_platform(); name_boards(); }
     main_roof();
     bay_belt();
     hoods();

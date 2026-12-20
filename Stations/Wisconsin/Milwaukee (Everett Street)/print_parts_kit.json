@@ -1,0 +1,9 @@
+{
+  "title": "Milwaukee Road Union Passenger Depot, Everett Street, Milwaukee (1886) - printable kit (outside only)",
+  "slug": "Everett_Street_1886_kit",
+  "review": {"verified": false, "code": "TDQ-1154", "note": "Rev 1 made 20 Dec 2026 from the full-size model (make_everett_kit.py) - not test-printed yet. 14 HO prints on a Bambu P1S; all parts checked closed (watertight, one body each). Roofs lift off; flat roof decks need tree supports."},
+  "docs": [],
+  "scales": {
+    "HO": {"scad": "OpenSCAD/Everett_Street_1886_kit_HO.scad", "mode": "list", "printers": [["P1S", "Bambu P1S (250 mm usable height; tallest part 246 mm)"], ["GIGA", "Large format (OrangeStorm Giga)"]]}
+  }
+}

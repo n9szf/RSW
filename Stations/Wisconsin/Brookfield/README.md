@@ -12,7 +12,12 @@ None. An 1867 one-off, older than the standard plans; not in the 1919 album; MPL
 ## Modelled as
 As built 1867 WITH THE CLOCK CUPOLA (Tom, 10 Dec 2026). The cupola shows in the 1909 "Birds-eye view, Brookfield, Wis." postcard and a 1935 Hiawatha photo (tswrites.com); it was removed some time after 1939. RSW default colours (light gray body, dark gray trim) - 1867 colours unknown (possibly red early on; peeling paint showed crimson).
 
+## 1939 version (20 Dec 2026)
+Tom asked for 1939, the last year the cupola is known to be there. `Brookfield_Depot.scad` now has an ERA switch (1867 default); `Brookfield_Depot_1939.scad` sets ERA = 1939 and makes its own GLB (Brookfield_Depot_1939.glb). It adds a brick platform all round (c.1907 photo; widths ESTIMATE 12 ft track side, 8 ft town side and ends) and dark "BROOKFIELD" name boards high on both gable ends (letters not drawn; size ESTIMATE). Colours light gray body, dark gray trim: the RSW default, and what Jim Scribbins remembered for the 1940s-50s; 1939 itself not seen. Everything else is the same as 1867.
+
 ## Files
+- OpenSCAD / Brookfield_Depot_1939.scad: the 1939 version (see above).
+- Notes / Brookfield_Depot_1939_review.png: 1939, track side and town side.
 - OpenSCAD / Brookfield_Depot.scad: FIRST SHAPE MODEL on the shared builder plus hand-built parts (wide-rake gable roof, open stick brackets, pedimented hoods, north bay with belt course, clock cupola). SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Brookfield_Depot_review.png: track side, east end, two corners.
 - Blender / GLB / stations / Brookfield_Depot.glb: made by 'Make station GLBs.bat'.

@@ -1,6 +1,6 @@
 // =====================================================================
 //  AM_Truck_G70_G.scad  -  STAND-ALONE TRUCK FILE   1:29 (G scale)
-//  Amtrak GSI G-70 passenger truck (Amfleet, Horizon, Superliner I, Viewliner I) - Claude 6 Dec 2026
+//  Amtrak GSI G-70 passenger truck (Superliner II, Horizon, Viewliner I and II) - Claude 6 Dec 2026
 //  Made from the RSW Milwaukee Road truck file (same parts, wheels, bearings and screw); only the
 //  sideframe shape and wheelbase are new.  Shape: Wikimedia Commons "Superliner trucks.jpg" (lower
 //  truck), 8 ft 6 in wheelbase, 36 in wheels - ESTIMATE, no drawing yet.

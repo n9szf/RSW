@@ -1,6 +1,6 @@
 // =====================================================================
 //  MILWAUKEE ROAD - PEMBINE, WIS. PASSENGER STATION (1914)
-//  Rib Side Works, 10 Dec 2026.  HAND-BUILT FIRST SHAPE MODEL from the album sheet - not cut
+//  Rib Side Works, 10 Dec 2026; colours 20 Dec 2026.  HAND-BUILT FIRST SHAPE MODEL from the album sheet - not cut
 //  into print sections.  Not in the generator (do not let make_depots.py overwrite it).
 //  SOURCE (in copyright, private reference - Research Library / RSW / Stations / Standard
 //   depots / Album of Depot Plans 1919): Album Sheet No. 85, Engineering Dept., Chicago
@@ -16,7 +16,12 @@
 //  ESTIMATE: the wing angle (about 19 degrees each way, measured off the plan); eave 11.0 and
 //   ridge 17.8 ft above grade (scaled), roof about 5.6 in 12; both wings drawn 24 ft wide;
 //   window and door positions from the unfolded elevations; town-side openings partly guessed;
-//   colours are the RSW default (light gray body, dark gray trim, dark roof); floor 1.5 ft.
+//   floor 1.5 ft.
+//  COLOURS (20 Dec 2026) from the June 2019 fire photos (Iron Mountain Daily News; smoke and
+//   flame light corrected by eye): cream lap siding, dark red painted foundation / water table,
+//   gray shingle roof, tall cream (buff) brick chimney.  ESTIMATE: trim and sash maroon-brown
+//   (no clear view - same as Tom's Monroe slide), doors brown.
+//  BURNED: arson, 17 June 2019, to the foundation.  Modelled as it stood before the fire.
 //  Shared builder ../../../_common/rsw_depot.scad (y = 0 town side, track side +y, feet).
 //  Each wing is built straight (x = 0 at the office joint, track-side corner at y = 24) and
 //  turned about that corner; the model is mirrored so the track side reads like the sheet
@@ -24,6 +29,13 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+// Colours from the 2019 photos (see header); trim and sash ESTIMATE
+COL_BODY  = "#D9CFB4";   // cream siding
+COL_TRIM  = "#5E4440";   // maroon-brown trim ESTIMATE
+COL_SASH  = COL_TRIM;
+COL_FOUND = "#7A3B34";   // dark red painted foundation
+COL_ROOF  = "#5A5A5C";   // gray shingles
+COL_BRICK = "#C8B68C";   // cream (buff) brick chimneys
 FLOOR = 1.5;
 WAIN  = 1.8;
 ANG = 19;                    // ESTIMATE each wing's turn from straight

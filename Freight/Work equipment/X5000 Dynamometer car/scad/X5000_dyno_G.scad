@@ -1,7 +1,9 @@
 // Milwaukee Road X5000 Dynamometer Car - G scale (1:29)
 // Rib Side Works - MODEL v4 (10/30/26): from the full-size Milwaukee Public Library scans
 //   A-850 rev A floor plan (1934, original 1928 plan retraced) - ERA 1930
-//   A-850 rev E floor plan (redrawn 6-9-65, new instruments 12-1-69) - ERA 1992
+//   A-850 rev E floor plan (redrawn 6-9-65, new instruments 12-1-69) - ERA 1974 and 1992
+//   ERA 1974 paint (12/20/26): brown body, orange corner posts, black roof and ends, red herald plates -
+//   from the 1974 Montana photos on the display wall in the car (IRM photos 105, 106).
 //   A-911 side frame (heights), B-519 roof frame (carline arch), B-500 end frame.
 //   Window, door and post positions are the dimension chains of A-850, taken in inches
 //   from the inside face of the A-end wall. Outside details for the IRM era from photos.
@@ -15,13 +17,15 @@
 // (+y = side 1 = top of the A-850 plan); z = up from rail top. Prototype sizes go through s(ft, in).
 
 /* [Part] */
-part = "view";      // [view, body, black, alu, red, white, roof, floor, interior, truck, joiners]  floor = underframe; black/red/white = paint inlays
+part = "view";      // [view, body, black, alu, red, white, orange, roof, floor, interior, truck, joiners]  floor = underframe; black/red/white = paint inlays
 truck_part = "assembly";  // [assembly, sideframe, bolster, end_beam, spring_plank, wheel, bearing_coupon, section] when part = truck
 section_no = 0;     // [0:4] 0 = whole part; 1-4 = print section of body/roof/floor/interior
 sections = 4;       // long parts split into this many pieces (about 160 mm each)
 
 /* [Era] */
-ERA = 1992;         // [1930:As built (A-850 rev A), 1992:As preserved at IRM (A-850 rev E, 1965-69)]
+ERA = 1992;         // [1930:As built (A-850 rev A), 1974:Brown 1970s paint (Montana 1974 photos), 1992:As preserved at IRM (A-850 rev E, 1965-69)]
+MOD = ERA >= 1965;  // rev E car: bays, portholes, rooms (1974 and 1992)
+IRM = ERA >= 1992;  // IRM paint and lettering
 INTERIOR = true;    // full interior
 RIVETS = true;      // rivet rows on sill, belt rail and letterboard (slower to render)
 
@@ -118,14 +122,14 @@ BAY1_WIN = [ [-8, 14, 14, 1], [9, 16, 20, 0] ];   // side 1 front: round + squar
 BAY2_WIN = [ [0, 26, 24, 2] ];                    // side 2 front: one big rounded
 END_DOOR = [28, 72];                    // end doors [w_in, h_in]
 
-BAYS  = ERA >= 1992;
-function wins(side) = ERA >= 1992 ? (side > 0 ? WIN_1992_S1 : WIN_1992_S2)
+BAYS  = MOD;
+function wins(side) = MOD ? (side > 0 ? WIN_1992_S1 : WIN_1992_S2)
                                   : (side > 0 ? WIN_1930_S1 : WIN_1930_S2);
-function door(side) = (ERA >= 1992 ? DOOR_1992 : DOOR_1930)[side > 0 ? 0 : 1];
+function door(side) = (MOD ? DOOR_1992 : DOOR_1930)[side > 0 ? 0 : 1];
 function bay(side)  = side > 0 ? BAY_S1 : BAY_S2;
 function XI(i) = s(0, i + END_W);       // inside inches -> model x
 function door_win(side) = let(d = door(side), c = (d[0] + d[1])/2)
-  ERA >= 1992 ? [c - 7, c + 7, 84, 14, 1] : [c - 9, c + 9, 84, 24, 0];
+  MOD ? [c - 7, c + 7, 84, 14, 1] : [c - 9, c + 9, 84, 24, 0];
 
 // ---------------- helpers ----------------
 module window_hole(w, h, shape, depth) {
@@ -265,7 +269,7 @@ module roof_shell() {
 }
 
 module roof_details() {
-  if (ERA >= 1992) {                          // IRM era (photos), positions scaled to the drawing length
+  if (MOD) {                          // IRM era (photos), positions scaled to the drawing length
     translate([s(26.8), s(0,-10), H_CROWN - 1]) cylinder(d=s(0,9), h=s(1,8));            // Enginator exhaust
     translate([s(33.3), -s(1,9), H_CROWN - 2]) cube([s(6,6), s(3,6), s(1,4)]);            // roof box
     for (seg = [[9.2, 16.6, 14], [16.6, 31.4, 16], [31.4, 42.5, 14], [42.5, 55.5, 12]])  // stepped housing, side 1
@@ -329,7 +333,7 @@ WALLS_1930 = [21.5, 34.0, 46.5, 48.33];           // dynamometer | office | 4 se
 AISLE = s(2,6);
 // sel = "" for everything; for Blender one material at a time: wood (mahogany), oak, leather, iron, monel
 module interior(sel="") {
-  if (ERA >= 1992) interior_1992(sel);
+  if (MOD) interior_1992(sel);
   else interior_1930(sel);
 }
 // ---------------- IRM-era interior (A-850 rev E 1965/69 rooms; Tom's photos at IRM, 11/04/26) ----------------
@@ -554,6 +558,7 @@ module joiners() {
 
 // ---------------- paint and lettering ----------------
 ORANGE = [0.90, 0.42, 0.08];
+BROWN  = [0.35, 0.23, 0.14];   // 1974: Milwaukee Road brown (photo 106)
 BLACK  = [0.10, 0.10, 0.10];
 RED    = [0.78, 0.10, 0.10];
 WHITE  = [0.97, 0.97, 0.95];
@@ -569,10 +574,10 @@ function tsize(cap_in) = s(0, cap_in) / 0.72;
 LB_ITEMS = [ [L_FT/2, LB_TEXT, 6], [5.0, CAR_NO, 6], [L_FT - 5.0, CAR_NO, 6] ];   // [x_ft, text, cap_in]
 // IRM era: heralds near each end below the windows. 1930 (builder's photo): one herald a side in the window
 // band just past the side door.
-HERALDS  = ERA >= 1992 ? [ 3.9, L_FT - 4.5 ] : [ 20.7 ];
-H_HERALD = ERA >= 1992 ? s(4,11) : s(8,1);
-HER_ANG  = ERA >= 1992 ? 28 : 18;              // IRM: enamel plates tilted about 28 degrees (photos)
-HER_WH   = ERA >= 1992 ? [s(2,3), s(1,5)] : [s(2,6), s(1,8)];
+HERALDS  = MOD ? [ 3.9, L_FT - 4.5 ] : [ 20.7 ];
+H_HERALD = MOD ? s(4,11) : s(8,1);
+HER_ANG  = MOD ? 28 : 18;              // IRM: enamel plates tilted about 28 degrees (photos)
+HER_WH   = MOD ? [s(2,3), s(1,5)] : [s(2,6), s(1,8)];
 // IRM era lettering (Tom's photos 11/04/26): letterboard black with only X5000 in white Roman; DYNAMOMETER in
 // red, widely spaced plain capitals, low on the side sheet; red stencils near the ends.
 DYN_1992 = L_FT*0.44;                           // centre of DYNAMOMETER, ft from the A end
@@ -608,7 +613,7 @@ module herald2d_white(w, h) {
 }
 
 module end_panel2d() difference() {
-  if (ERA >= 1992) translate([0, (H_SILL - s(0,10) + H_EAVE)/2]) square([W_BODY - 2*s(0,5), H_EAVE - H_SILL + s(0,10)], center=true);   // IRM: whole end black, orange corner posts
+  if (MOD) translate([0, (H_SILL - s(0,10) + H_EAVE)/2]) square([W_BODY - 2*s(0,5), H_EAVE - H_SILL + s(0,10)], center=true);   // IRM: whole end black, orange corner posts
   else translate([0, (H_SILL + FLOOR + H_EAVE)/2]) square([W_BODY, H_EAVE - H_SILL - FLOOR], center=true);
   translate([0, H_SILL + FLOOR + s(0,END_DOOR[1])/2]) square([s(0,END_DOOR[0]), s(0,END_DOOR[1])], center=true);
   translate([0, H_EAVE - s(0,8)]) text(CAR_NO, size=tsize(4), font=FONT_LB, halign="center", valign="center");
@@ -618,11 +623,11 @@ module lb_irm2d(f) translate([lx(f, s(DYN_1992 - 2.5)), 0]) text(CAR_NO, size=ts
 module paint_black(d0, d1) {
   zb = (H_LETTER + H_EAVE)/2;
   for (f = ["s1", "s2"]) {
-    on_face(f, L_BODY/2, zb, d0, d1) difference() {
+    if (ERA != 1974) on_face(f, L_BODY/2, zb, d0, d1) difference() {
       square([L_BODY, H_EAVE - H_LETTER], center=true);
-      if (ERA >= 1992) lb_irm2d(f); else lb_text2d(f);
+      if (MOD) lb_irm2d(f); else lb_text2d(f);
     }
-    if (ERA < 1992) on_face(f, s(30), s(5,0), d0, d1)
+    if (!MOD) on_face(f, s(30), s(5,0), d0, d1)
       text(CLASS_TX, size=tsize(4), font=FONT_LB, halign="center", valign="center");
   }
   for (f = ["A", "B"]) on_face(f, 0, 0, d0, d1) end_panel2d();
@@ -642,16 +647,22 @@ module paint_alu(d0, d1) {                      // 1930: aluminum stripes and le
 }
 module paint_red(d0, d1) {
   for (f = ["s1","s2"], x = HERALDS) on_face(f, s(x), H_HERALD, d0, d1) herald2d("red");
-  if (ERA >= 1992) for (f = ["s1","s2"]) on_face(f, L_BODY/2, 0, d0, d1) irm_red2d(f);
+  if (IRM) for (f = ["s1","s2"]) on_face(f, L_BODY/2, 0, d0, d1) irm_red2d(f);   // 1974 photos show no stencils near the A end
 }
 module paint_white(d0, d1) {
   for (f = ["s1","s2"], x = HERALDS) on_face(f, s(x), H_HERALD, d0, d1) herald2d("white");
-  if (ERA >= 1992) {                                // X5000 in white on the black letterboard and the ends
-    for (f = ["s1","s2"]) on_face(f, L_BODY/2, (H_LETTER + H_EAVE)/2, d0, d1) lb_irm2d(f);
+  if (MOD) {                                // X5000 in white on the black letterboard and the ends
+    if (IRM) for (f = ["s1","s2"]) on_face(f, L_BODY/2, (H_LETTER + H_EAVE)/2, d0, d1) lb_irm2d(f);
     for (f = ["A", "B"]) on_face(f, 0, H_EAVE - s(0,8), d0, d1) text(CAR_NO, size=tsize(4), font=FONT_LB, halign="center", valign="center");
   }
 }
-module paint_all(d0, d1) { if (ERA >= 1992) paint_black(d0, d1); else paint_alu(d0, d1); paint_red(d0, d1); paint_white(d0, d1); }
+module paint_all(d0, d1) { if (MOD) paint_black(d0, d1); else paint_alu(d0, d1); paint_red(d0, d1); paint_white(d0, d1); paint_orange(d0, d1); }
+// 1974: orange corner posts on the brown car (photo 106) - 18 in on each side face, 5 in on the end edges
+POST_W = s(0,18);
+module paint_orange(d0, d1) if (ERA == 1974) {
+  for (f = ["s1","s2"], x = [POST_W/2, L_BODY - POST_W/2]) on_face(f, x, (H_SILL + H_EAVE)/2, d0, d1) square([POST_W, H_EAVE - H_SILL], center=true);
+  for (f = ["A","B"], y = [-(W_BODY/2 - s(0,2.5)), W_BODY/2 - s(0,2.5)]) on_face(f, y, (H_SILL + H_EAVE)/2, d0, d1) square([s(0,5), H_EAVE - H_SILL], center=true);
+}
 
 // details for the views and Blender (too fine to print): end ladders, door grab irons, door steps
 module details() {
@@ -672,7 +683,7 @@ module details() {
     for (x = [(xa + xb)/2 - s(0,9), (xa + xb)/2 + s(0,9) - 0.8])
       translate([x, side > 0 ? W_BODY/2 + s(0,4) : -W_BODY/2 - s(0,6), H_SILL - s(0,14)]) cube([0.8, s(0,2), s(0,14) + 0.5]);
   }
-  if (ERA >= 1992) for (side = [-1, 1], e = [0, 1]) {
+  if (MOD) for (side = [-1, 1], e = [0, 1]) {
     xc = e ? L_BODY - s(0,9) : s(0,9);                           // four grab irons on each corner post
     for (z = [H_SILL + s(0,14), H_SILL + s(0,34), H_SILL + s(0,58), H_SILL + s(0,80)])
       translate([xc - s(0,8), side*(W_BODY/2 + s(0,2.5)) - 0.35, z]) cube([s(1,4), 0.7, 0.7]);
@@ -688,25 +699,26 @@ module details() {
 }
 
 module car() {
-  color(ERA >= 1992 ? ORANGE : BLACK) body_shell();
+  color(ERA == 1974 ? BROWN : MOD ? ORANGE : BLACK) body_shell();
   if (LETTERING != "none") {
     d0 = LETTERING == "inlay" ? -INLAY : 0;
-    if (ERA >= 1992) color(BLACK) paint_black(d0, 0.03); else color([0.80,0.81,0.82]) paint_alu(d0, 0.03);
+    if (MOD) color(BLACK) paint_black(d0, 0.03); else color([0.80,0.81,0.82]) paint_alu(d0, 0.03);
     color(RED)   paint_red(d0, 0.03);
     color(WHITE) paint_white(d0, 0.04);
+    color(ORANGE) paint_orange(d0, 0.03);
   }
   if (SHOW_ROOF) color(BLACK) roof_shell();
   color([0.2,0.2,0.2]) floor_frame();
   if (INTERIOR) {
-    if (ERA >= 1992) { color([0.89,0.86,0.76]) interior("wood"); color([0.72,0.78,0.62]) interior("oak"); color([0.36,0.22,0.14]) interior("leather");
+    if (MOD) { color([0.89,0.86,0.76]) interior("wood"); color([0.72,0.78,0.62]) interior("oak"); color([0.36,0.22,0.14]) interior("leather");
                        color([0.31,0.42,0.27]) interior("fabric"); color([0.25,0.25,0.27]) interior("iron"); color([0.78,0.79,0.78]) interior("monel");
                        color([0.94,0.93,0.90]) interior("panel"); color([0.80,0.62,0.22]) interior("gold"); }
     else { color([0.48,0.29,0.18]) interior("wood"); color([0.72,0.55,0.33]) interior("oak");
            color([0.36,0.22,0.14]) interior("leather"); color([0.25,0.25,0.27]) interior("iron"); color([0.75,0.76,0.74]) interior("monel"); }
   }
   trucks_view();
-  color(ERA >= 1992 ? WHITE : BLACK) details();
-  if (ERA >= 1992) color("red") lights();
+  color(MOD ? WHITE : BLACK) details();
+  if (MOD) color("red") lights();
 }
 module lights() {
   translate([L_BODY + 0.5, -s(3,0), H_EAVE - s(1,6)]) rotate([0,90,0]) cylinder(d=s(0,10), h=s(0,6));   // Mars light, B end
@@ -716,12 +728,13 @@ module lights() {
 // ---------------- groups for Blender (render_x5000.py) ----------------
 module render_group(g) {
   if (g == "orange") body_shell();
-  else if (g == "black") { if (ERA >= 1992) paint_black(-0.01, 0.12); if (SHOW_ROOF && !ROOF_APART) roof_shell(); }
-  else if (g == "alu")   { if (ERA < 1992) paint_alu(-0.01, 0.12); }   // 1930 aluminum stripes and lettering
+  else if (g == "black") { if (MOD) paint_black(-0.01, 0.12); if (SHOW_ROOF && !ROOF_APART) roof_shell(); }
+  else if (g == "alu")   { if (!MOD) paint_alu(-0.01, 0.12); }   // 1930 aluminum stripes and lettering
+  else if (g == "posts") paint_orange(-0.01, 0.12);              // 1974 orange corner posts
   else if (g == "details") details();
   else if (g == "roof")  { if (ROOF_APART) roof_shell(); }        // separate roof for the fly-through (it lifts off)
-  else if (g == "lining") { if (INTERIOR) { if (ERA >= 1992) lining(); else difference() { lining(); translate([s(0, END_W) + s(21.5), -100, 0]) cube([s(48.33 - 21.5), 200, 300]); } } }
-  else if (g == "lining_wood") { if (INTERIOR && ERA < 1992) intersection() { lining(); translate([s(0, END_W) + s(21.5), -100, 0]) cube([s(48.33 - 21.5), 200, 300]); } }               // painted inside of the walls (Blender only)
+  else if (g == "lining") { if (INTERIOR) { if (MOD) lining(); else difference() { lining(); translate([s(0, END_W) + s(21.5), -100, 0]) cube([s(48.33 - 21.5), 200, 300]); } } }
+  else if (g == "lining_wood") { if (INTERIOR && !MOD) intersection() { lining(); translate([s(0, END_W) + s(21.5), -100, 0]) cube([s(48.33 - 21.5), 200, 300]); } }               // painted inside of the walls (Blender only)
   else if (g == "linoleum") { if (INTERIOR) translate([s(0,END_W), -(W_BODY/2 - WALL - TOL), H_SILL + FLOOR + 0.99]) cube([INSIDE, 2*(W_BODY/2 - WALL - TOL), 0.15]); }
   else if (g == "red")   paint_red(-0.01, 0.12);
   else if (g == "white") paint_white(-0.01, 0.16);
@@ -731,7 +744,7 @@ module render_group(g) {
   else if (g == "inside") { if (INTERIOR) interior("wood"); }
   else if (g == "oak" || g == "leather" || g == "iron" || g == "monel" || g == "fabric" || g == "panel" || g == "gold") { if (INTERIOR) interior(g); }
   else if (g == "glass") glass_panes();
-  else if (g == "lens") { if (ERA >= 1992) lights(); }
+  else if (g == "lens") { if (MOD) lights(); }
   else if (g == "rails") for (sg=[-1,1])
     translate([-250, sg*GAUGE/2 - 1, -8]) cube([L_BODY + 500, 2, 8]);
 }
@@ -780,6 +793,7 @@ else if (part == "body")  laid(H_SILL) if (section_no == 0) body_shell(); else c
 else if (part == "black") laid(H_SILL)   if (section_no == 0) paint_black(-INLAY, 0); else cut(section_no) paint_black(-INLAY, 0);   // 1930: use part = "alu"
 else if (part == "alu")   laid(H_SILL)   if (section_no == 0) paint_alu(-INLAY, 0);   else cut(section_no) paint_alu(-INLAY, 0);
 else if (part == "red")   laid(H_SILL)   if (section_no == 0) paint_red(-INLAY, 0);   else cut(section_no) paint_red(-INLAY, 0);
+else if (part == "orange") laid(H_SILL) if (section_no == 0) paint_orange(-INLAY, 0); else cut(section_no) paint_orange(-INLAY, 0);   // 1974 corner posts
 else if (part == "white") laid(H_SILL)   if (section_no == 0) paint_white(-INLAY, 0); else cut(section_no) paint_white(-INLAY, 0);
 else if (part == "roof")  laid(H_EAVE - 3)     if (section_no == 0) roof_shell(); else cut(section_no) roof_shell();
 else if (part == "floor") translate([0,0,H_SILL]) mirror([0,0,1])
