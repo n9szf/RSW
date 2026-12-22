@@ -33,6 +33,7 @@ Company documents first, then government records, then web (marked).
 - HMdb 67201 'Going Somewhere' mural marker https://www.hmdb.org/m.asp?m=67201 (web)
 - towns-and-nature blog 2024-06 Chillicothe CB&Q/Wabash depot https://towns-and-nature.blogspot.com/2024/06/chillicothe-mo-cb-and-wabash-depot.html (web)
 - Grand River Historical Society & Museum https://www.chillicothemuseum.com/about (web)
+- Grand River Historical Society & Museum, curator Dustin Todd Rennells (email 2026-12-21): one picture (Mildred Allen painting of the tracks); no confirmed interior photo or interior colours known; points to the Chillicothe Constitution-Tribune (from 1877) in the Livingston County Library online services (www.livcolib.org) for the building of the station.
 - Wikipedia, Chillicothe, Missouri https://en.wikipedia.org/wiki/Chillicothe,_Missouri
 
 ## MPL items
@@ -43,7 +44,7 @@ Company documents first, then government records, then web (marked).
 - 'Going Somewhere' mural showing the depot before WWI, plus 1950s photo of Southwest Limited No. 26 at Chillicothe (mural modern; photo 1950s; various / HMdb contributors): https://www.hmdb.org/m.asp?m=67201
 
 ## Historical society
-Grand River Historical Society & Museum (https://www.chillicothemuseum.com/). Contact: chillicothemuseum@gmail.com. Status: see notes/Buildings/Historical society contacts.csv.
+Grand River Historical Society & Museum (https://www.chillicothemuseum.com/). Contact: chillicothemuseum@gmail.com. Replied 2026-12-21: credit 'courtesy of Grand River Historical Society & Museum'; the Fred Irvin painting (behind the mural) must not be used in print. Their shared link opened one picture only, filed in reference/Station photos web/Chillicothe (which depot it shows is not confirmed). Model not changed. Status: see notes/Buildings/Historical society contacts.csv.
 
 ## Files
 - OpenSCAD / Chillicothe_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.

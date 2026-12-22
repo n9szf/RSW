@@ -21,6 +21,10 @@ CUSTOM = {'Columbus', 'Milton', 'Mayville', 'Corliss', 'Richland_Center',
           # nightly buildings 2026-12-19 evening
           'Redfield_SD', 'Mellette', 'McIntosh', 'Alexandria', 'Britton', 'Terry', 'Mildred', 'Beaver_Dam', 'Elm_Grove', 'Mineral_Point', 'Bellevue', 'LeRoy', 'Kent', 'Enumclaw', 'North_Puyallup', 'Calder', 'Cowgill', 'Chillicothe', 'Libertyville', 'Western_Avenue',
           # Milton Junction hand-built 20 Dec 2026 (no plan; jerkinhead roof drawn in the station file)
+          # nightly buildings 2026-12-20 (rerun 21 Dec)
+          'Cologne', 'Byron', 'Reno', 'Graceville', 'Russell', 'Britt', 'Keystone', 'Denton', 'Weaver', 'Monona', 'Kellogg', 'Charter_Oak', 'Kirkland', 'Mendota', 'Wauwatosa', 'Davis_Junction', 'Minnesota_City', 'Berlin', 'Rondout', 'Dakota',
+          # nightly buildings 2026-12-21
+          'Grays_Lake', 'Elk_Point', 'Mina', 'Ipswich', 'Forest_Glen', 'Marion_Junction', 'Jefferson_SD', 'Colman', 'Lamoille', 'Jackson_Junction',
           'Milton_Junction'}   # nightly buildings 18 Dec 2026 (hand-built)   # nightly buildings 17 Dec 2026 (hand-built)   # nightly buildings 16 Dec 2026 evening run (hand-built)   # nightly buildings 16 Dec 2026 second run (hand-built)   # nightly buildings 16 Dec 2026 (hand-built)   # nightly buildings 15 Dec 2026 (hand-built)   # nightly buildings 12 Dec 2026 evening (hand-built)   # nightly buildings 12 Dec 2026 (hand-built)   # nightly buildings 11 Dec 2026 (hand-built)   # Milton hand-built from B-1626/B-1628, 10 Dec 2026   # hand-built files - do not overwrite
 for key, d in S.items():
     if key in CUSTOM: continue
