@@ -19,11 +19,12 @@ Elk Point was on the Dakota Southern line from Sioux City, which reached Vermill
 Town: Near present Elk Point, about 22 August 1804, the Lewis and Clark Expedition held a vote that elected Patrick Gass sergeant (19 of 27 votes) after the death of Sgt. Charles Floyd - often called the first election by U.S. citizens west of the Mississippi. The town was named for the abundant elk in the area and is the Union County seat. (National Park Service, Elk Point Election Site, https://www.nps.gov/places/elk-point-election-site.htm (web); Wikipedia, Elk Point, South Dakota (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (from plan): from the album sheet: freight room 45.5 ft (own block, high platform), then waiting room 18.5 ft, office 15 ft with bay, waiting room 18.5 ft; modelled women's waiting 0-19.5, office 19.5-35, general waiting 35-54.5 ft of the passenger block (which waiting room was which is ESTIMATE).
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (from the plan): x = 0 is the right-hand end seen from the track: women's waiting room 0-20.5 ft, office 20.5-37 ft, waiting room 37-54.5 ft, freight room 54.5-100 ft.
 Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
 
 ## ESTIMATE
-wall and ridge heights, window spacing, colours, which waiting room was the women's; whether built to this plan.
+Rev 2, 23 Dec 2026: size, windows, eaves, roof and the places of the doors and windows measured off the full-size sheet 22 (MPL MilwRoad 6194), drawn as seen from the track. The first version had the windows and eaves too low.
+colours, brackets, openings the sheet shows only on the plan; cresting left off; which waiting room was the women's; whether built to this plan.
 
 ## Sources
 Company documents first, then government records, then web (marked).

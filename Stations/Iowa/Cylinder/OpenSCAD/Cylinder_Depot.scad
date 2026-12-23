@@ -12,11 +12,12 @@
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 // COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
-depot(blocks = [[0, 48, 0, 24, 14.2, 0.6, 1, 4.5, 0]],
+GABLE_OUT = 2.3;   // the roof runs this far past the end walls (drawing)
+depot(blocks = [[0, 48, 0, 24, 14.3, 0.5, 1, 3.6, 0]],
       pavs   = [],
-      wins   = [[44, 1, 2.8, 6, 3], [44, 0, 2.8, 6, 3], [28.5, 0, 2.8, 6, 3], [8, 3, 2.8, 6, 3], [16, 3, 2.8, 6, 3]],
+      wins   = [[44, 1, 2.8, 6.5, 3.1], [44, 0, 2.8, 6.5, 3.1], [28.5, 0, 2.8, 6.5, 3.1], [8, 3, 2.8, 6.5, 3.1], [16, 3, 2.8, 6.5, 3.1]],
       doors  = [[37, 1, 3.5, 8, 0], [13, 1, 7, 8, 2], [13, 0, 7, 8, 2]],
       bays   = [[28.5, 1, 8, 2.5]],
-      chims  = [[33, 12, 24.9]],
+      chims  = [[33, 12, 23.8]],
       plat   = [-8, 62, 12, 0.6],
       rooms  = [[0, 24, 3], [24, 9, 1], [33, 15, 0]]);

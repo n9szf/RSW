@@ -11,4 +11,6 @@ about 76 x 24 ft: general waiting room 21 ft 6 x 20 ft 4, ticket office with bay
 - Notes / Standard_20_Depot_review.png
 - Blender / GLB / stations / Standard_20_Depot.glb
 
-Estimates: heights (the album copies are small), window spacing, colours. A standard plan, so one model can stand in for any of the towns listed above.
+Rev 2, 22 Dec 2026: windows, eaves, roof and the places of the doors and windows measured off the full-size sheet (MPL MilwRoad 6192), drawn as seen from the track. The first version of 24 Nov had the windows and eaves too low and read backwards. The review picture in Notes shows the first version.
+
+Estimates: colours, brackets; the cresting is left off. A standard plan, so one model can stand in for any of the towns listed above.

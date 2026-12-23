@@ -12,14 +12,15 @@
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 // COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
+GABLE_OUT = 6.25;   // the roof runs this far past the end walls (drawing)
 // row of cresting along the ridge, from the plan
-module cresting() if (DEPOT_ROOF) paint("trim") { z = 15.3 + 0.5 * 10 + 0.5; fbox(0, 9.92, z, 48, 0.16, 0.35); for (x = [0 : 1.5 : 48]) fbox(x - 0.12, 9.92, z, 0.24, 0.16, 0.8); }
+module cresting() if (DEPOT_ROOF) paint("trim") { z = 16.95 + 0.5 * 10 + 0.5; fbox(-GABLE_OUT, 9.92, z, 48 + 2 * GABLE_OUT, 0.16, 0.35); for (x = [-GABLE_OUT : 1.5 : 48 + GABLE_OUT]) fbox(x - 0.12, 9.92, z, 0.24, 0.16, 0.8); }
 cresting();
-depot(blocks = [[0, 48, 0, 20, 15.3, 0.5, 1, 5, 0]],
+depot(blocks = [[0, 48, 0, 20, 16.95, 0.5, 1, 6.3, 0]],
       pavs   = [],
-      wins   = [[43.2, 1, 2.6, 6.2, 3.4], [39.6, 0, 2.8, 6.2, 3.4], [25.8, 0, 2.8, 6.2, 3.4], [5.6, 3, 2.8, 6.2, 3.4], [14, 3, 2.8, 6.2, 3.4]],
+      wins   = [[43.2, 1, 2.6, 6.3, 4.9], [39.6, 0, 2.8, 6.3, 4.9], [25.8, 0, 2.8, 6.3, 4.9], [5.6, 3, 2.8, 6.3, 4.9], [14, 3, 2.8, 6.3, 4.9]],
       doors  = [[36, 1, 3, 7.4, 0], [10.2, 1, 5.6, 7.8, 2], [10.2, 0, 5.6, 7.8, 2]],
       bays   = [[24.1, 1, 9, 2.6]],
-      chims  = [[31.2, 10, 23.8]],
+      chims  = [[31.2, 10, 25.45]],
       plat   = [-6, 60, 16, 0.5],
       rooms  = [[0, 20, 3], [20, 11.4, 1], [31.4, 16.6, 0]]);

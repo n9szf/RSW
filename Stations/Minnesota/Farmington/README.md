@@ -16,7 +16,7 @@ Town: A fire in 1879 destroyed much of Farmington's first business district; the
 Dakota County Historical Society (Dakota County Tribune, 20 Dec 1962, 30 Jun 1977, 20 Apr 1978; photos about 1915-1972): the 1977 article gives the 1894 building as 24 by 100 feet and says the first depot, finished in November 1865, was lost in the town's great fire of 1879 (H. C. Wing sold tickets from the top of a lumber pile until it was finished). Agents: E. L. Brackett 1866-1906, W. J. Lieb to 1908, H. E. Wilson to 1910, B. G. McGinn 1910-1932, C. R. Anderson 1932-1960, S. B. (Red) McGinn 1960-1968, Sam Freeman 1968-about 1974, Russell Sherman, Norris Christian from 1976. Open 24 hours with three telegraph tricks in the early 1900s; the Milwaukee spent $20,000 on the Farmington yards and an automatic coal chute in 1917. By 1962 six trains a day passed and passenger use had fallen to almost nothing; in 1977 the depot was a freight station and storage, with its brick walkway still around it, and in 1978 the city's Housing and Redevelopment Authority set up a committee to study its future. Photos: a 'Union Depot' postcard of about 1915 shows dark walls; 1968-1972 views show light siding over a dark wainscot, a brownish shingle roof (1968 colour slide), no cresting, two chimneys and a train-order signal.
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (from plan (album sheet 13 room sizes)): waiting room 0-14 ft, agent's office 14-28 ft, women's waiting room 28-42 ft, baggage and express 42-54 ft, freight room 54-90 ft. Benches, stove, ticket counter and case, agent's desk at the bay, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (from plan (album sheet 13 room sizes)): freight room 0-36 ft, baggage and express 36-48 ft, women's waiting room 48-62 ft, agent's office 62-76 ft, waiting room 76-90 ft; x = 0 is the right-hand end seen from the track. Benches, stove, ticket counter and case, agent's desk at the bay, safe, freight scale, crates, baggage cart from the shared builder.
 
 ## Sources
 Company documents first, then government records, then web (marked).
@@ -38,7 +38,8 @@ Dakota County Historical Society - https://dakotahistory.org/contact-us/ - sent 
 - Renders and GLB: aurora job nightly_buildings_1216 (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Farmington_Depot.glb, viewer picture Blender / Renders / Fleet / Farmington_Depot.png).
 
 ## Estimates in the model
-ESTIMATE: wall and ridge heights (small album copy), window spacing, colours (RSW default gray); cresting left off.
+Rev 2, 22 Dec 2026: windows, eaves, roof and the order of the openings measured off the full-size sheet (MPL 6185); the first version had them too low and read backwards. The photo details in TDQ-919 are not part of this.
+ESTIMATE: town side, end windows, colours (RSW default gray); cresting left off (none in the photos).
 
 ## Open question
 Farmington, MN: compare album sheet 13 / MPL 6185 (1898) with MPL 9029 (1894, 1906, Farmington and Rosemount) - was the 1894 depot built to sheet 13? Download 9029.

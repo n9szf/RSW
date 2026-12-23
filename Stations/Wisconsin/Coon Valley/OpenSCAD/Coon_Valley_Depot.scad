@@ -13,7 +13,7 @@ SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 // COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
 // the little gable at the top of each hipped end, with its half-round window
-module gablets() if (DEPOT_ROOF) { PL = 13.71; RI = 0.85; W = 20; L = 36; H = 4.2; R = PL + RI * W / 2;
+module gablets() if (DEPOT_ROOF) { PL = 13.8; RI = 0.85; W = 20; L = 36; H = 4.2; R = PL + RI * W / 2;
     for (e = [0, 1]) translate([e ? ft(L) : 0, 0, 0]) mirror([e, 0, 0]) {
         paint("walls") translate([ft(W / 2 - H + 0.6), 0, 0]) rotate([90, 0, 90]) linear_extrude(ft(H - 0.6)) polygon([[ft(W / 2 - H), ft(R - H * RI)], [ft(W / 2 + H), ft(R - H * RI)], [ft(W / 2), ft(R)]]);
         paint("roof") for (s = [-1, 1]) translate([ft(W / 2 - H - 0.4), 0, 0]) rotate([90, 0, 90]) linear_extrude(ft(H + 0.6)) polygon([for (p = [[0, R], [H + 0.3, R - (H + 0.3) * RI], [H + 0.3, R - (H + 0.3) * RI + 0.6], [0, R + 0.6]]) [ft(W / 2 + s * p[0]), ft(p[1])]]);
@@ -22,7 +22,7 @@ module gablets() if (DEPOT_ROOF) { PL = 13.71; RI = 0.85; W = 20; L = 36; H = 4.
     } }
 gablets();
 // the office bay, stopped under the eave and drawn with its sash bars
-BAY_TOP = 11;
+BAY_TOP = 11.09;
 module bay(B, x, side, w, d, plate, sid) {
     yb = side == 1 ? B[2] + B[3] : B[2];  s = side == 1 ? 1 : -1;  f = w - 1.4 * d;  gh = min(5.5, BAY_TOP - 0.8 - FLOOR - 2.8);
     pts = [[-w / 2, 0], [w / 2, 0], [f / 2, s * d], [-f / 2, s * d]];
@@ -32,11 +32,11 @@ module bay(B, x, side, w, d, plate, sid) {
         paint("sash") { for (q = [0, (f - 0.8) / 2 - 0.1, f - 1]) translate([ft(q), 0, 0]) cube([ft(0.2), ft(gh), ft(0.2)]);
                         for (q = [-0.25, gh / 2, gh]) translate([0, ft(q), 0]) cube([ft(f - 0.8), ft(0.25), ft(0.2)]); } }
 }
-depot(blocks = [[0, 36, 0, 20, 13.71, 0.85, 0, 2.6, 0]],
+depot(blocks = [[0, 36, 0, 20, 13.8, 0.85, 0, 2.6, 0]],
       pavs   = [],
-      wins   = [[27, 1, 2.8, 6, 3.2], [12.8, 1, 2.8, 6, 3.2], [10, 3, 3, 6, 3.2], [30, 0, 2.8, 6, 3.2], [19, 0, 2.8, 6, 3.2], [10, 2, 2.8, 2.5, 7]],
+      wins   = [[27, 1, 2.8, 6.4, 3.6], [12.8, 1, 2.8, 6.4, 3.6], [10, 3, 3, 6.4, 3.6], [30, 0, 2.8, 6.4, 3.6], [19, 0, 2.8, 6.4, 3.6], [10, 2, 2.8, 2.5, 7]],
       doors  = [[32.4, 1, 3, 7.4, 0], [4.6, 1, 5.5, 8, 2], [4.6, 0, 5.5, 8, 2]],
       bays   = [[19.6, 1, 7, 2]],
-      chims  = [[17, 10, 25.71]],
+      chims  = [[17, 10, 25.8]],
       plat   = [-6, 48, 10, 0.4],
       rooms  = [[0, 13, 3], [13, 11, 1], [24, 12, 0]]);

@@ -19,11 +19,12 @@ The Chicago, Milwaukee & St. Paul put its line through Grayslake in 1899 (Graysl
 Town: William Gray bought land including part of the lake in 1842; Grayslake was platted as a subdivision in 1886 and incorporated in 1895 (the name presumably comes from Gray's lake, but the society page does not say so). (Grayslake Historical Society, Grayslake History timeline, https://grayslakehistory.org/grayslake-history/ (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (from plan): from the album sheet: waiting room 0-13.5 ft, agent's office with octagonal bay 13.5-26.5 ft, women's waiting room 26.5-40 ft of the 40 x 20 depot; open pavilions each end; baggage room 16 ft at the far end (separate block, no fittings drawn).
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (from the plan): x = 0 is the right-hand end seen from the track: baggage room 0-16 ft, open pavilion 16-36 ft, women's waiting room 36-50 ft, office 50-62.5 ft, waiting room 62.5-76 ft, open pavilion 76-96 ft.
 Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
 
 ## ESTIMATE
-wall and ridge heights, window spacing, colours (album copies are small); whether this plan was built at Grays Lake is not confirmed.
+Rev 2, 23 Dec 2026: size, windows, eaves, roof and the places of the doors and windows measured off the full-size sheet 12 (MPL MilwRoad 6184), drawn as seen from the track. The first version had the windows and eaves too low.
+colours, brackets, openings the sheet shows only on the plan; cresting left off; whether this plan was built at Grays Lake is not confirmed.
 
 ## Sources
 Company documents first, then government records, then web (marked).

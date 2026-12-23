@@ -12,8 +12,9 @@
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 // COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
+GABLE_OUT = 4.8;   // the roof runs this far past the end walls (drawing)
 // the office bay, stopped under the eave and drawn with its sash bars
-BAY_TOP = 11.2;
+BAY_TOP = 11.33;
 module bay(B, x, side, w, d, plate, sid) {
     yb = side == 1 ? B[2] + B[3] : B[2];  s = side == 1 ? 1 : -1;  f = w - 1.4 * d;  gh = min(5.5, BAY_TOP - 0.8 - FLOOR - 2.8);
     pts = [[-w / 2, 0], [w / 2, 0], [f / 2, s * d], [-f / 2, s * d]];
@@ -23,11 +24,11 @@ module bay(B, x, side, w, d, plate, sid) {
         paint("sash") { for (q = [0, (f - 0.8) / 2 - 0.1, f - 1]) translate([ft(q), 0, 0]) cube([ft(0.2), ft(gh), ft(0.2)]);
                         for (q = [-0.25, gh / 2, gh]) translate([0, ft(q), 0]) cube([ft(f - 0.8), ft(0.25), ft(0.2)]); } }
 }
-depot(blocks = [[0, 48, 0, 20, 14.6, 0.66, 1, 4.4, 0]],
+depot(blocks = [[0, 48, 0, 20, 15, 0.66, 1, 4.8, 0]],
       pavs   = [],
-      wins   = [[45, 1, 2.8, 6.2, 3.6], [42.5, 0, 2.8, 6.2, 3.6], [33, 0, 2.8, 6.2, 3.6], [10, 3, 2.8, 6.2, 3.6]],
+      wins   = [[45, 1, 2.8, 6, 4.4], [42.5, 0, 2.8, 6, 4.4], [33, 0, 2.8, 6, 4.4], [10, 3, 2.8, 6, 4.4]],
       doors  = [[40.6, 1, 3, 7.3, 0], [14.2, 1, 6, 7.5, 2], [14.2, 0, 6, 7.5, 2]],
       bays   = [[31.9, 1, 9, 3]],
-      chims  = [[27.6, 10, 24.7]],
+      chims  = [[27.6, 10, 25.1]],
       plat   = [-6, 60, 12, 0.5],
       rooms  = [[0, 27.6, 3], [27.6, 9.2, 1], [36.8, 11.2, 0]]);

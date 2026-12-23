@@ -11,11 +11,13 @@ SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 
 // turned round so the track side reads left to right like the sheet (the 24 Nov standard model is a mirror image)
-depot(blocks = [[0, 40, 0, 24, 11, 0.55, 1, 2.5, 0]],
+// heights, eaves and roof ends measured off the sheet, 22 Dec 2026
+GABLE_OUT = 4.9;
+depot(blocks = [[0, 40, 0, 24, 13.45, 0.545, 1, 4.5, 0]],
       pavs   = [],
-      wins   = [[33, 1, 3, 6, 4.2], [23.5, 1, 3, 6, 4.2], [12, 3, 3, 6, 3.2]],
-      doors  = [[32, 1, 3, 7.5, 0], [10, 1, 6, 8, 2]],
-      bays   = [[21, 1, 9, 2.5]],
-      chims  = [[24, 12, 20.6]],
+      wins   = [[36.5, 1, 3, 6, 3.65], [12, 3, 3, 6, 3.65]],
+      doors  = [[31, 1, 3, 7.5, 0], [11, 1, 6, 8, 2], [11, 0, 6, 8, 2]],
+      bays   = [[21.5, 1, 8, 3]],
+      chims  = [[24, 12, 23.4]],
       plat   = [-6, 52, 12, 0.6],
-      rooms  = [[0, 17, 3], [17, 10, 1], [27, 13, 0]]);
+      rooms  = [[0, 17.4, 3], [17.4, 10, 1], [27.4, 12.6, 0]]);

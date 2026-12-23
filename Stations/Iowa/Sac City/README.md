@@ -12,7 +12,7 @@ unknown
 - Size: 64 x 24 ft (from sources); storeys 1; roof hip; material frame.
 - Colour: unknown (default gray used).
 - Changes: A separate 24 x 60 ft freight house was also drawn (MPL 6196). Later history not found.
-- Interior found: unknown
+- Interior found: rooms on the plan
 - MPL drawings are private (in copyright) - modelling only.
 
 ## History
@@ -21,11 +21,12 @@ Sac City already had a Chicago & North Western line when the Milwaukee Road buil
 Town: Sac City was platted in 1855 and named for the Sac (Sauk) people. (Wikipedia, Sac City, Iowa https://en.wikipedia.org/wiki/Sac_City,_IA)
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): waiting room 0-23.6 ft, agent / ticket office 23.6-35.6 ft, freight room 35.6-64 ft.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms from the plan, x = 0 at the right-hand end seen from the track: baggage room 0-17 ft, women's waiting room 17-35 ft, office 35-47.5 ft, men's waiting room 47.5-64 ft.
 Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
 
 ## ESTIMATE
-(size 64 x 24 ft from the sources) plate 12.5 ft, roof, every opening, room lengths, colours (default gray).
+Rev 2, 22 Dec 2026: rebuilt from album sheet 129 (MPL 6300), with the turret; the first version was a guessed shape.
+Town side, baggage-room end, colours (default gray). The turret is drawn square; the raised upper roof with its gable windows and the cresting are left off.
 
 ## Sources
 Company documents first, then government records, then web (marked).

@@ -24,7 +24,8 @@ Avalon grew up when the Chicago, Milwaukee & St. Paul built a new line across Ro
 Town: Avalon was founded on the new CM&StP line of 1900. Nobody knows for sure where the name came from. (Clinton Community Historical Society, 'Avalon the beginning' (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms: ESTIMATE - the 1919 album sheet 29 (20 x 48 passenger and freight depot, 1900) has the plan but it is not in the Research Library yet: waiting room 0-18 ft, agent office 18-28 ft, freight room 28-48 ft.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms from album sheet 29, x = 0 at the right-hand end seen from the track: freight room 0-20 ft, office 20-31.4 ft, waiting room 31.4-48 ft.
+Rev 2, 22 Dec 2026: the whole model was rebuilt from the sheet; the first version was made without seeing it.
 Interior notes from sources: Standard plan was a combined passenger and freight depot; room layout is on the album sheet (private reference).
 Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
 

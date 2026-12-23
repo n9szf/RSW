@@ -21,11 +21,12 @@ Coon Rapids began in 1864 with a saw and grist mill on the Middle Raccoon River.
 Town: In September 1959 Soviet leader Nikita Khrushchev visited Roswell Garst's farm at Coon Rapids, a famous moment of the Cold War thaw. (Wikipedia, Coon Rapids, Iowa https://en.wikipedia.org/wiki/Coon_Rapids,_Iowa)
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (plan): waiting room 0-17 ft, agent / ticket office 17-28 ft, women's waiting room 28-45 ft, baggage and express 45-71 ft, freight room 71-95 ft.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (from the plan): x = 0 is the right-hand end seen from the track: freight room 0-49 ft (high floor 0-24 ft; a 10 ft baggage room inside it by the waiting room, not drawn), women's waiting room 49-66 ft, office 66-77.5 ft, waiting room 77.5-95 ft.
 Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
 
 ## ESTIMATE
-wall and ridge heights (not written on the sheet), window sizes, colours (default gray); the 6 ft at the left of the sheet read as roof overhang.
+Rev 2, 23 Dec 2026: size, windows, eaves, roof and the places of the doors and windows measured off the full-size sheet 19 (MPL MilwRoad 6191), drawn as seen from the track. The first version had the windows and eaves too low.
+colours, brackets, openings the sheet shows only on the plan; cresting left off.
 
 ## Sources
 Company documents first, then government records, then web (marked).
