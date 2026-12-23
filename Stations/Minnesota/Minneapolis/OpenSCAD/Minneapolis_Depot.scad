@@ -33,7 +33,7 @@
 //     north wall; shed between it and the south wall line; track centres 40-6, 66, 79, 104-6 ft from
 //     the north wall (FOUR tracks in 1899 - NRHP's five came later).
 //   sheet 01 front elevation and tower half-section: tower 23 ft square (11-9 centre line to face),
-//     clock centre 105 ft (11 ft dia), shaft cornice 121 ft, clock stage 125-140, cornice 143, urns
+//     clock centre 105 ft (11 ft stone surround; dials 8 ft 6 in per Milwaukee Road Magazine June 1941 p.6 - TDQ-1242), shaft cornice 121 ft, clock stage 125-140, cornice 143, urns
 //     to 152, scaled spire to 165, lantern 165-172, finial 188 ft.  Granite story 1-5 courses, 23 ft.
 //     NOTE: NRHP says 140 ft; the drawing and the 1908 photo (01) both give about 175-188 ft.
 //   sheet 03 south elevation: 120 ft; plain bays at 12, 22, 98, 108 ft; five Roman arches at 36, 48,
@@ -280,8 +280,9 @@ module tower() {
             cylinder(r = ft(3.1), h = ft(0.4), $fn = 40); translate([0, 0, -1]) cylinder(r = ft(2.3), h = ft(2), $fn = 40); }
         paint("trim") translate([ft(c), -ft(0.4), ft(105)]) rotate([-90, 0, 0]) difference() {   // clock surround
             cylinder(r = ft(6.4), h = ft(0.4), $fn = 48); translate([0, 0, -1]) cylinder(r = ft(5.6), h = ft(2), $fn = 48); }
-        translate([ft(c), -ft(0.2), ft(105)]) clock_face(11);
-        paint("doors") translate([ft(c), -ft(0.3), ft(105)]) for (a = [30, 300]) rotate([0, a, 0]) translate([-ft(0.2), 0, 0]) cube([ft(0.4), ft(0.1), ft(4.2)]);
+        paint("stone") translate([ft(c), -ft(0.1), ft(105)]) rotate([-90, 0, 0]) cylinder(r = ft(5.6), h = ft(0.1), $fn = 48);   // stone ring inside the surround
+        translate([ft(c), -ft(0.2), ft(105)]) clock_face(8.5);                       // dial 8 ft 6 in (Magazine June 1941)
+        paint("doors") translate([ft(c), -ft(0.3), ft(105)]) for (h = [[30, 2.8], [300, 4]]) rotate([0, h[0], 0]) translate([-ft(0.2), 0, 0]) cube([ft(0.4), ft(0.1), ft(h[1])]);   // hour hand, 4 ft minute hand
         // corbelled arcade under the cornice
         paint("trim") for (u = [1.6 : 1.9 : TW - 1]) translate([ft(u), -ft(0.4), ft(114.2)]) rotate([-90, 0, 0]) difference() {
             cylinder(r = ft(0.9), h = ft(0.4), $fn = 16); translate([-ft(1.2), 0, -1]) cube([ft(2.4), ft(1.2), ft(1) + 2]); }

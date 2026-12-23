@@ -229,8 +229,7 @@ module all_cuts() {
     for (o = WINS)  on_face(BLOCKS[blk_of(o)], o[0], o[1]) cut_box(o[2], o[4], o[3]);
     for (o = DOORS) on_face(BLOCKS[blk_of(o)], o[0], o[1]) cut_box(o[2], FLOOR, o[3] + (o[4] == 2 ? 0 : 1.3));
     for (c = INNER) rbox(c);
-    translate([0, 0, ft(FLOOR + 2.8)]) linear_extrude(ft(5.5)) intersection() {                       // bay front window
-        bay_poly(-0.5); translate([ft(BAYX - BAYW / 2 + 2.4), ft(W + BAYD - 1)]) square([ft(BAYW - 4.8), ft(2)]); }
+    bay_holes(BLOCKS[0], BAYX, 1, BAYW, BAYD, BLOCKS[0][4]);                                            // bay windows (22 Dec 2026: framed windows from the shared builder; was one plain opening)
 }
 // ---- finishes ----
 WAIN_IN = 4.0;                                                // inside wainscot height

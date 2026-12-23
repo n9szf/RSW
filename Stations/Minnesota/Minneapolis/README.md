@@ -17,7 +17,7 @@ Interior (6 Dec 2026, for the headset): first floor from sheet 07 - general wait
 
 Size: the complex is about 760 ft long - G about 26 ft (8 m), O about 16 ft, HO about 8.7 ft.
 
-ERA 1941 (7 Dec): building permit card #303 issued 12 May 1941, work under way 29 May (newspapers, via Star Tribune 13 May 2022 - no company source found yet; the 1941 annual report does not mention it). The copper-and-wood cupola came off; the tower now stops at the corbelled arcade and heavy cornice (121 ft on sheet 01) with a dark stepped cap (photos 09, 10). "MILWAUKEE / ROAD" letters on a frame under the clocks on all four faces - ESTIMATE (photos show two faces). `OpenSCAD/Minneapolis_Depot_1941.scad` sets ERA = 1941 so make_glb.py also builds a 1941 GLB.
+ERA 1941 (7 Dec; company sources found 22 Dec): Milwaukee Road Magazine June 1941 p.6 (contract let to remove everything above the brickwork; clock stays), July 1941 p.20 (cupola removal under way 17 June 1941), Sept 1941 p.28 (new amber neon tower signs). Page images in Notes / Magazine 1941. Newspapers: permit card #303, 12 May 1941. Before 1941 the tower had MILWAUKEE R.R. / ROCK ISLAND / SOO LINE signs under the clocks - not modelled (Tom 12/22, TDQ-1241). Dials changed to 8 ft 6 in per the Magazine, inside the 11 ft surround (12/22, TDQ-1242). The copper-and-wood cupola came off; the tower now stops at the corbelled arcade and heavy cornice (121 ft on sheet 01) with a dark stepped cap (photos 09, 10). "MILWAUKEE / ROAD" letters on a frame under the clocks on all four faces - ESTIMATE (photos show two faces). `OpenSCAD/Minneapolis_Depot_1941.scad` sets ERA = 1941 so make_glb.py also builds a 1941 GLB.
 
 Print parts (7 Dec, not test-printed): open `OpenSCAD/Minneapolis_print_G.scad` (or _O, _HO) or use MR Print Files. Exterior only. Parts: head_walls (open top), head_roof (roof deck moved down to the cut so it prints flat), tower_all (drops into a 23 ft notch in the front wall; ERA picks the tower), midway_all, baggage_building, baggage_stack, shed_bay-print24 (print 24), shed_end (last truss and glazed gable). Rails are left off - use real track. Sections per part:
 | Scale | P1S | GIGA |
@@ -33,4 +33,4 @@ Sources (all private drawings stay in the Research Library):
 - Notes / Photo sources - Minneapolis.md - link list.
 - Notes / Minneapolis_Depot_review.png - rev 2 pictures.
 
-Next: test print HO (TDQ-739); north and track-end fronts from sheets 02 and 04; second/third floor and roof plans (08, 09); 1941 tower check (TDQ-738).
+Next: test print HO (TDQ-739); north and track-end fronts from sheets 02 and 04; second/third floor and roof plans (08, 09); rebuild the GLBs for the new dials.
