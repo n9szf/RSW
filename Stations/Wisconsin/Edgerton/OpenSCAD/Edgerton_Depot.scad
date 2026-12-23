@@ -1,6 +1,13 @@
 // =====================================================================
 //  MILWAUKEE ROAD - EDGERTON, WIS. PASSENGER DEPOT (1906-07)
 //  HAND-BUILT - do not overwrite with the album generator.
+//  Rib Side Works, 22 Dec 2026 - rev 7 (Tom: "do all optional items", from the 20 Dec photos):
+//  columns salmon-tan #C29A86; waiting-room door as slate double doors with glass uppers,
+//  two panels below and a 4-light transom; three stone steps with rounded front corners,
+//  each narrower than the one below (track-side passenger doors); brick paver platform on
+//  grade (floor 1.2 ft above the platform, sheet) with a running-bond paver picture in the
+//  GLB; chain-and-post fence at the track edge (modern - FENCE switch); inside, painted
+//  gray-green wainscot 3.5 ft with a wood cap and a picture rail 1.5 ft below the ceiling.
 //  Rib Side Works, 20 Dec 2026 - rev 6a: knee brackets and pavilion side brackets turned 90 deg
 //  to stand out from the wall (they lay flat along it).
 //  Rib Side Works, 20 Dec 2026 - rev 6: Tom's photos IMG_1766-1797 (20 Dec 2026): name boards
@@ -48,6 +55,9 @@
 //  ESTIMATE: wall top 16 ft (hidden under the eave), bracket size, lavatory bay windows,
 //   window and door sash detail, the semaphore (not on the sheet; NRHP says one stood on
 //   the roof over the bay), 1907 colours (photo colours used).
+//  ESTIMATE (rev 7): door leaf and panel sizes, step sizes (three risers of 0.35 ft from a
+//   paver platform 0.15 ft high - today's three steps, photos; the sheet draws two), paver
+//   colour, fence post spacing and height, wainscot colour (today's cafe paint used).
 //  ERA: PRESENT = false is 1907 as built (default); true = after the 1939 remodel (NRHP)
 //   and the museum entrance (photos).
 //  Data below: x = 0 at the WEST end; the model is mirrored at the end so the pavilion
@@ -60,27 +70,30 @@ DEPOT_INTERIOR = false;   // this station draws its own interior (builder interi
 PRESENT = false;
 INTERIOR = true;        // best-guess 1907 rooms and furniture (see INTERIOR below)
 CUTAWAY = false;        // true: leave off the roofs and ceilings to look inside
+FENCE = true;           // chain-and-post fence at the track edge (modern, photos 20 Dec) - false for strict 1907
 
 // COLOURS from Tom's photos (Sep 2026) and Wikipedia photo 13
 COL_BRICK = "#5B3A2E";   // dark brown vitrified brick
 COL_STONE = "#B8AB94";   // concrete / cast-stone belt course, sills, base
 COL_FOUND = "#B8AB94";
 COL_TRIM  = "#9A968C";   // gray paint: beadboard soffits, brackets, fascia, pier caps
-// columns: tan-brown #7E6247 (written straight into PAINTS - a new variable there is not seen)
+// columns: salmon-tan #C29A86 (photos 20 Dec; was #7E6247) - written straight into PAINTS (a new variable there is not seen)
 COL_ROOF  = "#5A5C5E";   // dark gray asphalt now (2008 photo: light gray; 1907: stained shingles - ESTIMATE)
 COL_SASH  = "#4C5664";   // slate blue-gray sash and doors
 COL_DOOR  = "#4C5664";
-COL_PLAT  = "#8A4A3A";   // brick platform
+COL_PLAT  = "#8A4A3A";   // brick paver platform (GLB: brick_paver picture)
 PAINTS = [["walls", COL_BODY], ["stucco", COL_STUC], ["brick", COL_BRICK], ["stone", COL_STONE], ["trim", COL_TRIM],
           ["roof", COL_ROOF], ["glass", COL_GLASS], ["doors", COL_DOOR], ["foundation", COL_FOUND], ["platform", COL_PLAT],
-          ["chimney", COL_BRICK], ["sash", COL_SASH], ["columns", "#7E6247"],
+          ["chimney", COL_BRICK], ["sash", COL_SASH], ["columns", "#C29A86"],
           // interior (best guess, 1907)
           ["plaster", "#E4D8BC"], ["wainscot", "#7A4E2C"], ["floor", "#B4864F"], ["ceiling", "#A87C4A"],
           ["oak", "#8A5A30"], ["iron", "#2B2B2B"], ["brass", "#B8923A"], ["tile", "#ECEBE4"], ["board", "#161616"],
           ["sign_board", "#2E3846"], ["sign_letters", "#ECEAE2"],
-          ["arch", "#553429"], ["mortar", "#D9CDB0"]];          // fan arches (upright bricks) and their joints
+          ["arch", "#553429"], ["mortar", "#D9CDB0"],          // fan arches (upright bricks) and their joints
+          ["dado", "#7F8A74"]];                                 // painted gray-green wainscot (photo 20 Dec, cafe)          // fan arches (upright bricks) and their joints
 // GLB: paint -> tiling picture in Blender/art/textures, tile size in real feet [across, up] (make_glb.py)
-TEXTURES = [["brick", "brick_ironspot", 4.0, 2.2222], ["chimney", "brick_ironspot", 4.0, 2.2222]];
+TEXTURES = [["brick", "brick_ironspot", 4.0, 2.2222], ["chimney", "brick_ironspot", 4.0, 2.2222],
+            ["platform", "brick_paver", 4.0, 4.0]];          // 4 x 8 in pavers, running bond along the track
 FLOOR = 1.2;
 
 L = 98;  W = 24;  PL = 30;             // building length, depth, pavilion length (sheet)
@@ -241,11 +254,48 @@ module brickwork(WINS, DOORS) for (F = FACES) let (B = BLOCKS[F[0]], ops = face_
         if (!o[5] && o[2] > SILL + 0.5) lug_sill(o[1], o[2]);
     }
 }
-// stone steps at the passenger doors (sheet elevation)
-module steps(list) paint("stone") for (d = list) if (d[1] == 1 && d[4] != 2 && d[0] > 30) {
-    fbox(d[0] - d[2] / 2 - 1, W, 0, d[2] + 2, 1.7, 0.6);
-    fbox(d[0] - d[2] / 2 - 0.7, W, 0.6, d[2] + 1.4, 0.85, 0.6);
+// stone steps at the track-side passenger doors: three, rounded front corners, each
+// narrower and shallower than the one below (photos 20 Dec; the sheet draws two).  From the
+// paver platform (PLAT_H) up to the floor.  Sizes ESTIMATE.
+PLAT_H = 0.15;  STEP_N = 3;  STEP_T = 1.0;  STEP_R = 0.45;
+module step_slab(x, w, y1, z0, h) translate([0, 0, ft(z0)]) linear_extrude(ft(h))      // back edge buried in the wall
+    offset(r = ft(STEP_R)) offset(delta = -ft(STEP_R)) translate([ft(x - w / 2), ft(W - 0.7)]) square([ft(w), ft(y1 - W + 0.7)]);
+module steps(list) paint("stone") for (d = list) if (d[1] == 1 && d[4] != 2 && d[0] > 30)
+    for (k = [0 : STEP_N - 1]) let (rise = (FLOOR - PLAT_H) / STEP_N)
+        step_slab(d[0], d[2] + 2.4 - 0.7 * k, W + STEP_T * (STEP_N - k), PLAT_H + rise * k, rise + 0.001);
+
+// waiting-room door (track side, x 63.6): slate double doors, each leaf with a glass upper
+// light and two sunk panels below, under a 4-light transom (photos 20 Dec).  Drawn here in
+// place of the shared builder's plain door; the opening, arch and casing are unchanged.
+// Leaf rails and panel sizes ESTIMATE.
+function wait_door(d) = d[1] == 1 && abs(d[0] - 63.6) < 0.1;
+module glazed_leaf(lw, h) {
+    t = 0.15;  st = 0.3;  lock = 3.2;  bot = 0.75;  top = 0.35;
+    ph = (lock - bot - 0.25) / 2;                                  // two panels, rail between
+    paint("doors") difference() {
+        cube([ft(lw), ft(h), ft(t)]);
+        translate([ft(st), ft(lock + 0.25), -ft(0.1)]) cube([ft(lw - 2 * st), ft(h - lock - 0.25 - top), ft(t + 0.2)]);   // glass opening
+        for (k = [0, 1], zf = [-0.01, t - 0.04]) translate([ft(st), ft(bot + k * (ph + 0.25)), ft(zf)])
+            cube([ft(lw - 2 * st), ft(ph), ft(0.05)]);                                                                   // sunk panels, both faces
+    }
+    paint("glass") translate([ft(st - 0.02), ft(lock + 0.23), ft(0.06)]) cube([ft(lw - 2 * st + 0.04), ft(h - lock - 0.21 - top), ft(0.03)]);
 }
+module glazed_door(w, h) translate([-ft(w) / 2, ft(FLOOR), 0]) {
+    nl = w >= 3.4 ? 2 : 1;  lw = w / nl;
+    for (i = [0 : nl - 1]) translate([ft(i * lw), 0, 0]) glazed_leaf(lw, h);
+    if (nl == 2) paint("doors") translate([ft(w / 2 - 0.05), 0, ft(0.15)]) cube([ft(0.1), ft(h), ft(0.04)]);   // astragal
+    paint("trim") {                                                // jambs and head, as the shared builder
+        for (x = [-ft(0.35), ft(w)]) translate([x, 0, 0]) cube([ft(0.35), ft(h + 1.4), ft(0.25)]);
+        translate([-ft(0.35), ft(h + 1.3), 0]) cube([ft(w + 0.7), ft(0.35), ft(0.3)]);
+    }
+    paint("doors") {                                               // transom bar, frame and 3 muntins = 4 lights
+        translate([0, ft(h), 0]) cube([ft(w), ft(0.22), ft(0.15)]);
+        translate([0, ft(h + 1.2), 0]) cube([ft(w), ft(0.1), ft(0.12)]);
+        for (k = [1 : 3]) translate([ft(k * w / 4 - 0.04), ft(h + 0.2), 0]) cube([ft(0.08), ft(1.0), ft(0.12)]);
+    }
+    paint("glass") translate([0, ft(h + 0.2), ft(0.04)]) cube([ft(w), ft(1.0), ft(0.03)]);
+}
+module special_doors(DOORS) for (d = DOORS) if (wait_door(d)) on_face(BLOCKS[0], d[0], d[1]) glazed_door(d[2], d[3]);
 
 // ---- roofs --------------------------------------------------------------------------
 // the 1/4-pitch hip over the whole 128 ft with a flat beadboard soffit under its eaves
@@ -369,7 +419,28 @@ module end_boards() {
     multmatrix([[0, 0, 1, ft(xw + 0.15)], [1, 0, 0, ft(W / 2)], [0, 1, 0, ft(zw)], [0, 0, 0, 1]]) sign_local(SIGN_W, SIGN_H);
     paint("iron") for (dy = [-SIGN_W / 2 + 0.8, SIGN_W / 2 - 0.8]) fbox(xw + 0.03, W / 2 + dy - 0.04, zw + SIGN_H / 2, 0.08, 0.08, 0.35);   // hangers
 }
-module platform_curb() paint("stone") fbox(-8, W + 12, 0, L + PL + 14, 1.2, 0.9);
+// brick paver platform on grade, track side and under the pavilion (photos 20 Dec; the GLB
+// lays a running-bond paver picture on it - TEXTURES); stone edge at the track side
+PX0 = -8;  PX1 = L + PL + 6;  PY1 = W + 12.6;
+module platform_pavers() {
+    paint("platform") { fbox(PX0, W, 0, PX1 - PX0, PY1 - W, PLAT_H);
+                        fbox(L, 0.1, 0, PL, W - 0.1, PLAT_H); }
+    paint("stone") fbox(PX0, PY1, 0, PX1 - PX0, 0.6, PLAT_H + 0.15);
+}
+// chain-and-post fence on the platform edge (modern, photos 20 Dec): square posts with
+// ball caps about 8 ft apart, one chain sagging between each pair.  Sizes ESTIMATE.
+POST_H = 2.6;  POST_SP = 8;  SAG = 0.4;
+module chain_link_run(x0, x1, y, z) let (n = 10)
+    for (i = [0 : n - 1]) let (t0 = i / n, t1 = (i + 1) / n,
+                                z0 = z - 4 * SAG * t0 * (1 - t0), z1 = z - 4 * SAG * t1 * (1 - t1))
+        hull() { translate([ft(x0 + (x1 - x0) * t0), ft(y), ft(z0)]) sphere(r = ft(0.04), $fn = 8);
+                 translate([ft(x0 + (x1 - x0) * t1), ft(y), ft(z1)]) sphere(r = ft(0.04), $fn = 8); }
+module chain_fence() paint("iron") let (y = PY1 + 0.3, zb = PLAT_H + 0.15, n = floor((PX1 - PX0 - 1) / POST_SP),
+                                        xs = [for (k = [0 : n]) PX0 + 0.5 + k * (PX1 - PX0 - 1) / n]) {
+    for (x = xs) { fbox(x - 0.12, y - 0.12, zb, 0.24, 0.24, POST_H);
+                   translate([ft(x), ft(y), ft(zb + POST_H + 0.1)]) sphere(r = ft(0.16), $fn = 16); }
+    for (k = [0 : n - 1]) chain_link_run(xs[k] + 0.12, xs[k + 1] - 0.12, y, zb + POST_H - 0.3);
+}
 
 // =====================================================================
 //  INTERIOR - best guess for 1907 (ESTIMATE throughout except the room plan)
@@ -378,8 +449,8 @@ module platform_curb() paint("stone") fbox(-8, W + 12, 0, L + PL + 14, 1.2, 0.9)
 //  passage behind the office open to both waiting rooms, men's and women's toilets in the
 //  town-side bay, general waiting room 36'4" x 21'10".  Ceilings 12'6" (waiting) and
 //  13'10" (baggage) from the sheet's half section.
-//  Fittings are a best guess from Milwaukee Road depots of the time: varnished beadboard
-//  wainscot and ceilings, plaster walls, maple floors, oak benches, steam radiators (the
+//  Fittings are a best guess from Milwaukee Road depots of the time: painted gray-green
+//  wainscot with a wood cap and picture rail (rev 7, from the cafe today), beadboard ceilings, plaster walls, maple floors, oak benches, steam radiators (the
 //  sheet shows a boiler), brass pendant lamps, wall clock, train board, ticket windows with
 //  brass grilles, agent's telegraph table in the bay, roll-top desk, safe; baggage scale,
 //  baggage trucks and trunks.
@@ -423,15 +494,18 @@ module all_cuts(WINS, DOORS) {
 }
 
 // ---- finishes ----------------------------------------------------------------------
-WAIN = 4.0;                                  // wainscot height above the floor
+WAIN = 3.5;                                  // painted wainscot height above the floor (photo 20 Dec, waiting room)
+PRAIL = 1.5;                                 // picture rail below the ceiling (photo 20 Dec)
 module lining(r, WINS, DOORS) {
     z0 = r[4];  z1 = r[5];
     difference() {
         union() {
-            paint(r[6] ? "tile" : "wainscot") difference() { rbox([r[0], r[1], r[2], r[3], z0, z0 + (r[6] ? 5 : WAIN)]);
+            paint(r[6] ? "tile" : "dado") difference() { rbox([r[0], r[1], r[2], r[3], z0, z0 + (r[6] ? 5 : WAIN)]);
                                                              rbox([r[0], r[1], r[2], r[3], z0 - 1, z1 + 1], -0.06); }
             paint(r[6] ? "plaster" : "wainscot") difference() {                                // chair rail
                 rbox([r[0], r[1], r[2], r[3], z0 + WAIN - 0.15, z0 + WAIN + 0.05]); rbox([r[0], r[1], r[2], r[3], z0 - 1, z1 + 1], -0.15); }
+            if (!r[6]) paint("wainscot") difference() {                                       // picture rail
+                rbox([r[0], r[1], r[2], r[3], z1 - PRAIL - 0.12, z1 - PRAIL]); rbox([r[0], r[1], r[2], r[3], z0 - 1, z1 + 1], -0.12); }
             paint("plaster") difference() { rbox([r[0], r[1], r[2], r[3], z0 + (r[6] ? 5 : WAIN), z1]);
                                             rbox([r[0], r[1], r[2], r[3], z0 - 1, z1 + 1], -0.06); }
         }
@@ -444,7 +518,8 @@ module lining(r, WINS, DOORS) {
 module bay_lining(WINS, DOORS) {
     difference() {
         union() {
-            paint("wainscot") translate([0, 0, ft(FLOOR)]) linear_extrude(ft(WAIN)) difference() { bay_shape(-TW); bay_shape(-TW - 0.06); }
+            paint("dado") translate([0, 0, ft(FLOOR)]) linear_extrude(ft(WAIN)) difference() { bay_shape(-TW); bay_shape(-TW - 0.06); }
+            paint("wainscot") translate([0, 0, ft(FLOOR + WAIN - 0.15)]) linear_extrude(ft(0.2)) difference() { bay_shape(-TW); bay_shape(-TW - 0.15); }
             paint("plaster") translate([0, 0, ft(FLOOR + WAIN)]) linear_extrude(ft(BAYTOP - 0.25 - FLOOR - WAIN)) difference() { bay_shape(-TW); bay_shape(-TW - 0.06); }
         }
         all_cuts(WINS, DOORS);
@@ -598,7 +673,8 @@ module interior(WINS, DOORS) {
 // track side +y, the pavilion (east end) must sit at low x to read right from the track.
 // Final model: x = 0 at the east end of the pavilion, building x = 30-128.
 module shell(WINS, DOORS) {
-    depot(blocks = BLOCKS, wins = WINS, doors = DOORS, plat = [-8, L + PL + 14, 13, 0.6]);
+    depot(blocks = BLOCKS, wins = WINS, doors = [for (d = DOORS) if (!wait_door(d)) d], plat = 0);
+    special_doors(DOORS);                 // own paver platform below
     stone_courses();
     pilasters();
     end_pilasters();
@@ -610,7 +686,8 @@ module shell(WINS, DOORS) {
     portico();
     if (!CUTAWAY) chimney(26.9, 12, 32.8, INTERIOR ? 14.5 : 4);             // boiler flue, west of the steep roof (inside: flue in the partition)
     if (!CUTAWAY) chimney(54.4, 12, PRESENT ? RIDGE_HI + 1.3 : 32.4, INTERIOR ? 14 : 4);   // on the ridge over the office (cut down by 2008)
-    platform_curb();
+    platform_pavers();
+    if (FENCE) chain_fence();
     if (!PRESENT && !CUTAWAY) signal_tower();
 }
 module edgerton() {

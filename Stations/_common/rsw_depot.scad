@@ -59,6 +59,7 @@ module fbox(x, y, z, l, w, h) { translate([ft(x), ft(y), ft(z)]) cube([ft(l), ft
 FLOOR = 1.5;    // floor above grade (ft) unless a station sets it
 DEPOT_INTERIOR = true;   // hollow walls + rooms and furniture (Tom 13 Dec 2026); a station that draws its own interior sets false
 DEPOT_ROOF = true;       // false = no roofs or ceilings, to look into the rooms
+DEPOT_BRACKETS = true;   // false = no eave brackets from the builder; the station draws its own (Mayville, 22 Dec 2026)
 WALL = 0.75;        // wall thickness (ft) when DEPOT_INTERIOR
 WAIN  = 4;      // wainscot / belt height above the floor
 
@@ -125,7 +126,7 @@ module block(b, open = []) {        // open = [[x, side, half width, top], ...] 
     }
     // brackets under wide eaves, hung from the underside of the boxed eave (soffit). Until 27 Nov 2026
     // they were drawn up to the wall plate, which on a steep roof came up through the shingles (Sparta).
-    if (sid == 0 && ov >= 2 && kind != 5) paint("trim") {
+    if (DEPOT_BRACKETS && sid == 0 && ov >= 2 && kind != 5) paint("trim") {
         soffit = plate - (kind == 4 ? 0 : ov * rise) - 0.6;
         d = ov * 0.8;  h = 1.6;                                      // reach and drop
         if (kind != 2) for (x = [x0 + 2 : 6 : x0 + l - 1], s = [0, 1])          // eaves along the track

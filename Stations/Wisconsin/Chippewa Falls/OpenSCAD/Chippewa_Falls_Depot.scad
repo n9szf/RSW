@@ -1,14 +1,24 @@
 // =====================================================================
 //  MILWAUKEE ROAD - CHIPPEWA FALLS, WIS. PASSENGER STATION (1901)
-//  Rib Side Works, 10 Dec 2026 (rev 2).  HAND-BUILT from the full drawing - not cut into print
-//  sections.  Not in the generator.
+//  Rib Side Works, 10 Dec 2026 (rev 2); rev 3 22 Dec 2026 (details sheet + 1910 postcards:
+//  colours, round gable windows, brick pavilion piers).  HAND-BUILT from the full drawing -
+//  not cut into print sections.  Not in the generator.
+//  BUILDING GONE: WHS survey (1984) lists the Omaha freight house as the only depot left in
+//  Chippewa Falls; the Milwaukee line is abandoned.  Demolition date not found.
 //  SOURCES (in copyright, private reference - Research Library / RSW / Stations / Wisconsin /
 //   Chippewa Falls / MPL drawings 1901):
 //   - Drawing A-1077 / 16-746-1 "Plan of Passenger Station, Chippewa Falls, Wis.", Bridge &
 //     Building Dept., Chicago, Aug 30 1901, J. U. Nettenstrom architect, C. F. Loweth engineer:
 //     River St. elevation, track side, end elevation, section, plan (MPL 7747).
-//   - Details sheet of the same set (MPL 7748) - not yet read for this model.
+//   - Details sheet A-1089 / 16-746-2, Sept 5 1901 (MPL 7748), read 22 Dec: round gable
+//     window ringed in brick with four stone keys in a cross; bargeboards with cut-out
+//     triangles on the main and small gables; carved outlookers under the eaves; slate roof;
+//     River St. wall: 3 ft sill, 7 ft 6 window, 14 ft 6 floor to plate in the general
+//     waiting room.  Its buff and red pressed brick is the fireplace inside, not the walls.
 //   - Album Sheet No. 36 (the same depot, reduced).
+//   - Postcards 1907 and 1910, two hand-tinted (cvmca.info; reference / Station photos web /
+//     Chippewa Falls): dark red brick, blue-gray slate roofs, dark trim, pavilion hip roof on
+//     square brick piers, tall chimneys, brick platform.
 //  KNOWN (from the drawing): 128 ft overall with the pavilion.  Baggage room 23 x 19 and
 //   women's waiting room 19 x 19 in the west wing, general waiting room 38 x 26 in a taller
 //   centre block (40 ft along the track), smoking room 19 x 19 in the east wing, lavatories in
@@ -24,14 +34,19 @@
 //   platform; window heads about 10 ft.
 //  ESTIMATE: wing and centre widths (20 ft 6 and 27 ft, from the plan), canopy depth 8 ft and
 //   post spacing, office bay 16 x 7 ft, the stone basement 7 ft deep on the River St. side,
-//   window positions to about +/- 1 ft, roof slopes, colours (RSW default brick, stone, dark
-//   slate roof, dark gray trim); floor 0.8 ft above the platform.
+//   window positions to about +/- 1 ft, roof slopes, exact shades (from tinted postcards,
+//   not true colour), the pavilion pier size (2 ft square); floor 0.8 ft above the platform.
+//   Bargeboard cut-outs and carved outlookers are not modelled yet.
 //  Shared builder ../../../_common/rsw_depot.scad (y = 0 town / River St. side, track side +y,
 //  feet).  x from the west (baggage) end; mirrored so the track side reads like the drawing.
 //  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+// colours from the 1910 hand-tinted postcards (rev 3)
+COL_BRICK = "#843A2B";
+COL_ROOF = "#5F676D";
+COL_TRIM = "#4A3A30";
 FLOOR = 0.8;
 WAIN  = 2.2;
 L = 128;  EAVE = 11.8;  OV = 3.0;
@@ -82,11 +97,15 @@ module stone_belts() paint("stone") for (b = [WL, CB, WR, L1, L2]) {
     fbox(b[0] - 0.15, b[2] - 0.15, FLOOR + 2.4, b[1] + 0.3, b[3] + 0.3, 0.35);
     fbox(b[0] - 0.2, b[2] - 0.2, 0.2, b[1] + 0.4, b[3] + 0.4, 0.5);
 }
-// round stone-framed windows in the centre block's gable ends
+// round windows in the centre block's gable ends: brick ring with four stone keys in a cross
+// (details sheet A-1089; the cross shows on the 1910 postcards)
 module rose_windows() for (x = [44 - 0.05, 84 + 0.05]) translate([ft(x), ft(1.5 + 13.5), ft(21.5)]) rotate([0, 90, 0]) {
-    paint("stone") difference() { cylinder(r = ft(2.2), h = ft(0.6), center = true, $fn = 32); cylinder(r = ft(1.6), h = ft(1), center = true, $fn = 32); }
+    paint("brick") difference() { cylinder(r = ft(2.2), h = ft(0.6), center = true, $fn = 32); cylinder(r = ft(1.6), h = ft(1), center = true, $fn = 32); }
+    paint("stone") for (a = [0, 90, 180, 270]) rotate([0, 0, a]) translate([ft(1.4), -ft(0.35), -ft(0.4)]) cube([ft(1.6), ft(0.7), ft(0.8)]);
     paint("glass") cylinder(r = ft(1.6), h = ft(0.5), center = true, $fn = 32);
 }
+// pavilion roof on square brick piers (1910 postcards; size ESTIMATE)
+module pavilion_piers() paint("brick") for (x = [105, 127], y = [5, 35]) fbox(x - 1, y - 1, 0, 2, 2, EAVE - 0.6);
 // track-side canopy: the deep eave carried on posts (8 ft out), wings and centre
 module canopy() {
     paint("roof") hull() { fbox(-1, TY, EAVE + 1.6, 105, 0.1, 0.4); fbox(-1, TY + 8, EAVE - 0.2, 105, 0.1, 0.4); }
@@ -100,5 +119,6 @@ translate([ft(L), 0, 0]) mirror([1, 0, 0]) {
     basement();
     stone_belts();
     rose_windows();
+    pavilion_piers();
     canopy();
 }

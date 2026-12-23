@@ -3,7 +3,7 @@
 Milwaukee Road (C.M.&St.P.) depot, 1906-07. Stands at 20 S. Main St. (NRHP 98000283); now the Edgerton Depot - Chamber of Commerce information center and history museum.
 
 ## HAND-BUILT - do not regenerate
-OpenSCAD\Edgerton_Depot.scad is hand-built (rev 6, 20 Dec 2026: rev 4 outside + best-guess 1907 interior + name boards and brickwork from the 20 Dec photos). Do not overwrite it with the album generator.
+OpenSCAD\Edgerton_Depot.scad is hand-built (rev 7, 22 Dec 2026: rev 4 outside + best-guess 1907 interior + name boards and brickwork from the 20 Dec photos (rev 6), brackets turned out from the wall (rev 6a), and the rest of the 20 Dec photo notes (rev 7)). Do not overwrite it with the album generator.
 
 ## Sources
 - Album sheet 58, drawing A-7532, Chicago June 19 1906, J. A. Lindstrand architect: track side elevation, pavilion end elevation, floor plan, half sections. Private reference (in copyright): Research Library / RSW / Stations / Standard depots / Album of Depot Plans 1919 (also in Research Library / RSW / Stations / Wisconsin / Edgerton / MPL drawings).
@@ -19,15 +19,16 @@ OpenSCAD\Edgerton_Depot.scad is hand-built (rev 6, 20 Dec 2026: rev 4 outside + 
 - Pavilion: round tapered tan wooden columns on brick piers about 5 ft high (concrete base block, gray-painted moulded cap) - one at the building, a pair midway, three at each outer corner; beams on the post lines, flat beadboard ceiling, curved brackets out to the eave.
 - Brick detail (rev 6, photos 20 Dec): pilaster piers 1 in proud between recessed window panels, panel edges toothed every 3 courses, a recessed band every ~5-6 courses; flared flat (fan) arches of upright bricks over the openings (paints arch + mortar); stone lug sills on the higher windows; continuous stone belt course; sloped stone water table; rusticated corner pilasters and bay corners; diamond upper sash in the bay windows. In the GLB the brick and chimney carry a mottled iron-spot brick picture (TEXTURES line; Blender/art/textures/brick_ironspot.jpg).
 - Name boards (rev 6): one on each end - flat on the pavilion's east end beam, and hung under the soffit on the west end wall; none on the track side. About 7 x 1.8 ft (ESTIMATE).
+- Rev 7 (22 Dec, photos 20 Dec): salmon-tan columns #C29A86; waiting-room door as slate double doors with glass uppers, two sunk panels below and a 4-light transom; three stone steps with rounded front corners, each narrower than the one below, at the track-side passenger doors; brick paver platform on grade (track side and under the pavilion) with a running-bond paver picture in the GLB (Blender/art/textures/brick_paver.jpg, made by paver_tex.py); chain-and-post fence at the track edge (modern; FENCE = false leaves it off).
 - PRESENT = false gives 1907 as built (default, with the roof semaphore - NRHP, shape ESTIMATE); PRESENT = true gives the building after the 1939 remodel and the museum entrance.
-- Colours (Tom's photos): brick #5B3A2E, concrete #B8AB94, gray paint (soffits, brackets, caps) #9A968C, columns #7E6247, sash and doors slate #4C5664, roof dark gray #5A5C5E.
-- ESTIMATE: lavatory bay windows (sills now about 10 courses above the belt), west window size, name board size, sash detail, semaphore, 1907 colours.
+- Colours (Tom's photos): brick #5B3A2E, concrete #B8AB94, gray paint (soffits, brackets, caps) #9A968C, columns #C29A86 (was #7E6247), sash and doors slate #4C5664, roof dark gray #5A5C5E.
+- ESTIMATE: door leaf and step sizes (the sheet draws two steps, today there are three), paver colour, fence spacing, lavatory bay windows (sills now about 10 courses above the belt), west window size, name board size, sash detail, semaphore, 1907 colours.
 
 ## Interior (rev 5, best guess for 1907)
 - INTERIOR = true (default) cuts the rooms out of the shell and opens every window and door through the walls; CUTAWAY = true leaves off the roofs and ceilings to look in.
 - Room plan from sheet 58: baggage room (coal room and boiler in the NE corner, platform scale), smoking room, office with the track bay, passage behind the office open to both waiting rooms, men's and women's toilets in the town-side bay, general waiting room. Ceilings 12'6" (13'10" in the baggage room) from the half section.
-- Fittings ESTIMATE (Milwaukee Road practice of the time): varnished beadboard wainscot 4 ft high and wood casings at every opening, plaster walls, beadboard ceilings, maple floors, oak benches (back-to-back in the middle, singles on the walls), steam radiators (the sheet shows a boiler), brass pendant lamps, wall clocks, train board, ticket windows with brass grilles (to the waiting room and the passage), agent's telegraph table in the bay, roll-top desk, safe, ticket case; baggage scale, two baggage trucks, trunks; toilets with closets, urinal and basins.
-- Interior paints: plaster, wainscot, floor, ceiling, oak, iron, brass, tile, board.
+- Fittings ESTIMATE (Milwaukee Road practice of the time): painted gray-green wainscot 3.5 ft high with a wood cap and a picture rail 1.5 ft below the ceiling (rev 7, as in the cafe today), wood casings at every opening, plaster walls, beadboard ceilings, maple floors, oak benches (back-to-back in the middle, singles on the walls), steam radiators (the sheet shows a boiler), brass pendant lamps, wall clocks, train board, ticket windows with brass grilles (to the waiting room and the passage), agent's telegraph table in the bay, roll-top desk, safe, ticket case; baggage scale, two baggage trucks, trunks; toilets with closets, urinal and basins.
+- Interior paints: plaster, dado (painted wainscot), wainscot (wood: caps, rails, casings), floor, ceiling, oak, iron, brass, tile, board.
 - Notes / Edgerton_Interior_review.png - cutaway and four room views (cloud test renders).
 
 ## Files

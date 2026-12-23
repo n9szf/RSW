@@ -3,32 +3,32 @@
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task (afternoon 50-building test run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
 ## Built
-about 1907-08 (town founded 1907 on the Pacific Extension; MPL lists Scranton under the 1902 standard 24x60 plan). Plan: CM&StP standard 24' x 60' depot, J. U. Nettenstrom, 'Album of Depot Plans' (MPL plan dated 1902). Modelled as built.
+about 1907-08. Plan: company standard Class A depot with living rooms, album sheet 62 (MPL 6235, 24 Dec 1906, drawn for Wakpala, S.D.), which names Scranton. Rev 2, 22 Dec 2026; the 19 Dec model was a guessed shape. A 19 Dec note that sheet 62 is West Salem is wrong: the sheet was looked at on 22 Dec.
 
 ## Still standing?
 unknown
 
 ## What is known
-- Size: 60 x 24 ft (from sources); storeys 1; roof gable; material frame.
+- Size: 63 ft 6 in x 24 ft from the plan (43 ft 6 in plus a baggage room of variable length, 20 ft as drawn); one storey, gable roof, wood frame.
 - Colour: unknown (default gray used).
 - Changes: unknown; oral histories mention an 'original depot', suggesting it was later replaced or altered
-- Interior found: unknown - a 1970s oral history (Mrs. Ethel Eide, SHSND county oral history project) describes a picture of the original depot and says she lived in the depot, so it may have had or later gained living space
+- Interior found: rooms on the plan.
 - MPL drawings are private (in copyright) - modelling only.
 
 ## History
-Scranton was founded in 1907 as the Milwaukee Road built its Pacific Extension west across southwest North Dakota toward Montana. Like the other new towns on the line, it probably got one of the company's standard frame depots soon after the tracks arrived. Milwaukee Road records list Scranton among about forty stations, from Iowa to Montana, built to a 1902 standard plan for a 24 by 60 foot depot drawn by the company architect J. U. Nettenstrom. That plan combined a waiting room, an agent's office with a bay window, and a freight room under one roof. Scranton was also a Milwaukee watering stop and shipped grain and local lignite coal. Local oral histories recorded in the 1970s mention the 'original depot' and a family who lived in the depot. Nothing found yet says when it closed or what happened to it.
+Scranton was founded in 1907 as the Milwaukee Road built its Pacific Extension west across southwest North Dakota toward Montana. Like the other new towns on the line, it probably got one of the company's standard frame depots soon after the tracks arrived. The company's Album of Depot Plans names Scranton on two standard plans, one of 1902 and one of December 1906. The later one fits a town founded in 1907, so the model follows it. That depot has a waiting room at one end and a baggage room at the other, with the office and three rooms for the agent's family between them. Scranton was also a Milwaukee watering stop and shipped grain and local lignite coal. Local oral histories recorded in the 1970s mention the 'original depot' and a family who lived in the depot. Nothing found yet says when it closed or what happened to it.
 
 Town: Scranton was named after Scranton, Pennsylvania, because both lay in coal-mining country; the North Dakota town mined lignite and later had briquetting and brick plants. (Wikipedia, Scranton, North Dakota - https://en.wikipedia.org/wiki/Scranton,_North_Dakota; SHSND Bowman County oral history index - https://www.history.nd.gov/archives/manuscripts/inventory/10157counties/10157%20Bowman.html)
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): waiting room 0-20 ft, agent / ticket office 20-32 ft, freight room 32-60 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms from the plan, x from the left as seen from the track: waiting room 0-18.5 ft, office 18.5-27.5 ft, agent's rooms 27.5-43.5 ft, baggage room 43.5-63.5 ft (its length is marked as variable on the sheet).
 
 ## ESTIMATE
-(size 60 x 24 ft from the sources) plate 12.5 ft, roof, every opening, room lengths, colours (default gray).
+wall and ridge heights, window spacing, colours. heights scaled from the sheet; the baggage room is 20 ft as drawn, but the sheet marks its length as variable; the office shares its strip with a bedroom on the sheet, drawn here with straight partitions.; colours (default gray).
 
 ## Sources
 Company documents first, then government records, then web (marked).
+- MPL MilwRoad 6235, Album of Depot Plans sheet 62, Standard Class A Passenger Station, drawing A-8490, 24 Dec 1906 (private reference)
 - MPL MilwRoad 6203 24' X 60' Depot, Album of Depot Plans, J.U. Nettenstrom (1902) - lists Scranton, N.D.
 - State Historical Society of North Dakota, Bowman County oral history tapes 20 and 21 (Scranton depot, Milwaukee Railroad) - https://www.history.nd.gov/archives/manuscripts/inventory/10157counties/10157%20Bowman.html
 - Wikipedia, Scranton, North Dakota (web) - https://en.wikipedia.org/wiki/Scranton,_North_Dakota
@@ -45,7 +45,7 @@ Pioneer Trails Regional Museum (Bowman County) (https://ptrm.org/). Contact: pho
 ## Files
 - OpenSCAD / Scranton_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Scranton.md, Notes / Story.json (viewer)
-- Renders and GLB: aurora job nightly_buildings_1219pm (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Scranton_Depot.glb, viewer picture Blender / Renders / Fleet / Scranton_Depot.png).
+- Blender / GLB / stations / Scranton_Depot.glb and the viewer picture were made again on Shops, 22-23 Dec 2026.
 
 ## Open question
-Any photo of the Scranton depot, to confirm it was the 24x60 standard plan and whether it had living quarters
+Any photo of the Scranton depot, to confirm it was built to sheet 62 and how long the baggage room was.
