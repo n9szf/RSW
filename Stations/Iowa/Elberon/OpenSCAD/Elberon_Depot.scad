@@ -1,23 +1,28 @@
 // =====================================================================
 //  MILWAUKEE ROAD - ELBERON, IA DEPOT
-//  Rib Side Works, last batch with a 1940 population (86 stations), 2026-12-22.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: guessed.  Built: unknown (line built 1881-82).
-//  Plan: none found for this town; stand-in: the company standard Class B 24 x 48 ft plan of 1891 (album sheet 126).
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a photograph.
+//  Plan: none found; shape from the photograph.
+//  Source: University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 14557 (Iowa Heritage) https://www.iowaheritage.org/items/show/14557.
+//  Rev 1 is kept as Notes/Elberon_Depot_rev1.scad.
 //  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: that the depot followed this standard plan at all, so its size, every opening, the rooms and the colours.
+//  ESTIMATE: every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours.
 //  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
 //  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
-GABLE_OUT = 2.3;   // the roof runs this far past the end walls (drawing)
-depot(blocks = [[0, 48, 0, 24, 14.3, 0.5, 1, 3.6, 0]],
+GABLE_OUT = 3;   // the roof runs this far past the end walls (ESTIMATE)
+// the sloping roof over the office bay
+module bay_roof(x, y, w, d, z) if (DEPOT_ROOF) paint("roof") hull() { fbox(x - w / 2 - 0.5, y, z, w + 1, 0.1, 0.3); f = w - 1.4 * d;
+    fbox(x - f / 2 - 0.7, y + d + 0.5, z, f + 1.4, 0.1, 0.3); fbox(x - w / 2, y, z + 0.45 * d, w, 0.1, 0.3); }
+bay_roof(30.1, 24, 12, 3.5, 11.3);
+depot(blocks = [[24, 32, 0, 24, 21.2, 0.667, 1, 3.3, 0], [0, 24, 0, 24, 13.3, 0.48, 1, 4.2, 0], [23.6, 13, 12, 12, 11.6, 0, 5, 0, 4]],
       pavs   = [],
-      wins   = [[44, 1, 2.8, 6.5, 3.1], [44, 0, 2.8, 6.5, 3.1], [28.5, 0, 2.8, 6.5, 3.1], [8, 3, 2.8, 6.5, 3.1], [16, 3, 2.8, 6.5, 3.1]],
-      doors  = [[37, 1, 3.5, 8, 0], [13, 1, 7, 8, 2], [13, 0, 7, 8, 2]],
-      bays   = [[28.5, 1, 8, 2.5]],
-      chims  = [[33, 12, 23.8]],
-      plat   = [-8, 62, 12, 0.6],
-      rooms  = [[0, 24, 3], [24, 9, 1], [33, 15, 0]]);
+      wins   = [[48.88, 1, 2.8, 6.5, 4.3], [48.33, 0, 2.8, 6.5, 4.3], [31.34, 0, 2.8, 6.5, 4.3], [7, 3, 2.8, 6.5, 4.3], [17, 3, 2.8, 6.5, 4.3], [48.88, 0, 2.8, 4, 13.9], [48.88, 1, 2.8, 4, 13.9], [40.11, 0, 2.8, 4, 13.9], [40.11, 1, 2.8, 4, 13.9], [30.47, 0, 2.8, 4, 13.9], [30.47, 1, 2.8, 4, 13.9], [7, 3, 2.8, 4, 13.9], [17, 3, 2.8, 4, 13.9]],
+      doors  = [[38.7, 1, 3, 7.4, 0], [27.51, 0, 3, 7.4, 0], [8.2, 1, 6, 8, 2, 1], [12, 2, 6, 8, 2, 1]],
+      bays   = [[30.1, 1, 12, 3.5, 2]],
+      chims  = [[35.6, 12, 32.6]],
+      plat   = [-12, 74, 14, 0.6],
+      rooms  = [[0, 11.6, 1], [11.6, 20.4, 0]]);

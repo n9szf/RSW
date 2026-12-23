@@ -1,24 +1,25 @@
 // =====================================================================
-//  MILWAUKEE ROAD - LONE ROCK, WI DEPOT (Prairie du Chien line; junction for Richland Center)
-//  Rib Side Works, nightly buildings 2026-12-16.  FIRST SHAPE MODEL on the shared builder (no plan found yet - first shape) -
-//  not cut into print sections.  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  KNOWN: photos 1909 and 1920 (Wisconsin Historical Society) show a frame depot; 1919 ICC valuation photo MPL 7452 (public domain).
-//  ERA: about 1910.
-//  ESTIMATE: size 22 x 70, gable roof, plate 12 ft, openings, rooms, colours (RSW default gray).
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE:
-//   waiting room 0-26 ft, agent's office 26-38 ft, baggage and express 38-48 ft, freight room 48-70 ft.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side,
-//  track side +y, feet).  SCALE 29 G, 48 O, 87 HO.
+//  MILWAUKEE ROAD - LONE ROCK, WI DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a photograph.
+//  Plan: none found; shape from the photograph.
+//  Source: MPL MilwRoad 7452, ICC valuation photograph 166, 19 June 1919.
+//  Rev 1 is kept as Notes/Lone_Rock_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours; that the walls are brick, as they look.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
+//  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 COL_PLAT = "#9A948A";
-
-depot(blocks = [[0, 70, 0, 22, 12, 0.5, 1, 2.5, 0]],
+GABLE_OUT = 1.6;   // the roof runs this far past the end walls (ESTIMATE)
+depot(blocks = [[0, 84, 0, 26, 13.8, 0.54, 1, 2.4, 2]],
       pavs   = [],
-      wins   = [[4.3, 0, 2.8, 5.5, 3.0], [4.3, 1, 2.8, 5.5, 3.0], [13.0, 0, 2.8, 5.5, 3.0], [21.7, 0, 2.8, 5.5, 3.0], [21.7, 1, 2.8, 5.5, 3.0], [32.0, 0, 2.8, 5.5, 3.0], [6.6, 2, 2.8, 5.5, 3.0], [15.399999999999999, 2, 2.8, 5.5, 3.0]],
-      doors  = [[13.0, 1, 3.5, 8, 0], [13.0, 0, 3.5, 8, 0], [43.0, 0, 5, 8, 1], [43.0, 1, 5, 8, 1], [59.0, 0, 8, 8, 2], [59.0, 1, 8, 8, 2]],
-      bays   = [[32, 1, 9, 3]],
-      chims  = [[13.0, 11.0, 20.5], [32.0, 11.0, 20.5]],
-      plat   = [-8, 86, 12, 0.4],
-      rooms  = [[0, 26, 0], [26, 12, 1], [38, 10, 2], [48, 22, 3]]);
+      wins   = [[77, 1, 3, 6.2, 4], [68, 1, 3, 6.2, 4], [53, 1, 3, 6.2, 4], [47, 1, 3, 6.2, 4], [77, 0, 3, 6.2, 4], [66, 0, 3, 6.2, 4], [52, 0, 3, 6.2, 4], [38, 0, 3, 6.2, 4], [4, 3, 3, 6.2, 4], [22, 3, 3, 6.2, 4]],
+      doors  = [[10, 3, 3.2, 7.6, 0], [16, 3, 3.2, 7.6, 0], [61, 1, 3.2, 7.6, 0], [41, 1, 3.2, 7.6, 0], [22, 1, 6.4, 8, 2], [22, 0, 6.4, 8, 2], [13, 2, 6.4, 8, 2]],
+      bays   = [],
+      chims  = [[73, 13, 24.5], [48, 13, 24.5]],
+      plat   = [-18, 110, 14, 0.6],
+      rooms  = [[0, 45, 3], [45, 14, 1], [59, 25, 0]]);

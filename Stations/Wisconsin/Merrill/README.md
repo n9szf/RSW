@@ -2,28 +2,40 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 12 Dec 2026 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+## Rev 2, 23 December 2026
+**Evidence: from a company plan.** The first version was a guess, 80 x 26 ft.
+- Plan: drawings B-2346, B-2347 and B-2348, "Station at Merrill", Frost & Granger, May 1901 (MPL MilwRoad 7743-7745).
+- Size: main part 76.8 x 29.2 ft, baggage room 31 ft at one end, open pavilion 30 ft at the other (138.5 ft in all). Walls: brick. Roof: steep gable with a cross gable on both sides, lower hips over the ends; slate.
+- Estimates: the length, scaled from the 1/8 inch elevations, since the floor plan is not in the set; the rooms; arched window heads drawn square, timber pattern in the gables, lattice sash and round end windows left off; colours.
+- Source: MPL MilwRoad 7743-7745, drawings B-2346, B-2347 and B-2348, "Station at Merrill", Frost & Granger, May 1901 (company drawing, private reference).
+- The first version is kept as Notes / Merrill_Depot_rev1.scad.
+
 ## Built
-about 1901
+1901 (drawings dated May 1901). Plan: drawings B-2346, B-2347 and B-2348, "Station at Merrill", Frost & Granger, May 1901 (MPL MilwRoad 7743-7745).
 
 ## Still standing?
-Unknown - AHI 21773 (about 305 E. 3rd St) may be it; to check.
+Unknown - AHI 21773 (about 305 E. 3rd St) is a board-and-batten depot, and the company drawing shows brick, so it is probably a different one.
 
 ## History
 The Wisconsin Valley line reached Merrill on 18 May 1885, and the first train stopped at a bare platform. About 1901 the Milwaukee had Frost & Granger, the architects of its larger stations, design a passenger station for this lumber town.
 
+The company's drawing of the depot (drawings B-2346, B-2347 and B-2348, "Station at Merrill", Frost & Granger, May 1901) gives its shape, heights and openings, and the model follows it. The floor plan is missing, so the rooms are estimates.
+
 ## Sources
 Company documents first, then government records, then web (marked).
-- MPL 7742-7746 "Passenger Station at Merrill, WI - Drawings" about 1901, Frost & Granger (company drawings, private - in copyright, not yet downloaded)
+- MPL 7742-7746 "Passenger Station at Merrill, WI - Drawings" about 1901, Frost & Granger (company drawings, private - in copyright, read 23 Dec 2026)
 - Wisconsin AHI 21773 (government record; railroad not named)
 - Web / archive: WHS images IM25024 (colour postcard) and IM24899 (1885 first train)
+- MPL MilwRoad 7743-7745, drawings B-2346, B-2347 and B-2348, "Station at Merrill", Frost & Granger, May 1901 (company drawing, private reference)
 
 ## Files
 - OpenSCAD / Merrill_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections. Colours via PAINTS.
 - Notes / Book page - Merrill.md
 - Renders and GLB: aurora job nightly_buildings_1212 (Blender / Renders / Stations / Nightly, Blender / GLB / stations).
+- Notes / Merrill_Depot_rev1.scad: the first version. New viewer picture: Processed, station_pictures_five2_2026-12-23.py.
 
 ## Estimates in the model
-ESTIMATE: everything: 26 x 80, one storey, plate 12, hip roof 7 in 12 with 3 ft bracketed eaves, bay, openings; drawn frame per AHI 21773, which may not be this building; RSW default colours.
+the length, scaled from the 1/8 inch elevations, since the floor plan is not in the set; the rooms; arched window heads drawn square, timber pattern in the gables, lattice sash and round end windows left off; colours.
 
 ## Next
-Merrill: download MPL 7743-7746 (Frost & Granger elevations) and redraw; is AHI 21773 at 305 E. 3rd St this depot?
+A photograph to check the model against.

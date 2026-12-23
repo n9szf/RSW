@@ -1,22 +1,31 @@
 // =====================================================================
-//  MILWAUKEE ROAD - MANNING, IA DEPOT (1914)
-//  Rib Side Works, nightly buildings 2026-12-16 (second run).  FIRST SHAPE MODEL on the shared builder (no plan found yet) -
-//  not cut into print sections.  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  KNOWN: new passenger station drawn 1914 (MPL 6286, elevations and floor plan, not yet downloaded); line relocated 1913-15.
-//  ERA: as built.
-//  ESTIMATE: size 80 x 24, plate 13 ft, roof form, every opening, room lengths, colours (default gray).
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE:
-//   waiting room 0-22 ft, agent's office 22-34 ft, baggage and express 34-50 ft, freight room 50-80 ft.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side,
-//  track side +y, feet).  SCALE 29 G, 48 O, 87 HO.
+//  MILWAUKEE ROAD - MANNING, IA DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a company plan.
+//  Plan: album sheet 115, built in 1914 (MPL MilwRoad 6286).
+//  Source: MPL MilwRoad 6286, album sheet 115, built in 1914 (company drawing, private reference).
+//  Rev 1 is kept as Notes/Manning_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: the sheet cuts the long freight room short, so its two pairs of doors are placed by eye; the coal room and toilets not drawn; colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms from the plan.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
+//  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-depot(blocks = [[0, 80, 0, 24, 13, 0.55, 3, 3, 0]],
+// a roof that is hipped at its outer end and runs square into the taller roof at the other
+module half_hip(xo, xe, xr, y0, w, eave, rise) if (DEPOT_ROOF) { s = xe > xo ? 1 : -1;
+    paint("roof") hull() { fbox(min(xo, xe), y0, eave, abs(xe - xo), w, 0.6); a = xo + s * w / 2; fbox(min(a, xr), y0 + w / 2 - 0.05, eave + rise * w / 2, abs(xr - a), 0.1, 0.6); }
+    paint("trim") fbox(min(xo, xe), y0, eave - 0.6, abs(xe - xo), w, 0.6); }
+// roof parts written for the drawn direction (left to right seen from the track), turned round with the building
+translate([ft(154.4), 0, 0]) mirror([1, 0, 0]) {
+half_hip(-4.2, 108, 113, -4.2, 32.5, 13.2, 0.49);    // freight and baggage end
+}
+depot(blocks = [[0, 57, 0, 24.1, 15.38, 0.52, 3, 4.2, 0], [57, 97.4, 0, 24.1, 15.3, 0.49, 5, 0, 0], [24.7, 17, -4, 5, 12.8, 0, 5, 0, 0]],
       pavs   = [],
-      wins   = [[5.5, 0, 2.8, 5.5, 3.0], [5.5, 1, 2.8, 5.5, 3.0], [16.5, 0, 2.8, 5.5, 3.0], [16.5, 1, 2.8, 5.5, 3.0], [28.0, 0, 2.8, 5.5, 3.0], [7.199999999999999, 2, 2.8, 5.5, 3.0], [16.799999999999997, 2, 2.8, 5.5, 3.0]],
-      doors  = [[11.0, 1, 3.5, 8, 0], [11.0, 0, 3.5, 8, 0], [42.0, 1, 6, 8, 1], [42.0, 0, 6, 8, 1], [57.5, 1, 8, 8, 2], [57.5, 0, 8, 8, 2], [72.5, 1, 8, 8, 2], [72.5, 0, 8, 8, 2]],
-      bays   = [[28.0, 1, 10, 3]],
-      chims  = [[28.0, 12.0, 22.6], [11.0, 12.0, 22.6]],
-      plat   = [-8, 96, 12, 0.4],
-      rooms  = [[0, 22, 0], [22, 12, 1], [34, 16, 2], [50, 30, 3]]);
+      wins   = [[53.04, 1, 3.3, 6.3, 4.4], [13.26, 1, 3.3, 6.3, 4.4], [6.74, 1, 3.3, 6.3, 4.4], [53.4, 0, 3.3, 6.3, 4.4], [45.4, 0, 3.3, 6.3, 4.4], [19.4, 0, 3.3, 6.3, 4.4], [12.4, 0, 3.3, 6.3, 4.4], [5.4, 0, 3.3, 6.3, 4.4], [37.4, 0, 2.6, 4, 6.4, 2], [28.9, 0, 2.6, 4, 6.4, 2], [6.3, 2, 3.4, 6.3, 4.4], [17.8, 2, 3.4, 6.3, 4.4], [12, 3, 5, 2.2, 8.6, 1]],
+      doors  = [[43.48, 1, 3.4, 8.2, 0], [22.17, 1, 3.4, 8.2, 0], [70.65, 1, 5.6, 8.6, 1, 1], [102.8, 1, 6, 8.6, 1, 1], [137.4, 1, 6, 8.6, 1, 1], [137.4, 0, 6, 8.6, 1, 1], [102.8, 0, 6, 8.6, 1, 1], [74.4, 0, 5.6, 8.6, 1, 1]],
+      bays   = [[32.83, 1, 12.6, 3.4, 0]],
+      chims  = [[57.8, 12, 26.5], [25.8, 12, 28.4]],
+      plat   = [-7.6, 170, 14, 0.4],
+      rooms  = [[0, 24.7, 0], [24.7, 17, 1], [41.7, 15.3, 4]]);

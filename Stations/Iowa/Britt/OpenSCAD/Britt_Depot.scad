@@ -1,21 +1,24 @@
 // =====================================================================
-//  MILWAUKEE ROAD - BRITT, IA DEPOT (unknown (town platted 1878))
-//  Rib Side Works, nightly buildings 2026-12-20 (rerun 21 Dec).  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  Plan: unknown
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.  ERA: as built.
-//  ESTIMATE: size 56 x 24 ft, plate 21 ft, roof, every opening, room lengths, colours.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms: ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
+//  MILWAUKEE ROAD - BRITT, IA DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a photograph.
+//  Plan: none found; shape from the photograph.
+//  Source: University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 13078 (Iowa Heritage) https://www.iowaheritage.org/items/show/13078.
+//  Rev 1 is kept as Notes/Britt_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
 //  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS: default Milwaukee Road light gray body, dark gray trim (no colour photo found)
-depot(blocks = [[0.0, 56, 0, 24, 21, 0.55, 1, 2.5, 0]],
+GABLE_OUT = 3;   // the roof runs this far past the end walls (ESTIMATE)
+depot(blocks = [[0, 64, 0, 24, 14.07, 0.52, 1, 3.6, 0]],
       pavs   = [],
-      wins   = [[30.5, 0, 2.8, 5.5, 3.0], [46.5, 0, 2.8, 5.5, 3.0], [46.5, 1, 2.8, 5.5, 3.0], [52.2, 0, 2.8, 5.5, 3.0], [52.2, 1, 2.8, 5.5, 3.0], [7.2, 2, 2.8, 5.5, 3.0], [16.8, 3, 2.8, 5.5, 3.0]],
-      doors  = [[12.0, 1, 8, 8, 2], [12.0, 0, 8, 8, 2], [40.5, 1, 3.5, 8, 0], [40.5, 0, 3.5, 8, 0]],
-      bays   = [[30.5, 1, 8, 3]],
-      chims  = [[30.5, 12.0, 30.1], [48.4, 12.0, 30.1]],
-      plat   = [-8, 72, 12, 0.4],
-      rooms  = [[0.0, 24.0, 3], [24.0, 13.0, 1], [37.0, 19.0, 0]]);
+      wins   = [[58.05, 1, 2.8, 6.3, 4], [57.06, 0, 2.8, 6.3, 4], [38.91, 0, 2.8, 6.3, 4], [52.55, 1, 2.8, 6.3, 4], [12, 2, 4, 2, 7.6], [5.76, 3, 2.8, 6.3, 4], [18.24, 3, 2.8, 6.3, 4]],
+      doors  = [[47.16, 1, 3, 7.4, 0], [19.52, 1, 6, 7.7, 2], [19.52, 0, 6, 7.7, 2], [12, 3, 3.2, 7.4, 0]],
+      bays   = [[38.91, 1, 9, 2.8]],
+      chims  = [[44.16, 12, 23.71]],
+      plat   = [-8, 78, 12, 0.6],
+      rooms  = [[0, 33.66, 3], [33.66, 10.5, 1], [44.16, 19.84, 0]]);

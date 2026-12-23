@@ -1,21 +1,23 @@
 // =====================================================================
-//  MILWAUKEE ROAD - GARNER, IA DEPOT (unknown)
-//  Rib Side Works, nightly buildings 2026-12-16 (evening run).  FIRST SHAPE MODEL on the shared builder (no plan seen) -
-//  not cut into print sections.  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  KNOWN: The Chicago, Milwaukee & St. Paul platted Garner in 1870 [Wikipedia, Garner, Iowa (web)]; John Maben platted the town on 23 Aug 1870; named for a railroad official living in Chicago [Garner Centennial Book 1970 (web)]
-//  ERA: as built.
-//  ESTIMATE: every size, plate height, roof form unless named in the README, every opening, room lengths, colours (default gray).
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms: ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track,
-//  y = 0 town side, track side +y, feet).  SCALE 29 G, 48 O, 87 HO.
+//  MILWAUKEE ROAD - GARNER, IA DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a photograph.
+//  Plan: none found; shape from the photograph.
+//  Source: University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 13101 (Iowa Heritage) https://www.iowaheritage.org/items/show/13101; University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 13081 (Iowa Heritage) https://www.iowaheritage.org/items/show/13081.
+//  Rev 1 is kept as Notes/Garner_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
+//  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-depot(blocks = [[0, 60, 0, 24, 13, 0.55, 1, 2.5, 0]],
+depot(blocks = [[0, 42, 0, 24, 14.07, 0.52, 0, 3.6, 0]],
       pavs   = [],
-      wins   = [[5.94, 0, 2.8, 5.5, 3.0], [5.94, 1, 2.8, 5.5, 3.0], [16.06, 0, 2.8, 5.5, 3.0], [16.06, 1, 2.8, 5.5, 3.0], [28.0, 0, 2.8, 5.5, 3.0], [7.2, 2, 2.8, 5.5, 3.0], [16.8, 2, 2.8, 5.5, 3.0]],
-      doors  = [[11.0, 1, 3.5, 8, 0], [11.0, 0, 3.5, 8, 0], [47.0, 1, 8, 8, 2], [47.0, 0, 8, 8, 2]],
-      bays   = [[28, 1, 10, 3]],
-      chims  = [[28.0, 12.0, 22.6], [11.0, 12.0, 22.6]],
-      plat   = [-8, 76, 12, 0.4],
-      rooms  = [[0, 22, 0], [22, 12, 1], [34, 26, 3]]);
+      wins   = [[38.09, 1, 2.8, 6.3, 4], [37.44, 0, 2.8, 6.3, 4], [24.48, 0, 2.8, 6.3, 4], [7.2, 3, 2.8, 6.3, 4], [16.8, 3, 2.8, 6.3, 4], [12, 2, 4, 2, 7.6]],
+      doors  = [[31.98, 1, 3, 7.4, 0], [11.59, 1, 6, 7.7, 2], [11.59, 0, 6, 7.7, 2]],
+      bays   = [[24.48, 1, 7.5, 2.8]],
+      chims  = [[28.98, 12, 23.71]],
+      plat   = [-8, 56, 12, 0.6],
+      rooms  = [[0, 19.98, 3], [19.98, 9, 1], [28.98, 13.02, 0]]);

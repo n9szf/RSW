@@ -1,20 +1,24 @@
 // =====================================================================
-//  MILWAUKEE ROAD - NEW ENGLAND, ND DEPOT (about 1910 (MPL drawings dated 1910; railroad arrived 1910))
-//  Rib Side Works, nightly buildings 2026-12-19 (afternoon 50-building run).  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  Plan: CM&StP passenger and freight depot for Faith, SD and New England, ND, 1910, J. A. Lindstraud (MPL 8507-8509)
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.  ERA: as built.
-//  ESTIMATE: size 64 x 24 ft, plate 12.5 ft, roof, every opening, room lengths, colours (default gray).
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms: ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
+//  MILWAUKEE ROAD - NEW ENGLAND, ND DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a company plan.
+//  Plan: drawings B-761 and B-762, Faith and New England, October 1910 (MPL MilwRoad 8507-8509).
+//  Source: MPL MilwRoad 8507-8509, drawings B-761 and B-762, Faith and New England, October 1910 (company drawing, private reference).
+//  Rev 1 is kept as Notes/New_England_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: the office bay is square on the drawing and slanted here; the band of upright boards along the bottom and the shingled gables left off; the agent's four rooms drawn as one; colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms from the plan.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
 //  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-depot(blocks = [[0.0, 64.0, 0, 24.0, 12.5, 0.55, 1, 2.5, 0]],
+GABLE_OUT = 5.4;   // the roof runs this far past the end walls (drawing)
+depot(blocks = [[0, 118, 0, 26, 12.3, 0.538, 1, 3, 0]],
       pavs   = [],
-      wins   = [[5.9, 0, 2.8, 5.5, 3.0], [5.9, 1, 2.8, 5.5, 3.0], [17.7, 0, 2.8, 5.5, 3.0], [17.7, 1, 2.8, 5.5, 3.0], [29.6, 0, 2.8, 5.5, 3.0], [7.199999999999999, 2, 2.8, 5.5, 3.0], [16.799999999999997, 2, 2.8, 5.5, 3.0]],
-      doors  = [[3.0, 1, 3.5, 8, 0], [49.8, 1, 8, 8, 2], [49.8, 0, 8, 8, 2], [12.0, 3, 8, 8, 2]],
-      bays   = [[29.6, 1, 10, 3]],
-      chims  = [[14.2, 12.0, 22.1], [29.6, 12.0, 22.1]],
-      plat   = [-8, 80.0, 12, 0.4],
-      rooms  = [[0.0, 23.6, 0], [23.6, 12.0, 1], [35.6, 28.4, 3]]);
+      wins   = [[110.9, 1, 2.8, 6.4, 3.4], [81.1, 1, 2.8, 6.4, 3.4], [74.3, 1, 2.8, 6.4, 3.4], [111.5, 0, 2.8, 6.4, 3.4], [102.5, 0, 2.8, 6.4, 3.4], [94, 0, 2.8, 6.4, 3.4], [80.5, 0, 2.8, 6.4, 3.4], [72, 0, 2.8, 6.4, 3.4], [7.6, 3, 2.8, 6.4, 3.4], [18, 3, 2.8, 6.4, 3.4], [13, 2, 6, 2, 7.6]],
+      doors  = [[102.3, 1, 3, 7.4, 0], [42.8, 1, 6.6, 7.7, 1], [18.4, 1, 6.3, 7.7, 1], [66.4, 0, 3, 7.4, 0], [41.1, 0, 6.6, 7.7, 1], [15, 0, 6.3, 7.7, 1]],
+      bays   = [[91, 1, 9.3, 3]],
+      chims  = [[98.4, 13, 23.5], [70.5, 13, 23.5]],
+      plat   = [-6, 130, 16, 0.6],
+      rooms  = [[0, 64, 3], [64, 22.3, 5], [86.3, 12.3, 1], [98.6, 19.4, 0]]);

@@ -1,6 +1,6 @@
 // =====================================================================
 //  MR1935_Parlor_G.scad  -  STAND-ALONE KIT FILE   1:29 (G scale)
-//  Milwaukee Road 1935 Hiawatha  -  Parlor
+//  Milwaukee Road 1935 Hiawatha  -  Parlor Ishkoodah - Minnewawa
 //  Created by Tom Fleming, ribsideworks@gmail.com
 //
 //  Everything is in this one file - open it in OpenSCAD (2025 or newer, Manifold) on its own.
@@ -372,7 +372,7 @@ function mr_window_row(start_ft, pitch_ft, n, w_in, h_in, sill_in) =
 // ===================== CAR DATA =====================
 
 // =====================================================================
-//  MR1935_Parlor_lib.scad  -  prototype data: Parlor  (1935 Hiawatha)
+//  MR1935_Parlor_lib.scad  -  prototype data: Parlor Ishkoodah / Minnewawa  (1935 Hiawatha)
 //
 //  Every dimension here is an ESTIMATE until checked against the
 //  diagrams / photos you put in ../drawings/.  Units: prototype feet or
@@ -384,8 +384,8 @@ CAR_NAME  = "Parlor";
 CAR_TRAIN = "1935 Hiawatha";
 
 // ---- body ----
-LEN_FT       = 79;    // over body (end sheet to end sheet)
-WIDTH_FT     = 10;    // over side sheets
+LEN_FT = 79.5;    // over body (end sheet to end sheet)
+WIDTH_FT = 10.08;    // over side sheets
 SIDE_FT      = 7.75;   // bottom of side sill to eave
 ROOF_RISE_FT = 1.85;   // eave to roof peak
 
@@ -398,10 +398,34 @@ SKY_PITCH_IN = 30;     // skytop mullion spacing
 END_DOORS    = true;
 
 // ---- openings ----  window: [x_ft, w_in, h_in, sill_in]  (x from A end, sill above side-sill bottom)
-WINDOWS = [for (w = mr_window_row(8.5, 3.6, 18, 28, 30, 34)) [w[0], w[1], w[2], w[3], 0, 3]];   // arched-top windows, typical of the 1935 cars (Tom 10/6)
+WINDOWS = [
+    [4.6, 26, 25, 38, -1, 3],
+    [12.24, 26, 25, 38, -1, 3],
+    [15.79, 26, 25, 38, -1, 3],
+    [11.1, 26, 25, 38, 1, 3],
+    [14.5, 26, 25, 38, 1, 3],
+    [22.03, 26, 25, 38, 0, 3],
+    [25.51, 26, 25, 38, 0, 3],
+    [28.98, 26, 25, 38, 0, 3],
+    [32.45, 26, 25, 38, 0, 3],
+    [35.93, 26, 25, 38, 0, 3],
+    [39.41, 26, 25, 38, 0, 3],
+    [42.88, 26, 25, 38, 0, 3],
+    [46.36, 26, 25, 38, 0, 3],
+    [49.83, 26, 25, 38, 0, 3],
+    [53.31, 26, 25, 38, 0, 3],
+    [56.78, 26, 25, 38, 0, 3],
+    [60.26, 26, 25, 38, 0, 3],
+    [67.72, 26, 16, 47, -1],
+    [66.86, 26, 25, 38, 1, 3],
+    [74, 26, 25, 38, 1, 3]
+];
 DOME_WINDOWS = [];
 // door: [x_ft, w_in, h_in, sill_in]
-DOORS = [[2, 26, 80, 6]];
+DOORS = [
+    [1.75, 30, 80, 6],
+    [77.75, 30, 80, 6]
+];
 
 // ---- side treatment ----
 FLUTES         = "none";   // "none" | "groove" (1937 fluting) | "rib" (1938 Kuhler)
@@ -420,21 +444,24 @@ DOME_RISE_FT  = 0;
 DOME_SLOPE_FT = 6;
 
 // ---- removable roof ----  (lip, magnet size and LED options: common/mr_config.scad)
-MAGNET_X_FT = [5, 39, 74];   // magnet pairs, placed on window piers
+MAGNET_X_FT = [17.25, 40.85, 63.6];   // magnet pairs, placed on window piers
 
 // ---- interior ----  zone types: see common/mr_interior.scad
 INTERIOR = true;
 INTERIOR_ZONES = [
-    ["bulkhead", 4.5],
-    ["parlor", 5, 68],
-    ["toilet", 68, 74.6],   // lengthened 10/6 so the lighting-pack tray fits (no drawing for this car yet)
-    ["bulkhead", 75.5]
+    ["bulkhead", 3.5],
+    ["toilet", 4, 19],
+    ["bulkhead", 19.2],
+    ["parlor", 19.5, 63.4],
+    ["bulkhead", 63.7],
+    ["toilet", 64, 75.8],
+    ["bulkhead", 76]
 ];
 
 // ---- running gear ----  (truck designs: ../../../Trucks/)
 TRUCK_AXLES        = 2;
 TRUCK_WHEELBASE_FT = 8;   // Milwaukee Magazine May 1947: the 1947 truck cut the wheelbase "from 8 feet to 7 feet"
-TRUCK_CENTERS_FT   = [10, 69];
+TRUCK_CENTERS_FT = [11.5, 68];
 
 // ---- printing ----
 BODY_JOINTS_FT = [];   // [] = automatic from bed size; or e.g. [26.5, 52.5] to land on window piers
@@ -584,11 +611,22 @@ PLAT_SKIRT_IN = 0;
 
 TRUCK4_STYLE = "1938";   // 1938 Hiawatha truck (RME March 1939) - used for all pre-1947 cars until earlier truck drawings turn up
 
+// ---- Parlor Ishkoodah and Minnewawa (TDQ-1012, Tom 12/22) ----
+// Rebuilt 12/22 from the 02 Coach data: the two 1935 parlors were coaches converted in May 1935 (probably 4422 and 4431,
+// TDQ-1013), so body, windows, vestibules (both ends), trucks and drip caps are the coach's (Speedliners p. 43, IMG_6206).
+// Inside: 22 parlor chairs in the main room, men's lounge at the north (A) end and women's lounge at the south (B) end.
+// The rest of this file is the coach's data.
 
-// roof drip cap, added spring 1935 (Speedliners p. 40; Tom 12/22, TDQ-1011) - from the vestibule to the B end (placeholder body, TDQ-1012)
+// ---- Shops book (Hiawatha - Nothing Faster on Rails, Milwaukee Shops Inc. 2014) - applied 10/6 ----
+// Luxury-lounge coaches 4401-4440 (built 1934), drawing p. 143 (IMG_5177): body 79 ft 6 in, truck centres 11 ft 6 in from each end, 10 ft 1 in wide;
+// VESTIBULE AT BOTH ENDS (3 ft 6 in each); men's lounge end 15 ft 8 in, passenger compartment 44 ft 5 5/8 in seating 48, women's lounge 12 ft 3 7/16 in.
+// Windows are arched-top on the real car (drawn as plain 26 x 25 in openings); 13 in piers, 2 ft 4 1/2 in sash centres in pairs per the drawing.
+
+
+// roof drip cap, added spring 1935 (Speedliners p. 40; Tom 12/22, TDQ-1011) - between the vestibules (doors at 1.75 and 77.75 ft)
 DRIP_CAP   = true;
-DRIP_X0_FT = 3.2;
-DRIP_X1_FT = 78.5;
+DRIP_X0_FT = 3.0;
+DRIP_X1_FT = 76.5;
 
 
 // ===================== SHARED CODE =====================

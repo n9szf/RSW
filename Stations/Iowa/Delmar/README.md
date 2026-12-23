@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-16 by the nightly buildings task (evening run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+## Rev 2, 23 December 2026
+**Evidence: from photographs and the National Register nomination.**
+- Four photographs of the 1990s, one of each corner, were compared with the first model. Redrawn: long low hip roof over the whole 98 ft with a steep flared hip rising over the west (passenger) end, 5 ft eaves on slanting braces, vertical boards below the windows, transoms, bay with a door just west of it, two freight doors a side, wide east door (shown as before it was closed), ridge cresting (long gone, named in the nomination).
+- The depot is on the south side of the track, so the freight end is on the left seen from the track. The first model had it on the left too, but with a low roof and evenly spaced openings.
+- Openings and roof heights are measured from the photographs by perspective, good to about 2 ft along the walls.
+- Colours: gold over maroon with a maroon roof, as the museum is painted today. Earlier colours not known.
+- ESTIMATE: partitions, furniture.
+- Seen from the track the left-hand end is X = 0 in the file. The version before is kept as Notes / Delmar_Depot_rev1.scad. New viewer picture: Processed, station_pictures_iowa4_2026-12-23.py.
+
 ## Built
 c.1905 (moved 1914 to new concrete foundation when tracks were relocated and double-tracked). Plan: Milwaukee 'Maiden' standard plan (NRHP); 1914 drawing No. A750. Modelled as built.
 
@@ -24,7 +33,7 @@ Delmar began as a junction: two railroads laid their track into town on the same
 Town: Delmar was incorporated in 1876; rowdy railroad workers led the town to build a sandstone jail, the 'calaboose', finished in October 1878. (City of Delmar web site https://delmariowa.com/ (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms: rooms named in the NRHP nomination (west waiting room, hall, agent's office with bay, east waiting room, freight room at the east end); lengths ESTIMATE: waiting room 0-18 ft, hall / store 18-22 ft, agent office 22-34 ft, waiting room 34-52 ft.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms: rooms named in the NRHP nomination (west waiting room, hall, agent's office with bay, east waiting room, freight room at the east end); lengths ESTIMATE: from the west end, waiting room, office with the hall behind it, waiting room, freight room from 52 ft.
 Interior notes from sources: 12 ft ceilings; passenger rooms beaded board floor to ceiling, wider tongue-and-groove on ceilings; molding around rooms at about 5 ft; freight room horizontal boards, unfinished ceiling; 2 1/2 in floor boards; indoor plumbing never installed (NRHP).
 Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
 
@@ -43,6 +52,7 @@ Company documents first, then government records, then web (marked).
 - MPL item: 5651 - Engineering Dept employee applications 1913-1916 p.9
 
 ## Photos (not downloaded - links only)
+- https://www.historic-structures.com/ia/delmar/images/cmsppdd001.jpg (to 004) | National Register photographs, 1990s, large
 - https://npgallery.nps.gov/AssetDetail/75c88a69-5cb1-43f0-a294-e2bf19d445d1 | NRHP nomination photos c.1996 | NPS, probably public domain (check)
 - https://towns-and-nature.blogspot.com/2023/11/delmar-ia-museummilwaukee-depot.html | 2023 | blog, rights not stated
 
@@ -50,9 +60,9 @@ Company documents first, then government records, then web (marked).
 Delmar Railroad Depot Museum - none found (https://delmariowa.com/). Not emailed - no address published by the society itself.
 
 ## Files
-- OpenSCAD / Delmar_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections. Colours via PAINTS (default gray).
+- OpenSCAD / Delmar_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections. Colours via PAINTS (gold and maroon).
 - Notes / Book page - Delmar.md, Notes / Story.json (viewer)
 - Renders and GLB: aurora job nightly_buildings_1216c (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Delmar_Depot.glb, viewer picture Blender / Renders / Fleet / Delmar_Depot.png).
 
 ## Open question
-What colours was the Delmar depot painted, and are the 1905/1914 drawings at MPL?
+Earlier colours. No Delmar sheet is in the album index; the 1914 drawing A-750 has not been found.

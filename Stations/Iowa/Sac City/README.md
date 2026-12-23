@@ -2,6 +2,18 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task (afternoon 50-building test run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+## Rev 4, 23 December 2026
+- AS_BUILT = false now also draws the dark band below the windows seen in the photograph; REVERSED switches the end-for-end turn. As built, the model is unchanged. The version before is kept as Notes / Sac_City_Depot_rev3.scad.
+
+## Rev 3, 23 December 2026
+**Evidence: from a company plan and a photograph.**
+- Redrawn from album sheet 129 (MPL MilwRoad 6300): flared hip roof with an upright gable at each end, a third gable on the town side, ridge cresting, and an eight-sided turret with a bell-shaped roof standing on the office bay (it was a plain square one).
+- Openings, eave brackets, chimneys and roof lines scaled from the elevations; the baggage room's town side has a high window, not a door. Rooms from the plan, with the passage along the town wall, the ticket counter and the stove between office and women's room.
+- AS_BUILT = false leaves off the turret, town-side gable and cresting.
+- The Koob photograph (1940s-50s cars, 159 px wide) confirms the plan: end gable with paired windows, two windows in the end, chimneys. It shows the waiting room end on the left with the town side to its right, so the building stood end for end the other way from the sheet, and the model is turned to match. By then the turret, the town-side gable and the cresting were gone.
+- In the photograph the walls are light with a dark band below the windows; the model keeps the default gray.
+- The model is as built; set AS_BUILT = false for the later look. The version before is kept as Notes / Sac_City_Depot_rev2.scad.
+
 ## Built
 about 1900 (line opened 1899; MPL standard plan dated 1900 lists Sac City). Plan: Milwaukee standard 24 x 64 ft depot, J. U. Nettenstrom, 1900 (MPL 6300), also built at Rockwell City and Storm Lake. Modelled as built.
 
@@ -21,12 +33,11 @@ Sac City already had a Chicago & North Western line when the Milwaukee Road buil
 Town: Sac City was platted in 1855 and named for the Sac (Sauk) people. (Wikipedia, Sac City, Iowa https://en.wikipedia.org/wiki/Sac_City,_IA)
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms from the plan, x = 0 at the right-hand end seen from the track: baggage room 0-17 ft, women's waiting room 17-35 ft, office 35-47.5 ft, men's waiting room 47.5-64 ft.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms from the plan, from the left-hand end seen from the track: baggage room, women's waiting room, office, men's waiting room.
 Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
 
 ## ESTIMATE
-Rev 2, 22 Dec 2026: rebuilt from album sheet 129 (MPL 6300), with the turret; the first version was a guessed shape.
-Town side, baggage-room end, colours (default gray). The turret is drawn square; the raised upper roof with its gable windows and the cresting are left off.
+Width, face and windows of the town-side gable (the sheet shows it only from the side); heights of the baggage room's town and end windows; town-side brackets; colours; loose furniture.
 
 ## Sources
 Company documents first, then government records, then web (marked).
@@ -53,4 +64,4 @@ Sac City Museum (City of Sac City) (https://saccity.city/museum/). Contact: phon
 - Renders and GLB: aurora job nightly_buildings_1219pm (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Sac_City_Depot.glb, viewer picture Blender / Renders / Fleet / Sac_City_Depot.png).
 
 ## Open question
-Date the depot closed or was removed, and confirm it was the 24 x 64 plan.
+Date the depot closed or was removed. (That it was the 24 x 64 plan is confirmed by the photograph, 23 Dec 2026.)

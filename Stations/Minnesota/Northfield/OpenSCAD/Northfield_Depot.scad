@@ -1,20 +1,23 @@
 // =====================================================================
-//  MILWAUKEE ROAD - NORTHFIELD, MN DEPOT (1888 (after the April 1888 fire; some say 1889))
-//  Rib Side Works, nightly buildings 2026-12-18.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  Plan: unknown standard; joint Milwaukee and Rock Island; brick, wide overhanging roof
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.  ERA: as built.
-//  ESTIMATE: size 64 x 24 ft, plate 13 ft, hip roof, every opening, room lengths, colours (default brick).
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms: room LIST from Carleton campus history and KYMN (men's and women's waiting rooms, office in the bay, baggage room); order and sizes ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
+//  MILWAUKEE ROAD - NORTHFIELD, MN DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a photograph.
+//  Plan: none found; shape from the photograph.
+//  Source: MPL MilwRoad 7413, ICC valuation photograph, about 1918.
+//  Rev 1 is kept as Notes/Northfield_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
 //  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-depot(blocks = [[0, 64, 0, 24, 13, 0.5, 0, 6, 2]],
+depot(blocks = [[0, 60, 0, 28, 17.3, 0.52, 3, 7.5, 2]],
       pavs   = [],
-      wins   = [[4.5, 0, 2.8, 5.5, 3.0], [4.5, 1, 2.8, 5.5, 3.0], [13.5, 0, 2.8, 5.5, 3.0], [13.5, 1, 2.8, 5.5, 3.0], [24.0, 0, 2.8, 5.5, 3.0], [34.0, 0, 2.8, 5.5, 3.0], [34.0, 1, 2.8, 5.5, 3.0], [42.0, 0, 2.8, 5.5, 3.0], [42.0, 1, 2.8, 5.5, 3.0], [7.199999999999999, 2, 2.8, 5.5, 3.0], [16.799999999999997, 2, 2.8, 5.5, 3.0]],
-      doors  = [[4, 1, 3.5, 8, 0], [4, 0, 3.5, 8, 0], [34, 1, 3.5, 8, 0], [34, 0, 3.5, 8, 0], [55.0, 1, 6, 8, 1], [55.0, 0, 6, 8, 1]],
-      bays   = [[24.0, 1, 10, 3]],
-      chims  = [[9.0, 12.0, 21.5], [24.0, 12.0, 21.5]],
-      plat   = [-8, 80, 12, 0.4],
-      rooms  = [[0, 18, 0], [18, 12, 1], [30, 16, 4], [46, 18, 2]]);
+      wins   = [[54, 1, 3, 5.8, 4.6], [18, 1, 3, 5.8, 4.6], [8, 1, 3, 5.8, 4.6], [34.5, 1, 3, 5.8, 4.6], [53, 0, 3, 5.8, 4.6], [42, 0, 3, 5.8, 4.6], [30, 0, 3, 5.8, 4.6], [18, 0, 3, 5.8, 4.6], [7, 0, 3, 5.8, 4.6], [8, 3, 3, 5.8, 4.6], [20, 3, 3, 5.8, 4.6], [8, 2, 3, 5.8, 4.6]],
+      doors  = [[43, 1, 3.2, 7.8, 0], [24, 1, 3.2, 7.8, 0], [18, 2, 5.6, 7.8, 1]],
+      bays   = [],
+      chims  = [[29, 14, 33]],
+      plat   = [-10, 80, 16, 0.6],
+      rooms  = [[0, 10, 2], [10, 18, 4], [28, 11, 1], [39, 21, 0]]);

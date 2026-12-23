@@ -1,21 +1,24 @@
 // =====================================================================
-//  MILWAUKEE ROAD - PRESTON, IA DEPOT (1884-1890 (company drawing dated 1884; 1890))
-//  Rib Side Works, nightly buildings 2026-12-16 (evening run).  FIRST SHAPE MODEL on the shared builder (no plan seen) -
-//  not cut into print sections.  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  KNOWN: Preston got its start in 1870 after the railroad was built through the area [Wikipedia, Preston, Iowa (web)]; Named for founder I. M. Preston [Wikipedia (web)]
-//  ERA: as built.
-//  ESTIMATE: heights, plate height, roof form unless named in the README, every opening, room lengths, colours (default gray).
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms: ESTIMATE (MPL has a 24 x 80 "Ottumwa Line" station drawing used at Preston; plan not seen).
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track,
-//  y = 0 town side, track side +y, feet).  SCALE 29 G, 48 O, 87 HO.
+//  MILWAUKEE ROAD - PRESTON, IA DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a company plan.
+//  Plan: "24 ft by 80 ft Station, Ottumwa Line", marked Preston, 20 August 1890 (MPL MilwRoad 9024).
+//  Source: MPL MilwRoad 9024, "24 ft by 80 ft Station, Ottumwa Line", marked Preston, 20 August 1890 (company drawing, private reference).
+//  Rev 1 is kept as Notes/Preston_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: the sheet shows the track side and the freight end only, so the town side, the passenger end and all the rooms are estimates; the office bay is square on the drawing; the iron-pattern brackets and the ramp left off; colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms from the plan.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
+//  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-depot(blocks = [[0, 80, 0, 24, 13, 0.55, 1, 2.5, 0]],
+GABLE_OUT = 3;   // the roof runs this far past the end walls (drawing)
+depot(blocks = [[0, 80, 0, 24, 14.9, 0.58, 1, 3.4, 0]],
       pavs   = [],
-      wins   = [[5.94, 0, 2.8, 5.5, 3.0], [5.94, 1, 2.8, 5.5, 3.0], [16.06, 0, 2.8, 5.5, 3.0], [16.06, 1, 2.8, 5.5, 3.0], [28.0, 0, 2.8, 5.5, 3.0], [40.0, 0, 2.8, 5.5, 3.0], [7.2, 2, 2.8, 5.5, 3.0], [16.8, 2, 2.8, 5.5, 3.0]],
-      doors  = [[11.0, 1, 3.5, 8, 0], [11.0, 0, 3.5, 8, 0], [40.0, 1, 5, 8, 1], [63.0, 1, 8, 8, 2], [63.0, 0, 8, 8, 2]],
-      bays   = [[28, 1, 10, 3]],
-      chims  = [[28.0, 12.0, 22.6], [11.0, 12.0, 22.6]],
-      plat   = [-8, 96, 12, 0.4],
-      rooms  = [[0, 22, 0], [22, 12, 1], [34, 12, 2], [46, 34, 3]]);
+      wins   = [[71.05, 1, 3.6, 7, 3.2], [74, 0, 3.6, 7, 3.2], [63, 0, 3.6, 7, 3.2], [42, 0, 3.6, 7, 3.2], [7, 3, 3.4, 7, 3.2], [17, 3, 3.4, 7, 3.2]],
+      doors  = [[61.39, 1, 3.4, 8.4, 0], [39.93, 1, 5.6, 8.6, 2], [12, 2, 6, 8.6, 2], [39.93, 0, 5.6, 8.6, 2]],
+      bays   = [[50.7, 1, 11, 2.4]],
+      chims  = [[56.8, 12, 25]],
+      plat   = [-8, 96, 14, 0.4],
+      rooms  = [[0, 44, 3], [44, 13, 1], [57, 23, 0]]);

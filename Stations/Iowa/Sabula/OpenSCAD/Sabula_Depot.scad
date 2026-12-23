@@ -1,33 +1,28 @@
 // =====================================================================
 //  MILWAUKEE ROAD - SABULA, IA DEPOT
-//  Rib Side Works, batch of 75 stations, 2026-12-22.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: guessed.  Built: unknown.
-//  Plan: none found.
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a photograph.
+//  Plan: none found; shape from the photograph.
+//  Source: University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 13310 (Iowa Heritage) https://www.iowaheritage.org/items/show/13310.
+//  Rev 1 is kept as Notes/Sabula_Depot_rev1.scad.
 //  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: Size, wall height, roof shape, material, every opening, room layout and colours are guesses.
+//  ESTIMATE: every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours.
 //  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
 //  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
-// the office bay stops under the eave (the shared builder's bay runs up through a sloping eave)
-BAY_TOP = 11;
-module bay(B, x, side, w, d, plate, sid) {
-    yb = side == 1 ? B[2] + B[3] : B[2];  s = side == 1 ? 1 : -1;  f = w - 1.4 * d;  gh = min(5.5, BAY_TOP - 0.8 - FLOOR - 2.8);
-    pts = [[-w / 2, 0], [w / 2, 0], [f / 2, s * d], [-f / 2, s * d]];
-    wall_paint(sid) translate([ft(x), ft(yb), ft(0.5)]) linear_extrude(ft(BAY_TOP - 0.5)) polygon([for (p = pts) [ft(p[0]), ft(p[1])]]);
-    for (z = [FLOOR + 2.8]) translate([ft(x), ft(yb + s * d), 0]) rotate([90, 0, side == 1 ? 180 : 0]) translate([-ft(f / 2 - 0.4), ft(z), 0]) {
-        paint("glass") cube([ft(f - 0.8), ft(gh), ft(0.08)]);
-        paint("sash") { for (q = [0, (f - 0.8) / 2 - 0.1, f - 1]) translate([ft(q), 0, 0]) cube([ft(0.2), ft(gh), ft(0.2)]);
-                        for (q = [-0.25, gh / 2, gh]) translate([0, ft(q), 0]) cube([ft(f - 0.8), ft(0.25), ft(0.2)]); } }
-}
-depot(blocks = [[0, 56, 0, 24, 13.3, 0.6, 1, 3, 0]],
+GABLE_OUT = 2.6;   // the roof runs this far past the end walls (ESTIMATE)
+// the sloping roof over the office bay
+module bay_roof(x, y, w, d, z) if (DEPOT_ROOF) paint("roof") hull() { fbox(x - w / 2 - 0.5, y, z, w + 1, 0.1, 0.3); f = w - 1.4 * d;
+    fbox(x - f / 2 - 0.7, y + d + 0.5, z, f + 1.4, 0.1, 0.3); fbox(x - w / 2, y, z + 0.45 * d, w, 0.1, 0.3); }
+bay_roof(25, 26, 10, 3, 11.3);
+depot(blocks = [[0, 50, 0, 26, 21.67, 0.56, 1, 2.8, 0], [18.5, 13, 13, 13, 11.6, 0, 5, 0, 4]],
       pavs   = [],
-      wins   = [[7.11, 0, 2.8, 5.5, 4], [7.11, 1, 2.8, 5.5, 4], [23.42, 0, 2.8, 5.5, 4], [7.2, 2, 2.8, 5.5, 4], [16.8, 2, 2.8, 5.5, 4], [12, 3, 2.8, 2.5, 7]],
-      doors  = [[14.92, 0, 3.5, 8, 0], [14.92, 1, 3.5, 8, 0], [42.46, 0, 8, 8, 2], [42.46, 1, 8, 8, 2]],
-      bays   = [[23.42, 1, 9, 3]],
-      chims  = [[8.96, 12, 24], [23.42, 12, 24]],
-      plat   = [-8, 72, 12, 0.4],
-      rooms  = [[0, 17.92, 0], [17.92, 11, 1], [28.92, 27.08, 3]]);
+      wins   = [[46, 1, 2.8, 6.3, 3.9], [7, 1, 2.8, 6.3, 3.9], [43, 0, 2.8, 5, 14], [43, 1, 2.8, 5, 14], [30, 0, 2.8, 5, 14], [30, 1, 2.8, 5, 14], [17, 0, 2.8, 5, 14], [17, 1, 2.8, 5, 14], [6, 0, 2.8, 5, 14], [6, 1, 2.8, 5, 14], [43, 0, 2.8, 6.3, 3.9], [30, 0, 2.8, 6.3, 3.9], [6, 0, 2.8, 6.3, 3.9], [7.02, 3, 2.8, 6.3, 3.9], [7.02, 3, 2.8, 5, 14], [18.98, 3, 2.8, 6.3, 3.9], [18.98, 3, 2.8, 5, 14], [7.8, 2, 2.8, 5, 14], [18.2, 2, 2.8, 5, 14]],
+      doors  = [[36.5, 1, 3, 7.4, 0], [13, 2, 6, 7.7, 2], [17, 0, 3, 7.4, 0]],
+      bays   = [[25, 1, 10, 3, 1]],
+      chims  = [[29, 13, 32.28]],
+      plat   = [-8, 64, 12, 0.5],
+      rooms  = [[0, 19, 3], [19, 12, 1], [31, 19, 0]]);

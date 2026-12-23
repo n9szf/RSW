@@ -1,27 +1,24 @@
 // =====================================================================
-//  MILWAUKEE ROAD - COLOGNE, MN DEPOT (first depot 1872 (Carver County Historical Society))
-//  Rib Side Works, nightly buildings 2026-12-20 (rerun 21 Dec).  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  Plan: unknown; MPL 7430 depot photo to see
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.  ERA: as built.
-//  PHOTO (Carver County Historical Society, email 22 Dec 2026, date of picture not given): one-storey
-//   frame depot, narrow clapboard siding, light paint, gable roof with the ridge along the track
-//   (pitch about 6.5 in 12 - fits 0.55), short eaves; the x-max (waiting-room) end has THREE 2-over-2
-//   windows (were one), the COLOGNE name board and a Railway Express Agency sign; train-order signal
-//   at the track-side corner of that end; no chimney near that end (the one at x 41.6 removed).
-//   End width by window count scales to about 22-24 ft - 24 kept.
-//  ESTIMATE: length 48 ft, width 24 ft, plate 12.5 ft, the other openings, room lengths, colours (light gray kept).
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms: ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
+//  MILWAUKEE ROAD - COLOGNE, MN DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a photograph.
+//  Plan: none found; shape from the photograph.
+//  Source: MPL MilwRoad 7430, ICC valuation photograph, 1918.
+//  Rev 1 is kept as Notes/Cologne_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: every size, room lengths, the exact places of the openings, the town side, and the colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
 //  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS: default Milwaukee Road light gray body, dark gray trim (no colour photo found)
-depot(blocks = [[0.0, 48, 0, 24, 12.5, 0.55, 1, 2.5, 0]],
+GABLE_OUT = 3;   // the roof runs this far past the end walls (ESTIMATE)
+depot(blocks = [[0, 56, 0, 24, 14.07, 0.52, 1, 3.6, 0]],
       pavs   = [],
-      wins   = [[26.0, 0, 2.8, 5.5, 3.0], [40.0, 0, 2.8, 5.5, 3.0], [40.0, 1, 2.8, 5.5, 3.0], [44.8, 0, 2.8, 5.5, 3.0], [44.8, 1, 2.8, 5.5, 3.0], [7.2, 2, 2.8, 5.5, 3.0], [5.0, 3, 2.8, 5.5, 3.0], [12.0, 3, 2.8, 5.5, 3.0], [19.0, 3, 2.8, 5.5, 3.0]],   // x-max end: three windows (CCHS photo)
-      doors  = [[10.0, 1, 8, 8, 2], [10.0, 0, 8, 8, 2], [35.5, 1, 3.5, 8, 0], [35.5, 0, 3.5, 8, 0]],
-      bays   = [[26.0, 1, 8, 3]],
-      chims  = [[26.0, 12.0, 21.6]],   // ESTIMATE; none near the x-max end (CCHS photo)
-      plat   = [-8, 64, 12, 0.4],
-      rooms  = [[0.0, 20.0, 3], [20.0, 12.0, 1], [32.0, 16.0, 0]]);
+      wins   = [[5.21, 1, 2.8, 6.3, 4], [6.08, 0, 2.8, 6.3, 4], [22.61, 0, 2.8, 6.3, 4], [7.2, 2, 2.8, 6.3, 4], [16.8, 2, 2.8, 6.3, 4], [12, 3, 4, 2, 7.6]],
+      doors  = [[14.36, 1, 3, 7.4, 0], [39.68, 1, 6, 7.7, 2], [39.68, 0, 6, 7.7, 2]],
+      bays   = [[22.61, 1, 9, 2.8]],
+      chims  = [[17.36, 12, 23.71]],
+      plat   = [-6, 70, 12, 0.6],
+      rooms  = [[0, 17.36, 0], [17.36, 10.5, 1], [27.86, 28.14, 3]]);

@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-16 by the nightly buildings task (second run of the day); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+## Rev 2, 23 December 2026
+**Evidence: from a company plan of its near twin and photographs.**
+- Adel, Iowa: drawing A-7138, 23 April 1906, album sheet 60 (MPL MilwRoad 6233). The nomination says Jefferson was built from the same plan, but shorter and with fancier windows.
+- Redrawn: square bays front and back under shingled cross gables, wide eaves on notched brackets, pavilion on round columns at the north end, office, passage and toilets as at Adel.
+- Size: width 24 ft 6 in and pavilion 27 ft 6 in x 24 ft from the nomination; its length is garbled in the scan ("12 ft 6 in"). 62 ft 6 in enclosed fits the 1992 photographs.
+- Colours: gold over maroon-brown with cream trim, from a photograph of the restored depot. Original colours not known.
+- ESTIMATE: length, south end, baggage room partitions, furniture. The pavilion columns are as restored; the originals are only remembered as round.
+- Seen from the track the left-hand end is X = 0 in the file. The version before is kept as Notes / Jefferson_Depot_rev1.scad. New viewer picture: Processed, station_pictures_iowa4_2026-12-23.py.
+
 ## Built
 about 1906-1909 (on the August 1909 Sanborn map). Modelled as built.
 
@@ -17,7 +26,7 @@ The line through Jefferson began as the narrow-gauge Wabash "High Bridge Route" 
 Town: Jefferson lies on the Lincoln Highway; the depot stands on East Lincoln Way. (NRHP nomination 93000326)
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (from description (NRHP 1994), lengths ESTIMATE): waiting room 0-20 ft, agent's office 20-32 ft, women's waiting room 32-48 ft, baggage and express 48-66 ft. Benches, stove, ticket counter and case, agent's desk at the bay, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms from the Adel plan and the nomination, from the south end: baggage and coal, waiting room, office with the passage and toilets behind it, waiting room, open pavilion. Benches, stove, ticket counter and case, agent's desk at the bay, safe, freight scale, crates, baggage cart from the shared builder.
 
 ## Sources
 Company documents first, then government records, then web (marked).
@@ -32,12 +41,13 @@ Company documents first, then government records, then web (marked).
 Greene County Historical Society - no contact found
 
 ## Files
-- OpenSCAD / Jefferson_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections. Colours via PAINTS (default gray).
+- OpenSCAD / Jefferson_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections. Colours via PAINTS (gold and maroon-brown).
 - Notes / Book page - Jefferson.md, Notes / Story.json (viewer)
 - Renders and GLB: aurora job nightly_buildings_1216b (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Jefferson_Depot.glb, viewer picture Blender / Renders / Fleet / Jefferson_Depot.png).
 
-## Estimates in the model
-ESTIMATE: main body length 66 (NRHP gives width 24.5 and pavilion 27.5 x 24), plate 13 ft, every opening, room lengths, colours (default gray).
+## Photos (not downloaded - links only)
+- https://npgallery.nps.gov/pdfhost/docs/nrhp/photos/93000326.pdf | July 1992, all sides and rooms
+- experiencejeffersoniowa.com | the restored depot in colour
 
 ## Open question
-Full dimensions and room lengths (NRHP size looks like a typo) - get the Adel 1906 standard plan or Sanborn 1909 footprint.
+The exact length (a tape measure on a visit would settle it; the depot stands).

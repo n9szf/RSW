@@ -1,20 +1,23 @@
 // =====================================================================
-//  MILWAUKEE ROAD - AKRON, IA DEPOT (unknown - town incorporated 1882 on the Milwaukee's Sioux City-Canton line along the Big Sioux)
-//  Rib Side Works, nightly buildings 2026-12-19 (afternoon 50-building run).  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  Plan: none found - probably a Milwaukee standard frame combination depot
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.  ERA: as built.
-//  ESTIMATE: size 60 x 24 ft, plate 12.5 ft, roof, every opening, room lengths, colours (default gray).
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms: ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
+//  MILWAUKEE ROAD - AKRON, IA DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a photograph.
+//  Plan: none found; shape from the photograph.
+//  Source: University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 14928 (Iowa Heritage) https://www.iowaheritage.org/items/show/14928.
+//  Rev 1 is kept as Notes/Akron_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
 //  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-depot(blocks = [[0.0, 60.0, 0, 24.0, 12.5, 0.5, 0, 2.5, 0]],
+depot(blocks = [[0, 60, 0, 24, 14.07, 0.52, 0, 3.6, 0]],
       pavs   = [],
-      wins   = [[5.5, 0, 2.8, 5.5, 3.0], [5.5, 1, 2.8, 5.5, 3.0], [16.4, 0, 2.8, 5.5, 3.0], [16.4, 1, 2.8, 5.5, 3.0], [27.8, 0, 2.8, 5.5, 3.0], [7.199999999999999, 2, 2.8, 5.5, 3.0], [16.799999999999997, 2, 2.8, 5.5, 3.0]],
-      doors  = [[3.0, 1, 3.5, 8, 0], [46.9, 1, 8, 8, 2], [46.9, 0, 8, 8, 2], [12.0, 3, 8, 8, 2]],
-      bays   = [[27.8, 1, 10, 3]],
-      chims  = [[13.1, 12.0, 21.5], [27.8, 12.0, 21.5]],
-      plat   = [-8, 76.0, 12, 0.4],
-      rooms  = [[0.0, 21.8, 0], [21.8, 12.0, 1], [33.8, 26.2, 3]]);
+      wins   = [[54.42, 1, 2.8, 6.3, 4], [53.49, 0, 2.8, 6.3, 4], [36.15, 0, 2.8, 6.3, 4], [48.92, 1, 2.8, 6.3, 4], [7.2, 3, 2.8, 6.3, 4], [16.8, 3, 2.8, 6.3, 4], [12, 2, 4, 2, 7.6]],
+      doors  = [[44.4, 1, 3, 7.4, 0], [17.92, 1, 6, 7.7, 2], [17.92, 0, 6, 7.7, 2]],
+      bays   = [[36.15, 1, 9, 2.8]],
+      chims  = [[41.4, 12, 23.71]],
+      plat   = [-8, 74, 12, 0.6],
+      rooms  = [[0, 30.9, 3], [30.9, 10.5, 1], [41.4, 18.6, 0]]);

@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-16 by the nightly buildings task (evening run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+## Rev 2, 23 December 2026
+**Evidence: from photographs and the National Register nomination.**
+- The first model had the two parts the wrong way round. The 1913 addition, 24 x 48 ft with a hip roof, is the waiting room end with the bay (south); the narrower, lower part of 1874, 20 x 60 ft, is the freight end (north). Photographs of 1974 show both long sides, one of about 1950 the north end.
+- Openings measured from the photographs by perspective, good to about 2 ft along the walls; 8 ft windows, 14 ft ceilings and 3 ft eaves from the nomination. Iron ventilator and two chimneys on the ridge.
+- Colours: the 1950 photograph shows light walls over a dark band; drawn in the default grays.
+- ESTIMATE: roof heights, partitions, furniture.
+- The body shows the depot after 1913; before that only the 20 x 60 ft part stood.
+- Seen from the track the left-hand end is X = 0 in the file. The version before is kept as Notes / Fayette_Depot_rev1.scad. New viewer picture: Processed, station_pictures_iowa4_2026-12-23.py.
+
 ## Built
 1874 (24' x 48' addition 1913). Plan: unknown; combination passenger and freight depot. Modelled as built.
 
@@ -25,7 +34,7 @@ The Milwaukee reached Fayette in 1874 and built a one-storey frame depot for pas
 Town: Robert Alexander, a hatter and hotel owner from Indiana, homesteaded near Fayette in 1849; the depot was built on his land. (NRHP nomination, CM StP&P Railroad Company Depot, Fayette (78001219) (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms: rooms named in the NRHP nomination (waiting rooms, office with bay, passageway, baggage room, freight house in the 1913 addition); lengths ESTIMATE: waiting room 0-24 ft, agent office 24-34 ft, hall / store 34-38 ft, baggage / express 38-60 ft.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms: rooms named in the NRHP nomination (waiting rooms, office with bay, passageway, baggage room, freight house in the 1913 addition); lengths ESTIMATE: from the south end, waiting room, second waiting room, office at the bay with the passage behind it, baggage room, freight room.
 Interior notes from sources: Waiting rooms, office and passageway lined with varnished yellow pine boards; original maple floors there, wide plank floor in freight house; 14 ft ceilings; two chimneys serving three wood stoves; twelve large 8 ft windows; two track-side doors; three wide freight doors (one sliding, two pulley lift).
 Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
 
@@ -40,6 +49,8 @@ Company documents first, then government records, then web (marked).
 - MPL item: (no depot drawings found)
 
 ## Photos (not downloaded - links only)
+- https://npgallery.nps.gov/GetAsset/5e995e1e-6dc8-4f63-935b-2c4fb1241bac | 1974, both long sides
+- iowaz.info, "Fayette railroad history" | north end, about 1950
 - https://npgallery.nps.gov/AssetDetail/NRIS/78001219 | about 1974-78 (NRHP photos) | probably public domain (US government record)
 
 ## Historical society

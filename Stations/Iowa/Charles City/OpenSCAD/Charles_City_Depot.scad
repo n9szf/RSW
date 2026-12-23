@@ -1,22 +1,28 @@
 // =====================================================================
-//  MILWAUKEE ROAD - CHARLES CITY, IA DEPOT (1912)
-//  Rib Side Works, nightly buildings 12 Dec 2026.  FIRST SHAPE MODEL on the shared builder -
-//  not cut into print sections.  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  KNOWN: 1912 depot, brick (tuckpointing in the 2023 work), new roof; stood about 100 years at N. Main St. and N. Grand Ave.; moved by Thein Moving in Oct 2021 (Charles City Press, towns-and-nature blog).
-//  ESTIMATE: size 26 x 90, one storey, hip roof, plate, openings, bay; brick red and dark trim.
-//  Shape: 90 x 26 one storey, brick, hip roof; passenger end at x = 0, freight / baggage end at x = 90.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track,
-//  y = 0 town side, track side +y, feet).  SCALE 29 G, 48 O, 87 HO.
+//  MILWAUKEE ROAD - CHARLES CITY, IA DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a photograph.
+//  Plan: none found; shape from the photograph.
+//  Source: University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 13755 (Iowa Heritage) https://www.iowaheritage.org/items/show/13755.
+//  Rev 1 is kept as Notes/Charles_City_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
+//  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS (see README) - RSW default light gray / dark gray unless noted
 COL_PLAT = "#9A948A";
-
-depot(blocks = [[0, 90, 0, 26, 13, 0.5, 0, 2.5, 2]],
-      pavs   = [],
-      wins   = [[5, 1, 2.8, 5.5, 3.0], [5, 0, 2.8, 5.5, 3.0], [13, 1, 2.8, 5.5, 3.0], [13, 0, 2.8, 5.5, 3.0], [21, 1, 2.8, 5.5, 3.0], [21, 0, 2.8, 5.5, 3.0], [45, 1, 2.8, 5.5, 3.0], [45, 0, 2.8, 5.5, 3.0], [8.0, 2, 2.8, 5.5, 3.0], [18.0, 2, 2.8, 5.5, 3.0], [13.0, 3, 2.8, 4.5, 3.5]],
-      doors  = [[16, 1, 3.5, 8, 0], [16, 0, 3.5, 8, 0], [46, 1, 3.5, 8, 0], [72, 1, 8, 8, 2], [72, 0, 8, 8, 2]],
-      bays   = [[30, 1, 9, 3]],
-      chims  = [[22, 13.0, 22.5], [43, 13.0, 22.5]],
-      plat   = [-8, 106, 12, 0.4]);
+// roof parts written for the drawn direction (left to right seen from the track), turned round with the building
+translate([ft(116), 0, 0]) mirror([1, 0, 0]) {
+if (DEPOT_ROOF) roof(86, 30, -1.5, 27, 14.9, 0.42, 0, 3.6);    // one roof over the building and the open pavilion
+}
+depot(blocks = [[30, 86, 0, 24, 14.4, 0.42, 0, 3.6, 2], [18, 12, -1.5, 27, 14.9, 0.42, 5, 0, 2]],
+      pavs   = [[0, 18, -1.5, 27, 14.9, 0.42, 5, 0, 2, 2]],
+      wins   = [[108, 1, 3, 6, 4.2], [98, 1, 3, 6, 4.2], [86, 1, 3, 6, 4.2], [80, 1, 3, 6, 4.2], [74, 1, 3, 6, 4.2], [54, 1, 3, 6, 4.2], [48, 1, 3, 6, 4.2], [42, 1, 3, 6, 4.2], [108, 0, 3, 6, 4.2], [98, 0, 3, 6, 4.2], [86, 0, 3, 6, 4.2], [74, 0, 3, 6, 4.2], [62, 0, 3, 6, 4.2], [50, 0, 3, 6, 4.2], [38, 0, 3, 6, 4.2], [12, 3, 5, 2.4, 8, 0]],
+      doors  = [[92, 1, 6, 8.2, 1], [92, 0, 6, 8.2, 1], [36, 1, 3.2, 7.8, 0], [13.5, 2, 5, 7.8, 1, 1]],
+      bays   = [[64, 1, 12, 3]],
+      chims  = [[70, 12, 22.5]],
+      plat   = [-8, 132, 14, 0.4],
+      rooms  = [[0, 28, 0], [28, 12, 1], [40, 18, 4], [58, 28, 2]]);

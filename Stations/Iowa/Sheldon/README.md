@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task (afternoon 50-building test run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+## Rev 2, 23 December 2026
+**Evidence: from company plans.**
+- The 1906-07 drawings (MPL MilwRoad 8452-8456, album sheet 57 = 6230) were read: a union depot in the angle of the two railroads. 40 x 40 ft waiting room block with the office and two bays at its outer corner, a 48 x 28 ft wing along the C.M.& St.P. and a 40 x 28 ft wing along the C.St.P.M.& O. The first model was a plain 90 x 28 ft box.
+- Every wall length, opening and room is stated on the drawings: general waiting room, ladies' waiting room, smoking room, two baggage rooms with scales, toilets, boiler, coal, and a cell room. Brick veneer, cement sills, diamond-paned upper sash, tile roof.
+- Postcards of about 1910 and one captioned 1980 (Bing image search, links not kept) agree with the shape.
+- The set also has the 1887 depot with its corner tower (MPL 8451), burned in 1906; not modelled.
+- ESTIMATE: colours of brick, stone and tile; heights scaled from the elevations.
+- Seen from the track the left-hand end is X = 0 in the file. The version before is kept as Notes / Sheldon_Depot_rev1.scad. New viewer picture: Processed, station_pictures_iowa4_2026-12-23.py.
+
 ## Built
 1907 (MPL drawings dated 1906 for a replacement union depot after the 1887 depot burned in 1906). Plan: Bridge and Building Dept., C.M.&St.P. Ry., 1906, a union depot shared with the Chicago, St. Paul, Minneapolis & Omaha Ry. (MPL A7929, A8413). Modelled as built.
 
@@ -9,10 +18,10 @@
 unknown - site given by MPL as now 1200 2nd Ave, Sheldon
 
 ## What is known
-- Size: unknown - modelled 90 x 28 ft ESTIMATE; storeys 1; roof hip; material brick.
-- Colour: unknown (default gray used).
+- Size: 88 ft along the C.M.& St.P. and 80 ft along the C.St.P.M.& O., L-shaped (drawings); one storey; tile hip roof; brick veneer.
+- Colour: unknown; red brick, buff cement and red tile assumed.
 - Changes: The first union depot (1887) was altered with additions and burned in 1906. The replacement was built 1907 with a brick platform. Baggagemen were cut in 1930 under Milwaukee retrenchment.
-- Interior found: unknown (MPL set includes a general plan, elevations, details and sections, and a truss plan, not yet seen)
+- Interior found: all rooms, from the plan.
 - MPL drawings are private (in copyright) - modelling only.
 
 ## History
@@ -21,11 +30,8 @@ Sheldon began in 1873 when the Sioux City & St. Paul Railroad (later the Omaha R
 Town: Sheldon was founded in 1873 with the Sioux City & St. Paul Railroad and named for railroad promoter Israel Sheldon. (Wikipedia, Sheldon, Iowa - https://en.wikipedia.org/wiki/Sheldon,_Iowa)
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): waiting room 0-33.9 ft, agent / ticket office 33.9-45.9 ft, women's waiting room 45.9-69.6 ft, baggage and express 69.6-90 ft.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms from the plan.
 Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
-
-## ESTIMATE
-size 90 x 28 ft, plate 14 ft, roof, every opening, room lengths, colours (default gray).
 
 ## Sources
 Company documents first, then government records, then web (marked).
@@ -60,4 +66,4 @@ Sheldon Prairie Museum (Prairie Queen Museum) (https://sheldoniowa.gov/pages/mus
 - Renders and GLB: aurora job nightly_buildings_1219pm (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Sheldon_Depot.glb, viewer picture Blender / Renders / Fleet / Sheldon_Depot.png).
 
 ## Open question
-The material and size of the 1907 depot (MPL 8452/8453), and whether it still stands at 1200 2nd Ave
+Whether it still stands at 1200 2nd Ave (a postcard is captioned 1980).

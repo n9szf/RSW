@@ -1,24 +1,31 @@
 // =====================================================================
-//  MILWAUKEE ROAD - MOUNT CARROLL, IL PASSENGER DEPOT (1898, 20 x 60, J. U. Nettenstrom)
-//  Rib Side Works, nightly buildings 2026-12-16.  FIRST SHAPE MODEL on the shared builder (no plan found yet - first shape) -
-//  not cut into print sections.  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  KNOWN: MPL 6299 'Plan of a 20 x 60 Passenger Depot, Mount Carroll, Ill.' (1898, B&B Dept., J. U. Nettenstrom); 1877 annual report lists a Mt. Carroll water tank.
-//  ERA: as built, about 1900.
-//  ESTIMATE: 20 x 60 is from the plan title; roof, heights, openings, room order and lengths, colours (RSW default gray).
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE (passenger depot: women's waiting, office, men's waiting, baggage - the MPL 6299 plan is not yet downloaded):
-//   women's waiting room 0-16 ft, agent's office 16-28 ft, waiting room 28-44 ft, baggage and express 44-60 ft.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side,
-//  track side +y, feet).  SCALE 29 G, 48 O, 87 HO.
+//  MILWAUKEE ROAD - MOUNT CARROLL, IL DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a company plan.
+//  Plan: album sheet 128, November 1898 (MPL MilwRoad 6299).
+//  Source: MPL MilwRoad 6299, album sheet 128, November 1898 (company drawing, private reference).
+//  Rev 1 is kept as Notes/Mount_Carroll_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: the pair of windows in each gable left off; the chimney passes through the dormer roof as drawn; colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms from the plan.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
+//  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 COL_PLAT = "#9A948A";
-
-depot(blocks = [[0, 60, 0, 20, 11, 0.6, 0, 3.5, 0]],
+// the upright gable end that rises out of the hipped roof at each end
+module gablet(x0, l, yc, hw, z, rise) if (DEPOT_ROOF) { paint("roof") roof_solid(x0, l, yc - hw - 0.8, 2 * hw + 1.6, z - 0.8 * rise, rise, 1, 0.5);
+    paint("walls") for (x = [x0 + 2, x0 + l - 2.4]) translate([ft(x), ft(yc), ft(z)]) rotate([90, 0, 90]) linear_extrude(ft(0.4)) polygon([[-ft(hw), -ft(1.5)], [ft(hw), -ft(1.5)], [ft(hw), 0], [0, ft(rise * hw)], [-ft(hw), 0]]); }
+// roof parts written for the drawn direction (left to right seen from the track), turned round with the building
+translate([ft(60), 0, 0]) mirror([1, 0, 0]) {
+gablet(0, 60, 10, 7.6, 19.9, 0.97);
+}
+depot(blocks = [[0, 60, 0, 20, 17.6, 0.97, 0, 6, 0], [29.8, 12.3, 10, 11.5, 19.4, 1.15, 0, 1.2, 0]],
       pavs   = [],
-      wins   = [[4.0, 0, 2.8, 5.5, 3.0], [4.0, 1, 2.8, 5.5, 3.0], [12.0, 0, 2.8, 5.5, 3.0], [22.0, 0, 2.8, 5.5, 3.0], [32.0, 0, 2.8, 5.5, 3.0], [32.0, 1, 2.8, 5.5, 3.0], [40.0, 0, 2.8, 5.5, 3.0], [6.0, 2, 2.8, 5.5, 3.0], [14.0, 2, 2.8, 5.5, 3.0]],
-      doors  = [[8.0, 1, 3.5, 8, 0], [36.0, 1, 3.5, 8, 0], [52.0, 0, 5, 8, 1], [52.0, 1, 5, 8, 1]],
-      bays   = [[22, 1, 9, 2.5]],
-      chims  = [[8.0, 10.0, 20.0], [22.0, 10.0, 20.0]],
-      plat   = [-8, 76, 12, 0.4],
-      rooms  = [[0, 16, 4], [16, 12, 1], [28, 16, 0], [44, 16, 2]]);
+      wins   = [[54.55, 1, 3.2, 6, 4.4], [18.57, 1, 3.2, 6, 4.4], [53.96, 0, 3.2, 6, 4.4], [44.23, 0, 3.2, 6, 4.4], [27.86, 0, 3.2, 6, 4.4], [15.18, 0, 3.2, 6, 4.4], [10, 3, 3.2, 6, 4.4], [36, 1, 4.4, 2.6, 14.4, 1]],
+      doors  = [[46.73, 1, 3.2, 8, 0], [25.65, 1, 3.2, 8, 0], [8.99, 1, 5.4, 8.4, 1]],
+      bays   = [[36, 1, 12, 3, 0]],
+      chims  = [[36, 10, 31.6]],
+      plat   = [-8, 76, 14, 0.4],
+      rooms  = [[0, 12, 2], [12, 17.5, 0], [29.5, 13, 1], [42.5, 17.5, 4]]);

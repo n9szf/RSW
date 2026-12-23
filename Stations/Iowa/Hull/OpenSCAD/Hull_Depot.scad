@@ -1,20 +1,33 @@
 // =====================================================================
-//  MILWAUKEE ROAD - HULL, IA DEPOT (unknown - track reached the town in 1878)
-//  Rib Side Works, nightly buildings 2026-12-19.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  Plan: none found (MPL items listed in README not seen)
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.  ERA: as built.
-//  ESTIMATE: size 56 x 24 ft, plate 13 ft, roof, every opening, room lengths, colours (default gray).
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms: ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
+//  MILWAUKEE ROAD - HULL, IA DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a photograph.
+//  Plan: none found; shape from the photograph.
+//  Source: University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 14368 (Iowa Heritage) https://www.iowaheritage.org/items/show/14368.
+//  Rev 1 is kept as Notes/Hull_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
 //  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-depot(blocks = [[0, 56, 0, 24, 13, 0.45, 1, 2.5, 0]],
+// a gable roof with its two peaks clipped back
+module clipped(x0, l, y0, w, plate, rise, ov, out, clip) { e = plate - ov * rise; rz = plate + rise * w / 2; yc = y0 + w / 2; hy = clip / rise;
+    module sh(o, d) hull() { for (s = [-1, 1], k = [0, 1]) { x = k ? x0 + l + out + o : x0 - out - o; translate([ft(x), ft(yc + s * (w / 2 + ov)), ft(e - d)]) cube(0.02); translate([ft(x), ft(yc + s * hy), ft(rz - clip - d)]) cube(0.02); }
+        for (x = [x0 - out + clip * 1.2, x0 + l + out - clip * 1.2]) translate([ft(x), ft(yc), ft(rz - d)]) cube(0.02); }
+    if (DEPOT_ROOF) paint("roof") difference() { sh(0, -0.5); sh(0.5, 0); translate([ft(x0 - out - 2), ft(y0 - ov - 1), ft(e - 5)]) cube([ft(l + 2 * out + 4), ft(w + 2 * ov + 2), ft(5)]); }
+    if (DEPOT_ROOF) paint("walls") for (x = [x0, x0 + l - 0.5]) translate([ft(x), ft(yc), ft(plate)]) rotate([90, 0, 90]) linear_extrude(ft(0.5)) polygon([for (q = [[-w / 2, 0], [w / 2, 0], [hy, rise * w / 2 - clip], [-hy, rise * w / 2 - clip]]) [ft(q[0]), ft(q[1])]]); }
+// roof parts written for the drawn direction (left to right seen from the track), turned round with the building
+translate([ft(48), 0, 0]) mirror([1, 0, 0]) {
+clipped(0, 48, 0, 24, 14.07, 0.52, 3.6, 2.6, 2.8);
+}
+depot(blocks = [[0, 48, 0, 24, 14.07, 0.52, 5, 3.6, 0], [21.87, 12, 12, 12, 12.05, 0, 5, 0, 4]],
       pavs   = [],
-      wins   = [[5.0, 0, 2.8, 5.5, 3.0], [5.0, 1, 2.8, 5.5, 3.0], [15.0, 0, 2.8, 5.5, 3.0], [15.0, 1, 2.8, 5.5, 3.0], [26.0, 0, 2.8, 5.5, 3.0], [53, 0, 2.8, 4.5, 4.0], [6.0, 2, 2.8, 5.5, 3.0], [18.0, 2, 2.8, 5.5, 3.0]],
-      doors  = [[3.5, 1, 3.5, 8, 0], [3.5, 0, 3.5, 8, 0], [44.0, 1, 8, 8, 2], [44.0, 0, 8, 8, 2]],
-      bays   = [[26.0, 1, 10, 3]],
-      chims  = [[26.0, 12.0, 20.4], [10.0, 12.0, 20.4]],
-      plat   = [-8, 72, 12, 0.4],
-      rooms  = [[0, 20, 0], [20, 12, 1], [32, 24, 3]]);
+      wins   = [[43.54, 1, 2.8, 6.3, 4], [42.79, 0, 2.8, 6.3, 4], [27.87, 0, 2.8, 6.3, 4], [12, 3, 2.8, 6.3, 4], [12, 2, 4, 2, 7.6]],
+      doors  = [[36.12, 1, 3, 7.4, 0], [13.12, 1, 6, 7.7, 2], [13.12, 0, 6, 7.7, 2]],
+      bays   = [[27.87, 1, 9, 2.8, 1]],
+      chims  = [[33.12, 12, 23.71]],
+      plat   = [-8, 62, 12, 0.6],
+      rooms  = [[0, 22.62, 3], [22.62, 10.5, 1], [33.12, 14.88, 0]]);

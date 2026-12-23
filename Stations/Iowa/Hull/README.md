@@ -2,30 +2,39 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+## Rev 2, 23 December 2026
+**Evidence: from a photograph.** The first version was a guess, 56 x 24 ft.
+- Plan: none found; shape from the photograph.
+- Size: about 48 x 24 ft. Walls: wood frame. Roof: gable with clipped peaks.
+- Estimates: every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours.
+- Source: University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 14368 (Iowa Heritage) https://www.iowaheritage.org/items/show/14368.
+- The first version is kept as Notes / Hull_Depot_rev1.scad.
+
 ## Built
-unknown - track reached the town in 1878. Plan: none found (MPL items listed in README not seen). Modelled as built.
+unknown - track reached the town in 1878. Modelled as built. Plan: none found; shape from the photograph.
 
 ## Still standing?
 unknown
 
 ## What is known
-- Modelled as: frame, gable roof; size 56 x 24 ft ESTIMATE.
-- Plan / builder: unknown. Material: None. Colour: unknown (default gray).
+- Size and shape: see Rev 2 above.
+- Colour: unknown (default gray).
 - Wings: unknown. Changes: The Milwaukee line through Hull has been abandoned; the Great Northern line remains as BNSF.
 - Interior found: unknown
 - MPL drawings are private (in copyright) - modelling only.
 
 ## History
-Hull, in Sioux County in the far northwest corner of Iowa, began as Pattersonville. It was platted in 1878, and the railroad track was finished to the town on November 24 of that year. The 1908 county atlas places Hull on the Milwaukee Road. The town was briefly called Winland and became Hull in 1886, the year it was incorporated. Later the Great Northern's line toward Sioux City crossed the Milwaukee at Hull, which made the town a small railroad junction. The Milwaukee line has since been abandoned, while the old Great Northern is still a BNSF main line. No description, plan or photograph of the Milwaukee depot has been found yet, and it is not known when it closed or whether it still stands.
+Hull, in Sioux County in the far northwest corner of Iowa, began as Pattersonville. It was platted in 1878, and the railroad track was finished to the town on November 24 of that year. The 1908 county atlas places Hull on the Milwaukee Road. The town was briefly called Winland and became Hull in 1886, the year it was incorporated. Later the Great Northern's line toward Sioux City crossed the Milwaukee at Hull, which made the town a small railroad junction. The Milwaukee line has since been abandoned, while the old Great Northern is still a BNSF main line.
+
+A photograph in the University of Iowa's Vander Maas collection shows a building whose gable peak is clipped back, with one window in the end. The model was shaped from it, so its measurements are estimates. What became of the building is not known.
 
 Town: Hull was first called Pattersonville and was renamed in 1886 for Congressman John A. T. Hull. Today it is the hometown of the Pizza Ranch restaurant chain, founded there in 1981. (IAGenWeb Sioux County fact sheet - Hull (web); Wikipedia - Hull, Iowa (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): waiting room 0-20 ft, agent / ticket office 20-32 ft, freight room 32-56 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms ESTIMATE.
 
 ## ESTIMATE
-size 56 x 24 ft, plate 13 ft, roof, every opening, room lengths, colours (default gray).
+every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours.
 
 ## Sources
 Company documents first, then government records, then web (marked).
@@ -34,6 +43,7 @@ Company documents first, then government records, then web (marked).
 - IAGenWeb Sioux County fact sheet - Hull (web)
 - Wikipedia - Hull, Iowa (web)
 - John Marvig bridges - Hull IA (web)
+- University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 14368 (Iowa Heritage) https://www.iowaheritage.org/items/show/14368
 
 ## Photos (not downloaded - links only)
 - none found
@@ -45,6 +55,7 @@ Hull Historical Museum / Hull Historical Committee, 715 Main St, Hull (https://t
 - OpenSCAD / Hull_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections. Colours via PAINTS (default).
 - Notes / Book page - Hull.md, Notes / Story.json (viewer)
 - Renders and GLB: aurora job nightly_buildings_1219 (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Hull_Depot.glb, viewer picture Blender / Renders / Fleet / Hull_Depot.png).
+- Notes / Hull_Depot_rev1.scad: the first version. New viewer picture: Processed, station_pictures_rev100_2026-12-23.py.
 
 ## Open question
-Any photo or Milwaukee depot plan for Hull, and which Milwaukee line (Sheldon west) it was on
+A plan or a measured size, and a photograph of the sides not seen yet.

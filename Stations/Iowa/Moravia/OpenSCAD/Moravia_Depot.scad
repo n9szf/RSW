@@ -1,22 +1,28 @@
 // =====================================================================
-//  MILWAUKEE ROAD - MORAVIA, IA DEPOT (about 1887)
-//  Rib Side Works, nightly buildings 2026-12-16 (second run).  FIRST SHAPE MODEL on the shared builder (no plan found yet) -
-//  not cut into print sections.  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  KNOWN: Kansas City Division main line, built 1886-87; transfer with the Centerville, Moravia & Albia.
-//  ERA: as built.
-//  ESTIMATE: size 60 x 24, plate 13 ft, roof form, every opening, room lengths, colours (default gray).
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE:
-//   waiting room 0-22 ft, agent's office 22-34 ft, freight room 34-60 ft.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side,
-//  track side +y, feet).  SCALE 29 G, 48 O, 87 HO.
+//  MILWAUKEE ROAD - MORAVIA, IA DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a photograph.
+//  Plan: none found; shape from the photograph.
+//  Source: University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 12368 (Iowa Heritage) https://www.iowaheritage.org/items/show/12368.
+//  Rev 1 is kept as Notes/Moravia_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
+//  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-depot(blocks = [[0, 60, 0, 24, 13, 0.55, 1, 2.5, 0]],
+GABLE_OUT = 2.6;   // the roof runs this far past the end walls (ESTIMATE)
+// the sloping roof over the office bay
+module bay_roof(x, y, w, d, z) if (DEPOT_ROOF) paint("roof") hull() { fbox(x - w / 2 - 0.5, y, z, w + 1, 0.1, 0.3); f = w - 1.4 * d;
+    fbox(x - f / 2 - 0.7, y + d + 0.5, z, f + 1.4, 0.1, 0.3); fbox(x - w / 2, y, z + 0.45 * d, w, 0.1, 0.3); }
+bay_roof(21, 24, 10, 3, 11.3);
+depot(blocks = [[0, 42, 0, 24, 21.67, 0.56, 1, 2.8, 0], [14.5, 13, 12, 12, 11.6, 0, 5, 0, 4]],
       pavs   = [],
-      wins   = [[5.5, 0, 2.8, 5.5, 3.0], [5.5, 1, 2.8, 5.5, 3.0], [16.5, 0, 2.8, 5.5, 3.0], [16.5, 1, 2.8, 5.5, 3.0], [28.0, 0, 2.8, 5.5, 3.0], [7.199999999999999, 2, 2.8, 5.5, 3.0], [16.799999999999997, 2, 2.8, 5.5, 3.0]],
-      doors  = [[11.0, 1, 3.5, 8, 0], [11.0, 0, 3.5, 8, 0], [47.0, 1, 8, 8, 2], [47.0, 0, 8, 8, 2]],
-      bays   = [[28.0, 1, 10, 3]],
-      chims  = [[28.0, 12.0, 22.6], [11.0, 12.0, 22.6]],
-      plat   = [-8, 76, 12, 0.4],
-      rooms  = [[0, 22, 0], [22, 12, 1], [34, 26, 3]]);
+      wins   = [[38, 1, 2.8, 6.3, 3.9], [7, 1, 2.8, 6.3, 3.9], [36.12, 0, 2.8, 5, 14], [36.12, 1, 2.8, 5, 14], [25.2, 0, 2.8, 5, 14], [25.2, 1, 2.8, 5, 14], [14.28, 0, 2.8, 5, 14], [14.28, 1, 2.8, 5, 14], [5.04, 0, 2.8, 5, 14], [5.04, 1, 2.8, 5, 14], [36.12, 0, 2.8, 6.3, 3.9], [25.2, 0, 2.8, 6.3, 3.9], [5.04, 0, 2.8, 6.3, 3.9], [6.48, 3, 2.8, 6.3, 3.9], [6.48, 3, 2.8, 5, 14], [17.52, 3, 2.8, 6.3, 3.9], [17.52, 3, 2.8, 5, 14], [7.2, 2, 2.8, 5, 14], [16.8, 2, 2.8, 5, 14]],
+      doors  = [[30.66, 1, 3, 7.4, 0], [12, 2, 6, 7.7, 2], [14.28, 0, 3, 7.4, 0]],
+      bays   = [[21, 1, 10, 3, 1]],
+      chims  = [[24.36, 12, 31.72]],
+      plat   = [-8, 56, 12, 0.5],
+      rooms  = [[0, 15, 3], [15, 12, 1], [27, 15, 0]]);

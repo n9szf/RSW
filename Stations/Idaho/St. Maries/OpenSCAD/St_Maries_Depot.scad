@@ -1,38 +1,31 @@
 // =====================================================================
-//  MILWAUKEE ROAD - ST. MARIES, IDAHO PASSENGER AND FREIGHT DEPOT (1908)
-//  Rib Side Works, nightly buildings 11 Dec 2026.  FIRST SHAPE MODEL on the shared builder -
-//  not cut into print sections.  Not in the generator (make_depots.py CUSTOM).
-//  KNOWN (web: railpictures 715520 caption, HMdb 122624; MPL 6317 title): combination
-//   passenger and freight depot, dated 1908 on its sign, first train 14 May 1909; townspeople
-//   had wanted a two-storey stone station. MPL 6317 = 1918 Album of Depot Plans sheet
-//   (elevations and floor plan) - NOT YET SEEN: rebuild from it.
-//  ESTIMATE: EVERY SIZE AND SHAPE - frame, 24 x 100 ft, plate 13 ft, gable roof 8 in 12 with
-//   2.5 ft eaves, freight room 50 ft at the west end, operator bay, openings. Default colours.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side,
-//  track side +y, feet).  SCALE 29 G, 48 O, 87 HO.
+//  MILWAUKEE ROAD - ST. MARIES, ID DEPOT
+//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: from a company plan.
+//  Plan: drawing WB-940, 1 November 1918 (office enlarged 1919) (MPL MilwRoad 6317).
+//  Source: MPL MilwRoad 6317, drawing WB-940, 1 November 1918 (office enlarged 1919) (company drawing, private reference).
+//  Rev 1 is kept as Notes/St_Maries_Depot_rev1.scad.
+//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  ESTIMATE: town-side windows only guessed; the office bay is square on the drawing; ridge cresting left off; the small express room and toilets not drawn; colours.
+//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms from the plan.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
+//  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-FLOOR = 1.5;
-L = 100;
-BLKS  = [[0, 100, 0, 24, 13, 0.67, 1, 2.5, 0]];
-PAVS  = [];
-WINS  = [[60, 1, 2.8, 5.5, 4.0], [68, 1, 2.8, 5.5, 4.0], [84, 1, 2.8, 5.5, 4.0], [92, 1, 2.8, 5.5, 4.0], [60, 0, 2.8, 5.5, 4.0], [68, 0, 2.8, 5.5, 4.0], [76, 0, 2.8, 5.5, 4.0], [84, 0, 2.8, 5.5, 4.0], [92, 0, 2.8, 5.5, 4.0], [7, 3, 2.8, 5.5, 4.0, 0], [17, 3, 2.8, 5.5, 4.0, 0]];
-DOORS = [[52, 1, 3.5, 8, 0], [52, 0, 3.5, 8, 0], [14, 1, 8, 8, 2], [36, 1, 8, 8, 2], [25, 0, 8, 8, 2]];
-BAYS  = [[76, 1, 10, 3]];
-CHIMS = [[64, 12, 22], [88, 12, 22]];
-ROOFS = [];   // [x0, len, y0, wid, plate, rise, kind, ov] open porch / shelter roofs
-POSTS = [];   // [x, y, height]
-
-module shelter(r) {
-    roof(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7]);
-    paint("trim") for (y = [r[2] + 0.5, r[2] + r[3] - 1.3]) fbox(r[0], y, r[4] - r[7] * r[5] - 1.6, r[1], 0.8, 1.0);
+// a roof that is hipped at its outer end and runs square into the taller roof at the other
+module half_hip(xo, xe, xr, y0, w, eave, rise) if (DEPOT_ROOF) { s = xe > xo ? 1 : -1;
+    paint("roof") hull() { fbox(min(xo, xe), y0, eave, abs(xe - xo), w, 0.6); a = xo + s * w / 2; fbox(min(a, xr), y0 + w / 2 - 0.05, eave + rise * w / 2, abs(xr - a), 0.1, 0.6); }
+    paint("trim") fbox(min(xo, xe), y0, eave - 0.6, abs(xe - xo), w, 0.6); }
+// roof parts written for the drawn direction (left to right seen from the track), turned round with the building
+translate([ft(100), 0, 0]) mirror([1, 0, 0]) {
+half_hip(-5.5, 54, 58, -5.5, 35, 13, 0.52);    // freight end
 }
-module post(p) {
-    paint("foundation") fbox(p[0] - 0.9, p[1] - 0.9, 0, 1.8, 1.8, 1.0);
-    paint("trim") { fbox(p[0] - 0.5, p[1] - 0.5, 1.0, 1.0, 1.0, p[2] - 1.4); fbox(p[0] - 0.7, p[1] - 0.7, p[2] - 0.4, 1.4, 1.4, 0.4); }
-}
-
-depot(blocks = BLKS, pavs = PAVS, wins = WINS, doors = DOORS, bays = BAYS, chims = CHIMS, plat = [-6, 112, 12, 0.4]);
-for (r = ROOFS) shelter(r);
-for (p = POSTS) post(p);
+depot(blocks = [[0, 57, 0, 24, 16.57, 0.65, 3, 5.5, 0], [57, 43, 0, 24, 15.8, 0.52, 5, 0, 0]],
+      pavs   = [],
+      wins   = [[50.67, 1, 3.2, 6.4, 4.4], [15.11, 1, 3.2, 6.4, 4.4], [50, 0, 3.2, 6.4, 4.4], [38, 0, 3.2, 6.4, 4.4], [26, 0, 3.2, 6.4, 4.4], [14, 0, 3.2, 6.4, 4.4], [6, 0, 3.2, 6.4, 4.4], [8, 2, 3.2, 6.4, 4.4], [17, 2, 3.2, 6.4, 4.4], [12, 3, 6, 2.2, 8.4, 1]],
+      doors  = [[41.56, 1, 3.4, 8.4, 0], [5.78, 1, 3.4, 8.4, 0], [78.44, 1, 7.2, 8.6, 2, 1], [78.44, 0, 7.2, 8.6, 2, 1]],
+      bays   = [[27.78, 1, 9.4, 3, 0]],
+      chims  = [[56, 12, 26], [22, 12, 32.6]],
+      plat   = [-8, 116, 14, 0.4],
+      rooms  = [[0, 12.5, 4], [12.5, 23.5, 1], [36, 21, 0]]);

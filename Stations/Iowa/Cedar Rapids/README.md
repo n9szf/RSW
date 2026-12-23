@@ -2,14 +2,22 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task (afternoon 50-building test run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+## Rev 2, 23 December 2026
+**Evidence: from a photograph.** The first version was a guess, 160 x 38 ft.
+- Plan: none found; shape from the two photographs of 1921, size from the newspaper account.
+- Size: 160 x 38 ft (Cedar Rapids Gazette), two storeys, plus the corner tower. Walls: brick on a limestone base. Roof: steep hip with brick gables along both sides and a pointed roof on the corner tower.
+- Estimates: which corner the tower stood on, the side away from the street, how many gables there were, heights, openings, the train shed (195 ft long per the Gazette, its shape guessed) and the colours. The four-storey brick building beside it, marked Rock Island, is taken to be a separate building and left out.
+- Source: MPL MilwRoad 7317, ICC valuation photographs, 1921.
+- The first version is kept as Notes / Cedar_Rapids_Depot_rev1.scad.
+
 ## Built
-1897-98 (begun 20 Sept 1897, opened 2 Feb 1898). Plan: Frost of Chicago (architect, per Gazette); contractor L. Wallace & Co.. Modelled as built.
+1897-98 (begun 20 Sept 1897, opened 2 Feb 1898). Modelled as built. Plan: none found; shape from the two photographs of 1921, size from the newspaper account.
 
 ## Still standing?
 no - razed 1955
 
 ## What is known
-- Size: 160 x 38 ft (from sources); storeys 2; roof hip; material brick.
+- Size and shape: see Rev 2 above.
 - Colour: pressed brick with Bedford stone trim (default gray used).
 - Changes: Illinois Central shared it until it left in the 1940s-50s; Milwaukee passenger service ended 1954; sold to Skogman Construction and razed March 1955 for parking.
 - Interior found: Ticket office in the centre with a waiting room at each end; railroad offices upstairs. Sea-green walls, polished maple floors, red birch woodwork, own steam plant, electric and gas lights.
@@ -18,14 +26,15 @@ no - razed 1955
 ## History
 Cedar Rapids had two big stations. The Milwaukee Road did not use the 1897 Union Station of the Rock Island and North Western; it built its own passenger depot on Fourth Street between First and Second Avenues SE (address 401 1st Ave SE), a block from Union Station. The depot was built in 1897-98 by L. Wallace & Co. to plans by Frost of Chicago. It was pressed brick with Bedford stone trim, 160 by 38 feet, with train sheds 195 feet long. The ticket office was in the middle with a waiting room at each end, and the second floor held railroad offices. Illinois Central trains also used it until the 1940s or early 1950s. Milwaukee trains here ran south to Ottumwa and east to Marion. Passenger service ended in 1954, and in March 1955 Skogman Construction bought the depot and pulled it down for a parking lot.
 
+Photographs of 1921, taken when the government valued the railroad, show a brick building on a rock-faced limestone base, with a square clock tower at the corner under a tall pointed roof, a porch roof wrapped round it, and brick gables with stone trim on the upper floor. The model takes its size from the newspaper account and its shape from the photographs.
+
 Town: Cedar Rapids had two major passenger stations: the Milwaukee depot and an 1897 Union Station of the Rock Island and North Western, about 600 feet long, razed in 1961. (Wikipedia, Cedar Rapids Union Station https://en.wikipedia.org/wiki/Cedar_Rapids_Union_Station)
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (description): waiting room 0-74 ft, agent / ticket office 74-86 ft, waiting room 86-160 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms ESTIMATE.
 
 ## ESTIMATE
-plate 24 ft, roof pitch, openings, the 80 ft train shed / canopy length, room lengths.
+which corner the tower stood on, the side away from the street, how many gables there were, heights, openings, the train shed (195 ft long per the Gazette, its shape guessed) and the colours. The four-storey brick building beside it, marked Rock Island, is taken to be a separate building and left out.
 
 ## Sources
 Company documents first, then government records, then web (marked).
@@ -33,6 +42,7 @@ Company documents first, then government records, then web (marked).
 - Cedar Rapids Gazette history column on the Milwaukee depot (newspaper, web)
 - chicagorailfan.com Cedar Rapids stations (web)
 - Wikipedia, Cedar Rapids Union Station (web)
+- MPL MilwRoad 7317, ICC valuation photographs, 1921
 
 ## MPL items
 - MPL MilwRoad 7317 Cedar Rapids, Iowa Passenger Depot - ICC valuation photo, believed public domain (1921)
@@ -47,6 +57,7 @@ none found. Contact: none found. Status: see notes/Buildings/Historical society 
 - OpenSCAD / Cedar_Rapids_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Cedar Rapids.md, Notes / Story.json (viewer)
 - Renders and GLB: aurora job nightly_buildings_1219pm (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Cedar_Rapids_Depot.glb, viewer picture Blender / Renders / Fleet / Cedar_Rapids_Depot.png).
+- Notes / Cedar_Rapids_Depot_rev1.scad: the first version. New viewer picture: Processed, station_pictures_five2_2026-12-23.py.
 
 ## Open question
-Roof form and elevations: view the 1921 ICC photo (MPL 7317) to confirm hip roof, towers and shed layout.
+A plan or a measured size, and a photograph of the sides not seen yet.
