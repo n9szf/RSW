@@ -2,16 +2,22 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-23 with the towns that have a 1940 census figure (253 stations); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
-**Evidence: date and basics documented, sizes guessed.**
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Flickr, album 'South Dakota Milwaukee Depots' (user 89330988@N04): Bristol (disused) (looked at on the web, not copied).
+They show: long depot with clipped gables, door and window in the end, bracketed eaves.
+- Size about 68 x 26 ft; wood frame; clipped gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Bristol_Depot_rev1.scad.
 
 ## Built
-unknown. Plan: none found for this town; stand-in: the company's "Class A" 24 x 60 ft station of 1888 (MPL 8458-8460).
+unknown. Plan: none found for this town; now drawn from photographs.
 
 ## Still standing?
 yes when the state list was made - moved to Webster, museum
 
 ## The model
-- Size 60 x 24 ft; wood frame; hip, with a gable over the bay roof.
 - Colour: no evidence; Milwaukee default light gray #BDBDB6, trim #55585A.
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -23,10 +29,10 @@ It is in the station index of the 1910 public timetable.
 Town: Bristol is in Day County, South Dakota. It had 675 people in 1940.
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. ESTIMATE.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-that the depot followed this standard plan at all, so its size, every opening, the rooms and the colours.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 - SD State Historic Preservation Office, South Dakota's Railroads, Appendix 3, extant depots https://history.sd.gov/preservation/docs/SDRailroad.pdf

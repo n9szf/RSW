@@ -38,3 +38,6 @@ Not modelled (later changes): track-side glazed lean-to and booth, ramp, pavilio
 - 1915 postcard: https://wisconsinhistory.org/Records/Image/IM67579
 - Freight depot record: https://wisconsinhistory.org/Records/Property/HI93554
 - Street views: https://towns-and-nature.blogspot.com/2024/08/horicon-wi-wsormilwaukee-depot-and.html
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

@@ -2,7 +2,14 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-22 in the batch of 75 stations; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
-**Evidence: date and basics documented, sizes guessed.**
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Sauk City 1951 (two photos) (looked at on the web, not copied).
+They show: long gable depot with a round vent in the gable, door between two windows in the end, one chimney.
+- Size about 74 x 26 ft; wood frame; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Sauk_City_Depot_rev1.scad.
 
 ## Built
 unknown. Plan: none found.
@@ -11,7 +18,6 @@ unknown. Plan: none found.
 probably - the MRHA lists it standing along the river, used as shops
 
 ## The model
-- Size 64 x 24 ft; wood frame; gable roof.
 - Colour: no evidence; Milwaukee default light gray #BDBDB6, trim #55585A.
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -23,10 +29,10 @@ It is in the station index of the 1910 public timetable.
 Town: Sauk City was founded by the Hungarian Agoston Haraszthy, later a pioneer of California wine.
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Main block, x from its right-hand end as seen from the track: waiting room 0-20.48 ft; office 20.48-31.48 ft; baggage 31.48-40.48 ft; freight 40.48-64 ft. ESTIMATE.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-Size, wall height, roof shape, every opening, room layout and colours are guesses.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 - Milwaukee Road Historical Association, Places of Interest (web, undated)

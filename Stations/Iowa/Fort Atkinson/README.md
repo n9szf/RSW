@@ -48,3 +48,6 @@ Not looked up in this batch.
 - Notes / Book page - Fort Atkinson.md, Notes / Story.json (viewer)
 - Blender / GLB / stations / Fort_Atkinson_Depot.glb; viewer picture made on Shops (Processed, station_pictures_90_2026-12-22.py)
 - Notes / Fort_Atkinson_Depot_rev1.scad: the first version. New viewer picture: Processed, station_pictures_rev100_2026-12-23.py.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

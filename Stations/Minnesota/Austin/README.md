@@ -34,3 +34,6 @@ Searched: annual reports 1876-1977 (Research Library\RSW\Annual Reports\Text), M
 - Magazine Sep 1945: new freight house platform at Austin. AR 1963: VHF radio base station at Austin.
 - Timetables: Austin appears in 3 Ar/Lv lines of the Mar 1943 equipment pages and 5 of the Sep 1953 pages (column layout makes the train names uncertain).
 - Model: unchanged (era about 1918, before the 1941 depot). TDQ-1231's "1958 depot" means this 1941-42 depot.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1960: the later low brick depot (see TDQ-1231), not the depot-hotel modelled. Model not changed.

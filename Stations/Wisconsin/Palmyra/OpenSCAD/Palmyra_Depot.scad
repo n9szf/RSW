@@ -1,23 +1,26 @@
 // =====================================================================
 //  MILWAUKEE ROAD - PALMYRA, WI DEPOT
-//  Rib Side Works, towns with a 1940 census figure (253 stations), 2026-12-23.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: guessed.  Built: unknown.
-//  Plan: none found for this town; stand-in: the company's standard 24 x 60 ft plan with a hipped roof (album sheet 8).
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: that the depot followed this standard plan at all, so its size, every opening, the rooms and the colours.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
-//  SCALE 29 G, 48 O, 87 HO.
+//  Rib Side Works.  Redrawn from photographs 2026-12-23 (rev 2); the stand-in it replaces is in Notes.
+//  EVIDENCE: photographs.  Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Palmyra 1952
+//  The photographs show: frame depot with clipped gables, one chimney.
+//  ESTIMATE: every size (scaled by eye against doors and windows; about 54 x 26 ft), the town side, what the photographs hide, and the rooms.
+//  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
+//  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
-// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-
-depot(blocks = [[0.0, 60, 0, 24, 14.8, 0.48, 0, 6.2, 0]],
-      pavs   = [],
-      wins   = [[55.1, 1, 3, 6.1, 4.2], [51.0, 0, 3, 6.1, 4.2], [36.7, 0, 3, 6.1, 4.2], [12.1, 3, 3, 6.1, 4.2]],
-      doors  = [[47.2, 1, 3, 7.5, 0], [17.3, 1, 6, 8.0, 2], [17.3, 0, 6, 8.0, 2]],
-      bays   = [[38.0, 1, 9, 3]],
-      chims  = [[41.8, 12, 23.6]],
-      plat   = [-6, 72.0, 12, 0.6],
-      rooms  = [[0.0, 30.9, 3], [30.9, 11.6, 1], [42.5, 17.5, 0]]);
+include <../../../_common/depot_extras.scad>
+// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour photograph)
+WAIN = 2.1;
+GABLE_OUT = 2.5;   // the roof runs this far past the end walls
+blocks = [[0, 54, 0, 26, 12.5, 0.5, 5, 2.5, 0]];
+wins   = [[7, 1, 2.8, 6, 3.9, 0], [13, 1, 2.8, 6, 3.9, 0], [11.35, 2, 2.6, 6, 3.9, 0], [14.65, 2, 2.6, 6, 3.9, 0], [9, 0, 2.8, 6, 3.9, 0], [27, 0, 2.8, 6, 3.9, 0]];
+doors  = [[20, 1, 3.2, 7, 0, 0], [43, 1, 7, 8, 2, 0], [13, 3, 7, 8, 2, 0], [43, 0, 7, 8, 2, 0]];
+bays   = [[30, 1, 9, 2.5, 0]];
+depot(blocks = blocks, wins = wins, doors = doors, bays = bays,
+      chims = [[22, 13, 22]],
+      plat  = [-8, 70, 12, 0.6],
+      main  = 0, rooms = [[0, 24, 0], [24, 10.95, 1], [34.95, 19.05, 3]]);
+x_jroof(blocks[0]);
+x_eave(blocks[0], 2, 53);
+x_band(blocks, wins, doors, bays, 3.4);

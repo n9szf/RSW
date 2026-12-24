@@ -1,22 +1,30 @@
 // =====================================================================
 //  MILWAUKEE ROAD - PLANKINTON, SD DEPOT
-//  Rib Side Works, towns with a 1940 census figure (253 stations), 2026-12-23.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: guessed.  Built: unknown.
-//  Plan: none found for this town; stand-in: the company's "Class A" 24 x 60 ft station of 1888 (MPL 8458-8460).
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: that the depot followed this standard plan at all, so its size, every opening, the rooms and the colours.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
-//  SCALE 29 G, 48 O, 87 HO.
+//  Rib Side Works.  Redrawn from photographs 2026-12-23 (rev 2); the stand-in it replaces is in Notes.
+//  EVIDENCE: photographs.  Bing image search result, viewed 23 Dec 2026: Plankinton South Dakota depot, about 1960
+//  The photographs show: clipped-gable end in front of a two-storey hip-roofed block.
+//  ESTIMATE: every size (scaled by eye against doors and windows; about 24 x 26 + 24 x 26 + 24 x 26 ft), the town side, what the photographs hide, and the rooms.
+//  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
+//  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
-// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-depot(blocks = [[0, 60, 0, 24, 16.2, 0.6, 0, 7.2, 0], [29.3, 12, 0, 24, 23.1, 1.25, 2, 1.2, 4]],
-      pavs   = [],
-      wins   = [[53, 1, 3, 6.1, 4.4], [53.2, 0, 3, 6.1, 4.4], [35.5, 0, 6, 6.1, 4.4], [8, 3, 3, 6.1, 4.4], [16, 3, 3, 6.1, 4.4], [35.3, 1, 5.5, 2, 18.4, 1], [35.3, 0, 5.5, 2, 18.4, 1]],
-      doors  = [[45.7, 1, 3, 7.3, 0], [45.6, 0, 3, 7.3, 0], [25, 1, 4.5, 7.5, 1], [4, 0, 7, 8, 2], [10, 1, 7, 8, 2]],
-      bays   = [[35.3, 1, 12, 3]],
-      chims  = [[42.6, 12, 26.9]],
-      plat   = [-9, 78, 14, 0.5],
-      rooms  = [[0, 20, 3], [20, 9.3, 2], [29.3, 12.7, 1], [42, 18, 0]]);
+include <../../../_common/depot_extras.scad>
+// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour photograph)
+WAIN = 2.1;
+GABLE_OUT = 2;   // the roof runs this far past the end walls
+blocks = [[0, 24, 0, 26, 12.5, 0.5, 5, 2, 0], [24, 24, 0, 26, 20, 0.45, 0, 2, 0], [48, 24, 0, 26, 12.5, 0.45, 5, 2, 0]];
+wins   = [[6, 1, 2.8, 6, 3.9, 0], [13, 1, 2.8, 6, 3.9, 0], [28, 1, 2.8, 3.9, 14, 1], [36, 1, 2.8, 3.9, 14, 1], [44, 1, 2.8, 3.9, 14, 1], [20, 2, 2.8, 6, 3.9, 0], [6, 2, 2.8, 6, 3.9, 0], [12, 0, 2.8, 6, 3.9, 0], [36, 0, 2.8, 6, 3.9, 1], [36, 0, 2.8, 3.9, 14, 1]];
+doors  = [[58, 1, 7, 8, 2, 2], [13, 2, 3.2, 7, 0, 0], [13, 3, 7, 8, 2, 2], [58, 0, 7, 8, 2, 2]];
+bays   = [[34, 1, 9, 2.5, 1]];
+depot(blocks = blocks, wins = wins, doors = doors, bays = bays,
+      chims = [[34, 13.8, 28.85]],
+      plat  = [-8, 88, 12, 0.6],
+      main  = 1, rooms = [[0, 14, 1], [14, 10, 0]]);
+difference() { x_jroof(blocks[0]); fbox(blocks[1][0] + 0.02, -9, 0, blocks[1][1] - 0.04, 99, 99); }
+x_eave(blocks[0], 2, 23);
+x_roof(blocks[2], 1, 0, 2, [blocks[1]], false, true);
+x_eave(blocks[2], 50, 71);
+x_band(blocks, wins, doors, bays, 3.4);
+x_floor2(blocks[1], 12);
+x_lid(blocks, bays);

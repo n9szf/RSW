@@ -1,6 +1,17 @@
 # Marinette, WI - Milwaukee Road depot
 
-**HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task (afternoon 50-building test run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
+**Evidence: National Register sizes and photographs of 1919 to 2024; heights by eye.**
+
+**HAND-BUILT** on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task (afternoon 50-building test run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
+
+## Redrawn 23 Dec 2026
+Rev 2: redrawn.
+- Sizes from the National Register nomination (04001485): 24 x 112 ft with a 24 x 24 ft porte-cochere, rooms 23.6, 15 and 23.6 ft. The 112 ft does include the porte-cochere: the 1919 valuation sheet has a platform 88 ft long, which is the closed part, and 88 + 24 = 112.
+- Photographs (looked at on the web, not copied): valuation photograph of 11 Oct 1919 (MPL MilwRoad 7490), Ritzman 1948, Rick Morgan (rrpicturearchives.net), Josh Lipnik 2024.
+- They show: a high steep roof over the waiting rooms and office with lower gabled ends, a cross gable on both sides over the office, a three-sided bay on the track side and a square bay with four small windows on the street side, windows in threes, three chimneys, and groups of three tapered columns on clapboard piers.
+- ESTIMATE: every height and roof slope, wing width 22 ft, exact places of openings. The diamond panes in the upper sash are not modelled.
+- Colour: as restored (brown-gray over straw yellow); the first colours are not known.
+- Where older notes below differ, this section is right. The model before this one: Notes / Marinette_Depot_rev1.scad. Uses _common / depot_gables.scad (new).
 
 ## Built
 1903 (plans April 1903, opened September 1903; NRHP). Plan: J. U. Nettenstrom, CM&StP bridge and building department, Chicago. Modelled as built.
@@ -9,7 +20,7 @@
 yes - 650 Hattie Street, Marinette (moved 2004); offices planned
 
 ## What is known
-- Size: 112 x 24 ft (from sources); storeys 1; roof gable; material frame.
+- Size: 112 x 24 ft (National Register); one storey; frame.
 - Colour: unknown (default gray used).
 - Changes: Flared gable roof with taller cross-gabled centre and lower wings; 24x24 ft gabled porte-cochere on the north end on three tapered columns. Men's room later storage; garage door cut in east side. Moved about 400 ft south in 2004; NRHP 2005.
 - Interior found: Tongue-and-groove walls, ceilings and cabinets with crown moulding; maple floors; wood dado and flared door mouldings; brass knobs and plates; ticket counter about three-quarters the width of the office; three brick chimneys (one left).
@@ -21,11 +32,10 @@ The Milwaukee & Northern reached Marinette in 1883 with a branch from Crivitz, a
 Town: Marinette probably takes its name from Marinette, the wife of fur trader William Farnsworth, remembered as one of the best traders in the Northwest. (NRHP nomination 04001485 - https://npgallery.nps.gov/NRHP/GetAsset/NRHP/04001485_text)
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (description): women's waiting room 0-23.6 ft, agent / ticket office 23.6-38.6 ft, waiting room 38.6-62.2 ft, baggage and express 62.2-88 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (National Register): women's waiting room 23.6 ft, agent / ticket office 15 ft, men's waiting room 23.6 ft, baggage and express in the south wing.
 
 ## ESTIMATE
-heights, roof pitch, cross-gable centre drawn as a plain gable, openings, the 24 ft pavilion posts.
+Every height and roof slope, wing width 22 ft, exact places of openings, the first paint colours.
 
 ## Sources
 Company documents first, then government records, then web (marked).
@@ -49,4 +59,4 @@ Marinette County Historical Society (Marinette County Museum) (https://marinette
 - Renders and GLB: aurora job nightly_buildings_1219pm (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Marinette_Depot.glb, viewer picture Blender / Renders / Fleet / Marinette_Depot.png).
 
 ## Open question
-Original paint colours and whether the 112 ft length includes the porte-cochere
+Original paint colours (not known).

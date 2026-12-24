@@ -45,3 +45,6 @@ South end under the pavilion has a door now (sheet: triple window). North end ha
 - ESTIMATE: ceiling height 12.5 ft, ticket-office door, operator's desk, ticket case and safe, toilet fittings, lamps, all colours (wood floors, cream plaster, oak). No interior photos found.
 - The plan shows no outside door on the town side of the waiting room or toilets, so Rev 3 removed the estimated town-side door at 64 ft (it fell on the toilets) and moved the town-side baggage door to the plan's place (115 ft).
 - Review pictures: `Notes/Review interior - roof off.jpg`, `Notes/Review interior - plan.jpg`.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

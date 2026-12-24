@@ -31,3 +31,6 @@ All sizes are scaled from one square-on track-side photo, taking the track-side 
 
 ## Road trip
 Photos of all four sides square on plus two corners (the town side and the far end are the big gaps); close-ups of the doors, windows, brackets, both gable trusses, chimneys, roof edge and the porte-cochere columns and beams. Tape: overall length and WIDTH, wing width, eave heights, sill and head heights, door widths, water table, 10 siding courses, porte-cochere column spacing and height. Gray card against wall, trim and roof in daylight. Ask the Historical Society for old photos (railroad colours) and any plans. Photos go in Research Library / RSW / Stations / Wisconsin / Fox Lake / Photos (private).
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

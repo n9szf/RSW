@@ -40,3 +40,6 @@ Not looked up in this batch.
 - OpenSCAD / Eagle_Butte_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Eagle Butte.md, Notes / Story.json (viewer)
 - Blender / GLB / stations / Eagle_Butte_Depot.glb; viewer picture made on Shops (Processed, station_pictures_253_2026-12-23.py)
+
+## Compared with photographs, 23 Dec 2026
+Flickr album 'South Dakota Milwaukee Depots': a small portable depot that came later, and a freight house; not the depot modelled. Model not changed.

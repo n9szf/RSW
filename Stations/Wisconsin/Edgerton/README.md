@@ -40,3 +40,6 @@ OpenSCAD\Edgerton_Depot.scad is hand-built (rev 7, 22 Dec 2026: rev 4 outside + 
 ## Still to get
 - The six 1997 NRHP photos (NPGallery asset c3f8e1a4-736e-47da-9ea0-d35b3bb9b0b7) - east end, waiting room, telegraph window.
 - Road trip done Sep 2026 (photos above). Still useful: west end and town side square on, tape measurements, colour card.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

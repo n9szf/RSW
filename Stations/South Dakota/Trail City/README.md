@@ -40,3 +40,6 @@ none found. Status: see notes/Buildings/Historical society contacts.csv.
 - OpenSCAD / Trail_City_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Trail City.md, Notes / Story.json (viewer)
 - Renders and GLB: aurora job nightly_buildings_1222 (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Trail_City_Depot.glb, viewer picture Blender / Renders / Fleet / Trail_City_Depot.png).
+
+## Compared with photographs, 23 Dec 2026
+Flickr album 'South Dakota Milwaukee Depots': a long gabled freight house; no depot picture. Model not changed.

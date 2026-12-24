@@ -38,18 +38,18 @@ def table(series, no):
     s39 = series == "1939"
     # (text, font, cap height in, centre x in, panel row, line offset in) - same as LETTERS in the scad
     return [
-        ("THE", "serif", 5, -142, 6, 0), ("MILWAUKEE", "serif", 7, -142, 5, 0), ("ROAD", "serif", 5, -142, 4, 0),
-        ("MILW", "serif", 7, -142, 3, 0), (no, "serif", 7, -142, 2, 0),
-        ("CAPY 100000", "sans", 2, -142, 1, 3.2),
-        ("LD LMT 126200" if s39 else "LD LMT 126800", "sans", 2, -142, 1, 0),
-        ("LT WT 42800 NEW 2-40" if s39 else "LT WT 42200 NEW 6-44", "sans", 2, -142, 1, -3.2),
-        ("ROUTE OF", "serif", 5, 130, 6, 0), ("THE", "serif", 5, 78, 5, -1), ("Hiawathas", "script", 8, 150, 5, 0),
-        ("EXW 10-8  H 13-6", "sans", 2.5, 196, 3, 2),
-        ("EW 9-10  H 14-1" if s39 else "EW 9-9  H 14-5", "sans", 2.5, 196, 3, -2),
-        ("IL 40-6", "sans", 2.5, 190, 2, 5.4), ("IW 9-2" if s39 else "IW 9-6", "sans", 2.5, 190, 2, 1.8),
-        ("IH 10-6" if s39 else "IH 10-9", "sans", 2.5, 190, 2, -1.8), ("CU FT 3898" if s39 else "CU FT 4136", "sans", 2.5, 190, 2, -5.4),
-        ("XM", "serif", 5, 196, 1, 3), ("BLT 2-40" if s39 else "BLT 6-44", "sans", 2.5, 196, 1, -3),
-        ("1-W-WRT STL WHEELS", "sans", 2, 112, 1, -3)]
+        ("THE", "serif", 5, -142, 5, 0), ("MILWAUKEE", "serif", 7, -142, 4, 0), ("ROAD", "serif", 5, -142, 3, 0),
+        ("MILW", "serif", 7, -142, 2, 0), (no, "serif", 7, -142, 1, 0),
+        ("CAPY 100000", "sans", 2, -142, 0, 3.2),
+        ("LD LMT 126200" if s39 else "LD LMT 126800", "sans", 2, -142, 0, 0),
+        ("LT WT 42800 NEW 2-40" if s39 else "LT WT 42200 NEW 6-44", "sans", 2, -142, 0, -3.2),
+        ("ROUTE OF", "serif", 5, 130, 5, 0), ("THE", "serif", 5, 78, 4, -1), ("Hiawathas", "script", 8, 150, 4, 0),
+        ("EXW 10-4  H 13-6" if s39 else "EXW 10-8  H 13-6", "sans", 2.5, 196, 2, 2),
+        ("EW 9-10  H 14-1" if s39 else "EW 9-9  H 14-5", "sans", 2.5, 196, 2, -2),
+        ("IL 40-6", "sans", 2.5, 190, 1, 5.4), ("IW 9-2" if s39 else "IW 9-6", "sans", 2.5, 190, 1, 1.8),
+        ("IH 10-6" if s39 else "IH 10-9", "sans", 2.5, 190, 1, -1.8), ("CU FT 3898" if s39 else "CU FT 4136", "sans", 2.5, 190, 1, -5.4),
+        ("XM", "serif", 5, 196, 0, 3), ("BLT 2-40" if s39 else "BLT 6-44", "sans", 2.5, 196, 0, -3),
+        ("1-W-WRT STL WHEELS", "sans", 2, 112, 0, -3)]
 
 def row_z(series, r):   # same as row_z() in the scad (panel centres, inches above rail)
     s39 = series == "1939"
@@ -67,14 +67,14 @@ def sheet(series, key, no):
     rows = table(series, no)
     # one decal strip per panel row and side of the door, so each fits between two ribs
     keys = sorted({(r[3] > 0, r[4]) for r in rows}, key=lambda k: (k[0], -k[1]))
-    groups = [(f"{'Right' if right else 'Left'} of the door, panel {row} (counting up from the sill)",
+    groups = [(f"{'Right' if right else 'Left'} of the door, panel {row + 1} (counting up from the sill)",
                [r for r in rows if (r[3] > 0) == right and r[4] == row]) for right, row in keys]
     out = os.path.join(HERE, f"MILW_ribside_box_{series}_{key}_decals.pdf")
     c = canvas.Canvas(out, pagesize=letter); W, H = letter
     title = f"MILW {no} 40'-6\" rib side box car ({'18000-21187, 1939-40' if series == '1939' else '21188-22187, 1944'}) - {key} scale 1:{ratio:g}"
     c.setFont("Helvetica-Bold", 11); c.drawString(15 * mm, H - 15 * mm, title + " decals (print at 100%)")
     c.setFont("Helvetica", 7.5)
-    c.drawString(15 * mm, H - 20 * mm, "Rib Side Works 12/17/26. White on boxcar red: clear or white decal paper, trim close. One strip per panel row - each fits between two ribs. Layout: MPL builder's photo of 21329, 1944.")
+    c.drawString(15 * mm, H - 20 * mm, "Rib Side Works 12/17/26. White on boxcar red: clear or white decal paper, trim close. One strip per panel row - each fits between two ribs. Layout: MPL builder's photo of 21329 and colour photos of 18094, 19945, 21571 (top panel empty).")
     c.setLineWidth(0.5); c.line(15 * mm, H - 25 * mm, 65 * mm, H - 25 * mm); c.drawString(67 * mm, H - 26 * mm, "check: this bar must measure 50 mm")
     y = H - 34 * mm
     for label, items in groups:

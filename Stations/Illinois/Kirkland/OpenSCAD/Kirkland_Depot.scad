@@ -1,21 +1,24 @@
 // =====================================================================
-//  MILWAUKEE ROAD - KIRKLAND, IL DEPOT (unknown (Milwaukee line reached Kirkland 1876; first depot was an 1850 house))
-//  Rib Side Works, nightly buildings 2026-12-20 (rerun 21 Dec).  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  Plan: unknown
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.  ERA: as built.
-//  ESTIMATE: size 48 x 24 ft, plate 12.5 ft, roof, every opening, room lengths, colours.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms: ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
-//  SCALE 29 G, 48 O, 87 HO.
+//  MILWAUKEE ROAD - KIRKLAND, IL DEPOT
+//  Rib Side Works.  Redrawn from photographs 2026-12-23 (rev 2); the stand-in it replaces is in Notes.
+//  EVIDENCE: photographs.  Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Kirkland 1946, 1960, 1961 and 1963 (five photos)
+//  The photographs show: hip-roofed frame depot with wide bracketed eaves and one chimney.
+//  ESTIMATE: every size (scaled by eye against doors and windows; about 54 x 22 ft), the town side, what the photographs hide, and the rooms.
+//  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
+//  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS: default Milwaukee Road light gray body, dark gray trim (no colour photo found)
-depot(blocks = [[0.0, 48, 0, 24, 12.5, 0.55, 1, 2.5, 0]],
-      pavs   = [],
-      wins   = [[26.0, 0, 2.8, 5.5, 3.0], [40.0, 0, 2.8, 5.5, 3.0], [40.0, 1, 2.8, 5.5, 3.0], [44.8, 0, 2.8, 5.5, 3.0], [44.8, 1, 2.8, 5.5, 3.0], [7.2, 2, 2.8, 5.5, 3.0], [16.8, 3, 2.8, 5.5, 3.0]],
-      doors  = [[10.0, 1, 8, 8, 2], [10.0, 0, 8, 8, 2], [35.5, 1, 3.5, 8, 0], [35.5, 0, 3.5, 8, 0]],
-      bays   = [[26.0, 1, 8, 3]],
-      chims  = [[26.0, 12.0, 21.6], [41.6, 12.0, 21.6]],
-      plat   = [-8, 64, 12, 0.4],
-      rooms  = [[0.0, 20.0, 3], [20.0, 12.0, 1], [32.0, 16.0, 0]]);
+include <../../../_common/depot_extras.scad>
+// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour photograph)
+WAIN = 2.1;
+GABLE_OUT = 1;   // the roof runs this far past the end walls
+blocks = [[0, 54, 0, 22, 12.8, 0.45, 0, 4, 0]];
+wins   = [[48, 1, 2.8, 5.9, 3.9, 0], [16, 3, 2.8, 6, 3.9, 0], [6, 3, 2.8, 6, 3.9, 0], [27, 0, 2.8, 5.9, 3.9, 0], [45, 0, 2.8, 5.9, 3.9, 0]];
+doors  = [[41, 1, 3.2, 7, 0, 0], [21, 1, 3.2, 7, 0, 0], [10, 1, 7, 8, 2, 0], [11, 2, 5.4, 7, 1, 0], [10, 0, 7, 8, 2, 0]];
+bays   = [[31, 1, 9, 2.5, 0]];
+depot(blocks = blocks, pavs = [], wins = wins, doors = doors, bays = bays,
+      chims = [[30, 11.8, 20.75]],
+      plat  = [-8, 70, 12, 0.6],
+      main  = 0, rooms = [[0, 27.05, 3], [27.05, 9.95, 1], [37, 17, 0]]);
+x_band(blocks, wins, doors, bays, 3.4);

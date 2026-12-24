@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-20 by the nightly buildings task (run redone 21 Dec 2026); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Minnesota City 1951 (looked at on the web, not copied).
+They show: dark gable depot with two small windows in the freight end, low concrete platform.
+- Size about 54 x 22 ft; wood frame; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Minnesota_City_Depot_rev1.scad.
+
 ## Built
 unknown. Plan: unknown. Modelled as built.
 
@@ -9,7 +18,6 @@ unknown. Plan: unknown. Modelled as built.
 unknown
 
 ## What is known
-- Size: 40 x 20 ft (ESTIMATE); one storey; roof gable (ESTIMATE); material wood frame (ESTIMATE).
 - Colour: unknown (default Milwaukee gray).
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -19,11 +27,10 @@ Minnesota City, a few miles up the Mississippi from Winona, was a small station 
 Town: Minnesota City was platted in March 1852 by a New York colony and named for Minnesota Territory; its post office opened the same year. (Wikipedia - Minnesota City, Minnesota (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): freight room 0-17 ft, agent / ticket office 17-29 ft, waiting room 29-40 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-size 40 x 20 ft, plate 12 ft, roof, every opening, room lengths, colours.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 Company documents first, then government records, then web (marked).

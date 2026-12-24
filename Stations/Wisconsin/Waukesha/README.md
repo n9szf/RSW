@@ -43,3 +43,6 @@ OpenSCAD\Waukesha_Depot.scad is hand-built (rev 3, 27 Nov 2026: rev 2 + colours 
 - Sanborn maps of Waukesha (footprint, pavilion size, brick or frame).
 - Tschudy, Milwaukee Road Depots 1856-1954 Photo Archive; Waukesha County Historical Society (O'Brien albums, Freeman photos); MPL Milwaukee Road drawings.
 - Find the original of photo 05 (photographer, date).
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

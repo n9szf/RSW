@@ -24,3 +24,6 @@ Heights (cornice 11.3 ft, ridge 22.3 ft, roof about 8.6 in 12) scaled from the s
 
 ## Road trip
 If anything is found: photos of all four sides square on plus two corners, close-ups of doors, windows, brackets, chimney and roof edge; tape measurements (length, width, eave height, sill and head heights, door widths, water table, 10 siding courses); a gray card against wall, trim and roof in daylight; note changes from the plan. Photos go in Research Library / RSW / Stations / Wisconsin / Abrams / Photos (private).
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

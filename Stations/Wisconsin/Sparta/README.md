@@ -49,3 +49,6 @@ Heights scaled off the 1/16 in elevations (eave about 13.5 ft, ridge 24 ft, wing
 ## Photo leads
 - WHS record HI71513 (freight house, 1989).
 - Still to try: MRHA archives, Monroe County Historical Society (Sparta), John Grube photos, railpictures.net / rrpicturearchives.net for pre-1980 Sparta views.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): end view, agrees as far as it shows. Model not changed.

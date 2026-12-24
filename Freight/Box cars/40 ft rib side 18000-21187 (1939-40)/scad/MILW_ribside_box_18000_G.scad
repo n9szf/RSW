@@ -19,6 +19,8 @@
 //
 // This copy: G scale, series 1939. Made from scad/source/MILW_40ft_rib_side_boxcar.scad
 //   (in the 18000-21187 folder) - change the source and remake, not this copy.
+// v3 23 Dec 2026 - lettering one panel lower (top panel empty) and ribs to the ends on the 1944 cars,
+//   from the Color Guide Vol 2 photos of 18094, 19945 and 21571 (TDQ-953, 955, 963).
 // v2 17 Dec 2026 - lettering from the MPL builder's photo of 21329 (MilwRoad 8669, June 26 1944):
 //   THE / MILWAUKEE / ROAD / MILW / number left of the door, ROUTE OF / THE Hiawathas right of it,
 //   capacity, dimensions, XM, BLT date. The 1939-40 cars get the same layout with their own figures
@@ -72,8 +74,7 @@ FLOOR     = ft(3, 7);                       // rail to floor                    
 IW        = S39 ? ft(9, 2) : ft(9, 6);      // width inside                              (diagram)
 IH_SIDE   = S39 ? ft(10, 6) : ft(10, 9);    // height inside at side                     (diagram)
 IH_CTR    = S39 ? ft(10, 11.25) : ft(11, 0.25);   // height inside at centre             (diagram)
-OW        = S39 ? ft(9, 9.75) : ft(10, 1.875);    // over side sheets. 1944: width over eaves lower (diagram);
-                                                  // 1939: ESTIMATE (inside 9'-2" plus the 1944 wall)
+OW        = S39 ? ft(9, 9.875) : ft(10, 1.875);   // over side sheets. 1939-40: 1944 width less 4 in (EXW 10-4 vs 10-8 and IW 9-2 vs 9-6, Color Guide photos; TDQ-954 12/23). 1944: width over eaves lower (diagram);
 EAVE_LO   = S39 ? ft(14, 0.72) : ft(14, 1.8125);  // height over eaves (lower)               (diagram)
 EAVE_UP   = S39 ? EAVE_LO : ft(14, 4.8125);       // 1944: upper eave                       (diagram)
 UW        = S39 ? OW + 2 : ft(9, 8.406);          // roof width at its edge. 1944: width over eaves upper (diagram)
@@ -85,7 +86,7 @@ SILL_BOT  = 36;          // bottom of the side sheet / side sill              ES
 WALL      = (OW - IW)/2; // side wall thickness (lining, posts, sheet)
 N_RIBS    = 6;           // horizontal ribs per side                         ESTIMATE from the side views
 RIB_P     = 1.25;        // how far a rib stands out from the sheet          ESTIMATE
-END_FLAT  = S39 ? 0 : 27;  // 1944: flat panel at each end of the side       ESTIMATE from p.22
+END_FLAT  = 0;             // ribs run to the corner posts on both series (Color Guide Vol 2 photos of 18094 and 21571, TDQ-955, 12/23)
 N_SEAMS   = 22;          // raised roof panel seams                          ESTIMATE from the side view
 N_END_RIBS = 10;         // Dreadnaught end ribs, alternating taper          ESTIMATE (5/5 end)
 PAD_Z     = 22*29/25.4;  // body bolster centre pad: 22 mm above rail in G = 25.1 in (truck library)
@@ -105,8 +106,8 @@ module xcut(i) {    // simple: 2 sections cut at x = 0
 module rib2d() { polygon([[0,0],[mm(RIB_P),0],[mm(RIB_P),-mm(0.5)],[0,-mm(RIB_P*1.6)]]); }   // flat top, sloped underside (prints upright)
 function rib_z(i) = SILL_BOT + (EAVE_LO - SILL_BOT) * i/(N_RIBS + 1);
 module side_ribs(s) {   // s = +1 / -1 side
-    x0 = -OL/2 + END_FLAT + (S39 ? 1.5 : 0);
-    x1 =  OL/2 - END_FLAT - (S39 ? 1.5 : 0);
+    x0 = -OL/2 + END_FLAT + 1.5;
+    x1 =  OL/2 - END_FLAT - 1.5;
     for (i=[1:N_RIBS]) translate([mm(x0), s*mm(OW/2), mm(rib_z(i))])
         rotate([90,0,90]) linear_extrude(mm(x1-x0)) scale([s,1]) rib2d();
 }
@@ -160,27 +161,28 @@ NO        = ROAD_NO != "" ? ROAD_NO : (S39 ? "19331" : "21329");
 F_SERIF   = "Liberation Serif:style=Bold";
 F_SANS    = "Liberation Sans:style=Bold";
 F_SCRIPT  = "Liberation Serif:style=Bold Italic";   // stand-in for the Hiawathas script (TDQ-964)
+// Panel rows count from 0 = the panel above the side sill; the top panel (6) is left empty, as on 18094, 19945, 21571 (TDQ-953/963, 12/23)
 LETTERS = [
-    ["THE",        "serif", 5,  -142, 6, 0],
-    ["MILWAUKEE",  "serif", 7,  -142, 5, 0],
-    ["ROAD",       "serif", 5,  -142, 4, 0],
-    ["MILW",       "serif", 7,  -142, 3, 0],
-    [NO,           "serif", 7,  -142, 2, 0],
-    [S39 ? "CAPY 100000" : "CAPY 100000",          "sans", 2, -142, 1,  3.2],
-    [S39 ? "LD LMT 126200" : "LD LMT 126800",      "sans", 2, -142, 1,  0],
-    [S39 ? "LT WT 42800 NEW 2-40" : "LT WT 42200 NEW 6-44", "sans", 2, -142, 1, -3.2],
-    ["ROUTE OF",   "serif", 5,   130, 6, 0],
-    ["THE",        "serif", 5,    78, 5, -1],
-    ["Hiawathas",  "script", 8,  150, 5, 0],
-    [S39 ? "EXW 10-8  H 13-6" : "EXW 10-8  H 13-6",  "sans", 2.5, 196, 3,  2],
-    [S39 ? "EW 9-10  H 14-1"  : "EW 9-9  H 14-5",    "sans", 2.5, 196, 3, -2],
-    ["IL 40-6",    "sans", 2.5,  190, 2,  5.4],
-    [S39 ? "IW 9-2" : "IW 9-6",          "sans", 2.5, 190, 2,  1.8],
-    [S39 ? "IH 10-6" : "IH 10-9",        "sans", 2.5, 190, 2, -1.8],
-    [S39 ? "CU FT 3898" : "CU FT 4136",  "sans", 2.5, 190, 2, -5.4],
-    ["XM",         "serif", 5,   196, 1,  3],
-    [S39 ? "BLT 2-40" : "BLT 6-44",      "sans", 2.5, 196, 1, -3],
-    ["1-W-WRT STL WHEELS", "sans", 2,  112, 1, -3]];
+    ["THE",        "serif", 5,  -142, 5, 0],
+    ["MILWAUKEE",  "serif", 7,  -142, 4, 0],
+    ["ROAD",       "serif", 5,  -142, 3, 0],
+    ["MILW",       "serif", 7,  -142, 2, 0],
+    [NO,           "serif", 7,  -142, 1, 0],
+    [S39 ? "CAPY 100000" : "CAPY 100000",          "sans", 2, -142, 0,  3.2],
+    [S39 ? "LD LMT 126200" : "LD LMT 126800",      "sans", 2, -142, 0,  0],
+    [S39 ? "LT WT 42800 NEW 2-40" : "LT WT 42200 NEW 6-44", "sans", 2, -142, 0, -3.2],
+    ["ROUTE OF",   "serif", 5,   130, 5, 0],
+    ["THE",        "serif", 5,    78, 4, -1],
+    ["Hiawathas",  "script", 8,  150, 4, 0],
+    [S39 ? "EXW 10-4  H 13-6" : "EXW 10-8  H 13-6",  "sans", 2.5, 196, 2,  2],   // 1939-40: EXW 10-4 read on 19945 (H figure unreadable)
+    [S39 ? "EW 9-10  H 14-1"  : "EW 9-9  H 14-5",    "sans", 2.5, 196, 2, -2],
+    ["IL 40-6",    "sans", 2.5,  190, 1,  5.4],
+    [S39 ? "IW 9-2" : "IW 9-6",          "sans", 2.5, 190, 1,  1.8],
+    [S39 ? "IH 10-6" : "IH 10-9",        "sans", 2.5, 190, 1, -1.8],
+    [S39 ? "CU FT 3898" : "CU FT 4136",  "sans", 2.5, 190, 1, -5.4],
+    ["XM",         "serif", 5,   196, 0,  3],
+    [S39 ? "BLT 2-40" : "BLT 6-44",      "sans", 2.5, 196, 0, -3],
+    ["1-W-WRT STL WHEELS", "sans", 2,  112, 0, -3]];
 END_LETTERS = [["MILW", 4, 6], [NO, 4, 0]];          // on each end, high, near the corner without the ladder
 function row_z(r) = (rib_z(r) + (r < N_RIBS ? rib_z(r+1) : EAVE_LO))/2 - (r == N_RIBS ? RIB_P : 0);
 function fnt(f) = f == "serif" ? F_SERIF : f == "sans" ? F_SANS : F_SCRIPT;

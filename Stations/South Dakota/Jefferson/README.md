@@ -43,3 +43,6 @@ Union County Historical Society / Union County Museum, Elk Point (https://www.tr
 - OpenSCAD / Jefferson_SD_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Jefferson.md, Notes / Story.json (viewer)
 - Renders and GLB: aurora job nightly_buildings_1221 (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Jefferson_SD_Depot.glb, viewer picture Blender / Renders / Fleet / Jefferson_SD_Depot.png).
+
+## Compared with photographs, 23 Dec 2026
+Flickr album 'South Dakota Milwaukee Depots': the general shape agrees; not measured, small details not checked. Model not changed.

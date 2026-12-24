@@ -26,3 +26,6 @@ OpenSCAD\West_Salem_Depot.scad is hand-built (26 Nov 2026). It is not in the alb
 ## Still to get
 - No road trip possible (building gone). Ask the MRHA and the West Salem Historical Society for photos, especially colour and the town side.
 - Gillett 1922 photo at full size (Wisconsin Historical Society) to check windows, brackets and the stone work.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

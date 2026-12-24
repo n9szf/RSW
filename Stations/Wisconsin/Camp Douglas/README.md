@@ -53,3 +53,6 @@ Juneau County Historical Society (Mauston). Contact: phone only. Status: see not
 
 ## Open question
 Which road owned the Union Depot, its build date and size, and when it burned or was razed
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1957: a small gabled building at the crossing; whether it is the depot modelled is not clear. Model not changed.

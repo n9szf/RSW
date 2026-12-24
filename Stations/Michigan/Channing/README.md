@@ -27,3 +27,6 @@ ESTIMATE: EVERY SIZE AND SHAPE - south depot 20 x 40 ft plate 12, north 24 x 70 
 
 ## Next
 Channing: every size and shape is a guess - scale both depots from the c.1910 and 1940s postcards and the 2021 photo.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

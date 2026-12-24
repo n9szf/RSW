@@ -22,3 +22,6 @@ As built. RSW default colours (light gray body, dark gray trim, dark roof) - no 
 
 ## Estimates in the model
 Eave 12.0 and ridge 20.4 ft above grade (scaled), roof slope, toilet projection 14 x 3.5 ft, window sizes (diamond panes left off), floor 1.5 ft.  WALLS BRICK (Tom 10 Dec 2026, from SW Wis. NRHS) although the sheet draws lap siding; brick colour is the RSW default brick.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

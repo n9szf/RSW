@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-16 by the nightly buildings task (evening run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+## Rev 2, 23 December 2026
+**Evidence: from photographs.** The first version was a guessed one-storey 60 x 24 ft box.
+- Shape: two-storey part 30 ft long with living rooms upstairs, and a one-storey freight house 39 ft long; both 23 ft wide. Square ticket bay on the track side.
+- Heights: eaves 16.7 and 10.2 ft, ridges 22.2 and 16.1 ft. Sizes +/- 1 ft.
+- Colour: default gray, which agrees with the note that it was gray about 1960. It has been red as a museum.
+- Still ESTIMATE: town side, freight end, rooms. The 1995 brick wing is left out.
+- Photos: reference / Station photos web / Spirit Lake (4).
+- The first version is kept as Notes / Spirit_Lake_Depot_rev1.scad.
+
 ## Built
 1883 (DAR marker 'Train Depot 1883-1972'; vacationokoboji.com); other sources say 1884 (KIWA radio) or 1888 (Waymarking). Plan: unknown. Modelled as built.
 
@@ -9,7 +18,7 @@
 yes - Dickinson County Museum, 1708 Keokuk Ave, Spirit Lake, IA 51360 (near Hwys 9 and 71)
 
 ## What is known
-- Size: unknown x unknown ft; storeys unknown; material unknown; colour gray (about 1960 aerial photo); roof other.
+- Size: 69.5 x 23 ft over the walls (scaled, see Rev 2); two storeys and one; frame, lap siding; colour gray (about 1960 aerial photo); gable roofs.
 - Other buildings: Brick addition of 1995 (museum)
 - Changes: Became the county museum about 1974; brick addition 1995; recent insulation, HVAC and new exhibits ('Steve's Depot').
 - Milwaukee line reached Spirit Lake in 1882; 1883 depot handled passengers and freight, up to 14 arrivals a day at times [vacationokoboji.com (web)]
@@ -24,7 +33,7 @@ The Milwaukee Road reached Spirit Lake in 1882. A depot handling both passengers
 Town: In 1857 a Dakota band killed settlers at the lakes (the Spirit Lake Massacre/Conflict) and took 13-year-old Abbie Gardner captive for 84 days; she later ran her family cabin as one of Iowa's first tourist sites. (State Historical Society of Iowa, Abbie Gardner Sharp Cabin page (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms: ESTIMATE (now a museum; original layout not described): waiting room 0-22 ft, agent office 22-34 ft, freight room 34-60 ft.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms: ESTIMATE (now a museum; original layout not described): waiting room 0-17 ft, agent office 17-30 ft, freight room 30-69.5 ft; living rooms upstairs (not drawn).
 Interior notes from sources: Now museum exhibits; original layout not described.
 Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
 
@@ -41,8 +50,8 @@ Company documents first, then government records, then web (marked).
 - MPL item: 9470 - Iowa Division, Timetable No. 11, 09/24/1967
 - MPL item: (7311-7322 are Spirit Lake, Idaho shop items - not this town)
 
-## Photos (not downloaded - links only)
-- none found
+## More photos (links)
+- see Rev 2 above
 
 ## Historical society
 Dickinson County Historical Society / Dickinson County Museum - staff@dickinsoncountymuseum.org (https://dickinsoncountymuseum.org/). Emailed 2026-12-16.

@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-17 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Linton 1960 (looked at on the web, not copied).
+They show: long low depot, hip roof with small upright gables at the ends, wide eaves, one chimney.
+- Size about 78 x 28 ft; wood frame; hip with small gables roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Linton_Depot_rev1.scad.
+
 ## Built
 unknown. Plan: unknown. Modelled as built.
 
@@ -9,7 +18,6 @@ unknown. Plan: unknown. Modelled as built.
 unknown
 
 ## What is known
-- Size: not found (modelled 60 x 24 ft, ESTIMATE); material unknown; roof modelled hip (ESTIMATE); colour unknown.
 - Line built Elnora-Linton then Linton-Terre Haute [Wikipedia ICC valuations page]
 - Terre Haute-Bedford trackage sold to Indiana Rail Road 28 May 2006 [abandonedrails.com]
 
@@ -19,9 +27,7 @@ Linton was on the Milwaukee Road's southern Indiana line (ex-Chicago, Terre Haut
 Town: Linton was laid out and chartered in 1850; John W. Wines opened a general store there in 1837 and the town grew around him, later a coal-mining centre. (Wikipedia, Linton, Indiana (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms: ESTIMATE (ESTIMATE): waiting room 0-20 ft, agent office 20-32 ft, baggage and express 32-42 ft, freight room 42-60 ft.
-Interior notes from sources: none found.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## Sources
 Company documents first, then government records, then web (marked).

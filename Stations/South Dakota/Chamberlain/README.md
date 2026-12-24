@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-18 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Flickr, album 'South Dakota Milwaukee Depots' (user 89330988@N04): Chamberlain (looked at on the web, not copied).
+They show: low brick depot of a late type with a flat roof and wide flat eaves; an older frame depot probably came before it.
+- Size about 66 x 26 ft; brick; flat roof.
+- Colour: brick, default colour; dark gray trim #55585A.
+- Where older notes below differ, this section is right. The model before this one: Notes / Chamberlain_Depot_rev1.scad.
+
 ## Built
 unknown (railroad reached the town 1882). Plan: unknown. Modelled as built.
 
@@ -18,8 +27,7 @@ Chamberlain grew up where the Chicago, Milwaukee & St. Paul reached the Missouri
 Town: Chamberlain is named for Selah Chamberlain, a director of the Chicago, Milwaukee & St. Paul; it was the last steamboat town in South Dakota. (HMdb marker 184645 (SD marker 169); Wikipedia Chamberlain, South Dakota (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): waiting room 0-22 ft, agent / ticket office 22-34 ft, baggage and express 34-48 ft, freight room 48-72 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## Sources
 Company documents first, then government records, then web (marked).

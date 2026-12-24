@@ -18,3 +18,6 @@ Wall and ridge heights where not written on the sheet, window count and spacing,
 
 ## Photo leads
 - Postcard 'C. M. and St. Paul Depot, Delavan, Wis.': https://wisconsinhistory.org/Records/Image/IM123510
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

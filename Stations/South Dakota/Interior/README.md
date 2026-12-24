@@ -40,3 +40,6 @@ none found (nearest: Kadoka Depot Museum). Status: none found.
 
 ## Open question
 Did Interior have a depot building or only a water tank and siding?
+
+## Compared with photographs, 23 Dec 2026
+Flickr album 'South Dakota Milwaukee Depots': only the empty site. Model not changed.

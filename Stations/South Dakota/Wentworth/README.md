@@ -2,7 +2,14 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-22 in the last batch with a 1940 population (86 stations); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
-**Evidence: from a company plan.**
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Flickr, album 'South Dakota Milwaukee Depots' (user 89330988@N04): Wentworth (moved, museum) (looked at on the web, not copied).
+They show: hip-roofed depot with a two-storey part at one end; cream with red trim today.
+- Size about 34 x 26 + 24 x 26 ft; wood frame, two-storey part; hip roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Wentworth_Depot_rev1.scad.
 
 ## Built
 about 1902 or later (standard plan dated January 1902). Plan: see Sources; followed for size, rooms and roof.
@@ -11,7 +18,6 @@ about 1902 or later (standard plan dated January 1902). Plan: see Sources; follo
 yes when the state list was made - moved to Madison, museum (the list gives it as a joint Milwaukee and Great Northern depot)
 
 ## The model
-- Size 60 x 24 ft; wood frame; gable roof.
 - Colour: no evidence; Milwaukee default light gray #BDBDB6, trim #55585A.
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -23,10 +29,10 @@ It is in the station index of the 1943 public timetable.
 Town: Wentworth had 303 people in 1940.
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Main block, x from its right-hand end as seen from the track: freight 0-16.5 ft; agent's rooms 16.5-29.5 ft; office 29.5-40 ft; waiting room 40-60 ft. From the plan.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-wall and ridge heights, window spacing, colours. heights scaled from the sheet; the office shares its strip of the building with the agent's bedroom on the sheet, drawn here with straight partitions; ridge cresting and the fringe under the eaves left off.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 - Album of Depot Plans sheet 31, Jan 1902 (private reference)

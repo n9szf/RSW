@@ -1,21 +1,28 @@
 // =====================================================================
-//  MILWAUKEE ROAD - BRITTON, SD DEPOT (probably about 1884-86 (town founded 1884 as a stop on the Milwaukee; exact depot date not found))
-//  Rib Side Works, nightly buildings 2026-12-19 (evening run).  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  Plan: none found - probably a Milwaukee standard frame combination depot (ESTIMATE)
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.  ERA: as built.
-//  ESTIMATE: (size 64 x 24 ft ESTIMATE) plate 12.5 ft, roof, every opening, room lengths, colours.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms: ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
-//  SCALE 29 G, 48 O, 87 HO.
+//  MILWAUKEE ROAD - BRITTON, SD DEPOT
+//  Rib Side Works.  Redrawn from photographs 2026-12-23 (rev 2); the stand-in it replaces is in Notes.
+//  EVIDENCE: photographs.  Flickr, album 'South Dakota Milwaukee Depots' (user 89330988@N04): Britton
+//  The photographs show: long narrow depot with clipped gables, door and window in the end; blue with light trim when photographed.
+//  ESTIMATE: every size (scaled by eye against doors and windows; about 56 x 22 ft), the town side, what the photographs hide, and the rooms.
+//  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
+//  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS: default Milwaukee Road light gray body, dark gray trim (no colour photo found)
-depot(blocks = [[0.0, 64.0, 0, 24.0, 12.5, 0.55, 1, 2.5, 0]],
-      pavs   = [],
-      wins   = [[35.0, 0, 2.8, 5.5, 3.0], [48.7, 0, 2.8, 5.5, 3.0], [48.7, 1, 2.8, 5.5, 3.0], [56.3, 0, 2.8, 5.5, 3.0], [56.3, 1, 2.8, 5.5, 3.0], [7.199999999999999, 2, 2.8, 5.5, 3.0], [16.799999999999997, 2, 2.8, 5.5, 3.0]],
-      doors  = [[14.5, 1, 8, 8, 2], [14.5, 0, 8, 8, 2], [44.5, 1, 3.5, 8, 0], [44.5, 0, 3.5, 8, 0]],
-      bays   = [[35.0, 1, 10, 3]],
-      chims  = [[35.0, 12.0, 22.1], [52.5, 12.0, 22.1]],
-      plat   = [-8, 80.0, 12, 0.4],
-      rooms  = [[0.0, 29.0, 3], [29.0, 12.0, 1], [41.0, 23.0, 0]]);
+include <../../../_common/depot_extras.scad>
+// COLOURS: from the colour photograph (the building as it was then)
+COL_BODY = "#7F93A6";
+COL_TRIM = "#D9D6CC";
+COL_SASH = COL_TRIM;
+WAIN = 2.1;
+GABLE_OUT = 2;   // the roof runs this far past the end walls
+blocks = [[0, 56, 0, 22, 12.5, 0.5, 5, 2, 0]];
+wins   = [[48, 1, 2.8, 6, 3.9, 0], [38, 1, 2.8, 6, 3.9, 0], [7, 3, 2.8, 6, 3.9, 0], [28, 0, 2.8, 6, 3.9, 0], [46.67, 0, 2.8, 6, 3.9, 0]];
+doors  = [[19, 1, 3.2, 7, 0, 0], [9, 1, 7, 8, 2, 0], [14, 3, 3.2, 7, 0, 0], [11, 2, 7, 8, 2, 0], [9, 0, 7, 8, 2, 0]];
+bays   = [[28, 1, 8, 2.5, 0]];
+depot(blocks = blocks, pavs = [], wins = wins, doors = doors, bays = bays,
+      chims = [[36, 11, 21]],
+      plat  = [-8, 72, 12, 0.6],
+      main  = 0, rooms = [[0, 23.05, 3], [23.05, 10.95, 1], [34, 22, 0]]);
+x_jroof(blocks[0]);
+x_eave(blocks[0], 2, 55);

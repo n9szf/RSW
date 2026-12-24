@@ -49,3 +49,6 @@ Not looked up in this batch.
 - Notes / Book page - Nora Springs.md, Notes / Story.json (viewer)
 - Blender / GLB / stations / Nora_Springs_Depot.glb; pictures from aurora job stations75_1222
 - Notes / Nora_Springs_Depot_rev1.scad: the first version. New viewer picture: Processed, station_pictures_rev100_2026-12-23.py.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

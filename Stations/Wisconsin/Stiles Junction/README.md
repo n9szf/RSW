@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task (afternoon 50-building test run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Stiles Junction 1948 (two photos) (looked at on the web, not copied).
+They show: light gable depot, name board high on the side wall, one chimney.
+- Size about 50 x 24 ft; wood frame; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Stiles_Junction_Depot_rev1.scad.
+
 ## Built
 probably 1881-82 union depot (MNRHS); MPL lists 'Stiles, WI' on the 1898 24 x 48 standard plan. Plan: Conflict: MNRHS calls it the 1881 Milwaukee & Northern / Milwaukee, Lake Shore & Western union depot; MPL 6178/8443 list Stiles WI among users of the 1898 Nettenstrom 24 x 48 standard. Wikipedia says same design as Forest Junction depot.. Modelled as built.
 
@@ -9,7 +18,6 @@ probably 1881-82 union depot (MNRHS); MPL lists 'Stiles, WI' on the 1898 24 x 48
 no - collapsed about 2012-13, remains gone by 2015
 
 ## What is known
-- Size: unknown - modelled 48 x 24 ft ESTIMATE; storeys 1; roof gable; material frame.
 - Colour: unknown (default gray used).
 - Changes: Joint station at the diamond of the Milwaukee (ex-M&N) and the MLS&W/C&NW line; agent and interlocking. Abandoned; vandalised by 2011, a pile of timber by 2013, gone by April 2015.
 - Interior found: Combined freight room, ticket office and waiting room (Wikipedia). Otherwise unknown.
@@ -21,11 +29,10 @@ Stiles Junction grew where the Milwaukee & Northern main line, part of the Milwa
 Town: Stiles Junction was first settled in the late 1860s by Irish-born John Leigh as 'Leighton' (Leightown) and took its railroad name about 1882. (Wikipedia, Stiles Junction, Wisconsin https://en.wikipedia.org/wiki/Stiles_Junction,_Wisconsin ; MNRHS https://www.mnrhs.org/the-railroad/historic-mn/main-line-fort-howard-menominee-river/)
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): waiting room 0-16 ft, agent / ticket office 16-26 ft, freight room 26-48 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-size 48 x 24 ft, plate 12.5 ft, roof, every opening, room lengths, colours (default gray).
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 Company documents first, then government records, then web (marked).

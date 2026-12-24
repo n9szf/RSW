@@ -23,3 +23,6 @@ Rooms from the sheet plan: baggage room with the toilet room in its town-side co
 
 ## ESTIMATE (fix on a road trip)
 Heights measured off the sheet (wall 12.2 ft to the soffit, eaves 7.5 ft, ridge about 26 ft, spire about 33 ft). Town-side openings (not drawn on the sheet), the baggage end, bracket spacing, cresting pattern, turret size in plan, the platform, name boards, sash and chimney colours.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

@@ -25,3 +25,6 @@
 - Arlyn Colby, "The Viroqua Line" (2026) - chapter on Westby; not yet ordered.
 - MRHA Milwaukee Railroader 2008 no. 3, Viroqua Branch article.
 - Full list: `reference/Station photos web/Westby/Westby photo sources.md`.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

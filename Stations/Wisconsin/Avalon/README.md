@@ -49,3 +49,6 @@ Clinton Community Historical Society - none found (https://sites.google.com/view
 
 ## Open question
 When was the depot moved to the shooting club, and does it still stand there today?
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

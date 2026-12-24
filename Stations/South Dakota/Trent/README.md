@@ -40,3 +40,6 @@ Not looked up in this batch.
 - OpenSCAD / Trent_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Trent.md, Notes / Story.json (viewer)
 - Blender / GLB / stations / Trent_Depot.glb; viewer picture made on Shops (Processed, station_pictures_90_2026-12-22.py)
+
+## Compared with photographs, 23 Dec 2026
+Flickr album 'South Dakota Milwaukee Depots': the general shape agrees; not measured, small details not checked. Model not changed.

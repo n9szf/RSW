@@ -25,3 +25,6 @@ Eave 13.8, main ridge 23.0, shelter ridge 20.4 ft above grade (scaled), roof slo
 
 ## Next
 Check whether it stands; look for full-size MPL sheets (content.mpl.org MilwRoad search) to replace the scaled heights; photos for colour.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

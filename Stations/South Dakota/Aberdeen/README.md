@@ -28,3 +28,6 @@ Shared depot builder (Stations / _common / rsw_depot.scad), in colour via PAINTS
 
 ## TDQs
 764 DONE (Street View), 765 DONE (sizes), 766 colours (brick now dark red-brown from Street View; check on a visit), 767 platform canopies, 768 MPL drawings later.
+
+## Compared with photographs, 23 Dec 2026
+Flickr album 'South Dakota Milwaukee Depots': the general shape agrees; not measured, small details not checked. Model not changed.

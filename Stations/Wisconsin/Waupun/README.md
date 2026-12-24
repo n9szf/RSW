@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task (afternoon 50-building test run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Waupun 1946 (looked at on the web, not copied).
+They show: gable depot with deep bracketed eaves, the front part a little higher and wider, boards and battens in the gable, one chimney.
+- Size about 32 x 28 + 46 x 24 ft; wood frame, boards and battens; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Waupun_Depot_rev1.scad.
+
 ## Built
 unknown - the Milwaukee & Horicon reached Waupun in 1856; the depot in WWI-era postcards is undated. Plan: none found. Modelled as built.
 
@@ -9,7 +18,6 @@ unknown - the Milwaukee & Horicon reached Waupun in 1856; the depot in WWI-era p
 unknown - moved to private property on WI 103; present state not confirmed
 
 ## What is known
-- Size: unknown - modelled 72 x 24 ft ESTIMATE; storeys 1; roof hip; material frame.
 - Colour: unknown (default gray used).
 - Changes: At some date the depot was moved from Franklin St. to D. T. Kedinger's property on State Highway 103, and he took off its additions (Waupun Historical Society photos)
 - Interior found: unknown
@@ -21,11 +29,10 @@ The Milwaukee & Horicon Railroad reached Waupun in 1856 and was sold to the Milw
 Town: Waupun's name was meant to be 'Waubun', an Ojibwe word for dawn or the east, but a state spelling error made it Waupun. The town has been home to the Wisconsin State Penitentiary since 1851. (Wikipedia, Waupun, Wisconsin - https://en.wikipedia.org/wiki/Waupun,_Wisconsin)
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): waiting room 0-21.4 ft, agent / ticket office 21.4-33.4 ft, baggage and express 33.4-46.3 ft, freight room 46.3-72 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-size 72 x 24 ft, plate 12.5 ft, roof, every opening, room lengths, colours (default gray).
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 Company documents first, then government records, then web (marked).

@@ -17,3 +17,6 @@
 
 ## ESTIMATE (fix on a road trip)
 Roof pitch (7 in 12 from the c.1914 photo), 5 ft eaves, town-side openings (hidden behind loco 781), freight doors on the track side before the museum, room layout, 1887 trim / roof / door colours (Milwaukee Road defaults), the addition's roof and 1915 doors. The 2017-18 Knight addition (L-shaped, south-east) is not modelled.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

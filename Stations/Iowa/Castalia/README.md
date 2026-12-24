@@ -40,3 +40,6 @@ Not looked up in this batch.
 - OpenSCAD / Castalia_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Castalia.md, Notes / Story.json (viewer)
 - Blender / GLB / stations / Castalia_Depot.glb; viewer picture made on Shops (Processed, station_pictures_253_2026-12-23.py)
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1948: the depot shows only in the distance, small and gabled like the model. Model not changed.

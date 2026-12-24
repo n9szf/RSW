@@ -3,6 +3,15 @@
 Milwaukee Road station. Folder made 11 Dec 2026 by the nightly buildings task.
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+## Rev 2, 23 December 2026
+**Evidence: from photographs**, 1919 and 2004-2021. The first version was a guessed 90 x 24 ft.
+- Size: 66.5 x 30.7 ft, eaves reaching out 5.4 ft and gables 5.8 ft; eave edge about 12.8 ft, ridge about 22.5 ft, +/- 1 ft.
+- Drawn as in 1919, with the freight door in the south gable and one on the track side. Braces with pendants.
+- Still ESTIMATE: north end and east side (no picture found), rooms, end platform.
+- LEAD: there was a second Milwaukee Road depot here, stucco with curved parapets, photographed in 1988 (MPL 6616). It may have taken over the passenger trains, which would answer the 1943/1953 question. Not modelled; its date is not known.
+- Photos: reference / Station photos web / Prairie du Chien (5).
+- The first version is kept as Notes / Prairie_du_Chien_Depot_rev1.scad.
+
 ## Built
 1864 (Milwaukee & Mississippi)
 
@@ -15,7 +24,7 @@ The Milwaukee & Mississippi reached the river at Prairie du Chien in 1857, and t
 ## Sources
 Company documents first, then government records, then web (marked).
 - WHS Architecture and History Inventory HI3957 (Courier-Press 1994, 1999)
-- MPL search: not run for Prairie du Chien (TDQ)
+- MPL 7470 (1919 ICC photo) and 6616 (the other, stucco depot, 1988)
 - Annual reports 1861-66 (Milwaukee & Prairie du Chien) - no depot entry found by grep
 
 ## Files
@@ -24,7 +33,7 @@ Company documents first, then government records, then web (marked).
 - Renders and GLB: aurora job nightly_buildings_1211 (Blender / Renders / Stations / Nightly, Blender / GLB / stations).
 
 ## Estimates in the model
-ESTIMATE: EVERY SIZE - 24 x 90 ft, plate 13 ft, low gable roof 5 in 12 with 3.5 ft bracketed eaves, freight room 40 ft at the north end, openings, chimneys. RSW default colours. Not yet confirmed that this was still the passenger station in 1943/1953 (TDQ).
+See Rev 2 above.
 
 ## Next
-Prairie du Chien: confirm the 1864 depot was still the passenger station in 1943/1953, run the MPL search, and size it from photos.
+Prairie du Chien: date of the stucco depot (MPL 6616), and whether it was the passenger station in 1943/1953.

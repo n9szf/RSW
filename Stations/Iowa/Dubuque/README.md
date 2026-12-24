@@ -31,3 +31,6 @@ Reason: the only good view - Harger and Blish, Dubuque and Its Neighborhoods (18
 
 ## Renders
 Aurora job `big_f3_1222`: `Blender/Renders/Dubuque/`, GLBs `Dubuque_Depot.glb`, `Dubuque_Depot_inside.glb`, `Dubuque_Roundhouse.glb`.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1955: the low modernised depot of 1942 (see TDQ-1243), not the 1897 form modelled. Model not changed.

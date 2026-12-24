@@ -28,3 +28,6 @@ Everything is scaled from the 1973 photo, taking the freight door as 6 ft wide: 
 
 ## Road trip
 It is open as a cafe, so all four sides can be measured: length and width, eave height, window and door sizes and spacing, bay size, 10 clapboard courses. Ask whether the 2021 move or restoration drawings exist (Heritage Movers, One Source Construction, City of Brookfield). Photos go in Research Library / RSW / Stations / Wisconsin / Brookfield / Photos (private).
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

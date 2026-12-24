@@ -2,7 +2,14 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-22 in the batch of 75 stations; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
-**Evidence: date and basics documented, sizes guessed.**
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Rushford 1954 (looked at on the web, not copied).
+They show: two-storey board-and-batten depot, nearly blank end wall with two boarded windows, dark band; the roof over the platform is not modelled.
+- Size about 62 x 26 ft; wood frame, boards and battens, two-storey part; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Rushford_Depot_rev1.scad.
 
 ## Built
 1867. Plan: none found.
@@ -11,7 +18,6 @@
 yes - museum and trail center on its original site, S. Elm St
 
 ## The model
-- Size 60 x 24 ft; wood frame, two storeys; gable roof.
 - Colour: no evidence; Milwaukee default light gray #BDBDB6, trim #55585A.
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -23,10 +29,10 @@ It is in the station index of the 1910 and 1943 and 1953 public timetables.
 Town: The first pioneers pole-boated up the Root River to the mouth of Rush Creek.
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Main block, x from its right-hand end as seen from the track: waiting room 0-24 ft; office 24-36 ft; freight 36-60 ft. ESTIMATE.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-only "two-storey, 1867, wood" is from sources; sizes, roof and every opening guessed. Size, wall height, roof shape, material, every opening, room layout and colours are guesses.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 - west2k.com, Fillmore County stations (web)

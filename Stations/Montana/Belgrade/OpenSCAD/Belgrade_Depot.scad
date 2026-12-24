@@ -1,34 +1,29 @@
 // =====================================================================
 //  MILWAUKEE ROAD - BELGRADE, MT DEPOT
-//  Rib Side Works, second batch of 75 stations, 2026-12-22.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: guessed.  Built: about 1910-11 (Gallatin Valley Railway).
-//  Plan: none found for this town; stand-in: the company standard 24 x 60 ft plan of January 1902 (album sheet 31).
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: that the depot followed this standard plan at all, so its size, every opening, the rooms and the colours.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
-//  SCALE 29 G, 48 O, 87 HO.
+//  Rib Side Works.  Redrawn from photographs 2026-12-23 (rev 2); the stand-in it replaces is in Notes.
+//  EVIDENCE: photographs.  Bing image search result, viewed 23 Dec 2026: Milwaukee Road depot at Belgrade, 1961 slide
+//  The photographs show: two-storey gable frame depot standing alone, orange with a darker belt between the floors.
+//  ESTIMATE: every size (scaled by eye against doors and windows; about 28 x 24 ft), the town side, what the photographs hide, and the rooms.
+//  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
+//  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
-GABLE_OUT = 5.2;   // the roof runs this far past the end walls (drawing)
-// the office bay, stopped under the eave and drawn with its sash bars
-BAY_TOP = 12;
-module bay(B, x, side, w, d, plate, sid) {
-    yb = side == 1 ? B[2] + B[3] : B[2];  s = side == 1 ? 1 : -1;  f = w - 1.4 * d;  gh = min(5.5, BAY_TOP - 0.8 - FLOOR - 2.8);
-    pts = [[-w / 2, 0], [w / 2, 0], [f / 2, s * d], [-f / 2, s * d]];
-    wall_paint(sid) translate([ft(x), ft(yb), ft(0.5)]) linear_extrude(ft(BAY_TOP - 0.5)) polygon([for (p = pts) [ft(p[0]), ft(p[1])]]);
-    for (z = [FLOOR + 2.8]) translate([ft(x), ft(yb + s * d), 0]) rotate([90, 0, side == 1 ? 180 : 0]) translate([-ft(f / 2 - 0.4), ft(z), 0]) {
-        paint("glass") cube([ft(f - 0.8), ft(gh), ft(0.08)]);
-        paint("sash") { for (q = [0, (f - 0.8) / 2 - 0.1, f - 1]) translate([ft(q), 0, 0]) cube([ft(0.2), ft(gh), ft(0.2)]);
-                        for (q = [-0.25, gh / 2, gh]) translate([0, ft(q), 0]) cube([ft(f - 0.8), ft(0.25), ft(0.2)]); } }
-}
-depot(blocks = [[0, 60, 0, 24, 15.5, 0.5, 1, 6, 0]],
-      pavs   = [],
-      wins   = [[52.5, 1, 2.8, 6.4, 4.4], [29.4, 1, 2.8, 6.4, 4.4], [23.8, 1, 2.8, 6.4, 4.4], [49.6, 0, 2.8, 6.4, 4.4], [34, 0, 2.8, 6.4, 4.4], [25.7, 0, 2.8, 6.4, 4.4], [12, 2, 5, 1.7, 9.4], [12, 3, 2.8, 6.4, 4.4]],
-      doors  = [[47.4, 1, 3, 7.3, 0], [20, 0, 3, 7.3, 0], [13.1, 1, 6, 7.6, 2], [13.1, 0, 6, 7.6, 2]],
-      bays   = [[36.4, 1, 9, 3]],
-      chims  = [[39.1, 12, 25]],
-      plat   = [-6, 72, 12, 0.6],
-      rooms  = [[0, 16.5, 3], [16.5, 13, 5], [29.5, 10.5, 1], [40, 20, 0]]);
+include <../../../_common/depot_extras.scad>
+// COLOURS: from the colour photograph (the building as it was then)
+COL_BODY = "#C97A34";
+COL_TRIM = "#8A4A26";
+COL_SASH = COL_TRIM;
+WAIN = 2.1;
+GABLE_OUT = 3;   // the roof runs this far past the end walls
+blocks = [[0, 28, 0, 24, 21, 0.5, 1, 3, 0]];
+wins   = [[22, 1, 2.8, 6, 3.9, 0], [21, 1, 2.8, 4.3, 14, 0], [8, 1, 2.8, 4.3, 14, 0], [17, 3, 2.8, 6, 3.9, 0], [7, 3, 2.8, 6, 3.9, 0], [17, 3, 2.8, 4.6, 14, 0], [7, 3, 2.8, 4.6, 14, 0], [14, 0, 2.8, 6, 3.9, 0], [14, 0, 2.8, 4.3, 14, 0]];
+doors  = [[5, 1, 3.2, 7, 0, 0], [12, 2, 5.4, 7, 1, 0]];
+bays   = [[14, 1, 8, 2.5, 0]];
+depot(blocks = blocks, wins = wins, doors = doors, bays = bays,
+      chims = [[14, 12, 30]],
+      plat  = [-8, 44, 12, 0.6],
+      main  = 0, rooms = [[0, 9.33, 6], [9.33, 9.33, 1], [18.67, 9.33, 0]]);
+x_band(blocks, wins, doors, bays, 3.4);
+x_floor2(blocks[0], 12);
+x_lid(blocks, bays);

@@ -51,3 +51,6 @@ McFarland Historical Society (https://mcfarlandhistorical.org/). Contact: email 
 
 ## Open question
 The build date, size and fate of the second depot (the 1923 Gillett photo plus a Sanborn sheet would settle the size)
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1969: only a name sign and shelter. Model not changed.

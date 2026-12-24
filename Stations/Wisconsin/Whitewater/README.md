@@ -94,3 +94,6 @@ Tom: build the 1890 interior, best guess, and make a movie.
 - Furnishing (ESTIMATE, typical 1890): oak benches with iron ends (back-to-back in the big room, along the walls), two pot-belly stoves piped to the chimney, six brass kerosene lamps (paint "lamp" glows), wall clock and schedule board on the partition, ticket windows into both waiting rooms with shelf and brass grille, agent's desk with telegraph in the bay, chair, cabinet.
 - New paints: floor, ceiling, plaster, wainscot, woodwork, oak, iron, brass, lamp, clock, board.
 - Movie: RSW\Blender\render_whitewater_movie.py (76 s, 24 fps, 1920x1080, EEVEE). Title fade-in, 360 fly-around, in through the street doors, look round the waiting room, out and back to the start, end card. "Whitewater movie TEST.bat" renders 8 check frames; "Whitewater movie.bat" does the full run and joins the .mp4 (Movies\Whitewater 1890\). Run Processed\Make station GLBs.bat first.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

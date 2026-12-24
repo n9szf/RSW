@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Hartford 1953 (three photos) (looked at on the web, not copied).
+They show: a steep gabled roof rising out of wide low eaves, shingled gable with a pair of windows, two chimneys.
+- Size about 60 x 30 ft; wood frame; hip roof with a steep gabled part above.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Hartford_Depot_rev1.scad.
+
 ## Built
 unknown - line opened 1855 (La Crosse & Milwaukee); MPL drawings dated 1892, 1906, 1912 suggest a depot of about 1892 with later additions. Plan: none found (MPL items listed in README not seen). Modelled as built.
 
@@ -9,7 +18,6 @@ unknown - line opened 1855 (La Crosse & Milwaukee); MPL drawings dated 1892, 190
 no - razed by the Milwaukee Road after passenger service ended in March 1958 (per local recollection); site on a small triangle at Main St (Hwy 83) and Wisconsin St, north end of downtown, now erased
 
 ## What is known
-- Modelled as: one-storey frame (probably), gable roof; size 72 x 24 ft ESTIMATE.
 - Plan / builder: CM&StP company drawings (MPL lists J. T. W. Jennings, J. U. Nettenstrom, J. A. Lindstrand as architects). Material: unknown. Colour: unknown (default gray).
 - Wings: an addition to the depot drawn (MPL 8186); details not recorded here. Changes: Addition(s) about 1906/1912 per MPL item dates. Wisconsin Street was bent around the depot; after removal the street was straightened.
 - Interior found: MPL has a hot water heating and plumbing drawing (8187)
@@ -21,11 +29,10 @@ The La Crosse & Milwaukee Railroad built through Hartford in 1855, and the line 
 Town: Hartford was home of the Kissel Motor Car Company, incorporated in 1906 by Louis Kissel and his sons; it built cars there from 1907 to 1930 and quickly became the town's largest employer. (Wikipedia - Hartford, Wisconsin (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): waiting room 0-26 ft, agent / ticket office 26-38 ft, baggage and express 38-48 ft, freight room 48-72 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-size 72 x 24 ft, plate 14 ft, roof, every opening, room lengths, colours (default gray).
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 Company documents first, then government records, then web (marked).

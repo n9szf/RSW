@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-21 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Jackson Junction 1948 (looked at on the web, not copied).
+They show: two-storey gable depot with a one-storey wing, one big chimney.
+- Size about 34 x 26 + 32 x 24 ft; wood frame, two-storey part; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Jackson_Junction_Depot_rev1.scad.
+
 ## Built
 unknown (junction made 1880 or 1883; the sources differ). Plan: none found. Modelled as built.
 
@@ -9,7 +18,6 @@ unknown (junction made 1880 or 1883; the sources differ). Plan: none found. Mode
 unknown
 
 ## What is known
-- Size: 40 x 20 ft (ESTIMATE); material wood frame (ESTIMATE); roof gable (ESTIMATE).
 - Colour: unknown (Milwaukee default light gray #BDBDB6, trim #55585A).
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -19,11 +27,10 @@ Jackson Junction in Winneshiek County is where the Milwaukee's Calmar-Cedar Rapi
 Town: The 'Battle of Jackson Junction' in 1893: farmers building a warehouse fought a Milwaukee track crew with crowbars, hammers, clubs and rocks; eight men were severely injured, and the railroad probably prevailed. (Ossian history, iagenweb.org/winneshiek/History/Ossian/WebHTML/Page059.htm (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): ESTIMATE: waiting room 0-16 ft, agent's office with bay 16-26 ft, freight room 26-40 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-size, plate 11 ft, roof, every opening, room lengths, colours.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 Company documents first, then government records, then web (marked).

@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-21 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Flickr, album 'South Dakota Milwaukee Depots' (user 89330988@N04): Ipswich (disused) (looked at on the web, not copied).
+They show: plain two-storey gable depot, bare wood.
+- Size about 44 x 26 ft; wood frame, two-storey part; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Ipswich_Depot_rev1.scad.
+
 ## Built
 unknown (town and line 1883). Plan: none found. Modelled as built.
 
@@ -9,7 +18,6 @@ unknown (town and line 1883). Plan: none found. Modelled as built.
 unknown (probably not - SD SHPO extant-depot list names no Milwaukee depot at Ipswich; only a moved C&NW depot from Miranda used as a residence)
 
 ## What is known
-- Size: 72 x 24 ft (ESTIMATE, county seat); material wood frame (ESTIMATE); roof gable (ESTIMATE).
 - Colour: unknown (Milwaukee default light gray #BDBDB6, trim #55585A).
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -19,11 +27,10 @@ Ipswich was founded in 1883 as the end of the Chicago, Milwaukee & St. Paul line
 Town: Town platted by Milwaukee superintendent Charles H. Prior, who named it after Ipswich (England or Massachusetts); Ipswich was the home of J.W. Parmley, a founder of the Yellowstone Trail, and a stone arch spans the Yellowstone Trail (US 12) in town. (Wikipedia, Ipswich, SD; SD SHPO South Dakota's Railroads; Ipswich Tribune 'The library remembers when' 2019 (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): ESTIMATE: waiting room 0-22 ft, agent's office with bay 22-34 ft, baggage and express 34-44 ft, freight room 44-72 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-size, plate 12 ft, roof, every opening, room lengths, colours.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 Company documents first, then government records, then web (marked).

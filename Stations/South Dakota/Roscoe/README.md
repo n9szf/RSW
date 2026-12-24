@@ -49,3 +49,6 @@ none found. Contact: none found. Status: see notes/Buildings/Historical society 
 
 ## Open question
 Any photo of the Roscoe depot and its building date.
+
+## Compared with photographs, 23 Dec 2026
+Flickr album 'South Dakota Milwaukee Depots': the water tower, not the depot. Model not changed.

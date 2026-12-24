@@ -1,24 +1,25 @@
 // =====================================================================
 //  MILWAUKEE ROAD - FARMERSBURG, IA DEPOT
-//  Rib Side Works.  REV 2, 23 Dec 2026 (100 stations corrected).  SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: from a photograph.
-//  Plan: none found; shape from the photograph.
-//  Source: University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 12908 (Iowa Heritage) https://www.iowaheritage.org/items/show/12908.
-//  Rev 1 is kept as Notes/Farmersburg_Depot_rev1.scad.
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: every size, room lengths, the exact places of the openings, the sides the photograph does not show, and the colours.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
-//  SCALE 29 G, 48 O, 87 HO.
+//  Rib Side Works.  Redrawn from photographs 2026-12-23 (rev 2); the stand-in it replaces is in Notes.
+//  EVIDENCE: photographs.  Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Farmersburg 1951 and 1960 (four photos)
+//  The photographs show: long low gable depot, wide bay near one end, deep eaves on brackets, one chimney.
+//  ESTIMATE: every size (scaled by eye against doors and windows; about 62 x 22 ft), the town side, what the photographs hide, and the rooms.
+//  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
+//  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-GABLE_OUT = 3;   // the roof runs this far past the end walls (ESTIMATE)
-depot(blocks = [[0, 48, 0, 20, 14.07, 0.52, 1, 3.6, 0]],
-      pavs   = [],
-      wins   = [[43.54, 1, 2.8, 6.3, 4], [42.79, 0, 2.8, 6.3, 4], [27.87, 0, 2.8, 6.3, 4], [10, 3, 2.8, 6.3, 4], [10, 2, 4, 2, 7.6]],
-      doors  = [[36.12, 1, 3, 7.4, 0], [13.12, 1, 6, 7.7, 2], [13.12, 0, 6, 7.7, 2]],
-      bays   = [[27.87, 1, 9, 2.8]],
-      chims  = [[33.12, 10, 22.67]],
-      plat   = [-8, 62, 12, 0.6],
-      rooms  = [[0, 22.62, 3], [22.62, 10.5, 1], [33.12, 14.88, 0]]);
+include <../../../_common/depot_extras.scad>
+// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour photograph)
+WAIN = 2.1;
+GABLE_OUT = 3.2;   // the roof runs this far past the end walls
+blocks = [[0, 62, 0, 22, 12.6, 0.45, 1, 3.5, 0]];
+wins   = [[5, 1, 2.8, 5.93, 3.9, 0], [29, 1, 2.8, 5.93, 3.9, 0], [11, 2, 2.8, 6, 3.9, 0], [7.75, 0, 2.8, 5.93, 3.9, 0], [23.25, 0, 2.8, 5.93, 3.9, 0], [54.25, 0, 2.8, 5.93, 3.9, 0]];
+doors  = [[23, 1, 3.2, 7, 0, 0], [42, 1, 7, 8, 2, 0], [42, 0, 7, 8, 2, 0]];
+bays   = [[14, 1, 10, 2.5, 0]];
+depot(blocks = blocks, pavs = [], wins = wins, doors = doors, bays = bays,
+      chims = [[26, 11, 20.55]],
+      plat  = [-8, 78, 12, 0.6],
+      main  = 0, rooms = [[0, 8, 0], [8, 10.95, 1], [18.95, 43.05, 3]]);
+x_rake(blocks[0], 2);
+x_rake(blocks[0], 3);

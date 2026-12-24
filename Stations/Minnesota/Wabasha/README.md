@@ -39,3 +39,6 @@ lattice sash and the arched pavilion braces drawn plain; the lunch counter, kitc
 
 ## Next
 A photograph to check the model against.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

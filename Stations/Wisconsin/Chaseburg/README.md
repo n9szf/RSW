@@ -40,3 +40,6 @@ Not looked up in this batch.
 - OpenSCAD / Chaseburg_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Chaseburg.md, Notes / Story.json (viewer)
 - Blender / GLB / stations / Chaseburg_Depot.glb; viewer picture made on Shops (Processed, station_pictures_253_2026-12-23.py)
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): a small shed with a name board; not the depot modelled. Model not changed.

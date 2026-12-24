@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-17 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: McGregor 1948 (two of the four photos; another shows a brick building in the town with the railroad's emblem) (looked at on the web, not copied).
+They show: two-storey gable depot by the river with a one-storey freight wing, freight door and name board in the end.
+- Size about 36 x 26 + 34 x 26 ft; wood frame, two-storey part; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / McGregor_Depot_rev1.scad.
+
 ## Built
 unknown (a depot burned 1913 or 1915; a 'New Depot' followed). Plan: unknown. Modelled as built.
 
@@ -9,7 +18,6 @@ unknown (a depot burned 1913 or 1915; a 'New Depot' followed). Plan: unknown. Mo
 unknown
 
 ## What is known
-- Size: not found (modelled 72 x 24 ft, ESTIMATE); material frame; roof modelled hip (ESTIMATE); colour unknown.
 - Depot fire 1913 or 1915; replacement depot built afterward [Clayton County IAGenWeb (web)]
 
 ## History
@@ -18,9 +26,7 @@ The Clayton County IAGenWeb depot album shows a McGregor depot photograph captio
 Town: McGregor sits on the Mississippi opposite Prairie du Chien and was a major wheat shipping port in the 1850s-60s. (Wikipedia McGregor, Iowa (web), from search listing, not read in detail)
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms: ESTIMATE (ESTIMATE): women's waiting room 0-14 ft, waiting room 14-32 ft, agent office 32-44 ft, baggage and express 44-56 ft, freight room 56-72 ft.
-Interior notes from sources: none found.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## Sources
 Company documents first, then government records, then web (marked).

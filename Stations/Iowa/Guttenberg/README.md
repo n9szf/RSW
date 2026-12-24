@@ -42,3 +42,6 @@ colours, brackets, openings the sheet shows only on the plan; cresting left off.
 
 ## Open question
 A photo of the depot, the year it was built, and when it was torn down.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

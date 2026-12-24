@@ -60,3 +60,6 @@ Review picture: `Notes/Everett_Street_1886_kit_HO_review.jpg` (made from the pri
 ## Questions
 
 [ribsideworks@gmail.com](mailto:ribsideworks@gmail.com)
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1950 (Everett Street scenes): not compared in detail. Model not changed.

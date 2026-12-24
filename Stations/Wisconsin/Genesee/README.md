@@ -22,3 +22,6 @@ As built. Colours from the 1973 photo (white body, red-brown trim and roof) - ma
 
 ## Estimates in the model
 EVERYTHING is scaled from one 1973 photo taking a window as 3 ft wide: 18 x 40 ft (LENGTH a guess - the side is seen at a steep angle), eave 12 and ridge 19 ft, 2.5 ft eaves, bay 8 x 2.5 ft, all openings, the town side and far end; colours taken from the 1973 photo (white body, red-brown trim and roof) - may not be the 1897 scheme; floor 1.5 ft.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

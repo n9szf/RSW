@@ -30,3 +30,6 @@ Eave 11.6, passenger ridge 26.9, freight ridge 21.5 ft above grade (scaled; sect
 
 ## Next
 Look for full-size MPL sheets (content.mpl.org MilwRoad search) to replace the scaled heights; photos for colour.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1948: the depot shows only in the distance, with the steep hip roof of the model; a two-storey interlocking tower with a low wing also stood here and is not modelled. Model not changed.

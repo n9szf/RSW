@@ -42,3 +42,6 @@ Not looked up in this batch.
 - OpenSCAD / Calmar_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Calmar.md, Notes / Story.json (viewer)
 - Blender / GLB / stations / Calmar_Depot.glb; viewer picture made on Shops (Processed, station_pictures_253_2026-12-23.py)
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

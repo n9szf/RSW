@@ -2,16 +2,17 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-22 in the batch of 75 stations; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
-**Evidence: guessed.**
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
 
 ## Built
-unknown. Plan: none found.
+unknown. Plan: none found; drawn from photographs.
 
 ## Still standing?
 unknown
 
 ## The model
-- Size 56 x 24 ft; wood frame; gable roof.
+- Rev 2, 23 Dec 2026: redrawn from photographs. They show: board-and-batten frame depot, freight door with a transom in the end wall, bay close to that end.
+- Size about 42 x 20 ft; wood frame, boards and battens; gable roof.
 - Colour: no evidence; Milwaukee default light gray #BDBDB6, trim #55585A.
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -23,12 +24,13 @@ It is in the station index of the 1910 and 1943 and 1953 public timetables.
 Town: The city was named for William Scholfield, who opened a sawmill here in 1851.
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Main block, x from its right-hand end as seen from the track: waiting room 0-17.92 ft; office 17.92-28.92 ft; freight 28.92-56 ft. ESTIMATE.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-Size, wall height, roof shape, material, every opening, room layout and colours are guesses.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours.
 
 ## Sources
+- Photographs: Bing image search result, viewed 23 Dec 2026: Schofield Wisconsin depot, about 1940 (looked at on the web, not copied)
 - Wikipedia, Schofield, Wisconsin (web)
 - Public timetable station index (master list): 1910, 1943, 1953
 
@@ -36,6 +38,7 @@ Size, wall height, roof shape, material, every opening, room layout and colours 
 Not looked up in this batch.
 
 ## Files
+- Notes / Schofield_Depot_rev1.scad: the stand-in this model replaced
 - OpenSCAD / Schofield_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Schofield.md, Notes / Story.json (viewer)
 - Blender / GLB / stations / Schofield_Depot.glb; pictures from aurora job stations75_1222

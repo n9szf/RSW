@@ -1,26 +1,31 @@
 // =====================================================================
 //  MILWAUKEE ROAD - NEW ALBIN, IA DEPOT
-//  Rib Side Works, towns with a 1940 census figure (253 stations), 2026-12-23.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: from a photograph.  Built: unknown.
-//  Plan: none found; shape from the photograph.
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: every size (worked out by eye from one small photograph); the far end, the town side and the rooms guessed.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
-//  SCALE 29 G, 48 O, 87 HO.
+//  Rib Side Works.  Redrawn from photographs 2026-12-23 (rev 2); the stand-in it replaces is in Notes.
+//  EVIDENCE: photographs.  Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: New Albin 1954; also a University of Iowa photo
+//  The photographs show: two-storey board-and-batten depot, four windows above and three with a door below in the end, one-storey wing.
+//  ESTIMATE: every size (scaled by eye against doors and windows; about 42 x 28 + 26 x 22 ft), the town side, what the photographs hide, and the rooms.
+//  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
+//  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
-// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// the sloping roof over the office bay
-module bay_roof(x, y, w, d, z) if (DEPOT_ROOF) paint("roof") hull() { fbox(x - w / 2 - 0.5, y, z, w + 1, 0.1, 0.3); f = w - 1.4 * d;
-    fbox(x - f / 2 - 0.7, y + d + 0.5, z, f + 1.4, 0.1, 0.3); fbox(x - w / 2, y, z + 0.45 * d, w, 0.1, 0.3); }
-bay_roof(28, 28, 9.5, 3, 11.3);
-depot(blocks = [[0, 48, 0, 28, 21.6, 0.55, 1, 2.6, 0], [23, 10, 14, 14, 11.6, 0, 5, 0, 4]],
-      pavs   = [],
-      wins   = [[43, 1, 2.8, 6.3, 3.9], [14, 1, 2.8, 6.3, 3.9], [6, 1, 2.8, 6.3, 3.9], [43, 1, 2.8, 5, 14], [34, 1, 2.8, 5, 14], [25, 1, 2.8, 5, 14], [16, 1, 2.8, 5, 14], [7, 1, 2.8, 5, 14], [42, 0, 2.8, 6.3, 3.9], [42, 0, 2.8, 5, 14], [30, 0, 2.8, 6.3, 3.9], [30, 0, 2.8, 5, 14], [18, 0, 2.8, 6.3, 3.9], [18, 0, 2.8, 5, 14], [6, 0, 2.8, 6.3, 3.9], [6, 0, 2.8, 5, 14], [4, 3, 2.8, 6.3, 3.9], [11, 3, 2.8, 6.3, 3.9], [24, 3, 2.8, 6.3, 3.9], [4, 3, 2.8, 5, 14], [10, 3, 2.8, 5, 14], [16, 3, 2.8, 5, 14], [24, 3, 2.8, 5, 14], [8, 2, 2.8, 5, 14], [20, 2, 2.8, 5, 14]],
-      doors  = [[17.5, 3, 3, 7.4, 0], [36, 1, 3, 7.4, 0], [20, 1, 3, 7.4, 0], [14, 2, 6, 7.7, 2]],
-      bays   = [[28, 1, 9.5, 3, 1]],
-      chims  = [[23, 14, 33]],
-      plat   = [-6, 60, 12, 0.5],
-      rooms  = [[0, 22.5, 3], [22.5, 10.5, 1], [33, 15, 0]]);
+include <../../../_common/depot_extras.scad>
+// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour photograph)
+WAIN = 2.1;
+GABLE_OUT = 3;   // the roof runs this far past the end walls
+blocks = [[0, 42, 0, 28, 21, 0.5, 5, 3, 0], [42, 26, 6, 22, 12.5, 0.45, 5, 2, 0]];
+wins   = [[6, 1, 2.8, 6, 3.9, 0], [12, 1, 2.8, 6, 3.9, 0], [7, 1, 2.8, 4.3, 14, 0], [16, 1, 2.8, 4.3, 14, 0], [26, 1, 2.8, 4.3, 14, 0], [36, 1, 2.8, 4.3, 14, 0], [24, 2, 2.8, 4.6, 14, 0], [17, 2, 2.8, 4.6, 14, 0], [11, 2, 2.8, 4.6, 14, 0], [4, 2, 2.8, 4.6, 14, 0], [24, 2, 2.8, 6, 3.9, 0], [18, 2, 2.8, 6, 3.9, 0], [4, 2, 2.8, 6, 3.9, 0], [10.5, 0, 2.8, 6, 3.9, 0], [10.5, 0, 2.8, 4.3, 14, 0], [31.5, 0, 2.8, 6, 3.9, 0], [31.5, 0, 2.8, 4.3, 14, 0]];
+doors  = [[33, 1, 3.2, 7, 0, 0], [54, 1, 7, 8, 2, 1], [13.5, 2, 3.2, 7, 0, 0], [17, 3, 7, 8, 2, 1], [54, 0, 7, 8, 2, 1]];
+bays   = [[22, 1, 9, 2.5, 0]];
+depot(blocks = blocks, pavs = [], wins = wins, doors = doors, bays = bays,
+      chims = [[24, 14, 31]],
+      plat  = [-8, 84, 12, 0.6],
+      main  = 0, rooms = [[0, 16, 0], [16, 12, 1], [28, 14, 0]]);
+x_roof(blocks[0], 1, 3, 3, [blocks[1]], true, true);
+x_eave(blocks[0], 2, 41);
+x_roof(blocks[1], 1, 0, 3, [blocks[0]], false, true);
+x_eave(blocks[1], 44, 67);
+x_batten(blocks, wins, doors, bays, 3.9, [0, 1]);
+x_band(blocks, wins, doors, bays, 3.4);
+x_floor2(blocks[0], 12);
+x_lid(blocks, bays);

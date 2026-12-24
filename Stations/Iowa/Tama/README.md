@@ -38,3 +38,6 @@ every size, room lengths, the exact places of the openings, the sides the photog
 
 ## Next
 A plan or a measured size, and a photograph of the sides not seen yet.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

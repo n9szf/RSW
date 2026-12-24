@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task (evening run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Flickr, album 'South Dakota Milwaukee Depots' (user 89330988@N04): Britton (looked at on the web, not copied).
+They show: long narrow depot with clipped gables, door and window in the end; blue with light trim when photographed.
+- Size about 56 x 22 ft; wood frame; clipped gable roof.
+- Colour: from the colour photograph (the building as it was then): body #7F93A6, trim #D9D6CC.
+- Where older notes below differ, this section is right. The model before this one: Notes / Britton_Depot_rev1.scad.
+
 ## Built
 probably about 1884-86 (town founded 1884 as a stop on the Milwaukee; exact depot date not found). Plan: none found - probably a Milwaukee standard frame combination depot (ESTIMATE). Modelled as built.
 
@@ -9,7 +18,6 @@ probably about 1884-86 (town founded 1884 as a stop on the Milwaukee; exact depo
 unknown - no record found of the Milwaukee depot today; the line through Britton is now run by the Dakota, Missouri Valley and Western
 
 ## What is known
-- Size: 64 x 24 ft (ESTIMATE); storeys 1; roof gable; material wood frame (ESTIMATE).
 - Colour: unknown.
 - Changes: unknown
 - Interior found: unknown
@@ -21,11 +29,10 @@ Britton, in Marshall County in north-east South Dakota, was laid out in 1883-84 
 Town: Britton was named after Col. Isaac Britton, general manager of the Dakota and Great Southern railroad, and became the seat of Marshall County. (Marshall County SDGenWeb, Britton https://sites.rootsweb.com/~sdmarsha/britton.html (web); Wikipedia https://en.wikipedia.org/wiki/Britton,_South_Dakota)
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): freight room 0-29 ft, agent / ticket office 29-41 ft, waiting room 41-64 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-(size 64 x 24 ft ESTIMATE) plate 12.5 ft, roof, every opening, room lengths, colours.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 Company documents first, then government records, then web (marked).

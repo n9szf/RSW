@@ -51,3 +51,6 @@ Elmbrook Historical Society (https://elmbrookhistoricalsociety.org/). Contact: e
 
 ## Open question
 Dimensions, roof and room order from MPL 8434 plus any photo of the 1891 depot.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1953: distant view, hip roof like the model. Model not changed.

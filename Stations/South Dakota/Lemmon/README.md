@@ -48,3 +48,6 @@ Grand River Museum, Lemmon (https://lemmonsd.squarespace.com/history-of-lemmon-1
 
 ## Open question
 Any photo/plan of the Lemmon depot - date built, size and fate.
+
+## Compared with photographs, 23 Dec 2026
+Flickr album 'South Dakota Milwaukee Depots': the general shape agrees; not measured, small details not checked. Model not changed.

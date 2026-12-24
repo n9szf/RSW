@@ -2,16 +2,22 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-23 with the towns that have a 1940 census figure (253 stations); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
-**Evidence: date and basics documented, sizes guessed.**
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Rock City 1950 (looked at on the web, not copied).
+They show: small hip-roofed depot, light walls over a dark band, one chimney.
+- Size about 40 x 20 ft; wood frame; hip roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Rock_City_Depot_rev1.scad.
 
 ## Built
-unknown. Plan: none found for this town; stand-in: the company's standard 16 x 24 ft plan of November 1898 (album sheet 1).
+unknown. Plan: none found for this town; now drawn from photographs.
 
 ## Still standing?
 listed among surviving depots; not checked
 
 ## The model
-- Size 24 x 16 ft; wood frame; gable roof.
 - Colour: no evidence; Milwaukee default light gray #BDBDB6, trim #55585A.
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -23,10 +29,10 @@ It is in the station index of the 1943 and 1953 public timetables.
 Town: Rock City is in Stephenson County, Illinois. It had 134 people in 1940.
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. ESTIMATE.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-that the depot followed this standard plan at all, so its size, every opening, the rooms and the colours.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 - Wikipedia, list of Milwaukee Road depots https://en.wikipedia.org/wiki/Milwaukee_Road_Depot

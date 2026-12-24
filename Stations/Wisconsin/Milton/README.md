@@ -35,3 +35,6 @@ Switches INTERIOR (default on) and CUTAWAY (cuts the roof off over the rooms). R
 
 ## Road trip
 Photos of all four sides square on plus two corners; close-ups of the columns, frieze and blocks, bay, doors, windows, chimneys. Tape: overall length and width, eave and flat-roof heights, sills and heads, column spacing. Gray card against wall, trim and roof. Note the under-pavilion addition and any siding change. Photos go in Research Library / RSW / Stations / Wisconsin / Milton / Photos (private).
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1940: distant view, agrees as far as it shows. Model not changed.

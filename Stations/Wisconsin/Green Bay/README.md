@@ -35,3 +35,6 @@ Company facts found (annual reports = AR, Milwaukee Road Magazine = Magazine):
 - Magazine Oct 1939 and May 1942: the Oakland Ave. station modernised (new water system) and repainted - the yard depot existed by 1939 (TDQ-1226).
 - Timetables: Mar 1943 - the Chippewa (Nos 21/14), the Copper Country Limited and Nos 19/10 Chicago - Milwaukee - Green Bay; Sep 1953 - the Chippewa-Hiawatha (Nos 101-21 / 14) and the Copper Country Limited (Nos 9-8 / 10).
 - Not found: any plan or size of the 1898 depot, the freight house or the roundhouse (TDQ-1225 stays open; the roundhouse first shape is consistent with a 1938 lengthening to 100 ft). The models are unchanged.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1954: the platform shelter at Green Bay Shops, not the depot. Model not changed.

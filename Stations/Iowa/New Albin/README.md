@@ -2,7 +2,14 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-23 with the towns that have a 1940 census figure (253 stations); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
-**Evidence: from a photograph.**
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: New Albin 1954; also a University of Iowa photo (looked at on the web, not copied).
+They show: two-storey board-and-batten depot, four windows above and three with a door below in the end, one-storey wing.
+- Size about 42 x 28 + 26 x 22 ft; wood frame, boards and battens, two-storey part; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / New_Albin_Depot_rev1.scad.
 
 ## Built
 unknown. Plan: none found; shape from the photograph.
@@ -11,7 +18,6 @@ unknown. Plan: none found; shape from the photograph.
 listed among surviving depots; not checked
 
 ## The model
-- Size 48 x 28 ft; wood frame, two storeys; gable roof.
 - Colour: no evidence; Milwaukee default light gray #BDBDB6, trim #55585A.
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -23,10 +29,10 @@ It is in the station index of the 1943 and 1953 public timetables.
 Town: New Albin is in Allamakee County, Iowa. It had 602 people in 1940.
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. ESTIMATE.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-every size (worked out by eye from one small photograph); the far end, the town side and the rooms guessed.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 - University of Iowa, John P. Vander Maas Railroadiana Collection, photograph 12293 (Iowa Heritage) https://www.iowaheritage.org/items/show/12293

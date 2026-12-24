@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-16 by the nightly buildings task (evening run); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Leaf River 1946 (looked at on the web, not copied).
+They show: light-coloured gable depot, bracketed eaves, two windows and an attic window in the end.
+- Size about 48 x 20 ft; wood frame; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Leaf_River_Depot_rev1.scad.
+
 ## Built
 unknown. Plan: unknown. Modelled as built.
 
@@ -9,7 +18,6 @@ unknown. Plan: unknown. Modelled as built.
 unknown
 
 ## What is known
-- Size: unknown x unknown ft; storeys unknown; material unknown; colour unknown; roof other.
 - Other buildings: unknown
 - Changes: unknown
 - The Milwaukee Road laid track between the Chicago area and Savanna shortly before Leaf River was founded in 1881, drawing business and residents away from nearby Lightsville [Shaw Local, 28 Apr 2026 (web)]
@@ -21,9 +29,7 @@ Leaf River is a small village in Ogle County named for the stream beside it. It 
 Town: Leaf River was founded about 1881 after the Milwaukee Road arrived, drawing residents away from nearby Lightsville. (Shaw Local, 'Society keeps local history alive in Leaf River', 28 Apr 2026 (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms: ESTIMATE: waiting room 0-18 ft, agent office 18-28 ft, freight room 28-48 ft.
-Interior notes from sources: unknown
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## Sources
 Company documents first, then government records, then web (marked).

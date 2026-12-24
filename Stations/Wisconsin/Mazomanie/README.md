@@ -65,3 +65,6 @@ Mazomanie Historical Society. Contact: none found. Status: see notes/Buildings/H
 
 ## Open question
 A pre-1943 photo of the long sides and the west end.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

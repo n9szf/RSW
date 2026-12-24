@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 12 Dec 2026 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Lanark 1953 and 1960 (three photos) (looked at on the web, not copied).
+They show: wide gable depot with deep bracketed eaves, freight door under attic windows in one end, doors and windows in the other.
+- Size about 64 x 32 ft; wood frame; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Lanark_Depot_rev1.scad.
+
 ## Built
 about 1862 (unknown)
 
@@ -24,7 +33,7 @@ Company documents first, then government records, then web (marked).
 - Renders and GLB: aurora job nightly_buildings_1212 (Blender / Renders / Stations / Nightly, Blender / GLB / stations).
 
 ## Estimates in the model
-ESTIMATE: built year, all sizes (24 x 60), frame, plate 12, gable roof 8 in 12, bay, openings; RSW default colours; semaphore not drawn.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Next
 Lanark: size, roof and openings from the c.1910 and 1964 photos on the towns-and-nature blog; built year; when razed.

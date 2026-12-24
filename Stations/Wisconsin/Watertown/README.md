@@ -19,3 +19,6 @@ Wall and ridge heights where not written on the sheet, window count and spacing,
 ## Photo leads
 - Watertown Historical Society page on the 1896 C.M.&St.P. depot (has a 1910 view): https://watertownhistory.org/articles/CM&StPaulRailwayDepot.htm
 - Note: WHS record HI79528 lists a 1926 Milwaukee Road depot at Watertown - the 1896 Frost & Granger depot may have been replaced or rebuilt. TO CHECK: https://wisconsinhistory.org/Records/Property/HI79528
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1946: only a roundhouse scene, no use for the depot. Model not changed.

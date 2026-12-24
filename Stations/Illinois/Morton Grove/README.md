@@ -40,3 +40,6 @@ Not looked up in this batch.
 - OpenSCAD / Morton_Grove_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Morton Grove.md, Notes / Story.json (viewer)
 - Blender / GLB / stations / Morton_Grove_Depot.glb; pictures from aurora job stations75_1222
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

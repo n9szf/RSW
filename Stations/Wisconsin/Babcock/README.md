@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-22 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it. Research Library (R:) was not reachable tonight, so no album sheet, annual report or magazine text was checked.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Babcock 1952 (looked at on the web, not copied).
+They show: low hip-roofed frame depot, one wide chimney, dark band below the windows.
+- Size about 56 x 24 ft; wood frame; hip roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Babcock_Depot_rev1.scad.
+
 ## Built
 about 1891 or later (built by Joseph W. Babcock). Plan: none found. Modelled: about 1910.
 
@@ -9,7 +18,6 @@ about 1891 or later (built by Joseph W. Babcock). Plan: none found. Modelled: ab
 no - demolished mid-20th century
 
 ## What is known
-- Size: 56 x 24 ft (ESTIMATE, junction depot), wood frame (ESTIMATE), hip (ESTIMATE).
 - Colour: unknown (Milwaukee default light gray #BDBDB6, trim #55585A).
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -19,11 +27,10 @@ The site, earlier called Remington, was platted in 1891, the year the Chicago, M
 Town: Four elephants died in the 1910 circus-train wreck near Babcock. (Clio, Wood County former railway depots (https://theclio.com/tour/2754/5/reverse) (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): waiting room 0-18 ft, agent's office 18-30 ft, baggage and express room 30-56 ft.
-Fittings from the shared builder (benches, stove, ticket counter, agent's desk, safe, freight scale, crates, baggage cart).
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-size, plate height, roof pitch, every opening, room lengths, colours.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 Company documents first, then government records, then web (marked).

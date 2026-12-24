@@ -50,3 +50,6 @@ Museum of Wildlife, Science & Industry (Webster) (https://sdmuseum.org). Contact
 
 ## Open question
 A photo of Webster's own depot, or measurements of the Bristol depot at the museum as a stand-in
+
+## Compared with photographs, 23 Dec 2026
+Flickr album 'South Dakota Milwaukee Depots': the building is so altered (restaurant, added tower) that its first shape cannot be read. Model not changed.

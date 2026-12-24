@@ -41,3 +41,6 @@ Douglas County Historical Society / Douglas County Museum Complex (https://www.m
 
 ## Open question
 Any photo of the two-storey Armour depot, and when was it removed?
+
+## Compared with photographs, 23 Dec 2026
+Flickr album 'South Dakota Milwaukee Depots': the section house, not the depot. Model not changed.

@@ -51,3 +51,6 @@ the depot stood between two main tracks; the side on the Sioux City & Dakota tra
 
 ## Open question
 A photograph to check the model against.
+
+## Compared with photographs, 23 Dec 2026
+Flickr album 'South Dakota Milwaukee Depots': the general shape agrees; not measured, small details not checked. Model not changed.

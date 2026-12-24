@@ -1,23 +1,26 @@
 // =====================================================================
 //  MILWAUKEE ROAD - DOLTON, SD DEPOT
-//  Rib Side Works, last batch with a 1940 population (86 stations), 2026-12-22.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: guessed.  Built: unknown.
-//  Plan: none found for this town; stand-in: the company standard 20 x 48 ft plan of November 1898 (album sheet 5).
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: that the depot followed this standard plan at all, so its size, every opening, the rooms and the colours.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
-//  SCALE 29 G, 48 O, 87 HO.
+//  Rib Side Works.  Redrawn from photographs 2026-12-23 (rev 2); the stand-in it replaces is in Notes.
+//  EVIDENCE: photographs.  Flickr, album 'South Dakota Milwaukee Depots' (user 89330988@N04): Dolton; also MILW Depot Dolton, S.D., 1980
+//  The photographs show: gable frame depot with big brackets, bay with tall windows, boarded opening in the end; red with white trim today.
+//  ESTIMATE: every size (scaled by eye against doors and windows; about 46 x 22 ft), the town side, what the photographs hide, and the rooms.
+//  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
+//  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
-GABLE_OUT = 4.8;   // the roof runs this far past the end walls (drawing)
-depot(blocks = [[0, 48, 0, 20, 15, 0.66, 1, 4.8, 0]],
-      pavs   = [],
-      wins   = [[45, 1, 2.8, 6, 4.4], [42.5, 0, 2.8, 6, 4.4], [33, 0, 2.8, 6, 4.4], [10, 3, 2.8, 6, 4.4]],
-      doors  = [[40.6, 1, 3, 7.3, 0], [14.2, 1, 6, 7.5, 2], [14.2, 0, 6, 7.5, 2]],
-      bays   = [[31.9, 1, 9, 3]],
-      chims  = [[27.6, 10, 25.1]],
-      plat   = [-6, 60, 12, 0.5],
-      rooms  = [[0, 27.6, 3], [27.6, 9.2, 1], [36.8, 11.2, 0]]);
+include <../../../_common/depot_extras.scad>
+// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour photograph)
+WAIN = 2.1;
+GABLE_OUT = 3;   // the roof runs this far past the end walls
+blocks = [[0, 46, 0, 22, 12.7, 0.55, 1, 3, 0]];
+wins   = [[6, 1, 2.8, 5.95, 3.9, 0], [29, 1, 2.8, 5.95, 3.9, 0], [7.67, 0, 2.8, 5.95, 3.9, 0], [23, 0, 2.8, 5.95, 3.9, 0]];
+doors  = [[11, 1, 3.2, 7, 0, 0], [38, 1, 7, 8, 2, 0], [12, 2, 3.2, 7, 0, 0], [11, 3, 7, 8, 2, 0], [38, 0, 7, 8, 2, 0]];
+bays   = [[20, 1, 9, 2.5, 0]];
+depot(blocks = blocks, wins = wins, doors = doors, bays = bays,
+      chims = [[18, 11, 21.75]],
+      plat  = [-8, 62, 12, 0.6],
+      main  = 0, rooms = [[0, 14, 0], [14, 12, 1], [26, 20, 3]]);
+x_rake(blocks[0], 2);
+x_rake(blocks[0], 3);
+x_band(blocks, wins, doors, bays, 3.4);

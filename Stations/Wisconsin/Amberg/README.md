@@ -73,3 +73,6 @@ ESTIMATE: length 48 ft and width 24 ft (roughly from photo 1; about half survive
 ## Open questions
 - Original full length / width (TDQ-897, TDQ-918). Room layout answered by Ken: two rooms (TDQ-915).
 - Model fixes from the photos: TDQ-916 (siding, gables, one chimney), TDQ-917 (freight dock, platform, semaphore).
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

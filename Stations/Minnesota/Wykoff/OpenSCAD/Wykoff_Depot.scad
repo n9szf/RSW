@@ -1,33 +1,24 @@
 // =====================================================================
 //  MILWAUKEE ROAD - WYKOFF, MN DEPOT
-//  Rib Side Works, second batch of 75 stations, 2026-12-22.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: guessed.  Built: unknown (town platted 1871).
-//  Plan: none found.
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: Size, wall height, roof shape, material, every opening, room layout and colours are guesses.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
-//  SCALE 29 G, 48 O, 87 HO.
+//  Rib Side Works.  Redrawn from photographs 2026-12-23 (rev 2); the stand-in it replaces is in Notes.
+//  EVIDENCE: photographs.  Bing image search result, viewed 23 Dec 2026: west2k.com / postcard view of Wykoff
+//  The photographs show: gable frame depot, dark, one pair of windows in the end.
+//  ESTIMATE: every size (scaled by eye against doors and windows; about 52 x 24 ft), the town side, what the photographs hide, and the rooms.
+//  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
+//  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
-// the office bay, stopped under the eave and drawn with its sash bars
-BAY_TOP = 11;
-module bay(B, x, side, w, d, plate, sid) {
-    yb = side == 1 ? B[2] + B[3] : B[2];  s = side == 1 ? 1 : -1;  f = w - 1.4 * d;  gh = min(5.5, BAY_TOP - 0.8 - FLOOR - 2.8);
-    pts = [[-w / 2, 0], [w / 2, 0], [f / 2, s * d], [-f / 2, s * d]];
-    wall_paint(sid) translate([ft(x), ft(yb), ft(0.5)]) linear_extrude(ft(BAY_TOP - 0.5)) polygon([for (p = pts) [ft(p[0]), ft(p[1])]]);
-    for (z = [FLOOR + 2.8]) translate([ft(x), ft(yb + s * d), 0]) rotate([90, 0, side == 1 ? 180 : 0]) translate([-ft(f / 2 - 0.4), ft(z), 0]) {
-        paint("glass") cube([ft(f - 0.8), ft(gh), ft(0.08)]);
-        paint("sash") { for (q = [0, (f - 0.8) / 2 - 0.1, f - 1]) translate([ft(q), 0, 0]) cube([ft(0.2), ft(gh), ft(0.2)]);
-                        for (q = [-0.25, gh / 2, gh]) translate([0, ft(q), 0]) cube([ft(f - 0.8), ft(0.25), ft(0.2)]); } }
-}
-depot(blocks = [[0, 64, 0, 24, 13.3, 0.6, 1, 3, 0]],
-      pavs   = [],
-      wins   = [[5.83, 0, 2.8, 5.5, 4], [5.83, 1, 2.8, 5.5, 4], [20.86, 0, 2.8, 5.5, 4], [34.61, 0, 2.8, 5.5, 4], [34.61, 1, 2.8, 5.5, 4], [7.2, 2, 2.8, 5.5, 4], [16.8, 2, 2.8, 5.5, 4], [12, 3, 2.8, 2.5, 7]],
-      doors  = [[12.36, 0, 3.5, 8, 0], [12.36, 1, 3.5, 8, 0], [29.36, 0, 3.5, 8, 0], [29.36, 1, 3.5, 8, 0], [43.66, 0, 6, 8, 2], [43.66, 1, 6, 8, 2], [56.08, 0, 8, 8, 2], [56.08, 1, 8, 8, 2]],
-      bays   = [[20.86, 1, 9, 3]],
-      chims  = [[7.68, 12, 24], [20.86, 12, 24]],
-      plat   = [-8, 80, 12, 0.4],
-      rooms  = [[0, 15.36, 0], [15.36, 11, 1], [26.36, 12.8, 4], [39.16, 9, 2], [48.16, 15.84, 3]]);
+include <../../../_common/depot_extras.scad>
+// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour photograph)
+WAIN = 2.1;
+GABLE_OUT = 2;   // the roof runs this far past the end walls
+blocks = [[0, 52, 0, 24, 12.5, 0.5, 1, 2, 0]];
+wins   = [[6, 1, 2.8, 6, 3.9, 0], [10.35, 2, 2.6, 6, 3.9, 0], [13.65, 2, 2.6, 6, 3.9, 0], [8.67, 0, 2.8, 6, 3.9, 0], [26, 0, 2.8, 6, 3.9, 0]];
+doors  = [[14, 1, 3.2, 7, 0, 0], [34, 1, 3.2, 7, 0, 0], [44, 1, 7, 8, 2, 0], [12, 3, 7, 8, 2, 0], [44, 0, 7, 8, 2, 0]];
+bays   = [[24, 1, 9, 2.5, 0]];
+depot(blocks = blocks, wins = wins, doors = doors, bays = bays,
+      chims = [[22, 12, 21.5]],
+      plat  = [-8, 68, 12, 0.6],
+      main  = 0, rooms = [[0, 18, 0], [18, 10.95, 1], [28.95, 23.05, 3]]);
+x_band(blocks, wins, doors, bays, 3.4);

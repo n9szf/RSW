@@ -19,3 +19,6 @@
 2. MRHA "The Milwaukee Road" 2014 No. 4, pp. 8-16, "Along the Milwaukee Way: Milton Junction, Edgerton and Stoughton"
 3. C&NW Historical Society plan; Milton Historical Society photos
 4. Road trip (checklist in Notes\Research_2026-11-25.md and the project doc claude/Handoff - Milton Junction depot.md)
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

@@ -1,21 +1,24 @@
 // =====================================================================
-//  MILWAUKEE ROAD - NORTH PRAIRIE, WI DEPOT (1883 (AHI record); first station 1852 when the Milwaukee & M)
-//  Rib Side Works, nightly buildings 2026-12-16 (evening run).  FIRST SHAPE MODEL on the shared builder (no plan seen) -
-//  not cut into print sections.  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  KNOWN: Milwaukee & Mississippi Railroad built a station at North Prairie in 1852 [Encyclopedia of Milwaukee, emke.uwm.edu (web)]; Depot at 132 Main St, wood, 'Astylistic Utilitarian', built 1883, surveyed 1979 as 'North Prairie RR Depot (Storage)' [Wisconsin AHI HI8353]
-//  ERA: as built.
-//  ESTIMATE: every size, plate height, roof form unless named in the README, every opening, room lengths, colours (default gray).
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms: ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track,
-//  y = 0 town side, track side +y, feet).  SCALE 29 G, 48 O, 87 HO.
+//  MILWAUKEE ROAD - NORTH PRAIRIE, WI DEPOT
+//  Rib Side Works.  Redrawn from photographs 2026-12-23 (rev 2); the stand-in it replaces is in Notes.
+//  EVIDENCE: photographs.  Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: North Prairie 1952 and 1963 (four photos)
+//  The photographs show: wide gable depot, freight door in one end, a pair of windows in the other.
+//  ESTIMATE: every size (scaled by eye against doors and windows; about 54 x 28 ft), the town side, what the photographs hide, and the rooms.
+//  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
+//  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-depot(blocks = [[0, 50, 0, 22, 12, 0.6, 1, 2.5, 0]],
-      pavs   = [],
-      wins   = [[5.4, 0, 2.8, 5.5, 3.0], [5.4, 1, 2.8, 5.5, 3.0], [14.6, 0, 2.8, 5.5, 3.0], [14.6, 1, 2.8, 5.5, 3.0], [25.0, 0, 2.8, 5.5, 3.0], [6.6, 2, 2.8, 5.5, 3.0], [15.4, 2, 2.8, 5.5, 3.0]],
-      doors  = [[10.0, 1, 3.5, 8, 0], [10.0, 0, 3.5, 8, 0], [40.0, 1, 8, 8, 2], [40.0, 0, 8, 8, 2]],
-      bays   = [[25, 1, 10, 3]],
-      chims  = [[25.0, 11.0, 21.6], [10.0, 11.0, 21.6]],
-      plat   = [-8, 66, 12, 0.4],
-      rooms  = [[0, 20, 0], [20, 10, 1], [30, 20, 3]]);
+include <../../../_common/depot_extras.scad>
+// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour photograph)
+WAIN = 2.1;
+GABLE_OUT = 3;   // the roof runs this far past the end walls
+blocks = [[0, 54, 0, 28, 13, 0.52, 1, 3, 0]];
+wins   = [[6, 1, 2.8, 6, 3.9, 0], [12.35, 2, 2.6, 6, 3.9, 0], [15.65, 2, 2.6, 6, 3.9, 0], [9, 0, 2.8, 6, 3.9, 0], [27, 0, 2.8, 6, 3.9, 0]];
+doors  = [[44, 1, 7, 8, 2, 0], [33, 1, 3.2, 7, 0, 0], [13, 1, 3.2, 7, 0, 0], [15, 3, 7, 8, 2, 0], [44, 0, 7, 8, 2, 0]];
+bays   = [[23, 1, 9, 2.5, 0]];
+depot(blocks = blocks, pavs = [], wins = wins, doors = doors, bays = bays,
+      chims = [[24, 14, 23.28]],
+      plat  = [-8, 70, 12, 0.6],
+      main  = 0, rooms = [[0, 17, 0], [17, 9.95, 1], [26.95, 27.05, 3]]);
+x_band(blocks, wins, doors, bays, 3.4);

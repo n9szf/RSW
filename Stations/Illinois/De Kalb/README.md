@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-22 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it. Research Library (R:) was not reachable tonight, so no album sheet, annual report or magazine text was checked.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: DeKalb 1933 and 1935 (CM&G depot and freight house) (looked at on the web, not copied).
+They show: a wide freight house with the Chicago Milwaukee & Gary name on its gable, and a two-storey office part at the other end.
+- Size about 84 x 44 + 34 x 40 ft; wood frame, two-storey part; gable and clipped gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / De_Kalb_Freight_House_rev1.scad.
+
 ## Built
 about 1904-1910 (CM&G reached DeKalb 1904; freight house there by 1910). Plan: none found. Modelled: about 1910-1940.
 
@@ -9,7 +18,6 @@ about 1904-1910 (CM&G reached DeKalb 1904; freight house there by 1910). Plan: n
 probably no
 
 ## What is known
-- Size: 50 x 20 ft (ESTIMATE), wood frame (ESTIMATE), gable (ESTIMATE).
 - Colour: unknown (Milwaukee default light gray #BDBDB6, trim #55585A).
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -19,11 +27,10 @@ The Chicago, Milwaukee & Gary (earlier the Illinois, Iowa & Minnesota) reached D
 Town: Joseph Glidden of DeKalb was granted his barbed wire patent in 1874, and in 1875 he and Isaac Ellwood formed the Barb Fence Company there. (Illinois SHPO, DeKalb downtown architectural and historical survey (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): agent's office 0-10 ft, freight room 10-50 ft.
-Fittings from the shared builder (benches, stove, ticket counter, agent's desk, safe, freight scale, crates, baggage cart).
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-size, plate height, roof pitch, every opening, room lengths, colours, floor height.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 Company documents first, then government records, then web (marked).

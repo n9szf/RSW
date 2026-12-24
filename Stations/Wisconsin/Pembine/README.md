@@ -28,3 +28,6 @@ Wing angle about 19 degrees each way, eave 11.0 and ridge 17.8 ft, both wings 24
 
 ## Next
 No road trip possible (gone). Better colour: the T. P. Bruss photos of 30 Sep 2014 on rrpicturearchives.net (ids 3993035-3993039; the site would not load for Claude). Look for full-size MPL sheets (content.mpl.org MilwRoad search) to replace the scaled heights. Question: the bend may follow the two crossing lines (Milwaukee and Soo) rather than a curve - a track map would settle it.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

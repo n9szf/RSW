@@ -53,3 +53,6 @@ colour. No name board yet (1991 photos show MENOMONIE on the wall under the eave
 ## Next
 Road trip: four sides square on, tape measurements (eave, sills, base), gray card for colour; add the
 name board; look for full-size MPL sheets to replace the scaled heights.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

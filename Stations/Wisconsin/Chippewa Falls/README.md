@@ -28,3 +28,6 @@ As built 1901. Colours from the hand-tinted 1910 postcards (rev 3): dark red bri
 
 ## Measured / estimated
 Measured off the track elevation: eaves 11.8, wing ridges about 18.6, centre ridge 29.5, dormer apex 25.3 ft above the platform. ESTIMATE: wing and centre widths (20 ft 6 and 27 ft from the plan), canopy 8 ft deep and its post spacing, office bay 16 x 7 ft, the stone basement 7 ft deep (shown all round - the ground is not modelled), window positions to about +/- 1 ft, floor 0.8 ft. Pavilion piers 2 ft square ESTIMATE. Not modelled yet: bargeboard cut-outs, carved outlookers.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1959: a frame freight house, not the depot. Model not changed.

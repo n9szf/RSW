@@ -20,3 +20,6 @@ Eave 14.5 ft, ridge 25.7 ft, cross-gable peak 21.6 ft (scaled off the sheet), tr
 
 ## Road trip
 Colour card photo of wall, trim and roof; all four sides; shelter columns and beam ends; eave and ridge heights; whether the shelter roof is still there (1982 photo shows open beams).
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

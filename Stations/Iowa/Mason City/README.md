@@ -29,3 +29,6 @@ Searched: annual reports 1876-1977, Milwaukee Road Magazine 1913-1977 (Research 
 - Magazine 1916 (freight house foreman), 1928 (Mason City Shops), 1935 (car shops at Mason City), 1929 (Shell bulk oil station on Milwaukee tracks), 1923 (trainmaster's office at Mason City).
 - Timetables: Mason City in 4 Ar/Lv lines of the Mar 1943 equipment pages (with the Sioux, the Marquette) and 1 in Sep 1953.
 - Model: unchanged.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

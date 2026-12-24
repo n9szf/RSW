@@ -66,3 +66,6 @@ Delmar Railroad Depot Museum - none found (https://delmariowa.com/). Not emailed
 
 ## Open question
 Earlier colours. No Delmar sheet is in the album index; the 1914 drawing A-750 has not been found.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

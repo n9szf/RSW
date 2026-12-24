@@ -1,42 +1,37 @@
-# Ravinia, SD - Milwaukee Road depot
+# Ravinia, SD - Milwaukee Road station
 
-**HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-23 with the towns that have a 1940 census figure (253 stations); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
+**HAND-BUILT** on the shared builder (Stations / _common / rsw_depot.scad, depot_extras.scad, depot_gables.scad), made 2026-12-23 (rev 2; rev 1 was a guess and is kept in Notes). Not in the generator's list, so it never overwrites it.
 
-**Evidence: guessed.**
+**Evidence: the company's standard plan that lists this town.**
 
 ## Built
-unknown. Plan: none found for this town; stand-in: the company's standard 24 x 40 ft plan of November 1898 (album sheet 4).
+Not known; the plan is dated January 1902.
 
 ## Still standing?
-no record found of it standing (not on the state list)
+Unknown.
 
 ## The model
-- Size 40 x 24 ft; wood frame; gable roof.
-- Colour: no evidence; Milwaukee default light gray #BDBDB6, trim #55585A.
-- MPL drawings are private (in copyright) - modelling only.
-
-## History
-Ravinia was a Milwaukee Road stop in South Dakota. It is in the timetable index for 1943 and 1953.
-
-It is in the station index of the 1943 and 1953 public timetables.
-
-Town: Ravinia is in Charles Mix County, South Dakota. It had 155 people in 1940.
-
-## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. ESTIMATE.
+- Size: 24 x 56 ft (company plan).
+- It shows the standard 24 x 56 ft depot of 1902: boards over a saw-tooth trim in the gables, a dark foot, an angled bay, and a wide low window high in the freight end.
 
 ## ESTIMATE
-that the depot followed this standard plan at all, so its size, every opening, the rooms and the colours.
+Colours, the name boards, and anything this town did differently from the standard plan. The sheet spells it Ravina.
+
+## Evidence
+The company's standard plan of January 1902 (album sheet 31), whose list names Ravinia.
+
+Photographs were looked at on the web and not copied.
+
+## History
+The Milwaukee Road station at Ravinia is drawn as the standard 24 x 56 ft depot of 1902: boards over a saw-tooth trim in the gables, a dark foot, an angled bay, and a wide low window high in the freight end. The model follows the company's standard plan of January 1902.
+
+## Interior
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms from the plan.
 
 ## Sources
-- 1940 Census of Population, Vol. I, Table 5 (population)
-- Public timetables only
-- Public timetable station index (master list): 1943, 1953
-
-## Historical society
-Not looked up in this batch.
+- Album of Depot Plans (1919), sheet 31 (company drawing, private reference)
 
 ## Files
 - OpenSCAD / Ravinia_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Ravinia.md, Notes / Story.json (viewer)
-- Blender / GLB / stations / Ravinia_Depot.glb; viewer picture made on Shops (Processed, station_pictures_253_2026-12-23.py)
+- Blender / GLB / stations / Ravinia_Depot.glb; viewer picture made on Shops (Processed, station_pictures_last_ones_2026-12-23.py)

@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 12 Dec 2026 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Freeport 1946, 1956 and 1961 (three photos) (looked at on the web, not copied).
+They show: brick station with clipped gables, a triple window in the end, one chimney, open shelter at the other end.
+- Size about 64 x 28 ft; brick; clipped gable roof.
+- Colour: brick, default colour; dark gray trim #55585A.
+- Where older notes below differ, this section is right. The model before this one: Notes / Freeport_Depot_rev1.scad.
+
 ## Built
 unknown - modelled early 1900s.
 
@@ -22,7 +31,7 @@ Company documents first, then government records, then web (marked).
 - Renders and GLB: aurora job nightly_buildings_1212b (Blender / Renders / Stations / Nightly, Blender / GLB / stations).
 
 ## Estimates in the model
-ESTIMATE: everything: 24 x 70 frame, hip roof, openings, colours, built year.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Next
 Find the Milwaukee depot: photo, plan, dates, fate (MPL, Stephenson County museum).

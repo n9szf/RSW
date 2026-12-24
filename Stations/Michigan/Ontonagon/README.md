@@ -28,3 +28,6 @@ ESTIMATE: plate 12 ft, gable roof 8 in 12 with 2 ft eaves, operator bay, the pas
 
 ## Next
 Ontonagon: check roof form, bay and the passenger / freight split against the MNRHS 2021 and MTU 1958 photos.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

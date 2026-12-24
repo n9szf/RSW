@@ -2,7 +2,14 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-22 in the batch of 75 stations; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
-**Evidence: date and basics documented, sizes guessed.**
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Spring Grove 1954 (looked at on the web, not copied).
+They show: low hip-roofed depot, dark, two chimneys.
+- Size about 58 x 24 ft; wood frame; hip roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Spring_Grove_Depot_rev1.scad.
 
 ## Built
 1879. Plan: none found.
@@ -11,7 +18,6 @@
 yes when last reported - moved to private land north of MN 44
 
 ## The model
-- Size 56 x 22 ft; wood frame; gable roof.
 - Colour: no evidence; Milwaukee default light gray #BDBDB6, trim #55585A.
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -23,10 +29,10 @@ It is in the station index of the 1943 and 1953 public timetables.
 Town: The town was named for a spring and a grove near the original town site.
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Main block, x from its right-hand end as seen from the track: waiting room 0-17.92 ft; office 17.92-28.92 ft; freight 28.92-56 ft. ESTIMATE.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-Size, wall height, roof shape, every opening, room layout and colours are guesses.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 - west2k.com, Houston and Fillmore County stations (web)

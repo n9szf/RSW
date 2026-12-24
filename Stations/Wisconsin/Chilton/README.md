@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-19 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Chilton 1948 (looked at on the web, not copied).
+They show: hip-roofed depot with an open porch on columns at one end, three chimneys and roof ventilators.
+- Size about 70 x 26 ft; wood frame; hip roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Chilton_Depot_rev1.scad.
+
 ## Built
 about 1912 (second depot, built between 1904 and 1914); first Milwaukee & Northern depot about 1872, line opened 1872. Plan: none found (MPL items listed in README not seen). Modelled as built.
 
@@ -9,7 +18,6 @@ about 1912 (second depot, built between 1904 and 1914); first Milwaukee & Northe
 no - the c.1912 depot site is now occupied by Reinl Accounting (demolition date unknown); the original depot/freight house collapsed 12 July 2025
 
 ## What is known
-- Modelled as: one-storey frame (probably), hip roof; size 60 x 24 ft ESTIMATE.
 - Plan / builder: unknown (probably a CM&StP standard plan; not confirmed). Material: frame (probably - not confirmed). Colour: unknown (default gray).
 - Wings: unknown. Changes: The first M&N depot (about 1872, northeast side of the main line at Grand/Adams/Main streets) was moved about 600 ft southeast and made into a freight house when a larger depot was built on the southwest side of the line about 1912. The old freight house stood abandoned and collapsed on 12 July 2025. Line became the CM&StP Superior Division in 1893; now CN.
 - Interior found: none found
@@ -21,11 +29,10 @@ Chilton was reached by the Milwaukee & Northern Railroad in 1872, when the line 
 Town: The village was first called Stantonville after founder Moses Stanton; John Marygold bought the land in 1852 and renamed it Chilington after his English home town, and a slip at the county seat dropped the middle syllable, giving Chilton. (rrpicturearchives.net caption by T. P. Bruss, photo id 4277791 (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): waiting room 0-22 ft, agent / ticket office 22-34 ft, freight room 34-60 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-size 60 x 24 ft, plate 14 ft, roof, every opening, room lengths, colours (default gray).
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 Company documents first, then government records, then web (marked).

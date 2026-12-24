@@ -18,3 +18,6 @@ Wall and ridge heights where not written on the sheet, window count and spacing,
 
 ## Photo leads
 - None found yet. Try the Wisconsin Historical Society image search (wisconsinhistory.org, search the town name + depot), rrpicturearchives.net and railpictures.net, and the MRHA.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

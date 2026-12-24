@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-20 by the nightly buildings task (run redone 21 Dec 2026); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: from a company plan, compared with photographs.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Source: company drawing A-7529 of 19 June 1906 (album sheet 61, MPL MilwRoad 6234); Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Davis Junction 1946 to 1967 (about sixteen photos) (looked at on the web, not copied).
+It shows: L-shaped frame depot with a big hip-roofed waiting room, a lunch room, an open pavilion and a baggage and express room in one long line, and a smoking room at the back.
+- Size 146 x 61 ft over all; wood frame; hip roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Davis_Junction_Depot_rev1.scad.
+
 ## Built
 1906 plan (J. U. Nettenstrom); later joint depot with the CB&Q. Plan: 1919 Album of Depot Plans - Davis Junction passenger depot, 1906, J. U. Nettenstrom (MPL 6234); album sheet not applied tonight. Modelled as built.
 
@@ -9,7 +18,6 @@
 no - torn down in the 1990s
 
 ## What is known
-- Size: 60 x 24 ft (ESTIMATE); one storey; roof hip (ESTIMATE); material wood frame (ESTIMATE).
 - Colour: unknown (default Milwaukee gray).
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -19,11 +27,10 @@ Davis Junction, in Ogle County, is where the Milwaukee Road's line west from Chi
 Town: Davis Junction was laid out in the 1870s by Jeremiah Davis, who named it after himself; it has had a post office since 1875. (Wikipedia - Davis Junction, Illinois (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): freight room 0-25 ft, agent / ticket office 25-38 ft, waiting room 38-60 ft.
-Benches, stove, ticket counter and case, agent's desk, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms from the plan in outline, furniture ESTIMATE.
 
 ## ESTIMATE
-size 60 x 24 ft, plate 12.5 ft, roof, every opening, room lengths, colours.
+Wall heights and roof slope (scaled off the small elevation), the back windows, partitions, colours.
 
 ## Sources
 Company documents first, then government records, then web (marked).

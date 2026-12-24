@@ -1,38 +1,38 @@
 // =====================================================================
-//  MILWAUKEE ROAD - PRAIRIE DU CHIEN, WIS. DEPOT (1864)
-//  Rib Side Works, nightly buildings 11 Dec 2026.  FIRST SHAPE MODEL on the shared builder -
-//  not cut into print sections.  Not in the generator (make_depots.py CUSTOM).
-//  KNOWN (WHS AHI HI3957): Milwaukee & Mississippi (later CM&StP) depot, NE corner of Water
-//   and Rolette Sts, 1864, Italianate, drop siding, wide eaves on brackets with pendants;
-//   passengers and freight; restored 1994, now a tavern ("The Depot").
-//  ESTIMATE: EVERY SIZE - 24 x 90 ft, plate 13 ft, low gable roof 5 in 12 with 3.5 ft bracketed
-//   eaves, freight room 40 ft at the north end, openings, chimneys. RSW default colours.
-//   Not yet confirmed that this was still the passenger station in 1943/1953 (TDQ).
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side,
-//  track side +y, feet).  SCALE 29 G, 48 O, 87 HO.
+//  MILWAUKEE ROAD - PRAIRIE DU CHIEN, WI DEPOT (1864, Milwaukee & Prairie du Chien)
+//  Rib Side Works.  Rev 2, 23 Dec 2026 - rev 1 was a guessed first shape, kept in Notes.
+//  Evidence: PHOTOGRAPHS - ICC photograph 172 of 25 June 1919 (MPL 7470); colour photographs of 2004-2021 (track side and south end); satellite view for
+//            the footprint.  No drawing found.
+//  Sizes: 66.5 x 30.7 ft over the walls, eaves reaching out 5.4 ft and gables 5.8 ft, eave edge about 12.8 ft, ridge about 22.5 ft, +/- 1 ft.
+//  Drawn as in 1919: freight door in the south gable end and one on the track side (both are windows and a tavern door today).
+//  ESTIMATE: north end and east side (no picture found), rooms, end platform.
+//  x = 0 is the SOUTH end.
+//  Not checked for print sections.  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
+//  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-FLOOR = 1.5;
-L = 90;
-BLKS  = [[0, 90, 0, 24, 13, 0.42, 1, 3.5, 0]];
-PAVS  = [];
-WINS  = [[6, 1, 2.8, 5.5, 4.0], [14, 1, 2.8, 5.5, 4.0], [26, 1, 2.8, 5.5, 4.0], [34, 1, 2.8, 5.5, 4.0], [44, 1, 2.8, 5.5, 4.0], [6, 0, 2.8, 5.5, 4.0], [14, 0, 2.8, 5.5, 4.0], [26, 0, 2.8, 5.5, 4.0], [34, 0, 2.8, 5.5, 4.0], [44, 0, 2.8, 5.5, 4.0], [7, 2, 2.8, 5.5, 4.0], [17, 2, 2.8, 5.5, 4.0]];
-DOORS = [[20, 1, 3.5, 8.5, 0], [20, 0, 3.5, 8.5, 0], [60, 1, 8, 8, 2], [78, 1, 8, 8, 2], [70, 0, 8, 8, 2]];
-BAYS  = [[38, 1, 10, 3]];
-CHIMS = [[24, 12, 20]];
-ROOFS = [];   // [x0, len, y0, wid, plate, rise, kind, ov] open porch / shelter roofs
-POSTS = [];   // [x, y, height]
-
-module shelter(r) {
-    roof(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7]);
-    paint("trim") for (y = [r[2] + 0.5, r[2] + r[3] - 1.3]) fbox(r[0], y, r[4] - r[7] * r[5] - 1.6, r[1], 0.8, 1.0);
+DEPOT_BRACKETS = false; GABLE_OUT = 5.8; FLOOR = 1.6;
+L = 66.5; W = 30.7; PL = 15.3; R = 0.467; OV = 5.4; EZ = PL - OV * R;
+depot(blocks = [[0, L, 0, W, PL, R, 1, OV, 0]],
+  wins = [[5.9, 1, 2.9, 7, 2.6], [28.7, 1, 2.9, 7, 2.6], [40, 1, 2.9, 7, 2.6], [62.5, 1, 2.9, 7, 2.6],
+          [28.7, 0, 2.9, 7, 2.6], [40, 0, 2.9, 7, 2.6], [62.5, 0, 2.9, 7, 2.6], [9, 3, 2.9, 7, 2.6], [21.7, 3, 2.9, 7, 2.6]],
+  doors = [[51.5, 1, 3.4, 7, 0], [34.4, 1, 2.8, 7, 0], [17, 1, 6, 8, 2], [51.5, 0, 3.4, 7, 0], [17, 0, 6, 8, 2], [W / 2, 2, 7.5, 8.4, 2]],
+  chims = [[33, W / 2 + 3, 24.8]],
+  rooms = [[0, 26, 3], [26, 13, 1], [39, 27.5, 0]],
+  plat = [-30, 160, 12, 0.5]);
+// curved eave brace with a turned pendant at its outer end
+module brace(d, top) paint("trim") rotate([90, 0, 90]) {
+    translate([0, 0, -ft(0.17)]) { linear_extrude(ft(0.34)) difference() { polygon([for (p = [[0, top], [0, top - 3.4], [0.5, top - 3.4], [d - 0.2, top - 0.9], [d, top - 0.9], [d, top]]) [ft(p[0]), ft(p[1])]]);
+        polygon([for (p = [[0.45, top - 0.45], [0.45, top - 2.7], [d - 1.1, top - 0.45]]) [ft(p[0]), ft(p[1])]]); } }
+    translate([ft(d - 0.3), ft(top - 0.8), 0]) rotate([90, 0, 0]) { cylinder(r = ft(0.16), h = ft(0.6), $fn = 10); translate([0, 0, ft(0.75)]) sphere(r = ft(0.27), $fn = 12); }
 }
-module post(p) {
-    paint("foundation") fbox(p[0] - 0.9, p[1] - 0.9, 0, 1.8, 1.8, 1.0);
-    paint("trim") { fbox(p[0] - 0.5, p[1] - 0.5, 1.0, 1.0, 1.0, p[2] - 1.4); fbox(p[0] - 0.7, p[1] - 0.7, p[2] - 0.4, 1.4, 1.4, 0.4); }
+if (DEPOT_ROOF) {
+    for (x = [0.6 : (L - 1.2) / 8 : L]) { translate([ft(x), ft(W), 0]) brace(4.6, EZ - 0.6); translate([ft(x), 0, 0]) rotate([0, 0, 180]) brace(4.6, EZ - 0.6); }
+    for (y = [1, 8.2, W / 2, W - 8.2, W - 1]) { h = PL + R * min(y, W - y) - 0.1; translate([0, ft(y), 0]) rotate([0, 0, 90]) brace(4.8, h); translate([ft(L), ft(y), 0]) rotate([0, 0, -90]) brace(4.8, h); }
+    for (x = [-5.85, L + 5.35]) paint("trim") translate([0, 0, -ft(0.8)]) roof_solid(x, 0.5, -OV, W + 2 * OV, EZ, R, 1, 1.1);
 }
-
-depot(blocks = BLKS, pavs = PAVS, wins = WINS, doors = DOORS, bays = BAYS, chims = CHIMS, plat = [-6, 100, 12, 0.4]);
-for (r = ROOFS) shelter(r);
-for (p = POSTS) post(p);
+paint("platform") fbox(-8, 0.4, 0, 8, 30, 1.5);
+translate([0, 0, 0]) on_face([0, L, 0, W], W / 2, 2) { paint("trim") translate([-ft(4.6), ft(14.4), 0]) cube([ft(9.2), ft(1.2), ft(0.2)]);
+    paint("glass") translate([0, ft(15), ft(0.18)]) linear_extrude(ft(0.1)) text("PRAIRIE DU CHIEN", size = ft(0.62), halign = "center", valign = "center", font = "Liberation Sans:style=Bold"); }

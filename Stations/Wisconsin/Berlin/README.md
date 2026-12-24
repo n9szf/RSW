@@ -55,3 +55,6 @@ Berlin Area Historical Society (https://berlinareahistoricalsociety.com/). Conta
 
 ## Open question
 Berlin, Wis.: the original length along the track, and the rooms (Berlin Area Historical Society may know).
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

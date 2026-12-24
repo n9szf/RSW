@@ -58,3 +58,6 @@ Photos 20230704_112023 to 112211 (12, all sides; sent in chat 15 Dec) in Researc
 - Track-side window between the east porch and the baggage door has the diamond upper sash (added).
 - Baggage double door (track side) is black with an X brace in each leaf's upper half (added; drawn dark gray - the builder has no black paint).
 - Confirmed as modelled: brick-lined west porch with a black door, office triplet with fluted mullions, COLUMBUS panel, blind fan in the pediment with leaf ornaments, white beadboard soffits on flat lookouts, fieldstone chimney, two small plain windows on the east end, town-side diamond windows and red door. Overhead door and deck at the east end are later changes (still left out).
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

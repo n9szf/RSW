@@ -39,3 +39,6 @@ Aurora job `sioux_falls_st07_1215` (15 Dec): stills and Ektachrome versions to `
 - Daily Argus-Leader 30 Jul 1923: the ICC valued the depot grounds (about five acres) at $100,000 and the depot at $11,000; a city planner wanted a union depot east of the Sioux River.
 - Daily Argus-Leader 9 Oct 1945: Chamber of Commerce protests confusion at the depot while it is fenced off for the rebuilding.
 - Clippings: `Research Library\RSW\Stations\South Dakota\Sioux Falls\Newspapers\` (Newspapers.com pages, private use). Photos: `RSW\reference\Station photos web\Sioux Falls\` (book scans, private use).
+
+## Compared with photographs, 23 Dec 2026
+Flickr album 'South Dakota Milwaukee Depots': the picture is of the stone freight house; the general shape agrees; not measured, small details not checked. Model not changed.

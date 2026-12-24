@@ -2,6 +2,18 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 12 Dec 2026 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+## Rev 2, 23 December 2026
+**Evidence: from the company drawings** (Frost & Granger 1901, drawing A 4027, MPL 7750 and 7751), checked against the 1919 ICC photographs. The first version was a guess.
+- Size: 142 ft 10 in overall along the track, 32 ft 4 in over the big piers. Lengths are the figures written on the plan.
+- Shape: gabled centre between two parapet walls, a dormer on both the town and track sides, lower hip-roofed wings, and an open porch on two brick piers at one end. The first version had the ridge running the wrong way and no porch.
+- Rooms from the plan: general waiting room, ticket office, smoking room, men's room, baggage room.
+- Heights scaled from the elevations, +/- 0.5 ft (eaves 10.9 ft, main ridge 27 ft).
+- Colours from photographs of 2017-2021. The drawing calls for slate roofs; the 1919 roof colour is not known.
+- Still ESTIMATE: brackets simplified, steps, furniture. The separate brick baggage building of the 1920s is not drawn.
+- The drawings are private reference: do not publish them.
+- Photos: reference / Station photos web / Wausau (12).
+- The first version is kept as Notes / Wausau_Depot_rev1.scad.
+
 ## Built
 1901-02
 
@@ -13,7 +25,7 @@ The Wisconsin Valley line had a frame depot at Wausau in 1874 and a brick one in
 
 ## Sources
 Company documents first, then government records, then web (marked).
-- MPL 7752 "Passenger Station at Wausau, WI - Drawings" 1901, Frost & Granger (company drawings, private - in copyright, not yet downloaded)
+- MPL 7752 "Passenger Station at Wausau, WI - Drawings" 1901, Frost & Granger (company drawings, private - in copyright; used for Rev 2)
 - MPL 7502, 7513 - 1919 ICC valuation photos (public domain in US)
 - Wisconsin AHI 51104 and 236477 (government records)
 - Web: WPR article on the depot; Wikipedia Wausau station
@@ -24,7 +36,10 @@ Company documents first, then government records, then web (marked).
 - Renders and GLB: aurora job nightly_buildings_1212 (Blender / Renders / Stations / Nightly, Blender / GLB / stations).
 
 ## Estimates in the model
-ESTIMATE: all sizes: centre 34 x 30 (plate 15, gable ridge across the track), wings 30 x 26 (plate 12, hip), roof pitches, the town-side dormer drawn as a gable over the door, brick colour (RSW brick red), openings. Not checked against the 1919 ICC photos (MPL 7502, 7513).
+See Rev 2 above.
 
 ## Next
-Wausau: download MPL 7502 / 7513 (1919 ICC photos, public domain) and the 7752 drawings; fix sizes, roof and brick colour.
+Wausau: when was the separate baggage building added, and does Tom want it modelled?
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

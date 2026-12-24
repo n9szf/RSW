@@ -50,3 +50,6 @@ Kishwaukee Valley Heritage Society (Genoa Museum) (https://sites.google.com/site
 
 ## Open question
 A track-side photo to fix roof shape, bay and the split of the 108 ft between passenger and freight rooms.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1945 to 1966 (about eleven photos): gable roof and brackets agree, but the building looks shorter than the 108 ft of the model; check. Model not changed.

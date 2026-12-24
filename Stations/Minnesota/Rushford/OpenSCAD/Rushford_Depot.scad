@@ -1,34 +1,27 @@
 // =====================================================================
 //  MILWAUKEE ROAD - RUSHFORD, MN DEPOT
-//  Rib Side Works, batch of 75 stations, 2026-12-22.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: date and basics documented, sizes guessed.  Built: 1867.
-//  Plan: none found.
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: only "two-storey, 1867, wood" is from sources; sizes, roof and every opening guessed. Size, wall height, roof shape, material, every opening, room layout and colours are guesses.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
-//  SCALE 29 G, 48 O, 87 HO.
+//  Rib Side Works.  Redrawn from photographs 2026-12-23 (rev 2); the stand-in it replaces is in Notes.
+//  EVIDENCE: photographs.  Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Rushford 1954
+//  The photographs show: two-storey board-and-batten depot, nearly blank end wall with two boarded windows, dark band; the roof over the platform is not modelled.
+//  ESTIMATE: every size (scaled by eye against doors and windows; about 62 x 26 ft), the town side, what the photographs hide, and the rooms.
+//  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
+//  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
-// the office bay stops under the eave (the shared builder's bay runs up through a sloping eave)
-BAY_TOP = 11.2;   // one storey, with its own small roof
-module bay(B, x, side, w, d, plate, sid) {
-    yb = side == 1 ? B[2] + B[3] : B[2];  s = side == 1 ? 1 : -1;  f = w - 1.4 * d;  gh = min(5.5, BAY_TOP - 0.8 - FLOOR - 2.8);
-    pts = [[-w / 2, 0], [w / 2, 0], [f / 2, s * d], [-f / 2, s * d]];
-    wall_paint(sid) translate([ft(x), ft(yb), ft(0.5)]) linear_extrude(ft(BAY_TOP - 0.5)) polygon([for (p = pts) [ft(p[0]), ft(p[1])]]);
-    for (z = [FLOOR + 2.8]) translate([ft(x), ft(yb + s * d), 0]) rotate([90, 0, side == 1 ? 180 : 0]) translate([-ft(f / 2 - 0.4), ft(z), 0]) {
-        paint("glass") cube([ft(f - 0.8), ft(gh), ft(0.08)]);
-        paint("sash") { for (q = [0, (f - 0.8) / 2 - 0.1, f - 1]) translate([ft(q), 0, 0]) cube([ft(0.2), ft(gh), ft(0.2)]);
-                        for (q = [-0.25, gh / 2, gh]) translate([0, ft(q), 0]) cube([ft(f - 0.8), ft(0.25), ft(0.2)]); } }
-    paint("roof") hull() { translate([ft(x - w / 2 - 0.6), ft(yb), ft(BAY_TOP)]) cube([ft(w + 1.2), ft(d + 0.8), ft(0.3)]); translate([ft(x - w / 2), ft(yb), ft(BAY_TOP)]) cube([ft(w), ft(0.3), ft(1.8)]); }
-}
-depot(blocks = [[0, 60, 0, 24, 21.58, 0.55, 1, 2.5, 0]],
-      pavs   = [],
-      wins   = [[5, 0, 2.8, 6, 4], [5, 1, 2.8, 6, 4], [12, 0, 2.8, 6, 4], [12, 1, 2.8, 6, 4], [30, 0, 2.8, 6, 4], [6, 0, 2.8, 5, 14], [6, 1, 2.8, 5, 14], [18, 0, 2.8, 5, 14], [18, 1, 2.8, 5, 14], [30, 0, 2.8, 5, 14], [30, 1, 2.8, 5, 14], [42, 0, 2.8, 5, 14], [42, 1, 2.8, 5, 14], [54, 0, 2.8, 5, 14], [54, 1, 2.8, 5, 14], [7, 2, 2.8, 5, 4], [7, 2, 2.8, 5, 14], [17, 2, 2.8, 5, 4], [17, 2, 2.8, 5, 14], [7, 3, 2.8, 5, 14], [17, 3, 2.8, 5, 14]],
-      doors  = [[20, 1, 3.5, 8, 0], [20, 0, 3.5, 8, 0], [48, 1, 8, 8, 2], [48, 0, 8, 8, 2]],
-      bays   = [[30, 1, 8, 2.5]],
-      chims  = [[24, 12, 31.68]],
-      plat   = [-8, 76, 12, 0.6],
-      rooms  = [[0, 24, 0], [24, 12, 1], [36, 24, 3]]);
+include <../../../_common/depot_extras.scad>
+// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour photograph)
+WAIN = 2.1;
+GABLE_OUT = 2.5;   // the roof runs this far past the end walls
+blocks = [[0, 62, 0, 26, 20.5, 0.45, 1, 2.5, 0]];
+wins   = [[13, 1, 2.8, 6, 3.9, 0], [6, 1, 2.8, 6, 3.9, 0], [54, 1, 2.8, 4.17, 14, 0], [42, 1, 2.8, 4.17, 14, 0], [31, 1, 2.8, 4.17, 14, 0], [19, 1, 2.8, 4.17, 14, 0], [7, 1, 2.8, 4.17, 14, 0], [20, 3, 2.8, 4.6, 14, 0], [6, 3, 2.8, 4.6, 14, 0], [19, 2, 2.8, 6, 3.9, 0], [7, 2, 2.8, 6, 3.9, 0], [19, 2, 2.8, 4.6, 14, 0], [7, 2, 2.8, 4.6, 14, 0], [7.75, 0, 2.8, 6, 3.9, 0], [7.75, 0, 2.8, 4.17, 14, 0], [23.25, 0, 2.8, 6, 3.9, 0], [23.25, 0, 2.8, 4.17, 14, 0], [38.75, 0, 2.8, 6, 3.9, 0], [38.75, 0, 2.8, 4.17, 14, 0]];
+doors  = [[52, 1, 7, 8, 2, 0], [42, 1, 3.2, 7, 0, 0], [21, 1, 3.2, 7, 0, 0], [52, 0, 7, 8, 2, 0]];
+bays   = [[31, 1, 9, 2.5, 0]];
+depot(blocks = blocks, pavs = [], wins = wins, doors = doors, bays = bays,
+      chims = [[20, 13, 29.35]],
+      plat  = [-8, 78, 12, 0.6],
+      main  = 0, rooms = [[0, 25, 0], [25, 9.95, 1], [34.95, 27.05, 3]]);
+x_batten(blocks, wins, doors, bays, 3.9, [0]);
+x_band(blocks, wins, doors, bays, 3.4);
+x_floor2(blocks[0], 12);
+x_lid(blocks, bays);

@@ -43,3 +43,6 @@ Tom: the depot was moved to the place in this map link: https://maps.apple/p/DqA
 - The separate gabled building (32 x 20 ft, ridge along the track, its own chimney, freight door on the track side) joined to the depot by a low flat canopy - probably the baggage / freight house.
 - The sheet's openings are mirrored end for end so the model matches the photo (separate building at the left end seen from the track, dormer left of centre, chimney right of it). Which way the 1888 sheet was drawn is not known.
 - ESTIMATE: every size above (scaled from the photo), the separate building's use and openings, the canopy.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

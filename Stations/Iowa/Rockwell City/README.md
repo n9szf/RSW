@@ -59,3 +59,6 @@ Rockwell City Landmark Depot Museum, 217 Lake St., Rockwell City, IA 50579, phon
 - OpenSCAD / Rockwell_City_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Rockwell City.md, Notes / Story.json (viewer)
 - Blender / GLB / stations / Rockwell_City_Depot.glb; pictures from aurora job stations75_1222
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

@@ -1,24 +1,24 @@
 // =====================================================================
 //  MILWAUKEE ROAD - WORTHING, SD DEPOT
-//  Rib Side Works, towns with a 1940 census figure (253 stations), 2026-12-23.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: guessed.  Built: unknown.
-//  Plan: none found for this town; stand-in: the company's 20 x 58 ft plan used at Monroe Center, Ill. (album sheet 7).
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: that the depot followed this standard plan at all, so its size, every opening, the rooms and the colours.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
-//  SCALE 29 G, 48 O, 87 HO.
+//  Rib Side Works.  Redrawn from photographs 2026-12-23 (rev 2); the stand-in it replaces is in Notes.
+//  EVIDENCE: photographs.  Bing image search result, viewed 23 Dec 2026: Worthing South Dakota depot, colour photo of the disused building
+//  The photographs show: plain gable frame depot, blank end wall, one double door, one chimney.
+//  ESTIMATE: every size (scaled by eye against doors and windows; about 46 x 24 ft), the town side, what the photographs hide, and the rooms.
+//  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
+//  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
-// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+include <../../../_common/depot_extras.scad>
+// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour photograph)
+WAIN = 2.1;
+GABLE_OUT = 1.5;   // the roof runs this far past the end walls
+blocks = [[0, 46, 0, 24, 12, 0.5, 1, 1.5, 0]];
+wins   = [[34, 1, 2.8, 6, 3.9, 0], [7.67, 0, 2.8, 6, 3.9, 0], [23, 0, 2.8, 6, 3.9, 0], [38.33, 0, 2.8, 6, 3.9, 0]];
+doors  = [[21, 1, 5.4, 7, 1, 0], [41, 1, 3.2, 7, 0, 0], [12, 3, 7, 8, 2, 0]];
+bays   = [];
+depot(blocks = blocks, wins = wins, doors = doors, bays = bays,
+      chims = [[28, 12, 21]],
+      plat  = [-8, 62, 12, 0.6],
+      main  = 0, rooms = [[0, 17, 0], [17, 9.95, 1], [26.95, 19.05, 3]]);
 
-GABLE_OUT = 6;      // the roof runs this far past the end walls, from the sheet
-depot(blocks = [[0.0, 58, 0, 20, 14.31, 0.51, 1, 6.3, 0]],
-      pavs   = [],
-      wins   = [[45.3, 1, 3, 6.0, 3.5], [49.2, 0, 3, 6.0, 3.5], [10, 3, 3, 6.0, 3.5]],
-      doors  = [[52.1, 1, 3, 7.35, 0], [15.0, 1, 6, 8.0, 2], [9.9, 2, 6, 8.0, 2]],
-      bays   = [[34.0, 1, 9, 2.8]],
-      chims  = [[29.0, 10, 22.4]],
-      plat   = [-6, 70.0, 12, 0.6],
-      rooms  = [[0.0, 29.5, 3], [29.5, 11, 1], [40.5, 17.5, 0]]);

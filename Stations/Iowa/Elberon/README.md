@@ -48,3 +48,6 @@ Not looked up in this batch.
 - Notes / Book page - Elberon.md, Notes / Story.json (viewer)
 - Blender / GLB / stations / Elberon_Depot.glb; viewer picture made on Shops (Processed, station_pictures_90_2026-12-22.py)
 - Notes / Elberon_Depot_rev1.scad: the first version. New viewer picture: Processed, station_pictures_rev100_2026-12-23.py.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1960: a small one-storey gabled building; the two-storey depot modelled had gone or been cut down. Model not changed. Tom, 23 Dec 2026 (TDQ-1245): keep the fuller depot modelled here.

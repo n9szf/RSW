@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 12 Dec 2026 by the nightly buildings task; listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+## Rev 2, 23 December 2026
+**Evidence: from photographs**, six views covering all four sides. The first version was a guessed 70 x 24 ft box.
+- Shape: T plan. The passenger end is a gabled block set across the main line, 21 ft along the track and 43 ft deep; the freight room, 41 x 20 ft, runs back from it. Bays on the track side gable and the south wall.
+- Eaves about 12.7 ft, ridge about 21 ft, +/- 1 ft.
+- Still ESTIMATE: rooms, east gable windows, platform. The overhead door in the north end is modern and left out.
+- Colour: white as in the photographs. Railroad colour not known.
+- Photos: reference / Station photos web / Crivitz (6).
+- The first version is kept as Notes / Crivitz_Depot_rev1.scad.
+
 ## Built
 about 1883-84
 
@@ -24,7 +33,10 @@ Company documents first, then government records, then web (marked).
 - Renders and GLB: aurora job nightly_buildings_1212 (Blender / Renders / Stations / Nightly, Blender / GLB / stations).
 
 ## Estimates in the model
-ESTIMATE: all sizes (24 x 70), plate 12, gable roof 8 in 12 with 2 ft eaves, bay, freight room 30 ft at the north end, openings; RSW default colours.
+See Rev 2 above.
 
 ## Next
-Crivitz: size, roof and openings from the 2014 / 2021 Bruss photos; built year (M&N 1883?).
+Crivitz: built year (M&N 1883?); any picture from railroad days.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

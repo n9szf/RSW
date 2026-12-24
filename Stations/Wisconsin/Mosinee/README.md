@@ -34,3 +34,6 @@ Heights scaled from the full sheet 20 Dec (freight roof top 14.3, hip eave 15.6,
 
 ## Next
 Look at the 1974 Stauber photo for colour. MPL has nothing more for Mosinee (6259 album sheet, 7498 ICC photo; the rest are 1985 personnel lists). The 1919 photo agrees with the model, so no shape change (20 Dec).
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

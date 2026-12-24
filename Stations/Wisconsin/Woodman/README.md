@@ -5,6 +5,15 @@ Milwaukee Road (C.M.&St.P.) depot on the Prairie du Chien line. Folder made 26 N
 
 Source drawing: Album of Depot Plans 1919, sheet 105 (drawn Chicago May 20 1919). Private reference (in copyright): Research Library / RSW / Stations / Standard depots / Album of Depot Plans 1919.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Woodman 1958 (moved off its site) (looked at on the web, not copied).
+They show: small low gable depot, two windows in the end, bay near the middle.
+- Size about 44 x 18 ft; wood frame; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Woodman_Depot_rev1.scad.
+
 ## Still standing?
 Not known, probably gone. A web check on 26 Nov 2026 found no sign it survives (no Wisconsin Historical Society record, no later photos). The only photo lead is woodmanwi.net (village site), "Woodman Depot 1914", credited to Doyle Lewis and the Unique Cafe, Boscobel: https://woodmanwi.net/woodmandepot1914.html - not downloaded.
 
@@ -17,4 +26,5 @@ Not known, probably gone. A web check on 26 Nov 2026 found no sign it survives (
 - Blender / GLB / stations / Woodman_Depot.glb: made by 'Make station GLBs.bat'.
 
 ## Estimates in the model
-Plate height (14.6 ft), eave and rake overhang (4 ft), bay depth, window and door sizes, the whole town side (not drawn - placed from the floor plan), platform, colours (RSW default gray - no photo).
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
+

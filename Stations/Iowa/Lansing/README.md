@@ -2,6 +2,15 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-16 by the nightly buildings task (second run of the day); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Lake States Railway Historical Association, F.R. Ritzman Collection, CMStP&P Structures: Lansing 1954 (two photos) (looked at on the web, not copied).
+They show: two-storey board-and-batten depot with bracketed eaves and two chimneys, one-storey freight wing on a platform.
+- Size about 44 x 28 + 32 x 24 ft; wood frame, boards and battens, two-storey part; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Lansing_Depot_rev1.scad.
+
 ## Built
 unknown (river line built about 1872). Modelled as built.
 
@@ -17,7 +26,7 @@ The Chicago, Clinton, Dubuque & Minnesota built its river line along the west ba
 Town: Lansing was named after Lansing, Michigan, home of its first settler; its 1931 Black Hawk Bridge was taken down in December 2025. (Wikipedia - Lansing, Iowa (web))
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms (ESTIMATE): waiting room 0-22 ft, agent's office 22-34 ft, freight room 34-64 ft. Benches, stove, ticket counter and case, agent's desk at the bay, safe, freight scale, crates, baggage cart from the shared builder.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## Sources
 Company documents first, then government records, then web (marked).
@@ -36,7 +45,7 @@ Allamakee County Historical Society (Waukon) - form only
 - Renders and GLB: aurora job nightly_buildings_1216b (Blender / Renders / Stations / Nightly, Blender / GLB / stations / Lansing_Depot.glb, viewer picture Blender / Renders / Fleet / Lansing_Depot.png).
 
 ## Estimates in the model
-ESTIMATE: size 64 x 24, plate 13 ft, roof form, every opening, room lengths, colours (default gray).
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Open question
 Build date, size and fate of the Lansing IA depot (look at the Adams photo and Sanborn maps).

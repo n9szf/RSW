@@ -2,16 +2,22 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-23 with the towns that have a 1940 census figure (253 stations); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
-**Evidence: date and basics documented, sizes guessed.**
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
+
+## Compared with photographs, 23 Dec 2026
+Rev 2: redrawn. Photographs: Flickr, album 'South Dakota Milwaukee Depots' (user 89330988@N04): Baltic (looked at on the web, not copied).
+They show: gable frame depot with a bay, large freight door in the end.
+- Size about 52 x 22 ft; wood frame; gable roof.
+- Colour: default light gray and dark gray; no colour photograph of its working years.
+- Where older notes below differ, this section is right. The model before this one: Notes / Baltic_Depot_rev1.scad.
 
 ## Built
-unknown. Plan: none found for this town; stand-in: the company's standard 24 x 60 ft plan with a hipped roof (album sheet 8).
+unknown. Plan: none found for this town; now drawn from photographs.
 
 ## Still standing?
 yes when the state list was made - moved within Baltic, storage
 
 ## The model
-- Size 60 x 24 ft; wood frame; hip roof.
 - Colour: no evidence; Milwaukee default light gray #BDBDB6, trim #55585A.
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -23,10 +29,10 @@ It is in the station index of the 1943 and 1953 public timetables.
 Town: Baltic is in Minnehaha County, South Dakota. It had 270 people in 1940.
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. ESTIMATE.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-that the depot followed this standard plan at all, so its size, every opening, the rooms and the colours.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours unless a colour photograph is named.
 
 ## Sources
 - SD State Historic Preservation Office, South Dakota's Railroads, Appendix 3, extant depots https://history.sd.gov/preservation/docs/SDRailroad.pdf

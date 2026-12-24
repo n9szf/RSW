@@ -23,3 +23,6 @@ Red-brown brick, cream / light gray-green trim and sash, red oxide roofing, dark
 
 ## ESTIMATE (fix on a road trip)
 Everything is sized off photos: 80 x 28 ft overall (old part 53 ft, addition 27 ft), wall 15 ft to the plate, roof 0.46 rise per ft (ridge about 21.4 ft), track-side overhang 5.5 ft, parapet 14.5 ft, canopy 8 ft deep at 11.5 ft. Track-side opening places measured off the 1973 photo (+/- 1.5 ft). The town (south) side, the addition's east end, the pump house door and size are not seen in any photo.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.

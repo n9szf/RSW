@@ -42,3 +42,6 @@ ESTIMATE: size 76 x 26, plate 13 ft, roof form, every opening, room lengths, col
 
 ## Open question
 Built year, size and material of the Mauston depot (look at MPL 7495 and the 1908 postcard) and when it was removed.
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures) 1957: a small flat-sided hut with a low gable roof and the MAUSTON board had taken the place of the depot modelled. Model not changed. Tom, 23 Dec 2026 (TDQ-1245): keep the fuller depot modelled here.

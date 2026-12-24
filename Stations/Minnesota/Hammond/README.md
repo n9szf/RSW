@@ -2,16 +2,17 @@
 
 **HAND-BUILT** first shape on the shared builder (Stations / _common / rsw_depot.scad), made 2026-12-22 in the last batch with a 1940 population (86 stations); listed in CUSTOM in _common / generator / make_depots.py so the generator never overwrites it.
 
-**Evidence: guessed.**
+**Evidence: photographs (shape, roof, doors, windows, chimneys where they show); sizes by eye.**
 
 ## Built
-unknown (Minnesota Midland, line opened 1878). Plan: none found.
+unknown (Minnesota Midland, line opened 1878). Plan: none found; drawn from photographs.
 
 ## Still standing?
 unknown
 
 ## The model
-- Size 48 x 22 ft; wood frame; gable roof.
+- Rev 2, 23 Dec 2026: redrawn from photographs. They show: small gable frame depot, door and window in the end.
+- Size about 38 x 18 ft; wood frame; gable roof.
 - Colour: no evidence; Milwaukee default light gray #BDBDB6, trim #55585A.
 - MPL drawings are private (in copyright) - modelling only.
 
@@ -23,12 +24,13 @@ It is in the station index of the 1910 public timetable.
 Town: Hammond had 252 people in 1940.
 
 ## Interior
-DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Main block, x from its right-hand end as seen from the track: waiting room 0-15.36 ft; office 15.36-26.36 ft; freight 26.36-48 ft. ESTIMATE.
+DEPOT_INTERIOR = true (default); DEPOT_ROOF = false takes the roof off. Rooms follow from the doors and the bay: ESTIMATE.
 
 ## ESTIMATE
-Size, wall height, roof shape, material, every opening, room layout and colours are guesses.
+Every size (scaled by eye against doors and windows), the town side, whatever the photographs hide, the rooms, and the colours.
 
 ## Sources
+- Photographs: Bing image search result, viewed 23 Dec 2026: Milwaukee depot and motor, Hammond, Minn., four views (looked at on the web, not copied)
 - west2k.com, Minnesota Railroad Stations Past & Present (web)
 - Public timetable station index (master list): 1910
 
@@ -36,6 +38,7 @@ Size, wall height, roof shape, material, every opening, room layout and colours 
 Not looked up in this batch.
 
 ## Files
+- Notes / Hammond_Depot_rev1.scad: the stand-in this model replaced
 - OpenSCAD / Hammond_Depot.scad: SCALE 29 = G, 48 = O, 87 = HO. Not cut into print sections.
 - Notes / Book page - Hammond.md, Notes / Story.json (viewer)
 - Blender / GLB / stations / Hammond_Depot.glb; viewer picture made on Shops (Processed, station_pictures_90_2026-12-22.py)

@@ -84,3 +84,6 @@ Turn on SHOW_INTERIOR and turn off SHOW_ROOF and SHOW_CEILING to look into the r
 ## Renders
 - `RSW\Blender\Render Portage.bat` (render_portage.py, 9 Dec 2026): 11 review stills, 1920x1080, both eras, into `RSW\Blender\Renders\Portage`. Done when `DONE - Portage renders.txt` says Finished.
 - 3D viewer for both models: claude.ai artifact "Portage depot in 3D".
+
+## Compared with photographs, 23 Dec 2026
+Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.
