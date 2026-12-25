@@ -10,6 +10,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+DEPOT_LAP = false;       // this station draws its own boards (24 Dec 2026)
 // COLOURS: no colour evidence. RSW default gray body and trim
 FLOOR = 0.8;  WAIN = 0;
 WG = 30;  L = 56;  W = 22;             // wing 30 ft, two-storey part 26 ft

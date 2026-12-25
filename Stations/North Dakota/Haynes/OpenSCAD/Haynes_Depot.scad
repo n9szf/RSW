@@ -11,6 +11,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+LAP_Z0 = 3.9;       // the lap siding starts above the band of upright boards (24 Dec 2026)
 // COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
 // "skirt" is the band of upright boards along the bottom
 PAINTS = [["walls", COL_BODY], ["skirt", "#55585A"], ["stucco", COL_STUC], ["brick", COL_BRICK], ["stone", COL_STONE], ["trim", COL_TRIM],

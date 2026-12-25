@@ -21,6 +21,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+BRK_WALLS = [0, 2]; BRK_STEP = 9; BRK_MAX = 3;
 
 FLOOR = 1.5;
 WAIN  = 2.0;

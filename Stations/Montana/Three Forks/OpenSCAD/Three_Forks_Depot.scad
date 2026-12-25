@@ -31,5 +31,6 @@ DOORS = [[31, 1, 3.5, 8, 0], [15, 0, 3.5, 8, 0], [60, 1, 6, 8, 1], [75, 1, 6, 8,
 CHIMS = [[18, 12, 20], [40, 12, 20], [70, 12, 20]];
 ROOMS = [[0, 34, 0], [34, 14, 1], [48, 12, 4], [60, 30, 2], [90, 30, 3]];   // waiting, agent, women's, baggage, express / freight
 depot(blocks = BLKS, wins = WINS, doors = DOORS, chims = CHIMS, plat = [-20, 160, 16, 0.4], rooms = ROOMS);
-paint("trim") { for (y = [-0.12, 24]) fbox(-0.12, y, FLOOR + 3.4, 120.24, 0.12, 0.35); for (x = [-0.12, 120]) fbox(x, -0.12, FLOOR + 3.4, 0.12, 24.24, 0.35);
+paint("trim") { difference() { union() { for (y = [-0.17, 24]) fbox(-0.17, y, FLOOR + 3.4, 120.34, 0.17, 0.35); for (x = [-0.17, 120]) fbox(x, -0.17, FLOOR + 3.4, 0.17, 24.34, 0.35); }
+                for (s = [0 : 3]) ops_cut(BLKS[0], s, wall_ops(0, s, WINS, DOORS, [], BLKS, 0)); }     // kept clear of the doors and windows (24 Dec 2026)
                 translate([ft(36), ft(32), 0]) cylinder(r = ft(0.4), h = ft(24), $fn = 10); fbox(33, 31.9, 21.5, 6, 0.2, 0.8); }

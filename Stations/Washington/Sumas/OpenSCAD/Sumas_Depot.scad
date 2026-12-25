@@ -1,33 +1,19 @@
 // =====================================================================
 //  MILWAUKEE ROAD - SUMAS, WA DEPOT
-//  Rib Side Works, second batch of 75 stations, 2026-12-22.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: guessed.  Built: unknown.
-//  Plan: none found.
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: Size, wall height, roof shape, material, every opening, room layout and colours are guesses.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
+//  Rib Side Works.  REV 2, 24 Dec 2026 (tune-up).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: Sanborn fire insurance map, 1932: one storey, named "Chicago Milwaukee & St. Paul R.R. Depot", with a waiting room 24 ft long at the north end, an office with a splayed bay on the track side, and a freight house 69 ft long.
+//  The version before it is kept as Notes/Sumas_Depot_rev1.scad.
+//  ESTIMATE: roof shape, wall height unless given above, every door and window, room lengths the map does not name, and colours.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
 //  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
+// COLOURS: Milwaukee Road default (no colour evidence)
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence)
-// the office bay, stopped under the eave and drawn with its sash bars
-BAY_TOP = 11;
-module bay(B, x, side, w, d, plate, sid) {
-    yb = side == 1 ? B[2] + B[3] : B[2];  s = side == 1 ? 1 : -1;  f = w - 1.4 * d;  gh = min(5.5, BAY_TOP - 0.8 - FLOOR - 2.8);
-    pts = [[-w / 2, 0], [w / 2, 0], [f / 2, s * d], [-f / 2, s * d]];
-    wall_paint(sid) translate([ft(x), ft(yb), ft(0.5)]) linear_extrude(ft(BAY_TOP - 0.5)) polygon([for (p = pts) [ft(p[0]), ft(p[1])]]);
-    for (z = [FLOOR + 2.8]) translate([ft(x), ft(yb + s * d), 0]) rotate([90, 0, side == 1 ? 180 : 0]) translate([-ft(f / 2 - 0.4), ft(z), 0]) {
-        paint("glass") cube([ft(f - 0.8), ft(gh), ft(0.08)]);
-        paint("sash") { for (q = [0, (f - 0.8) / 2 - 0.1, f - 1]) translate([ft(q), 0, 0]) cube([ft(0.2), ft(gh), ft(0.2)]);
-                        for (q = [-0.25, gh / 2, gh]) translate([0, ft(q), 0]) cube([ft(f - 0.8), ft(0.25), ft(0.2)]); } }
-}
-depot(blocks = [[0, 60, 0, 24, 13.3, 0.6, 1, 3, 0]],
-      pavs   = [],
-      wins   = [[7.75, 0, 2.8, 5.5, 4], [7.75, 1, 2.8, 5.5, 4], [24.7, 0, 2.8, 5.5, 4], [7.2, 2, 2.8, 5.5, 4], [16.8, 2, 2.8, 5.5, 4], [12, 3, 2.8, 2.5, 7]],
-      doors  = [[16.2, 0, 3.5, 8, 0], [16.2, 1, 3.5, 8, 0], [45.1, 0, 8, 8, 2], [45.1, 1, 8, 8, 2]],
-      bays   = [[24.7, 1, 9, 3]],
-      chims  = [[9.6, 12, 24], [24.7, 12, 24]],
-      plat   = [-8, 76, 12, 0.4],
-      rooms  = [[0, 19.2, 0], [19.2, 11, 1], [30.2, 29.8, 3]]);
+GABLE_OUT = 3;   // the roof runs past the end walls as far as the eaves do (map) or by usual practice
+blocks = [[0, 114, 0, 24, 13.3, 0.6, 1, 3, 0]];
+wins   = [[79.5, 0, 2.8, 5.8, 4], [102, 0, 2.8, 5.8, 4], [109.2, 0, 2.8, 5.8, 4], [102, 1, 2.8, 5.8, 4], [109.2, 1, 2.8, 5.8, 4], [12, 2, 4, 2, 8], [7.2, 3, 2.8, 5.8, 4], [16.8, 3, 2.8, 5.8, 4]];
+doors  = [[19.32, 0, 6.5, 7.6, 2], [19.32, 1, 6.5, 7.6, 2], [52.44, 0, 6.5, 7.6, 2], [52.44, 1, 6.5, 7.6, 2], [95.76, 0, 3.2, 7.2, 0], [95.76, 1, 3.2, 7.2, 0]];
+bays   = [[83.5, 1, 13, 2.8]];
+depot(blocks = blocks, wins = wins, doors = doors, bays = bays,
+      chims = [[90, 12, 23.7]], plat = [-8, 130, 12, 0.6], rooms = [[0, 69, 3], [69, 21, 1], [90, 24, 0]]);

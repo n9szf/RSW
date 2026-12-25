@@ -40,6 +40,8 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+FREIGHT_TRANSOM = false;   // the sheet shows no small windows over the freight doors (24 Dec 2026)
+DEPOT_LAP = false;       // this station draws its own boards (24 Dec 2026)
 FLOOR = 1.5;    // floor about 1 ft 6 above grade (12 ft 4 to plate less 10 ft 10)
 WAIN  = -1.0;   // no belt course on the elevation: tuck the builder's belt into the water table
 

@@ -19,6 +19,7 @@
 //  x along the track, y = 0 street side, track side +y.  SCALE 29 G, 48 O, 87 HO.
 //  Switches: DEPOT_INTERIOR (default true), DEPOT_ROOF (false = look in).
 // =====================================================================
+// Chimneys raised 24 Dec 2026 (Tom) to about 3 ft above the nearby roof: ESTIMATE, no drawing. They ended at or below the roof.
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 COL_BRICK = "#8E3B2C"; COL_STONE = "#CDBF9F";
@@ -34,7 +35,7 @@ WINS = [[6, 1, 3.5, 7, 4], [14, 1, 3.5, 7, 4], [30, 1, 3.5, 7, 4], [70, 1, 3.5, 
         [110, 1, 3.5, 6.5, 4, 2], [110, 0, 3.5, 6.5, 4, 2], [16, 3, 3.5, 6.5, 4, 2]];
 DOORS = [[20, 1, 7, 9, 1], [33, 1, 4, 9, 0], [64.5, 1, 4, 9, 0], [32, 0, 4, 9, 0], [62, 0, 4, 9, 0], [16, 2, 7, 9, 1]];
 ROOMS = [[0, 26, 2], [26, 11, 1], [37, 26, 0], [63, 14, 4], [77, 23, 6]];
-CHIMS = [[30, 16, 22], [70, 16, 22], [110, 16, 19]];
+CHIMS = [[30, 16, 27], [70, 16, 27], [110, 16, 24]];
 depot(blocks = BLKS, pavs = PAVS, wins = WINS, doors = DOORS, chims = CHIMS, plat = [-60, 200, 14, 0.5], rooms = ROOMS);
 
 // ---- stone trim (photo): quoins on the cross gable, sill band, lunette arch, finial

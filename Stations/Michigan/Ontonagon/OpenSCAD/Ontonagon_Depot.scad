@@ -11,6 +11,7 @@
 //  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side,
 //  track side +y, feet).  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
+// Chimneys raised 24 Dec 2026 (Tom) to about 3 ft above the nearby roof: ESTIMATE, no drawing. They ended at or below the roof.
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 FLOOR = 1.5;
@@ -20,7 +21,7 @@ PAVS  = [];
 WINS  = [[6, 1, 2.8, 5.5, 4.0], [12, 1, 2.8, 5.5, 4.0], [22, 1, 2.8, 5.5, 4.0], [30, 1, 2.8, 5.5, 4.0], [40, 1, 2.8, 5.5, 4.0], [6, 0, 2.8, 5.5, 4.0], [12, 0, 2.8, 5.5, 4.0], [22, 0, 2.8, 5.5, 4.0], [30, 0, 2.8, 5.5, 4.0], [40, 0, 2.8, 5.5, 4.0], [8, 2, 2.8, 5.5, 4.0], [16, 2, 2.8, 5.5, 4.0]];
 DOORS = [[17, 1, 3.5, 8, 0], [17, 0, 3.5, 8, 0], [58, 1, 7, 8, 2], [78, 1, 7, 8, 2], [68, 0, 7, 8, 2]];
 BAYS  = [[30, 1, 9, 3]];
-CHIMS = [[26, 12, 21]];
+CHIMS = [[26, 12, 23.5]];
 ROOFS = [];   // [x0, len, y0, wid, plate, rise, kind, ov] open porch / shelter roofs
 POSTS = [];   // [x, y, height]
 

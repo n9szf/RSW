@@ -1,33 +1,19 @@
 // =====================================================================
 //  MILWAUKEE ROAD - SHAKOPEE, MN DEPOT
-//  Rib Side Works, batch of 75 stations, 2026-12-22.  FIRST SHAPE MODEL on the shared builder - not cut into print sections.
-//  EVIDENCE: date and basics documented, sizes guessed.  Built: 1909 (joint with the Omaha Road).
-//  Plan: none found.
-//  Hand-built: listed in CUSTOM in _common/generator/make_depots.py.
-//  ESTIMATE: Size, wall height, roof shape, every opening, room layout and colours are guesses.
-//  INTERIOR (DEPOT_INTERIOR = true, DEPOT_ROOF = false to look in) - rooms ESTIMATE.
-//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet).
+//  Rib Side Works.  REV 2, 24 Dec 2026 (tune-up).  SHAPE MODEL on the shared builder - not cut into print sections.
+//  EVIDENCE: Sanborn fire insurance map, edition 005: one storey, brick, 10 ft walls, eaves about 5 ft deep all round, the Milwaukee track on the north side and the Omaha Road on the south; from the west the rooms are baggage room, office and one long waiting room.
+//  The version before it is kept as Notes/Shakopee_Depot_rev1.scad.
+//  ESTIMATE: roof shape, wall height unless given above, every door and window, room lengths the map does not name, and colours.
+//  Shared builder ../../../_common/rsw_depot.scad (x along the track, y = 0 town side, track side +y, feet; low x is the right-hand end seen from the track).
 //  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
+// COLOURS: Milwaukee Road default (no colour evidence)
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
-// COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour evidence) - body is brick
-// the office bay stops under the eave (the shared builder's bay runs up through a sloping eave)
-BAY_TOP = 11.5;
-module bay(B, x, side, w, d, plate, sid) {
-    yb = side == 1 ? B[2] + B[3] : B[2];  s = side == 1 ? 1 : -1;  f = w - 1.4 * d;  gh = min(5.5, BAY_TOP - 0.8 - FLOOR - 2.8);
-    pts = [[-w / 2, 0], [w / 2, 0], [f / 2, s * d], [-f / 2, s * d]];
-    wall_paint(sid) translate([ft(x), ft(yb), ft(0.5)]) linear_extrude(ft(BAY_TOP - 0.5)) polygon([for (p = pts) [ft(p[0]), ft(p[1])]]);
-    for (z = [FLOOR + 2.8]) translate([ft(x), ft(yb + s * d), 0]) rotate([90, 0, side == 1 ? 180 : 0]) translate([-ft(f / 2 - 0.4), ft(z), 0]) {
-        paint("glass") cube([ft(f - 0.8), ft(gh), ft(0.08)]);
-        paint("sash") { for (q = [0, (f - 0.8) / 2 - 0.1, f - 1]) translate([ft(q), 0, 0]) cube([ft(0.2), ft(gh), ft(0.2)]);
-                        for (q = [-0.25, gh / 2, gh]) translate([0, ft(q), 0]) cube([ft(f - 0.8), ft(0.25), ft(0.2)]); } }
-}
-depot(blocks = [[0, 84, 0, 26, 13.5, 0.5, 0, 3, 2]],
-      pavs   = [],
-      wins   = [[5.42, 0, 2.8, 5.5, 4], [13.27, 0, 2.8, 5.5, 4], [21.12, 0, 2.8, 5.5, 4], [5.42, 1, 2.8, 5.5, 4], [13.27, 1, 2.8, 5.5, 4], [21.12, 1, 2.8, 5.5, 4], [36.24, 0, 2.8, 5.5, 4], [51.23, 0, 2.8, 5.5, 4], [58.8, 0, 2.8, 5.5, 4], [51.23, 1, 2.8, 5.5, 4], [58.8, 1, 2.8, 5.5, 4], [7.8, 2, 2.8, 5.5, 4], [18.2, 2, 2.8, 5.5, 4], [13, 3, 2.8, 2.5, 7]],
-      doors  = [[27.24, 0, 3.5, 8, 0], [27.24, 1, 3.5, 8, 0], [45.24, 0, 3.5, 8, 0], [45.24, 1, 3.5, 8, 0], [74.04, 0, 8, 8, 2], [74.04, 1, 8, 8, 2]],
-      bays   = [[36.24, 1, 10, 3]],
-      chims  = [[15.12, 13, 23.5], [36.24, 13, 23.5]],
-      plat   = [-8, 100, 12, 0.4],
-      rooms  = [[0, 30.24, 0], [30.24, 12, 1], [42.24, 21.84, 4], [64.08, 19.92, 2]]);
+BRK_WALLS = [0, 2]; BRK_STEP = 9; BRK_MAX = 3.2;
+blocks = [[0, 91, 0, 25.5, 12.4, 0.5, 0, 4.7, 2]];
+wins   = [[32.4, 0, 2.8, 5.15, 4], [46.38, 0, 2.8, 5.15, 4], [65.65, 0, 2.8, 5.15, 4], [75.79, 0, 2.8, 5.15, 4], [84.92, 0, 2.8, 5.15, 4], [46.38, 1, 2.8, 5.15, 4], [65.65, 1, 2.8, 5.15, 4], [75.79, 1, 2.8, 5.15, 4], [84.92, 1, 2.8, 5.15, 4], [12.75, 2, 4, 2, 7.25], [7.65, 3, 2.8, 5.15, 4], [17.85, 3, 2.8, 5.15, 4]];
+doors  = [[12.25, 0, 6.5, 7.6, 2], [12.25, 1, 6.5, 7.6, 2], [52.47, 0, 3.2, 7.2, 0], [52.47, 1, 3.2, 7.2, 0]];
+bays   = [[32.4, 1, 15.8, 1.8]];
+depot(blocks = blocks, wins = wins, doors = doors, bays = bays,
+      chims = [[40.3, 12.75, 21.97]], plat = [-8, 107, 12, 0.6], rooms = [[0, 24.5, 2], [24.5, 15.8, 1], [40.3, 50.7, 0]]);

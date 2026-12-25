@@ -17,7 +17,7 @@ COL_BRICK = "#8E4A36";   // ESTIMATE brick red
 COL_PLAT = "#9A948A";
 // a roof that is hipped at its outer end and runs square into the taller roof at the other
 module half_hip(xo, xe, xr, y0, w, eave, rise) if (DEPOT_ROOF) { s = xe > xo ? 1 : -1;
-    paint("roof") hull() { fbox(min(xo, xe), y0, eave, abs(xe - xo), w, 0.6); a = xo + s * w / 2; fbox(min(a, xr), y0 + w / 2 - 0.05, eave + rise * w / 2, abs(xr - a), 0.1, 0.6); }
+    paint("roof") half_hip_roof(xo, xe, xr, y0, w, eave, rise);
     paint("trim") fbox(min(xo, xe), y0, eave - 0.6, abs(xe - xo), w, 0.6); }
 // an eight-sided tower standing in the roof; m = wall colour, lou = height of the openings near the top
 module tower8(cx, cy, a, z0, z1, h, m = "walls", lou = 2.6) if (DEPOT_ROOF) translate([ft(cx), ft(cy), 0]) rotate([0, 0, 22.5]) { R = a / cos(22.5);

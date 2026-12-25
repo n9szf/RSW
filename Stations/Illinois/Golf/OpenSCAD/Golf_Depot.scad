@@ -14,7 +14,7 @@ SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 // a roof that is hipped at its outer end and runs square into the taller roof at the other
 module half_hip(xo, xe, xr, y0, w, eave, rise) if (DEPOT_ROOF) { s = xe > xo ? 1 : -1;
-    paint("roof") hull() { fbox(min(xo, xe), y0, eave, abs(xe - xo), w, 0.6); a = xo + s * w / 2; fbox(min(a, xr), y0 + w / 2 - 0.05, eave + rise * w / 2, abs(xr - a), 0.1, 0.6); }
+    paint("roof") half_hip_roof(xo, xe, xr, y0, w, eave, rise);
     paint("trim") fbox(min(xo, xe), y0, eave - 0.6, abs(xe - xo), w, 0.6); }
 half_hip(55.4 + 32.5, 55.4, 55.4, -2.4, 26, 10, 0.62);    // porch at the waiting-room end
 half_hip(-17.6, 15.3, 15.3, -2.4, 26, 10, 0.62);    // baggage room and the porch beyond it, under one roof

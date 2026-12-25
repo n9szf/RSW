@@ -34,6 +34,7 @@
 //  side +y toward Phillips Ave, feet).  x = 0 is the 5th St (south) end.
 //  SCALE 29 G, 48 O, 87 HO.  Switches: DEPOT_INTERIOR (default true), DEPOT_ROOF (false = look in).
 // =====================================================================
+// Chimneys raised 24 Dec 2026 (Tom) to about 3 ft above the nearby roof: ESTIMATE, no drawing. They ended at or below the roof.
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 COL_STONE = "#A8746A";   // Sioux quartzite, pink-red (ESTIMATE shade)
@@ -60,7 +61,7 @@ DOORS = [[27, 0, 5, 9, 1],                 // town-side entrance to the general 
          [50, 0, 6, 8, 1],                 // baggage, wagon side
          [16, 3, 4, 8, 0]];                // north end door
 BAYS  = [[38.5, 1, 10, 3]];                // operator's bay, track side of the agent's office
-CHIMS = [[22, 16, 27], [6.5, 44, 26], [44, 16, 27]];   // ESTIMATE
+CHIMS = [[22, 16, 34.5], [6.5, 44, 26], [44, 16, 34.5]];   // ESTIMATE
 ROOMS = [[0, 32, 0], [32, 11, 1], [43, 13, 2]];   // waiting (runs into the wing), agent, baggage - ESTIMATE
 
 depot(blocks = BLKS, wins = WINS, doors = DOORS, bays = BAYS, chims = CHIMS,

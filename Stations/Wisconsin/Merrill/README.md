@@ -39,3 +39,7 @@ the length, scaled from the 1/8 inch elevations, since the floor plan is not in 
 
 ## Next
 A photograph to check the model against.
+
+## Checked against the fire insurance map, 24 Dec 2026
+Sanborn fire insurance map, July 1913: the brick passenger station measures 78 x 34 ft, with a baggage room 29 x 26 ft at the north-east end and an open canopy 35 x 25 ft at the south-west end, projections about 17 ft wide in the middle of both long sides, one storey. That agrees with the model (76.8 ft from the company elevations). Model not changed. The rooms are still ESTIMATE.
+- Sanborn fire insurance map, Library of Congress, on Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Sanborn_Fire_Insurance_Map_from_Merrill,_Lincoln_County,_Wisconsin._LOC_sanborn09619_007-15.jpg

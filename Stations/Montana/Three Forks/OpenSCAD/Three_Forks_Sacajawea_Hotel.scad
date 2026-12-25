@@ -10,6 +10,7 @@
 //  kitchen) - the upper floor rooms are not drawn.
 //  Switches: DEPOT_INTERIOR, DEPOT_ROOF.  y = 0 back, street (and depot) side +y.  SCALE 29 / 48 / 87.
 // =====================================================================
+// Chimneys raised 24 Dec 2026 (Tom) to about 3 ft above the nearby roof: ESTIMATE, no drawing. They ended at or below the roof.
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 COL_BODY = "#EDEBE4"; COL_TRIM = "#3E4A3C";
@@ -19,7 +20,7 @@ WINS = [for (x = [8 : 9 : 104]) [x, 1, 3, 6, 3.5], for (x = [8 : 9 : 104]) [x, 1
         for (x = [8 : 12 : 104]) [x, 0, 3, 6, 3.5], for (x = [8 : 12 : 104]) [x, 0, 3, 5.5, 14],
         for (y = [8, 20, 32]) [y, 2, 3, 6, 3.5], for (y = [8, 20, 32]) [y, 3, 3, 5.5, 14]];
 DOORS = [[55, 1, 6, 8.5, 1], [20, 0, 3.5, 8, 0]];
-depot(blocks = BLKS, wins = WINS, doors = DOORS, chims = [[30, 20, 30], [80, 20, 30]], rooms = [[0, 40, 0], [40, 30, 6], [70, 40, 6]]);
+depot(blocks = BLKS, wins = WINS, doors = DOORS, chims = [[30, 20, 34.5], [80, 20, 34.5]], rooms = [[0, 40, 0], [40, 30, 6], [70, 40, 6]]);
 // long front porch on columns (photos)
 paint("platform") fbox(-2, 40, 0, 114, 10, FLOOR);
 paint("trim") for (x = [-1 : 8 : 112]) translate([ft(x), ft(49), ft(FLOOR)]) cylinder(r = ft(0.5), h = ft(9.5), $fn = 16);

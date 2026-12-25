@@ -38,6 +38,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+FREIGHT_TRANSOM = false;   // the sheet shows no small windows over the freight doors (24 Dec 2026)
 
 // Default Milwaukee Road colours (no colour photo). Plain "#hex" lines so make_glb.py can read them.
 COL_BODY  = "#BDBDB6";   // light gray siding (ESTIMATE)

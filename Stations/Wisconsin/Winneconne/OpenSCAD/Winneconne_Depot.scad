@@ -10,6 +10,7 @@
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 include <../../../_common/depot_extras.scad>
+DEPOT_LAP = false;       // this station draws its own boards (24 Dec 2026)
 // COLOURS: Milwaukee Road default light gray body, dark gray trim (no colour photograph)
 WAIN = 2.1;
 GABLE_OUT = 1.5;   // the roof runs this far past the end walls

@@ -66,7 +66,8 @@ PLATE = FLOOR + 12;                    // wall plate above grade (ESTIMATE)
 R = 7 / 12;  A = atan(R);  T = 0.45;  RT = T / cos(A);
 OV = 3;  RAKE = 2.5;
 RIDGE = PLATE + RT + R * W / 2;
-BAYX = [3, 11];  BAYD = 3;             // squared operator's bay, track side, west end
+BAYX = [3, 11];  BAYD = 3;  BTOP = PLATE - (BAYD + 0.2) * R - 0.1;     // bay top kept under the sloping roof (24 Dec 2026)
+//            // squared operator's bay, track side, west end
 CHIMS = [[14, 13], [27, 13]];
 GROOVE = max(0.05, 0.2 * SCALE / 304.8);     // siding groove depth, ft (at least 0.2 mm)
 
@@ -120,8 +121,8 @@ module face(side) {
 module bay_body() FT() {
     x0 = BAYX[0]; bw = BAYX[1] - BAYX[0];
     paint("walls") difference() {
-        translate([x0, W - 0.01, FLOOR]) cube([bw, BAYD, PLATE - FLOOR - 0.3]);
-        for (v = [FLOOR + 0.45 : 0.45 : PLATE - 0.4]) {
+        translate([x0, W - 0.01, FLOOR]) cube([bw, BAYD, BTOP - FLOOR]);
+        for (v = [FLOOR + 0.45 : 0.45 : BTOP - 0.1]) {
             translate([x0 - 1, W + BAYD - GROOVE + 0.01, v]) cube([bw + 2, 1, 0.05]);
             for (u = [x0 - GROOVE + 0.01, x0 + bw - 0.01]) translate([u, W + 0.1, v]) cube([GROOVE, BAYD, 0.05]);
         }
@@ -129,8 +130,8 @@ module bay_body() FT() {
     paint("skirt") translate([x0, W - 0.01, 0.5]) cube([bw, BAYD, FLOOR - 0.5]);
     paint("trim") {
         translate([x0 - 0.15, W, FLOOR - 0.1]) cube([bw + 0.3, BAYD + 0.15, 0.45]);
-        translate([x0 - 0.15, W, PLATE - 0.9]) cube([bw + 0.3, BAYD + 0.15, 0.6]);       // frieze under the eave
-        for (u = [x0 - 0.15, x0 + bw - 0.4]) translate([u, W + BAYD - 0.4, FLOOR]) cube([0.55, 0.55, PLATE - FLOOR - 0.3]);   // corner posts
+        translate([x0 - 0.15, W, BTOP - 0.6]) cube([bw + 0.3, BAYD + 0.15, 0.6]);       // frieze under the eave
+        for (u = [x0 - 0.15, x0 + bw - 0.4]) translate([u, W + BAYD - 0.4, FLOOR]) cube([0.55, 0.55, BTOP - FLOOR]);   // corner posts
     }
     for (k = [-2.4, 0, 2.4]) translate([x0 + bw / 2 + k, W + BAYD + 0.01, 0]) rotate([90, 0, 180]) scale(SCALE / 304.8)
         window(2.0, WH, WS);

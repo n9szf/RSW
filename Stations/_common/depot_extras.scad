@@ -21,11 +21,12 @@ function _op(i, s, wins, doors, bays) = concat(
     [for (o = bays) if (_bb(o) == i && o[1] == s) [o[0], o[2] / 2, 0, 12]]);
 module x_wall(B, s) { on_face(B, 0, s) children(); }
 module x_band(blocks, wins, doors, bays, top) paint("trim") for (i = [0 : len(blocks) - 1]) let (B = blocks[i]) if (B[8] == 0) difference() {
-    fbox(B[0] - 0.09, B[2] - 0.09, 0.5, B[1] + 0.18, B[3] + 0.18, top - 0.5);
+    fbox(B[0] - 0.135, B[2] - 0.135, 0.5, B[1] + 0.27, B[3] + 0.27, top - 0.5);   // proud of the lap siding (24 Dec 2026)
     fbox(B[0] + 0.05, B[2] + 0.05, 0, B[1] - 0.1, B[3] - 0.1, top + 1);
     for (j = [0 : len(blocks) - 1]) if (j != i) let (K = blocks[j]) fbox(K[0] - 0.02, K[2] + 0.1, 0, K[1] + 0.04, K[3] - 0.2, top + 1);
     for (s = [0 : 3], o = _op(i, s, wins, doors, bays)) if (o[2] < top) on_face(B, o[0], s) translate([-ft(o[1] - 0.3), 0, -ft(1)]) cube([ft(2 * o[1] - 0.6), ft(top + 1), ft(2)]);
 }
+// a station that calls x_batten also sets DEPOT_LAP = false; or the lap siding shows between the battens (24 Dec 2026)
 module x_batten(blocks, wins, doors, bays, z0, list) for (i = list) let (B = blocks[i]) paint("walls") for (s = [0 : 3]) {
     n0 = s < 2 ? B[0] : B[2]; n1 = n0 + (s < 2 ? B[1] : B[3]); ops = _op(i, s, wins, doors, bays);
     for (x = [n0 + 1 : 1.25 : n1 - 0.6]) { gab = ((B[6] == 1 || B[6] == 5) && s > 1) ? B[5] * (B[3] / 2 - abs(x - B[2] - B[3] / 2)) : 0;
@@ -49,9 +50,10 @@ module x_rake(B, e) if (DEPOT_ROOF && GABLE_OUT > 1.4) paint("trim") _end(B, e) 
     translate([ft(y), ft(z), 0]) rotate([0, -90, 0]) linear_extrude(ft(0.3), center = true) polygon([for (p = [[0, 0], [0, -2.2], [0.35, -2.2], [d, -0.35], [d, 0]]) [ft(p[0]), ft(p[1])]]);
 // clipped gable roof; c = how far down from the ridge the ends are clipped, as a part of the roof height
 module x_jroof(B, c = 0.4) { x0 = B[0]; l = B[1]; y0 = B[2]; w = B[3]; H = B[4]; r = B[5]; ov = B[7]; g = GABLE_OUT; hr = r * w / 2; ym = y0 + w / 2;
-    module prism(dz) translate([ft(x0 - g - 0.01), 0, 0]) rotate([90, 0, 90]) linear_extrude(ft(l + 2 * g + 0.02)) polygon([for (p = [[y0 - ov, H - ov * r - 0.05], [y0 - ov, H - ov * r + dz], [ym, H + hr + dz], [y0 + w + ov, H - ov * r + dz], [y0 + w + ov, H - ov * r - 0.05]]) [ft(p[0]), ft(p[1])]]);
+    module prism(dz) translate([ft(x0 - g - 0.01), 0, 0]) rotate([90, 0, 90]) linear_extrude(ft(l + 2 * g + 0.02)) let (up = DEPOT_SHINGLES && r > 0.12 ? shg_line([y0 - ov, H - ov * r + dz], [ym, H + hr + dz]) : [[y0 - ov, H - ov * r + dz], [ym, H + hr + dz]])      // rows of shingles, 24 Dec 2026
+        polygon([for (p = concat([[y0 - ov, H - ov * r - 0.05]], up, [for (i = [len(up) - 1 : -1 : 0]) [2 * ym - up[i][0], up[i][1]]], [[y0 + w + ov, H - ov * r - 0.05]])) [ft(p[0]), ft(p[1])]]);
     module cut(dz, e) translate([0, ft(y0 + w + ov + 2), 0]) rotate([90, 0, 0]) linear_extrude(ft(w + 2 * ov + 4)) let (zc = H + hr * (1 - c) + dz, zr = H + hr + dz + 0.01, k = hr * c / 0.9) polygon([for (p = [[x0 - g - e, H - ov * r - 3], [x0 + l + g + e, H - ov * r - 3], [x0 + l + g + e, zc - e * 0.9], [x0 + l + g - k, zr], [x0 - g + k, zr], [x0 - g - e, zc - e * 0.9]]) [ft(p[0]), ft(p[1])]]);
-    if (DEPOT_ROOF) { paint("roof") difference() { intersection() { prism(0.6); cut(0.6, 0); } intersection() { scale([1, 1, 1]) prism2(B, g); cut(0, 1); } }
+    if (DEPOT_ROOF) { paint("roof") difference() { intersection() { prism(0.6); cut(0.6 + (DEPOT_SHINGLES ? SHG_D : 0), 0); } intersection() { scale([1, 1, 1]) prism2(B, g); cut(0, 1); } }
         paint("trim") for (s = [0, 1]) fbox(x0 - g, s ? y0 + w - 0.3 : y0 - ov, H - ov * r - 0.6, l + 2 * g, ov + 0.3, 0.6);
         wall_paint(B[8]) intersection() { for (x = [x0, x0 + l - 0.5]) translate([ft(x), ft(y0), ft(H)]) rotate([90, 0, 90]) linear_extrude(ft(0.5)) polygon([[0, 0], [ft(w), 0], [ft(w / 2), ft(hr)]]); cut(0, 0); } } }
 module prism2(B, g) let (y0 = B[2], w = B[3], H = B[4], r = B[5], q = B[7] + 1, hr = r * w / 2) translate([ft(B[0] - g - 1), 0, 0]) rotate([90, 0, 90]) linear_extrude(ft(B[1] + 2 * g + 2)) polygon([for (p = [[y0 - q, H - q * r], [y0 + w / 2, H + hr], [y0 + w + q, H - q * r]]) [ft(p[0]), ft(p[1])]]);

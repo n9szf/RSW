@@ -13,6 +13,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+BRK_WALLS = [0, 2]; BRK_STEP = 9; BRK_MAX = 3.2;
 COL_BRICK = "#B79A76";   // buff, ESTIMATE: the walls look light in the 1921 photograph
 // the upright gable end that rises out of the hipped roof at each end
 module gablet(x0, l, yc, hw, z, rise) if (DEPOT_ROOF) { paint("roof") roof_solid(x0, l, yc - hw - 0.8, 2 * hw + 1.6, z - 0.8 * rise, rise, 1, 0.5);

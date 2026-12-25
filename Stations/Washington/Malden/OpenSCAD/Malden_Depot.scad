@@ -41,6 +41,7 @@ COL_SIGN   = "#ECE8DC";
 COL_LETTER = "#1E1E1E";
 COL_WAIN   = ERA == 2 ? "#6F6152" : "#4A3328";   // set before the include so PAINTS can use it
 include <../../../_common/rsw_depot.scad>
+DEPOT_LAP = false;       // this station draws its own boards (24 Dec 2026)
 FLOOR = 1.5;
 
 COL_BODY = ERA == 2 ? "#DED5BB" : "#6E4433";   // cream 1974 / dark red-brown about 1910 (estimate)

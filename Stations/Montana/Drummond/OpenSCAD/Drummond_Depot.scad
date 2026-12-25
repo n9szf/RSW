@@ -12,6 +12,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+LAP_Z0 = 3.9;       // the lap siding starts above the band of upright boards (24 Dec 2026)
 // COLOURS: from the photographs of the restored depot at Fort Missoula
 COL_BODY = "#C8693F";
 COL_TRIM = "#5C3030";

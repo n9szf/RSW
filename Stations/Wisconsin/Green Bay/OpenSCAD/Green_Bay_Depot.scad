@@ -24,6 +24,7 @@
 //  x along the track (x = 0 north end), y = 0 Washington St (town) side, track side +y.  SCALE 29 / 48 / 87.
 //  Switches: DEPOT_INTERIOR (default true), DEPOT_ROOF (false = look in), CANOPY.
 // =====================================================================
+// Chimneys raised 24 Dec 2026 (Tom) to about 3 ft above the nearby roof: ESTIMATE, no drawing. They ended at or below the roof.
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 COL_BRICK = "#C9A66B";      // tan pressed brick (photos)
@@ -46,7 +47,7 @@ DOORS = [[42.5, 0, 6, 9, 1, 2],             // main entrance through the pavilio
          [48, 1, 4, 8.5, 0],
          [88, 1, 7, 8.5, 1, 1], [102, 1, 7, 8.5, 1, 1],   // baggage doors, track side
          [102, 0, 6, 8, 1, 1]];              // wagon door, street side
-CHIMS = [[3, 15, 25.5], [74.5, 15, 25.5]];
+CHIMS = [[3, 15, 30], [74.5, 15, 30]];
 ROOMS = [[0, 32, 0], [32, 13, 1], [45, 30, 4]];
 depot(blocks = BLKS, wins = WINS, doors = DOORS, chims = CHIMS, plat = [-40, 160, 12, 0.5], rooms = ROOMS);
 
@@ -65,7 +66,7 @@ if (DEPOT_ROOF) { stepped(-0.5); stepped(74.5); }
 if (DEPOT_ROOF) {
     paint("stone") translate([ft(45), ft(-3.6), ft(20)]) rotate([90, 0, 0]) difference() { cylinder(r = ft(1.6), h = ft(0.2), $fn = 24); translate([0, 0, -1]) cylinder(r = ft(1.1), h = ft(1), $fn = 24); }
     paint("glass") translate([ft(45), ft(-3.5), ft(20)]) rotate([90, 0, 0]) cylinder(r = ft(1.1), h = ft(0.1), $fn = 24);
-    paint("stone") fbox(44.5, -3.9, 25.5, 1, 1, 3);
+    paint("stone") fbox(44.5, -3.9, 20.7, 1, 1, 3);      // finial set down on the gable (24 Dec 2026; was 25.5, in the air)
 }
 // track-side veranda: hipped canopy on cast-iron posts, 40 ft past the north end to 5 ft past the south wing
 if (CANOPY) {

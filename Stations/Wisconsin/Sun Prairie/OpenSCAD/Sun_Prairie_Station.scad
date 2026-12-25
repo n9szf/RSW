@@ -43,6 +43,11 @@
 //  z = 0 is the grade.
 // =====================================================================
 
+// Colours by paint, read by Blender/make_glb.py so the 3D file is in colour (24 Dec 2026).  PAINT = "" everything, a paint name = only that paint.
+PAINT = "";
+PAINTS = [["band", "#6E5E44"], ["walls", "#8C7B5A"], ["brick", "#8E4A36"], ["concrete", "#B9B5AA"], ["doors", "#54302A"], ["glass", "#BFD6E0"], ["iron", "#2E2E2E"], ["maple", "#C8A06A"], ["plaster", "#E8E2D0"], ["roof", "#4A4E52"], ["trim", "#E6E0CF"], ["wood", "#9A6B3E"]];
+function pn(c) = let (k = [for (p = [["band", "#6E5E44"], ["walls", "#8C7B5A"], ["brick", "#8E4A36"], ["concrete", "#B9B5AA"], ["doors", "#54302A"], ["glass", "#BFD6E0"], ["iron", "#2E2E2E"], ["maple", "#C8A06A"], ["plaster", "#E8E2D0"], ["roof", "#4A4E52"], ["trim", "#E6E0CF"], ["wood", "#9A6B3E"]]) if (p[1] == c) p[0]]) k[0];
+module paint(c, a = 1) if (PAINT == "" || PAINT == pn(c)) color(c, a) children();
 SCALE = 29;        // 29 = G (1:29), 48 = O (1:48), 87 = HO (1:87)
 SHOW  = "all";     // all, building, roof, platform
 INTERIOR = true;    // hollow walls, floors, rooms and fittings (19 Dec 2026)
@@ -82,8 +87,8 @@ module on_wall(x, side) { translate([f(x), side ? f(W) : 0, 0]) rotate([90, 0, s
 
 module window(w, h, sill) {             // two-sash window, 4 lights in the top sash
     translate([-f(w) / 2, f(sill), f(0.02)]) {
-        color(glass, GLASS_ALPHA) cube([f(w), f(h), f(0.1)]);
-        color(trimc) {
+        paint(glass, GLASS_ALPHA) cube([f(w), f(h), f(0.1)]);
+        paint(trimc) {
             translate([-f(0.4), -f(0.4), 0]) cube([f(w) + f(0.8), f(0.4), f(0.4)]);          // sill
             translate([-f(0.4), f(h), 0]) cube([f(w) + f(0.8), f(0.5), f(0.35)]);            // head
             for (x = [-f(0.35), f(w)]) translate([x, 0, 0]) cube([f(0.35), f(h), f(0.3)]);
@@ -95,15 +100,15 @@ module window(w, h, sill) {             // two-sash window, 4 lights in the top 
 }
 module door(w, h, type) {
     translate([-f(w) / 2, f(floor_h), f(0.02)]) {
-        color(doorc) cube([f(w), f(h), f(0.2)]);
-        color(trimc) {
+        paint(doorc) cube([f(w), f(h), f(0.2)]);
+        paint(trimc) {
             for (x = [-f(0.4), f(w)]) translate([x, 0, 0]) cube([f(0.4), f(h + (type == 2 ? 0 : 1.6)), f(0.3)]);
             translate([-f(0.4), f(h), 0]) cube([f(w) + f(0.8), f(0.35), f(0.3)]);
             if (type != 2) translate([-f(0.4), f(h + 1.4), 0]) cube([f(w) + f(0.8), f(0.4), f(0.35)]);
             if (type >= 1) translate([f(w) / 2 - f(0.08), 0, 0]) cube([f(0.16), f(h), f(0.3)]);   // centre stile of a double door
-            if (type == 0) translate([f(0.4), f(h) * 0.55, f(0.1)]) color(glass, GLASS_ALPHA) cube([f(w - 0.8), f(h) * 0.38, f(0.15)]);
+            if (type == 0) translate([f(0.4), f(h) * 0.55, f(0.1)]) paint(glass, GLASS_ALPHA) cube([f(w - 0.8), f(h) * 0.38, f(0.15)]);
         }
-        if (type != 2) color(glass, GLASS_ALPHA) translate([0, f(h + 0.35), 0]) cube([f(w), f(1.05), f(0.1)]);   // transom
+        if (type != 2) paint(glass, GLASS_ALPHA) translate([0, f(h + 0.35), 0]) cube([f(w), f(1.05), f(0.1)]);   // transom
     }
 }
 module cut_openings() {                  // wall openings for the hollow walls (same positions as openings())
@@ -119,9 +124,9 @@ module cut_openings() {                  // wall openings for the hollow walls (
 module walls() {
     difference() {
         union() {
-            color(body) box(0, 0, 0.5, L, W, lap_top - 0.5);
-            color(band) box(0, 0, lap_top, L, W, plate_h - lap_top);
-            if (DEPOT_ROOF) color(body) translate([0, 0, f(plate_h)]) rotate([90, 0, 90]) linear_extrude(f(L))
+            paint(body) box(0, 0, 0.5, L, W, lap_top - 0.5);
+            paint(band) box(0, 0, lap_top, L, W, plate_h - lap_top);
+            if (DEPOT_ROOF) paint(body) translate([0, 0, f(plate_h)]) rotate([90, 0, 90]) linear_extrude(f(L))
                 polygon([[0, 0], [f(W), 0], [f(W) / 2, f(ridge_h - plate_h)]]);       // gable fill under the roof
         }
         if (INTERIOR) {
@@ -130,10 +135,10 @@ module walls() {
         }
     }
     // battens on the upper band, every 1.5 ft, both sides and both ends
-    color(trimc) for (x = [0.75 : 1.5 : L - 0.5]) { box(x, -0.12, lap_top, 0.18, 0.12, eave_h - lap_top); box(x, W, lap_top, 0.18, 0.12, eave_h - lap_top); }
-    color(trimc) { box(-0.15, -0.15, lap_top - 0.25, L + 0.3, W + 0.3, 0.3); box(-0.15, -0.15, 0.5, L + 0.3, W + 0.3, 0.35); }    // belt course and water table
-    color(trimc) for (x = [-0.25, L - 0.15]) for (y = [-0.25, W - 0.15]) box(x, y, 0.5, 0.4, 0.4, plate_h - 0.5);                 // corner boards
-    color(conc) for (x = [0 : 13 : L]) for (y = [0, W - 1.33]) box(min(x, L - 1.33), y, 0, 1.33, 1.33, 0.6);                     // piers
+    paint(trimc) for (x = [0.75 : 1.5 : L - 0.5]) { box(x, -0.12, lap_top, 0.18, 0.12, eave_h - lap_top); box(x, W, lap_top, 0.18, 0.12, eave_h - lap_top); }
+    paint(trimc) { box(-0.15, -0.15, lap_top - 0.25, L + 0.3, W + 0.3, 0.3); box(-0.15, -0.15, 0.5, L + 0.3, W + 0.3, 0.35); }    // belt course and water table
+    paint(trimc) for (x = [-0.25, L - 0.15]) for (y = [-0.25, W - 0.15]) box(x, y, 0.5, 0.4, 0.4, plate_h - 0.5);                 // corner boards
+    paint(conc) for (x = [0 : 13 : L]) for (y = [0, W - 1.33]) box(min(x, L - 1.33), y, 0, 1.33, 1.33, 0.6);                     // piers
 }
 module openings() {
     for (x = town_windows)  on_wall(x, 0) window(win_w, win_h, win_sill);
@@ -145,7 +150,7 @@ module openings() {
 }
 module bay() {                           // operator's bay on the track side
     xb = bay_x;
-    color(body) translate([f(xb), f(W), 0]) linear_extrude(f(eave_h + (ov - bay_d) * rise - 0.3))
+    paint(body) translate([f(xb), f(W), 0]) linear_extrude(f(eave_h + (ov - bay_d) * rise - 0.3))
         polygon([[-f(bay_w) / 2, 0], [f(bay_w) / 2, 0], [f(bay_w) / 2 - f(bay_d) * 0.7, f(bay_d)], [-f(bay_w) / 2 + f(bay_d) * 0.7, f(bay_d)]]);
     for (a = [-1, 0, 1]) translate([f(xb + a * (bay_w / 2 - 1.2)), f(W + bay_d * (a == 0 ? 1 : 0.55)) + f(0.05), 0])
         rotate([90, 0, 180 + a * 35]) window(2.4, win_h, win_sill);
@@ -153,26 +158,26 @@ module bay() {                           // operator's bay on the track side
 // ---- interior (19 Dec 2026) - rooms from the plan, fittings ESTIMATE ----
 plaster = "#E8E2D0"; wood = "#9A6B3E"; iron = "#2E2E2E"; maple = "#C8A06A";
 ROOMS = [[0, 47.5, "freight"], [47.5, 16.5, "smoking"], [64, 16.5, "office"], [80.5, 23.5, "waiting"]];
-module bench(x, y, l, back) { color(wood) { box(x, y, floor_h, l, 1.5, 1.4); box(x, back ? y + 1.3 : y, floor_h, l, 0.2, 3); } }
-module stove(x, y) { color(iron) { box(x - 1, y - 1, floor_h, 2, 2, 3); translate([f(x), f(y), f(floor_h + 3)]) cylinder(r = f(0.25), h = f(plate_h - floor_h - 3.4), $fn = 12); } }
+module bench(x, y, l, back) { paint(wood) { box(x, y, floor_h, l, 1.5, 1.4); box(x, back ? y + 1.3 : y, floor_h, l, 0.2, 3); } }
+module stove(x, y) { paint(iron) { box(x - 1, y - 1, floor_h, 2, 2, 3); translate([f(x), f(y), f(floor_h + 3)]) cylinder(r = f(0.25), h = f(plate_h - floor_h - 3.4), $fn = 12); } }
 module interior() {
     yi = WALL; wi = W - 2 * WALL; hi = plate_h - floor_h - 0.4;
-    color(conc) box(WALL, WALL, floor_h - 0.06, 47.5 - WALL, wi, 0.07);                 // freight room: concrete
-    color(maple) box(47.5, WALL, floor_h - 0.06, L - 47.5 - WALL, wi, 0.07);            // maple floors
-    for (r = [for (i = [1 : len(ROOMS) - 1]) ROOMS[i]]) color(plaster) {               // partitions with a doorway
+    paint(conc) box(WALL, WALL, floor_h - 0.06, 47.5 - WALL, wi, 0.07);                 // freight room: concrete
+    paint(maple) box(47.5, WALL, floor_h - 0.06, L - 47.5 - WALL, wi, 0.07);            // maple floors
+    for (r = [for (i = [1 : len(ROOMS) - 1]) ROOMS[i]]) paint(plaster) {               // partitions with a doorway
         box(r[0] - 0.2, yi, floor_h, 0.4, wi / 2 - 1.75, hi);
         box(r[0] - 0.2, yi + wi / 2 + 1.75, floor_h, 0.4, wi / 2 - 1.75, hi);
         box(r[0] - 0.2, yi + wi / 2 - 1.75, floor_h + 7.5, 0.4, 3.5, hi - 7.5);
     }
     // ticket office: 17 ft 6 deep from the track side, passage behind it (town side)
-    color(plaster) { box(64, W - WALL - 17.5 - 0.2, floor_h, 16.5, 0.4, hi); }
-    color(wood) {
+    paint(plaster) { box(64, W - WALL - 17.5 - 0.2, floor_h, 16.5, 0.4, hi); }
+    paint(wood) {
         box(64.5, W - WALL - 17.3, floor_h, 6, 2, 3.4);                                  // ticket counter at the window
         box(bay_x - 3, W - WALL - 2, floor_h, 6, 2, 2.6);                                // telegraph table in the bay
         box(76, W - WALL - 14, floor_h, 4, 2.5, 2.6);                                    // agent's desk
         box(71, W - WALL - 17.1, floor_h, 4, 1.2, 6);                                    // ticket case
     }
-    color(iron) box(78.5, W - WALL - 9, floor_h, 1.5, 2, 3);                            // safe
+    paint(iron) box(78.5, W - WALL - 9, floor_h, 1.5, 2, 3);                            // safe
     stove(72, W - WALL - 9);
     // smoking room and general waiting room: benches round the walls, a stove each
     for (r = [[47.5, 16.5], [80.5, 23.5]]) {
@@ -180,33 +185,33 @@ module interior() {
         stove(r[0] + r[1] / 2, W / 2);
     }
     // freight and baggage room: scale, crates, trunks, baggage cart
-    color(iron) box(20, 8, floor_h, 4, 5, 0.3);
-    color(wood) { box(4, 2, floor_h, 3, 3, 3); box(7.5, 2, floor_h, 3, 3, 2); box(4, 2, floor_h + 3, 2.5, 2.5, 2.5);
+    paint(iron) box(20, 8, floor_h, 4, 5, 0.3);
+    paint(wood) { box(4, 2, floor_h, 3, 3, 3); box(7.5, 2, floor_h, 3, 3, 2); box(4, 2, floor_h + 3, 2.5, 2.5, 2.5);
                   box(28, W - 6, floor_h, 3, 2, 2); box(32, W - 6, floor_h, 2.5, 1.8, 1.6);
                   box(34, 9, floor_h + 1.2, 8, 3.5, 0.3); }
-    color(iron) for (x = [35, 41]) translate([f(x), f(9), f(floor_h + 0.6)]) rotate([-90, 0, 0]) cylinder(r = f(0.6), h = f(3.5), $fn = 12);
+    paint(iron) for (x = [35, 41]) translate([f(x), f(9), f(floor_h + 0.6)]) rotate([-90, 0, 0]) cylinder(r = f(0.6), h = f(3.5), $fn = 12);
     stove(12, W / 2);
 }
 
 module brackets() {                      // row of shaped brackets under the eaves (the drawings show them close-set)
-    color(trimc) for (x = [0.6 : 1.33 : L - 0.4]) for (s = [0, 1])
+    paint(trimc) for (x = [0.6 : 1.33 : L - 0.4]) for (s = [0, 1])
         translate([f(x), s ? f(W) : 0, f(eave_h - 1.2)]) rotate([0, 0, s ? 0 : 180]) rotate([90, 0, 90])
             linear_extrude(f(0.25)) polygon([[0, 0], [0, f(1.2 + ov * rise)], [f(ov - 0.4), f(1.2 + 0.4 * rise)], [f(0.6), f(0.5)]]);
 }
 module roof() {
     t = 0.5;
-    color(roofc) translate([-f(ov_end), 0, 0]) rotate([90, 0, 90]) linear_extrude(f(L + 2 * ov_end))
+    paint(roofc) translate([-f(ov_end), 0, 0]) rotate([90, 0, 90]) linear_extrude(f(L + 2 * ov_end))
         polygon([[-f(ov), f(eave_h)], [f(W / 2), f(ridge_h)], [f(W + ov), f(eave_h)],
                  [f(W + ov), f(eave_h + t)], [f(W / 2), f(ridge_h + t * 1.1)], [-f(ov), f(eave_h + t)]]);
-    color(trimc) for (y = [-ov, W + ov - 0.5]) box(-ov_end, y, eave_h - 0.45, L + 2 * ov_end, 0.5, 0.5);   // gutters
-    color(trimc) box(-ov_end, W / 2 - 0.25, ridge_h + 0.45, L + 2 * ov_end, 0.5, 0.25);                                // ridge board
-    for (x = chimneys) color(brick) { box(x - 0.75, W / 2 - 0.75, ridge_h - 3, 1.5, 1.5, 6); box(x - 0.95, W / 2 - 0.95, ridge_h + 2.6, 1.9, 1.9, 0.4); }
-    for (x = vents) color(trimc) { box(x - 0.6, W / 2 - 0.6, ridge_h, 1.2, 1.2, 2); box(x - 0.85, W / 2 - 0.85, ridge_h + 2, 1.7, 1.7, 0.35); }
+    paint(trimc) for (y = [-ov, W + ov - 0.5]) box(-ov_end, y, eave_h - 0.45, L + 2 * ov_end, 0.5, 0.5);   // gutters
+    paint(trimc) box(-ov_end, W / 2 - 0.25, ridge_h + 0.45, L + 2 * ov_end, 0.5, 0.25);                                // ridge board
+    for (x = chimneys) paint(brick) { box(x - 0.75, W / 2 - 0.75, ridge_h - 3, 1.5, 1.5, 6); box(x - 0.95, W / 2 - 0.95, ridge_h + 2.6, 1.9, 1.9, 0.4); }
+    for (x = vents) paint(trimc) { box(x - 0.6, W / 2 - 0.6, ridge_h, 1.2, 1.2, 2); box(x - 0.85, W / 2 - 0.85, ridge_h + 2, 1.7, 1.7, 0.35); }
 }
 module platform() {
-    color(conc) box(-6, W, 0, L + 12, plat_w, floor_h - 0.25);
-    color(conc) box(-6, -6, 0, L + 12, 6, 0.4);                                   // town-side walk (ESTIMATE)
-    for (d = doors) if (d[3] == 0 && d[4] == 0) color(conc) box(d[0] - 2.5, -2.5, 0, 5, 2.5, floor_h - 0.25);
+    paint(conc) box(-6, W, 0, L + 12, plat_w, floor_h - 0.25);
+    paint(conc) box(-6, -6, 0, L + 12, 6, 0.4);                                   // town-side walk (ESTIMATE)
+    for (d = doors) if (d[3] == 0 && d[4] == 0) paint(conc) box(d[0] - 2.5, -2.5, 0, 5, 2.5, floor_h - 0.25);
 }
 
 if (SHOW == "all" || SHOW == "building") { walls(); openings(); bay(); if (DEPOT_ROOF) brackets(); if (INTERIOR) interior(); }

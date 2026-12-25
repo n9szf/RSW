@@ -13,6 +13,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+BRK_WALLS = [0, 2]; BRK_STEP = 9; BRK_MAX = 1.6;
 // the eight-sided tower over the office
 module tower8(cx, cy, a, z0, z1) if (DEPOT_ROOF) translate([ft(cx), ft(cy), 0]) rotate([0, 0, 22.5]) { R = a / cos(22.5);
     paint("brick") translate([0, 0, ft(z0)]) cylinder(r = ft(R), h = ft(z1 - z0), $fn = 8);

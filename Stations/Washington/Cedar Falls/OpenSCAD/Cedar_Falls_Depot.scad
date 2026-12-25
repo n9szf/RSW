@@ -49,6 +49,7 @@ NAME    = "CEDAR FALLS";
 COL_WAIN   = ERA == 1 ? "#3E342A" : "#7D8B96";   // wainscot: dark brown (guess) / blue-grey (1973)
 COL_SIGN   = ERA == 1 ? "#E6DFC8" : "#E9E3C9";  COL_LETTER = "#1E1E1E";
 include <../../../_common/rsw_depot.scad>
+LAP_Z0 = 3.6;       // the lap siding starts above the band of upright boards (24 Dec 2026)
 
 FLOOR = 1.3;  WAIN = 3.0;
 COL_BODY  = ERA == 1 ? "#77684F" : "#DCDBD4";    // olive-brown (guess) / off-white (1973)

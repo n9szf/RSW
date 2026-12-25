@@ -52,6 +52,7 @@ PART  = "all";
 SPLIT = [1, 0];
 ERA   = "2024";
 include <../../../_common/rsw_depot.scad>
+LAP_Z0 = 4.6;       // the lap siding starts above the band of upright boards (24 Dec 2026)
 
 // ---------------------------------------------------------------- colours
 COL_BODY  = ERA == "2024" ? "#C47A36" : "#BDBDB6";

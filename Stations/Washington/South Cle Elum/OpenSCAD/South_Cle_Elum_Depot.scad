@@ -31,6 +31,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+LAP_Z0 = FLOOR + WAIN;       // the lap siding starts above the painted band (24 Dec 2026)
 
 // colours from the 2012 photo of the restored depot (TDQ-781)
 COL_BODY = "#D4872E";     // orange siding

@@ -51,6 +51,7 @@ FRT     = 16;       // freight room length, ft (Wakpala 20, Judith Gap 30; Marce
 COL_WAIN   = ERA == 1 ? "#5B3F2A" : "#6A2F22";   // wainscot: brown (guess) / brown-red (Drummond)
 COL_SIGN   = "#ECE8DC";  COL_LETTER = "#1E1E1E";
 include <../../../_common/rsw_depot.scad>
+DEPOT_LAP = false;       // this station draws its own boards (24 Dec 2026)
 
 FLOOR = 1.8;  WAIN = 3.5;
 COL_BODY  = ERA == 1 ? "#D8C48E" : "#D9782E";    // buff (guess) / Milwaukee orange (Drummond)

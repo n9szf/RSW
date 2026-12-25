@@ -13,6 +13,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+BRK_WALLS = [0, 2]; BRK_STEP = 6; BRK_MAX = 2;
 COL_PLAT = "#9A948A";
 GABLE_OUT = 1.6;   // the roof runs this far past the end walls (ESTIMATE)
 depot(blocks = [[0, 84, 0, 26, 13.8, 0.54, 1, 2.4, 2]],

@@ -23,6 +23,7 @@
 //  office (train sheet tables).  x along the track (x = 0 west), y = 0 street (north) side, track +y (south).
 //  Switches: DEPOT_INTERIOR (default true), DEPOT_ROOF (false = look in).  SCALE 29 G, 48 O, 87 HO.
 // =====================================================================
+// Chimneys raised 24 Dec 2026 (Tom) to about 3 ft above the nearby roof: ESTIMATE, no drawing. They ended at or below the roof.
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 COL_ROOF = "#4A4E54";        // slate gray (postcard)
@@ -36,7 +37,7 @@ WINS = [[5, 1, 3.5, 7, 3.5], [11, 1, 3.5, 7, 3.5], [26, 1, 3.5, 7, 3.5], [44, 1,
         [18, 0, 3, 6, 16, 1], [26, 0, 3, 6, 16, 1], [38, 0, 3, 6, 16, 1], [46, 0, 3, 6, 16, 1],
         [18, 1, 3, 6, 16, 1], [46, 1, 3, 6, 16, 1], [10, 2, 3, 6, 16, 1], [22, 2, 3, 6, 16, 1], [10, 3, 3, 6, 16, 1], [22, 3, 3, 6, 16, 1]];
 DOORS = [[17, 1, 4, 8.5, 1], [38, 1, 4, 8.5, 1], [66, 1, 6, 8.5, 1], [28, 0, 4, 8.5, 1], [62, 0, 6, 8.5, 1], [26, 3, 4, 8.5, 0]];
-CHIMS = [[32, 17, 36], [70, 17, 18]];
+CHIMS = [[32, 17, 42], [70, 17, 22.5]];
 ROOMS = [[0, 20, 4], [20, 14, 1], [34, 24, 0], [58, 22, 2]];
 depot(blocks = BLKS, wins = WINS, doors = DOORS, chims = CHIMS, plat = [-20, 120, 16, 0.5], rooms = ROOMS);
 

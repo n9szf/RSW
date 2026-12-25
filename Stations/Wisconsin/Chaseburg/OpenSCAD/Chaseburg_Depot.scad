@@ -15,7 +15,7 @@ include <../../../_common/rsw_depot.scad>
 // the little gable at the top of each hipped end, with its half-round window
 module gablets() if (DEPOT_ROOF) { PL = 13.8; RI = 0.85; W = 20; L = 36; H = 4.2; R = PL + RI * W / 2;
     for (e = [0, 1]) translate([e ? ft(L) : 0, 0, 0]) mirror([e, 0, 0]) {
-        paint("walls") translate([ft(W / 2 - H + 0.6), 0, 0]) rotate([90, 0, 90]) linear_extrude(ft(H - 0.6)) polygon([[ft(W / 2 - H), ft(R - H * RI)], [ft(W / 2 + H), ft(R - H * RI)], [ft(W / 2), ft(R)]]);
+        paint("walls") translate([ft(W / 2 - H + 0.6), 0, 0]) rotate([90, 0, 90]) linear_extrude(ft(H - 0.6)) polygon([[ft(W / 2 - H), ft(R - H * RI)], [ft(W / 2 + H), ft(R - H * RI)], [ft(W / 2 + H), ft(R - H * RI + 0.1)], [ft(W / 2), ft(R + 0.1)], [ft(W / 2 - H), ft(R - H * RI + 0.1)]]);
         paint("roof") for (s = [-1, 1]) translate([ft(W / 2 - H - 0.4), 0, 0]) rotate([90, 0, 90]) linear_extrude(ft(H + 0.6)) polygon([for (p = [[0, R], [H + 0.3, R - (H + 0.3) * RI], [H + 0.3, R - (H + 0.3) * RI + 0.6], [0, R + 0.6]]) [ft(W / 2 + s * p[0]), ft(p[1])]]);
         paint("sash") translate([ft(W / 2 - H + 0.45), ft(W / 2), ft(R - H * RI + 0.7)]) rotate([90, 0, 90]) linear_extrude(ft(0.2)) intersection() { circle(r = ft(1.3), $fn = 32); translate([-ft(2), 0]) square([ft(4), ft(2)]); }
         paint("glass") translate([ft(W / 2 - H + 0.4), ft(W / 2), ft(R - H * RI + 0.85)]) rotate([90, 0, 90]) linear_extrude(ft(0.2)) intersection() { circle(r = ft(1), $fn = 32); translate([-ft(2), 0]) square([ft(4), ft(2)]); }

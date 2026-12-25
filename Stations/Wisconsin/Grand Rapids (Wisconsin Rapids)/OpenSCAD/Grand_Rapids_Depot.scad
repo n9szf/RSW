@@ -22,6 +22,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+COL_ROOF = "#9A4B34";   // red tile roof named on the sheet (24 Dec 2026); the shade is an ESTIMATE
 FLOOR = 1.5;
 WAIN  = 2.2;
 L = 115.8;

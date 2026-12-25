@@ -23,6 +23,7 @@
 //  side, track side +y = south, feet).  SCALE 29 G, 48 O, 87 HO.
 //  Switches: DEPOT_INTERIOR (default true), DEPOT_ROOF (false = look in).
 // =====================================================================
+// Chimneys raised 24 Dec 2026 (Tom) to about 3 ft above the nearby roof: ESTIMATE, no drawing. They ended at or below the roof.
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 COL_BODY = "#C8843C";   // orange (NRHP 1909 - mid 1930s) - shade ESTIMATE
@@ -38,16 +39,16 @@ WINS = [for (x = [5, 13, 21, 29]) [x, 1, 3, 6.5, 3.5], for (x = [8, 26]) [x, 0, 
         [8, 2, 3, 6.5, 3.5], [16, 2, 3, 6.5, 3.5], [12, 2, 2.5, 3, 11]];
 DOORS = [[34, 1, 3.5, 8, 0], [17, 0, 3.5, 8, 0], [68, 1, 3.5, 8, 0], [88, 0, 3, 7.5, 0],
          [112, 1, 6, 8, 1], [130, 1, 6, 8, 1], [122, 0, 6, 8, 1], [156, 1, 6, 8, 1], [12, 3, 6, 8, 1]];
-CHIMS = [[20, 12, 23], [70, 6, 23], [120, 12, 23]];
+CHIMS = [[20, 12, 26.5], [70, 6, 26.5], [120, 12, 26.5]];
 ROOMS = [[0, 36, 0], [36, 14, 1], [50, 30, 6], [80, 12, 6], [92, 42, 2], [134, 31, 2]];   // waiting, agent, dining, kitchen, baggage, express
 
 depot(blocks = BLKS, wins = WINS, doors = DOORS, chims = CHIMS, plat = [-20, 205, 16, 0.4], rooms = ROOMS);
 
 // maroon 4 ft vertical-board wainscot band and corner boards (NRHP)
-paint("trim") {
-    for (y = [-0.12, 24]) fbox(-0.12, y, 0.5, 165.24, 0.12, FLOOR + 3.5);
-    for (x = [-0.12, 165]) fbox(x, -0.12, 0.5, 0.12, 24.24, FLOOR + 3.5);
-}
+paint("trim") difference() { union() {
+    for (y = [-0.17, 24]) fbox(-0.17, y, 0.5, 165.34, 0.17, FLOOR + 3.5);
+    for (x = [-0.17, 165]) fbox(x, -0.17, 0.5, 0.17, 24.34, FLOOR + 3.5); }
+    for (s = [0 : 3]) ops_cut(BLKS[0], s, [for (o = wall_ops(0, s, WINS, DOORS, [], BLKS, 0)) [o[0], o[1], max(o[2], FLOOR), o[3]]]); }     // kept clear of the doors and windows (24 Dec 2026)
 // north dormer with three small fixed windows (NRHP) - place ESTIMATE (over the agent / lunch room)
 if (DEPOT_ROOF) {
     dx = 44; dw = 12; dz = PL + 1.5;

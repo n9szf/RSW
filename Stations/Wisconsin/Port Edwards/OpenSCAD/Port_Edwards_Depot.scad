@@ -7,6 +7,7 @@
 //  Data in feet: x along the track, low x = right-hand end seen from the track, y = 0 town side, track side +y.
 //  SCALE 29 G, 48 O, 87 HO.  Not cut into print sections.
 // =====================================================================
+// Chimneys raised 24 Dec 2026 (Tom) to about 3 ft above the nearby roof: ESTIMATE, no drawing. They ended at or below the roof.
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 include <../../../_common/depot_extras.scad>
@@ -18,7 +19,7 @@ wins   = [[57, 1, 2.8, 5.95, 3.9, 0], [51, 1, 2.8, 5.95, 3.9, 0], [39, 1, 2.8, 5
 doors  = [[45, 1, 3.2, 7, 0, 0], [9, 1, 7, 8, 2, 0], [13, 2, 7, 8, 2, 0], [9, 0, 7, 8, 2, 0]];
 bays   = [[24, 1, 9, 2.5, 0]];
 depot(blocks = blocks, wins = wins, doors = doors, bays = bays,
-      chims = [[46, 13, 26.3], [22, 13, 26.3]],
+      chims = [[46, 13, 31.5], [22, 13, 31.5]],
       plat  = [-8, 78, 12, 0.6],
       main  = 0, rooms = [[0, 19.05, 3], [19.05, 10.95, 1], [30, 32, 0]]);
 x_band(blocks, wins, doors, bays, 3.4);

@@ -40,6 +40,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+DEPOT_LAP = false;       // this station draws its own boards (24 Dec 2026)
 FLOOR = 3;                 // floor at freight-dock height (photo 1) - ESTIMATE
 WAIN = 2.2;                // belt rail at the window-sill line, as in the winter agent photo (was mid-window)
 // Colours (rev 2g, 17 Dec 2026): Milwaukee & Northern two-tone gray - light gray body and

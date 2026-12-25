@@ -7,7 +7,8 @@ function g_sym(P) = concat([for (p = P) [-p[0], p[1]]], [for (i = [len(P) - 2 : 
 function g_ft(L) = [for (p = L) [ft(p[0]), ft(p[1])]];
 function g_z(P, d, i = 0) = d >= P[i + 1][0] || i >= len(P) - 2 ? P[i][1] + (P[i + 1][1] - P[i][1]) * (P[i][0] - d) / (P[i][0] - P[i + 1][0]) : g_z(P, d, i + 1);   // roof height at distance d
 module g_along(x0, x1, ym) translate([ft(x0), ft(ym), 0]) rotate([90, 0, 90]) linear_extrude(ft(x1 - x0)) children();     // section in y-z, run along x
-module g_shell(P, t = 0.7) let (S = g_sym(P)) polygon(g_ft(concat([for (p = S) [p[0], p[1] + t]], [for (i = [len(S) - 1 : -1 : 0]) S[i]])));
+module g_shell(P, t = 0.7) let (S = g_sym(P), n = len(P), up = DEPOT_SHINGLES ? [for (i = [0 : n - 2]) each shg_line([-P[i][0], P[i][1] + t], [-P[i + 1][0], P[i + 1][1] + t])] : [for (p = P) [-p[0], p[1] + t]])      // rows of shingles, 24 Dec 2026
+    polygon(g_ft(concat(up, [for (i = [len(up) - 1 : -1 : 0]) [-up[i][0], up[i][1]]], [for (i = [len(S) - 1 : -1 : 0]) S[i]])));
 // side view that clips both ends: zc = height of the clipped edge, k = run back to the ridge at zr
 module g_clip(x0, x1, zc, k, zr, w) translate([0, ft(w), 0]) rotate([90, 0, 0]) linear_extrude(ft(2 * w))
     polygon(g_ft([[x0 - 0.01, 0], [x1 + 0.01, 0], [x1 + 0.01, zc], [x1 - k, zr], [x0 + k, zr], [x0 - 0.01, zc]]));
@@ -58,7 +59,7 @@ module g_belt(blocks, i, z, h, wins, doors, bays) let (B = blocks[i]) paint("sto
 module g_sur(w, h, sill, foot = true) paint("stone") { n = ceil(h / 1.3); for (k = [-1, 1], i = [0 : n - 1]) let (q = i % 2 == 0 ? 0.95 : 0.6) translate([k > 0 ? ft(w / 2 + 0.3) : -ft(w / 2 + 0.3 + q), ft(sill + i * h / n), 0]) cube([ft(q), ft(h / n - 0.04), ft(0.16)]);
     translate([-ft(w / 2 + 1.1), ft(sill + h + 0.4), 0]) cube([ft(w + 2.2), ft(0.7), ft(0.2)]); if (foot) translate([-ft(w / 2 + 1.1), ft(sill - 0.8), 0]) cube([ft(w + 2.2), ft(0.5), ft(0.3)]); }
 // painted band of a second colour round the foot of frame walls (paint "stone"), with a dark rail on top
-module g_band(blocks, wins, doors, bays, top, list) for (q = [["stone", 0.5, top - 0.5, 0.07], ["trim", top - 0.3, 0.35, 0.16]]) paint(q[0]) for (i = list) let (B = blocks[i], g = q[3]) difference() {
+module g_band(blocks, wins, doors, bays, top, list) for (q = [["stone", 0.5, top - 0.5, 0.135], ["trim", top - 0.3, 0.35, 0.16]]) paint(q[0]) for (i = list) let (B = blocks[i], g = q[3]) difference() {
     fbox(B[0] - g, B[2] - g, q[1], B[1] + 2 * g, B[3] + 2 * g, q[2]); fbox(B[0] + 0.05, B[2] + 0.05, 0, B[1] - 0.1, B[3] - 0.1, top + 1);
     for (j = [0 : len(blocks) - 1]) if (j != i) let (K = blocks[j]) fbox(K[0] - 0.02, K[2] + 0.1, 0, K[1] + 0.04, K[3] - 0.2, top + 1);
     for (s = [0 : 3], o = _op(i, s, wins, doors, bays)) if (o[2] < top) on_face(B, o[0], s) translate([-ft(o[1] - 0.05), 0, -ft(1)]) cube([ft(2 * o[1] - 0.1), ft(top + 1), ft(2)]); }

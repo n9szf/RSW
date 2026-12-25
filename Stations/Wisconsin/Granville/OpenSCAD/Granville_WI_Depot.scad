@@ -10,6 +10,7 @@ SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 include <../../../_common/depot_extras.scad>
 include <../../../_common/depot_gables.scad>
+DEPOT_LAP = false;       // this station draws its own boards (24 Dec 2026)
 COL_BODY = "#8E8676"; COL_TRIM = "#57503F"; COL_STUC = "#8E8676";
 DEPOT_BRACKETS = false; GABLE_OUT = 2.4; WAIN = 2.1;
 blocks = [[0, 46, 0, 22, 12.4, 0.62, 1, 2.6, 0], [21, 10, 13, 11.4, 10.388, 0.5, 5, 0, 1]];

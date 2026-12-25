@@ -11,6 +11,7 @@
 // =====================================================================
 SCALE = 29;
 include <../../../_common/rsw_depot.scad>
+LAP_Z0 = FLOOR + WAIN - 0.1;       // the lap siding starts above the painted band (24 Dec 2026)
 // COLOURS: measured from the 2005-2016 photographs (white, blue-gray base and trim, dark red windows and doors).  The 1915 colours are not known.
 COL_BODY  = "#D9DBDA";
 COL_TRIM  = "#5F6F7E";

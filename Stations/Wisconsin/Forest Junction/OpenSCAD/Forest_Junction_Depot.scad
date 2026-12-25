@@ -10,6 +10,7 @@ SCALE = 29;
 include <../../../_common/rsw_depot.scad>
 include <../../../_common/depot_extras.scad>
 include <../../../_common/depot_gables.scad>
+DEPOT_LAP = false;       // this station draws its own boards (24 Dec 2026)
 DEPOT_BRACKETS = false;
 // wing A along y = 20 (this track), wing B along x = 0 (the other track); the corner with the bay is at x = 0, y = 20
 blocks = [[0, 46, 0, 20, 12, 0.55, 5, 3, 0], [0, 20, -26, 27, 12, 0.55, 5, 3, 0]];

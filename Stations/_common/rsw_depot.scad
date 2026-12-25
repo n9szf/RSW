@@ -61,8 +61,68 @@ DEPOT_INTERIOR = true;   // hollow walls + rooms and furniture (Tom 13 Dec 2026)
 DEPOT_ROOF = true;       // false = no roofs or ceilings, to look into the rooms
 DEPOT_BRACKETS = true;   // false = no eave brackets from the builder; the station draws its own (Mayville, 22 Dec 2026)
 GABLE_OUT = 1;           // how far a gable roof runs past the end walls, ft; a station sets its own from its drawing (22 Dec 2026)
+// Lap siding, shingle rows and corbel brackets (Tom 24 Dec 2026, trial on Algona). Board and row sizes are ESTIMATES.
+DEPOT_LAP = true;        // lap siding on frame walls (siding 0); false where the station draws its own boards (x_batten)
+DEPOT_SHINGLES = true;   // rows of shingles on sloping roofs; false = smooth (metal, tar and gravel)
+DEPOT_CORBELS = true;    // curved corbel brackets under wide eaves; false = the plain wedges used until 24 Dec 2026
+BRK_WALLS = [0];         // kinds of wall that get eave brackets: 0 frame, 1 stucco, 2 brick, 3 stone. A brick station whose photo or drawing shows them sets [0, 2]
+BRK_STEP = 7;            // about how far apart the brackets stand, ft
+BRK_MAX = 3.2;           // longest drop of a bracket, ft
+LAP_H = 0.42;            // siding exposure, ft (5 in)
+LAP_D = 0.12;            // how far a board's lower edge stands off the wall, ft (under the 0.15 ft belt and water table)
+LAP_Z0 = 0.5;            // where the siding starts above grade, ft; a station with its own band of boards at the foot sets the top of the band
+SHG = 0.45;              // shingle exposure up the slope, ft (5 1/2 in)
+SHG_D = 0.10;            // thickness of a shingle's lower edge, ft
+CHIM_FLUE = 0.67;        // flue opening, ft square (8 in, ESTIMATE), 2 ft deep; 0 = solid chimneys as before 24 Dec 2026
+// Freight doors (Tom 24 Dec 2026). The company sheets show upright boards on the frame depots (sheets 1, 5, 20, 22) and wood panels on
+// the brick and stucco ones (Muscoda, Menomonie, Mosinee, Fond du Lac). None shows the X brace the builder drew until now.
+FREIGHT_DOOR = "auto";   // "auto" = boards on frame walls, panels on masonry; "boards", "panel" or "x" where a photo or sheet shows it
+FREIGHT_TRANSOM = true;  // small windows over a freight door where they fit under the eave; false where the sheet shows none
 WALL = 0.75;        // wall thickness (ft) when DEPOT_INTERIOR
 WAIN  = 4;      // wainscot / belt height above the floor
+
+// ---- lap siding ------------------------------------------------------
+// section of the boards, [out from the wall, up], from the foot of the wall
+function lap_pts(h, z0 = 0.5) = let (n = max(1, ceil((h - z0) / LAP_H))) concat([[-0.05, z0]],
+    [for (k = [0 : n - 1], e = [0, 1]) e == 0 ? [LAP_D, z0 + k * LAP_H] : [0.015, z0 + (k + 1) * LAP_H]], [[-0.05, z0 + n * LAP_H]]);
+// boards along a wall of length l, drawn like on_face: x along the wall from its centre, y up, z out
+module lap_strip(l, h, z0 = 0.5) translate([-ft(l / 2), 0, 0]) intersection() {
+    rotate([0, 90, 0]) mirror([1, 0, 0]) linear_extrude(ft(l)) polygon([for (p = lap_pts(h, z0)) [ft(p[0]), ft(p[1])]]);
+    translate([0, 0, -ft(1)]) cube([ft(l), ft(h), ft(2)]); }
+// the places on wall s of block i that the siding and the belt leave free: [centre, half width, bottom, top]
+// an opening listed under another block counts too when both walls stand in one line
+function wall_at(B, s) = s == 0 ? B[2] : s == 1 ? B[2] + B[3] : s == 2 ? B[0] : B[0] + B[1];
+function same_wall(blocks, i, k, s) = abs(wall_at(blocks[i], s) - wall_at(blocks[k], s)) < 0.3;
+// a freight door gets its row of small windows if they clear the eave and any window above
+function eave_at(B, s) = B[6] == 5 ? 0 : B[6] == 4 ? B[4] - 0.6 : (B[6] == 1 && s > 1) || (B[6] == 2 && s < 2) ? B[4] : B[4] - B[7] * B[5] - 0.6;
+function has_tr(o, wins, blocks, main) = o[4] != 2 || (FREIGHT_TRANSOM && FREIGHT_DOOR != "x" && (let (k = o[5] == undef ? main : o[5], t = FLOOR + o[3])
+    t + 1.75 <= eave_at(blocks[k], o[1]) && len([for (v = wins) if (v[1] == o[1] && (v[5] == undef ? main : v[5]) == k && abs(v[0] - o[0]) < (v[2] + o[2]) / 2 + 0.7 && v[4] + v[3] > t && v[4] - 0.4 < t + 1.75) 1]) == 0));
+function wall_ops(i, s, wins, doors, bays, blocks, main) = concat(
+    [for (o = wins) if (o[1] == s && same_wall(blocks, i, o[5] == undef ? main : o[5], s)) [o[0], o[2] / 2 + 0.3, o[4] - 0.35, o[4] + o[3] + 0.5]],
+    [for (o = doors) if (o[1] == s && same_wall(blocks, i, o[5] == undef ? main : o[5], s)) [o[0], o[2] / 2 + 0.35, 0, FLOOR + o[3] + (has_tr(o, wins, blocks, main) ? 1.65 : 0.35)]],
+    [for (o = bays) let (k = o[4] == undef ? main : o[4]) if (o[1] == s && same_wall(blocks, i, k, s)) [o[0], o[2] / 2, 0, bay_top(blocks[k], blocks[k][4])]]);
+module ops_cut(B, s, ops) for (o = ops) on_face(B, o[0], s) translate([-ft(o[1]), ft(o[2]), -ft(0.8)]) cube([ft(2 * o[1]), ft(o[3] - o[2]), ft(1.6)]);
+module block_lap(blocks, i, wins, doors, bays, main) { B = blocks[i]; k = B[6]; pl = B[4];
+    if (DEPOT_LAP && B[8] == 0) paint("walls") difference() {
+        for (s = [0 : 3]) { l = s < 2 ? B[1] : B[3]; m = s < 2 ? B[0] + l / 2 : B[2] + l / 2;
+            gab = DEPOT_ROOF && ((k == 1 && s > 1) || (k == 2 && s < 2));                       // this wall runs up into a gable
+            slope = k == 5 ? s < 2 : k == 4 ? false : k == 3 || k == 0 || !((k == 1 && s > 1) || (k == 2 && s < 2));
+            h = gab ? pl + B[5] * l / 2 - 0.1 : slope ? pl - B[7] * B[5] - 0.5 : pl - (k == 4 ? 0.1 : 0);
+            if (h > 2) on_face(B, m, s) if (gab) intersection() { lap_strip(l, h, LAP_Z0);
+                translate([0, 0, -ft(1)]) linear_extrude(ft(2)) polygon([for (p = [[-l / 2, 0], [l / 2, 0], [l / 2, pl], [0, pl + B[5] * l / 2], [-l / 2, pl]]) [ft(p[0]), ft(p[1])]]); }
+              else lap_strip(l, h, LAP_Z0); }
+        for (s = [0 : 3]) ops_cut(B, s, wall_ops(i, s, wins, doors, bays, blocks, main));
+        for (j = [0 : len(blocks) - 1]) if (j != i) let (K = blocks[j]) fbox(K[0] + 0.02, K[2] + 0.02, 0, K[1] - 0.04, K[3] - 0.04, K[4]); } }
+
+// ---- shingles --------------------------------------------------------
+// rows of shingles between two points of a roof section, [across, up], going up the slope: a saw-tooth line
+function shg_line(a, b) = let (L = norm(b - a), n = max(1, round(L / SHG)))
+    [for (i = [0 : n - 1], e = [0, 1]) let (q = a + (b - a) * (i + e) / n) [q[0], q[1] + (e == 0 ? SHG_D : 0.01)]];
+// closed roof shape from level rings: outline X, Y, L, W drawn in by p[0] at height p[1], for each p of the profile P
+module ring_roof(X, Y, L, W, P) { n = len(P);
+    pts = [for (p = P) each let (a = min(p[0], L / 2 - 0.05, W / 2 - 0.05)) [[X + a, Y + a, p[1]], [X + L - a, Y + a, p[1]], [X + L - a, Y + W - a, p[1]], [X + a, Y + W - a, p[1]]]];
+    polyhedron([for (p = pts) [ft(p[0]), ft(p[1]), ft(p[2])]], concat([[0, 1, 2, 3]], [[4 * n - 1, 4 * n - 2, 4 * n - 3, 4 * n - 4]],
+        [for (i = [0 : n - 2], k = [0 : 3]) let (m = (k + 1) % 4) each [[4 * i + k, 4 * (i + 1) + k, 4 * (i + 1) + m], [4 * i + k, 4 * (i + 1) + m, 4 * i + m]]]), convexity = 4); }
 
 // ---- roofs -----------------------------------------------------------
 // solid roof shell: hull of the eave outline and the ridge
@@ -70,6 +130,11 @@ module roof_solid(x0, l, y0, w, eave, rise, kind, t = 0.6) {
     run = (kind == 2 ? l : w) / 2;
     ridge = eave + rise * run;
     if (kind == 4) fbox(x0, y0, eave, l, w, t * 1.5);
+    else if (DEPOT_SHINGLES && rise > 0.12 && kind == 1) for (s = [0, 1]) translate([ft(x0), ft(s ? y0 + w : y0), 0]) mirror([0, s, 0])
+        rotate([90, 0, 90]) linear_extrude(ft(l)) polygon([for (p = concat([[0, eave]], shg_line([0, eave + t], [run, ridge + t]), [[run + 0.05, ridge + t], [run + 0.05, ridge]])) [ft(p[0]), ft(p[1])]]);
+    else if (DEPOT_SHINGLES && rise > 0.12 && kind == 2) mirror([1, -1, 0]) roof_solid(y0, w, x0, l, eave, rise, 1, t);      // ridge across the track: the same roof turned
+    else if (DEPOT_SHINGLES && rise > 0.12) let (r = min(l, w) / 2)
+        ring_roof(x0, y0, l, w, concat([[0, eave]], shg_line([0, eave + t], [r - 0.05, eave + t + (l >= w ? rise * run * (r - 0.05) / r : (ridge - eave) * (r - 0.05) / r)])));
     else if (kind == 1) for (s = [0, 1]) hull() {          // two slopes, open gable ends
         fbox(x0, s ? y0 + w - 0.1 : y0, eave, l, 0.1, t); fbox(x0, y0 + w / 2 - 0.05, ridge, l, 0.1, t); }
     else if (kind == 2) for (s = [0, 1]) hull() {
@@ -80,6 +145,12 @@ module roof_solid(x0, l, y0, w, eave, rise, kind, t = 0.6) {
         else fbox(x0 + l / 2 - 0.05, y0 + l / 2, ridge, 0.1, max(w - l, 0.1), t);
     }
 }
+// a roof hipped at its outer end xo that runs square into a taller roof: its eaves stop at xe and its ridge at xr (was drawn smooth in the station files; Tom 24 Dec 2026)
+module half_hip_roof(xo, xe, xr, y0, w, eave, rise) { m = xe > xo ? 0 : 1; X = m ? -xo : xo; E = m ? -xe : xe; Q = m ? -xr : xr; top = eave + rise * w / 2;
+    if (DEPOT_SHINGLES && rise > 0.12) mirror([m, 0, 0]) intersection() {
+        ring_roof(X, y0, max(Q, E) - X + w, w, concat([[0, eave]], shg_line([0, eave + 0.6], [w / 2 - 0.05, top + 0.6])));
+        translate([0, ft(y0 + w + 1), 0]) rotate([90, 0, 0]) linear_extrude(ft(w + 2)) polygon([for (p = [[X - 1, eave - 1], [E, eave - 1], [E, eave], [Q, top], [Q, top + 2], [X - 1, top + 2]]) [ft(p[0]), ft(p[1])]]); }
+    else { s = m ? -1 : 1; a = xo + s * w / 2; hull() { fbox(min(xo, xe), y0, eave, abs(xe - xo), w, 0.6); fbox(min(a, xr), y0 + w / 2 - 0.05, top, abs(xr - a), 0.1, 0.6); } } }
 module roof(x0, l, y0, w, plate, rise, kind, ov) {
   if (kind != 5) {
     // eave line sits ov*rise below the plate; kind 3 adds a flatter kick
@@ -89,9 +160,10 @@ module roof(x0, l, y0, w, plate, rise, kind, ov) {
             L = l + 2 * ov; W = w + 2 * ov; run = min(L, W) / 2; X = x0 - ov; Y = y0 - ov;
             ridge = eave + ov * rise * 0.45 + rise * 1.25 * run;              // same eave and ridge heights as before
             q = min(ov + 1, run * 0.6); zq = eave + 0.78 * (ridge - eave) * q / run;   // where the flare ends
-            hull() { fbox(X, Y, eave, L, W, 0.4); fbox(X + q, Y + q, zq, L - 2 * q, W - 2 * q, 0.6); }
+            if (DEPOT_SHINGLES) ring_roof(X, Y, L, W, concat([[0, eave]], shg_line([0, eave + 0.4], [q, zq + 0.6]), shg_line([q, zq + 0.6], [run - 0.05, ridge + 0.6])));
+            else { hull() { fbox(X, Y, eave, L, W, 0.4); fbox(X + q, Y + q, zq, L - 2 * q, W - 2 * q, 0.6); }
             hull() { fbox(X + q, Y + q, zq, L - 2 * q, W - 2 * q, 0.6);
-                     fbox(X + run - 0.05, Y + run - 0.05, ridge, max(L - 2 * run, 0.1), max(W - 2 * run, 0.1), 0.6); }
+                     fbox(X + run - 0.05, Y + run - 0.05, ridge, max(L - 2 * run, 0.1), max(W - 2 * run, 0.1), 0.6); } }
         } else if (kind == 1) roof_solid(x0 - GABLE_OUT, l + 2 * GABLE_OUT, y0 - ov, w + 2 * ov, eave, rise, 1);
         else if (kind == 2) roof_solid(x0 - ov, l + 2 * ov, y0 - 1, w + 2, eave, rise, 2);
         else roof_solid(x0 - ov, l + 2 * ov, y0 - ov, w + 2 * ov, eave, rise, kind);
@@ -112,12 +184,29 @@ module gable_ends(x0, l, y0, w, plate, rise, kind, sid) {
 }
 module wall_paint(s) { paint(s == 1 ? "stucco" : s == 2 ? "brick" : s == 3 ? "stone" : "walls") children(); }
 
-// eave bracket drawn outward along +y from the wall line, hanging from the soffit
-module bracket(d, h) rotate([90, 0, 90])
+// eave bracket drawn outward along +y from the wall line, hanging from the soffit; d = reach, h = drop.
+// Corbel bracket (Tom 24 Dec 2026): leg on the wall, arm under the soffit, quarter-round brace, turned drop and rounded nose
+module bracket(d, h) if (DEPOT_CORBELS) rotate([90, 0, 90]) linear_extrude(ft(0.42), center = true) {
+    a = d - 0.3; b = max(h - 0.5, 0.5); q = min(0.3, a * 0.3, b * 0.3);
+    square([ft(0.3), ft(h)]);
+    translate([0, ft(h - 0.3)]) square([ft(d), ft(0.35)]);
+    intersection() { translate([ft(0.1), ft(0.3)]) square([ft(a + 0.02), ft(b)]);
+        translate([ft(0.1 + a), ft(0.3)]) difference() { scale([a, b]) circle(r = ft(1), $fn = 32); scale([a - q, b - q]) circle(r = ft(1), $fn = 32); } }
+    translate([ft(0.17), ft(0.06)]) circle(r = ft(0.22), $fn = 12);
+    translate([ft(d - 0.1), ft(h - 0.24)]) circle(r = ft(0.2), $fn = 12); }
+else rotate([90, 0, 90])
     linear_extrude(ft(0.3), center = true) polygon([[0, 0], [0, ft(h + 0.05)], [ft(d), ft(h + 0.05)], [ft(d), ft(h - 0.3)], [ft(0.35), ft(0.2)]]);
+// where the brackets of a wall go: about step apart from a to b, each moved up to 2.5 ft to clear wall; [place, drop].
+// Over an opening too wide to step round, the short drop is used if it clears the head, or the bracket is left out.
+function brk_list(a, b, step, ops, sof, h) = let (n = max(1, round((b - a) / step)))
+    [for (i = [0 : n]) let (x = a + i * (b - a) / n,
+        hit = function (v, drop) len([for (o = ops) if (abs(v - o[0]) < o[1] + 0.4 && o[3] > sof - drop) 1]) > 0,
+        ok = [for (e = [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 2.5, -2.5]) if (x + e >= a - 0.01 && x + e <= b + 0.01 && !hit(x + e, h)) x + e])
+        if (len(ok) > 0 || !hit(x, 1.4)) [len(ok) > 0 ? ok[0] : x, len(ok) > 0 ? h : 1.4]];
 
 // ---- the building blocks -------------------------------------------------
-module block(b, open = []) {        // open = [[x, side, half width, top], ...] places behind a bay, where the belt is cut away
+module block(b, open = [], ops = [[], [], [], []], others = []) {        // open = [[x, side, half width, top], ...] places behind a bay, where the belt is cut away
+    // ops = openings on each wall (wall_ops): the belt stops at their frames and the brackets keep clear; others = the other blocks
     x0 = b[0]; l = b[1]; y0 = b[2]; w = b[3]; plate = b[4]; rise = b[5]; kind = b[6]; ov = b[7]; sid = b[8];
     if (!DEPOT_INTERIOR) wall_paint(sid) fbox(x0, y0, 0.5, l, w, plate - 0.5);
     if (sid == 0) paint("trim") {                                   // belt course, water table, corner boards
@@ -125,18 +214,21 @@ module block(b, open = []) {        // open = [[x, side, half width, top], ...] 
         for (z = [[FLOOR + WAIN - 0.2, 0.35], [0.5, 0.4]]) difference() {
             fbox(x0 - 0.15, y0 - 0.15, z[0], l + 0.3, w + 0.3, z[1]);
             fbox(x0 + 0.1, y0 + 0.1, z[0] - 0.1, l - 0.2, w - 0.2, z[1] + 0.2);
-            for (o = open) if (z[0] > FLOOR) fbox(o[0] - o[2], o[1] == 1 ? y0 + w - 0.5 : y0 - 0.5, FLOOR, 2 * o[2], 1, o[3] - FLOOR); }
+            for (o = open) if (z[0] > FLOOR) fbox(o[0] - o[2], o[1] == 1 ? y0 + w - 0.5 : y0 - 0.5, FLOOR, 2 * o[2], 1, o[3] - FLOOR);
+            if (z[0] > FLOOR) for (s = [0 : 3]) ops_cut(b, s, [for (o = ops[s]) if (o[2] < z[0] + z[1] && o[3] > z[0]) [o[0], o[1] - 0.05, z[0] - 1, z[0] + 1]]); }
         for (x = [x0 - 0.25, x0 + l - 0.15], y = [y0 - 0.25, y0 + w - 0.15]) fbox(x, y, 0.5, 0.4, 0.4, plate - 0.5);
     }
     // brackets under wide eaves, hung from the underside of the boxed eave (soffit). Until 27 Nov 2026
     // they were drawn up to the wall plate, which on a steep roof came up through the shingles (Sparta).
-    if (DEPOT_BRACKETS && sid == 0 && ov >= 2 && kind != 5) paint("trim") {
+    if (DEPOT_BRACKETS && len(search(sid, BRK_WALLS)) > 0 && ov >= 2 && kind != 5) paint("trim") {
         soffit = plate - (kind == 4 ? 0 : ov * rise) - 0.6;
-        d = ov * 0.8;  h = 1.6;                                      // reach and drop
-        if (kind != 2) for (x = [x0 + 2 : 6 : x0 + l - 1], s = [0, 1])          // eaves along the track
-            translate([ft(x), s ? ft(y0 + w) : ft(y0), ft(soffit - h)]) rotate([0, 0, s ? 0 : 180]) bracket(d, h);
-        if (kind != 1) for (y = [y0 + 2 : 6 : y0 + w - 1], s = [0, 1])          // eaves on the ends (hip, cross gable, flat)
-            translate([s ? ft(x0 + l) : ft(x0), ft(y), ft(soffit - h)]) rotate([0, 0, s ? -90 : 90]) bracket(d, h);
+        d = ov * (DEPOT_CORBELS ? 0.88 : 0.8);                                        // reach
+        h = DEPOT_CORBELS ? max(1.4, min(BRK_MAX, d * 1.2, soffit - FLOOR - 5)) : 1.6;      // drop
+        free = function (x, y) len([for (K = others) if (x > K[0] - 0.3 && x < K[0] + K[1] + 0.3 && y > K[2] - 0.3 && y < K[2] + K[3] + 0.3 && K[4] > soffit - 2) 1]) == 0;
+        if (kind != 2) for (s = [0, 1], q = brk_list(x0 + 0.6, x0 + l - 0.6, BRK_STEP, ops[s], soffit, h)) if (free(q[0], s ? y0 + w + 0.5 : y0 - 0.5))     // eaves along the track
+            translate([ft(q[0]), s ? ft(y0 + w) : ft(y0), ft(soffit - q[1])]) rotate([0, 0, s ? 0 : 180]) bracket(d, q[1]);
+        if (kind != 1) for (s = [0, 1], q = brk_list(y0 + 0.6, y0 + w - 0.6, BRK_STEP, ops[s + 2], soffit, h)) if (free(s ? x0 + l + 0.5 : x0 - 0.5, q[0]))   // eaves on the ends (hip, cross gable, flat)
+            translate([s ? ft(x0 + l) : ft(x0), ft(q[0]), ft(soffit - q[1])]) rotate([0, 0, s ? -90 : 90]) bracket(d, q[1]);
     }
     paint("foundation") fbox(x0, y0, 0, l, w, 0.5);
     if (DEPOT_ROOF) { roof(x0, l, y0, w, plate, rise, kind, ov);
@@ -170,17 +262,25 @@ module window(w, h, sill) {
         }
     }
 }
-module door(w, h, type) {
+module door(w, h, type, tr = false, sid = 0) {          // tr = small windows over a freight door (the other doors always have them); sid = kind of wall, for the freight door
+    fd = type != 2 ? "" : FREIGHT_DOOR == "auto" ? (sid == 0 || sid == 4 ? "boards" : "panel") : FREIGHT_DOOR;
+    top = type != 2 || tr;
     translate([-ft(w) / 2, ft(FLOOR), 0]) {
-        paint("doors") cube([ft(w), ft(h), ft(0.15)]);
+        paint("doors") { cube([ft(w), ft(h), ft(fd == "panel" ? 0.03 : fd == "boards" ? 0.08 : 0.15)]);
+            if (fd == "boards") let (n = max(4, round(w / 0.5))) for (i = [0 : n - 1])                       // upright boards, about 6 in
+                translate([ft(i * w / n + 0.035), 0, 0]) cube([ft(w / n - 0.07), ft(h), ft(0.16)]);
+            if (fd == "panel") { for (x = [0, w / 2 - 0.22, w - 0.44]) translate([ft(x), 0, 0]) cube([ft(0.44), ft(h), ft(0.2)]);      // two tall panels over two short ones
+                for (y = [0, h * 0.36, h - 0.5]) translate([0, ft(y), 0]) cube([ft(w), ft(0.5), ft(0.2)]); } }
         paint("trim") {
-            for (x = [-ft(0.35), ft(w)]) translate([x, 0, 0]) cube([ft(0.35), ft(h + (type == 2 ? 0 : 1.4)), ft(0.25)]);
-            translate([-ft(0.35), ft(h + (type == 2 ? 0 : 1.3)), 0]) cube([ft(w + 0.7), ft(0.35), ft(0.3)]);
+            for (x = [-ft(0.35), ft(w)]) translate([x, 0, 0]) cube([ft(0.35), ft(h + (top ? 1.4 : 0)), ft(0.25)]);
+            translate([-ft(0.35), ft(h + (top ? 1.3 : 0)), 0]) cube([ft(w + 0.7), ft(0.35), ft(0.3)]);
             if (type == 1) translate([ft(w) / 2 - ft(0.07), 0, 0]) cube([ft(0.14), ft(h), ft(0.25)]);
-            if (type == 2) for (k = [0, 1]) hull() { translate([k ? ft(w - 0.3) : 0, 0, ft(0.15)]) cube([ft(0.3), ft(0.3), ft(0.06)]);
+            if (type == 2 && top) { translate([0, ft(h), 0]) cube([ft(w), ft(0.18), ft(0.25)]);                        // head rail and bars of the small windows
+                let (n = max(3, round(w / 1.5))) for (i = [1 : n - 1]) translate([ft(i * w / n - 0.06), ft(h + 0.18), 0]) cube([ft(0.12), ft(1.12), ft(0.18)]); }
+            if (fd == "x") for (k = [0, 1]) hull() { translate([k ? ft(w - 0.3) : 0, 0, ft(0.15)]) cube([ft(0.3), ft(0.3), ft(0.06)]);
                                                         translate([k ? 0 : ft(w - 0.3), ft(h - 0.3), ft(0.15)]) cube([ft(0.3), ft(0.3), ft(0.06)]); }
         }
-        if (type != 2) paint("glass") translate([0, ft(h + 0.2), 0]) cube([ft(w), ft(1), ft(0.08)]);
+        if (top) paint("glass") translate([0, ft(h + 0.2), 0]) cube([ft(w), ft(1), ft(0.08)]);
     }
 }
 // The bay stops under the boxed eave (Tom 22 Dec 2026). Before that its walls ran up to the wall plate, which on
@@ -234,6 +334,12 @@ module bay_glazed(B, x, side, w, d, plate, sid) {
                 for (r = bay_rows(top), o = W) if (r[1] > 1) at(o, r[0]) translate([-ft(o[3] / 2), 0, -ft(BAY_T + 0.3)]) cube([ft(o[3]), ft(r[1]), ft(BAY_T + 0.5)]);
             }
         }
+        if (DEPOT_LAP && sid == 0) paint("walls") front() difference() {                 // the same boards on the bay
+            for (k = [0 : ceil((top - 0.5) / LAP_H) - 1]) let (z = 0.5 + k * LAP_H, e = min(LAP_H, top - z)) if (e > 0.05) translate([0, 0, ft(z)]) hull() {
+                linear_extrude(ft(0.02)) shape(LAP_D); translate([0, 0, ft(e - 0.02)]) linear_extrude(ft(0.02)) shape(0.015); }
+            translate([0, 0, ft(0.4)]) linear_extrude(ft(top)) offset(delta = -ft(0.1)) shape();
+            for (r = bay_rows(top), o = W) if (r[1] > 1) at(o, r[0]) translate([-ft(o[3] / 2 + 0.3), -ft(0.35), -ft(BAY_T + 0.3)]) cube([ft(o[3] + 0.6), ft(r[1] + 0.85), ft(BAY_T + 0.6)]);
+        }
         if (DEPOT_INTERIOR) paint("doors") translate([0, 0, ft(FLOOR - 0.05)]) linear_extrude(ft(0.07)) intersection() { room(); translate([-ft(w), -ft(WALL)]) square([ft(2 * w), ft(d + WALL)]); }
         for (r = bay_rows(top), o = W) if (r[1] > 1) at(o, 0) translate([0, 0, 0.01]) window(o[3], r[1], r[0]);
         if (sid == 0) paint("trim") front() {                                         // water table, belt, corner boards
@@ -259,7 +365,8 @@ module bay_plain(B, x, side, w, d, plate, sid) {
 module depot(blocks, pavs = [], wins = [], doors = [], bays = [], chims = [], plat = 0, main = 0, rooms = []) {
     B = blocks[main];
     for (i = [0 : len(blocks) - 1]) block(blocks[i], !bay_opens() ? [] : [for (o = bays) if ((o[4] == undef ? main : o[4]) == i && o[1] < 2)
-        [o[0], o[1], o[2] / 2 - 0.6, bay_top(blocks[i], blocks[i][4])]]);
+        [o[0], o[1], o[2] / 2 - 0.6, bay_top(blocks[i], blocks[i][4])]], [for (s = [0 : 3]) wall_ops(i, s, wins, doors, bays, blocks, main)], [for (j = [0 : len(blocks) - 1]) if (j != i) blocks[j]]);
+    for (i = [0 : len(blocks) - 1]) block_lap(blocks, i, wins, doors, bays, main);
     if (DEPOT_INTERIOR) {
         difference() {                                              // hollow walls of all blocks together
             for (b = blocks) wall_paint(b[8]) fbox(b[0], b[2], 0.5, b[1], b[3], b[4] - 0.5);
@@ -277,9 +384,12 @@ module depot(blocks, pavs = [], wins = [], doors = [], bays = [], chims = [], pl
     }
     for (p = pavs) pavilion(p);
     for (o = wins)  if (!in_bay(o, o[4], bays, blocks, main)) on_face(blocks[o[5] == undef ? main : o[5]], o[0], o[1]) window(o[2], o[3], o[4]);
-    for (o = doors) if (!in_bay(o, FLOOR, bays, blocks, main)) on_face(blocks[o[5] == undef ? main : o[5]], o[0], o[1]) door(o[2], o[3], o[4]);
+    for (o = doors) if (!in_bay(o, FLOOR, bays, blocks, main)) on_face(blocks[o[5] == undef ? main : o[5]], o[0], o[1]) door(o[2], o[3], o[4], has_tr(o, wins, blocks, main), blocks[o[5] == undef ? main : o[5]][8]);
     for (o = bays)  let (K = blocks[o[4] == undef ? main : o[4]]) bay(K, o[0], o[1], o[2], o[3], K[4], K[8]);
-    for (c = chims) paint("chimney") { fbox(c[0] - 0.8, c[1] - 0.8, 4, 1.6, 1.6, c[2] - 4); fbox(c[0] - 1, c[1] - 1, c[2] - 0.5, 2, 2, 0.5); }
+    for (c = chims) let (f = CHIM_FLUE) {                              // brick chimney with a flue opening in the cap (Tom 24 Dec 2026)
+        paint("chimney") difference() { union() { fbox(c[0] - 0.8, c[1] - 0.8, 4, 1.6, 1.6, c[2] - 4); fbox(c[0] - 1, c[1] - 1, c[2] - 0.5, 2, 2, 0.5); }
+            if (f > 0) fbox(c[0] - f / 2, c[1] - f / 2, c[2] - 2, f, f, 3); }
+        if (f > 0) paint("roof") fbox(c[0] - f / 2 - 0.05, c[1] - f / 2 - 0.05, c[2] - 2.05, f + 0.1, f + 0.1, 0.1); }      // dark bottom of the flue
     if (plat != 0) paint("platform") fbox(plat[0], B[2] + B[3], 0, plat[1], plat[2], plat[3]);
 }
 

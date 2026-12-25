@@ -43,3 +43,7 @@ Not looked up in this batch.
 
 ## Compared with photographs, 23 Dec 2026
 Ritzman photographs (Lake States Railway Historical Association, CMStP&P Structures): the general shape agrees; not measured, small details not checked. Model not changed.
+
+## Checked against the fire insurance map, 24 Dec 2026
+Sanborn fire insurance map, edition 002: 89 x 25 ft, two storeys at the south end, one storey freight house at the north, office bay on the track side at the joint. That agrees with the model (90 x 24 ft). The map puts the joint 59 ft from the north end; the model keeps the 51 ft of the National Register form. Model not changed.
+- Sanborn fire insurance map, Library of Congress, on Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Sanborn_Fire_Insurance_Map_from_New_Glarus,_Green_County,_Wisconsin._LOC_sanborn09638_002-2.jpg
