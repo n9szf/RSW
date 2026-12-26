@@ -1,0 +1,2624 @@
+{
+ "made": "2026-12-26 02:05",
+ "today": "2026-12-26",
+ "focus": "Passenger trains, passenger cars and stations",
+ "work_order": [
+  [
+   "Passenger cars",
+   "models, build guides, renders"
+  ],
+  [
+   "Boxcab electric",
+   ""
+  ],
+  [
+   "Other electrics",
+   "Little Joe, ES-2"
+  ],
+  [
+   "Caboose",
+   ""
+  ],
+  [
+   "Buildings and stations",
+   ""
+  ],
+  [
+   "Freight cars",
+   ""
+  ]
+ ],
+ "tdq": {
+  "open": 810,
+  "done": 40,
+  "next_free": 1246,
+  "high": 4,
+  "old": 150,
+  "added_7d": 158,
+  "closed_7d": 40,
+  "areas": [
+   {
+    "sec": "Buildings",
+    "sub": "Nightly buildings",
+    "open": 237,
+    "done": 21,
+    "high": 0,
+    "last": "2026-12-24",
+    "oldest": "2026-12-11",
+    "state": "active",
+    "idle": 2
+   },
+   {
+    "sec": "Freight",
+    "sub": "40'-6\" rib side box cars 18000-21187",
+    "open": 8,
+    "done": 4,
+    "high": 0,
+    "last": "2026-12-23",
+    "oldest": "2026-12-17",
+    "state": "active",
+    "idle": 3
+   },
+   {
+    "sec": "Buildings",
+    "sub": "Big stations",
+    "open": 30,
+    "done": 1,
+    "high": 0,
+    "last": "2026-12-23",
+    "oldest": "2026-12-22",
+    "state": "active",
+    "idle": 3
+   },
+   {
+    "sec": "1935 Hiawatha review",
+    "sub": "",
+    "open": 9,
+    "done": 6,
+    "high": 0,
+    "last": "2026-12-23",
+    "oldest": "2026-12-18",
+    "state": "active",
+    "idle": 3
+   },
+   {
+    "sec": "Locomotives",
+    "sub": "",
+    "open": 40,
+    "done": 6,
+    "high": 0,
+    "last": "2026-12-22",
+    "oldest": "2026-10-09",
+    "state": "active",
+    "idle": 4
+   },
+   {
+    "sec": "Stations",
+    "sub": "La Crosse, Wisconsin",
+    "open": 3,
+    "done": 1,
+    "high": 0,
+    "last": "2026-12-22",
+    "oldest": "2026-11-26",
+    "state": "active",
+    "idle": 4
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "confirm before buying",
+    "open": 4,
+    "done": 1,
+    "high": 0,
+    "last": "2026-12-22",
+    "oldest": null,
+    "state": "active",
+    "idle": 4
+   },
+   {
+    "sec": "Historical society replies",
+    "sub": "",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-22",
+    "oldest": "2026-12-21",
+    "state": "active",
+    "idle": 4
+   },
+   {
+    "sec": "Amtrak research",
+    "sub": "",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-22",
+    "oldest": "2026-12-22",
+    "state": "active",
+    "idle": 4
+   },
+   {
+    "sec": "Freight",
+    "sub": "X5000 dynamometer car",
+    "open": 7,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-20",
+    "oldest": "2026-10-24",
+    "state": "active",
+    "idle": 6
+   },
+   {
+    "sec": "Stations",
+    "sub": "Milwaukee, Whitewater, Edgerton and Columbus",
+    "open": 19,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-20",
+    "oldest": "2026-11-22",
+    "state": "active",
+    "idle": 6
+   },
+   {
+    "sec": "Stations",
+    "sub": "South Cle Elum, Washington",
+    "open": 9,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-20",
+    "oldest": "2026-12-08",
+    "state": "active",
+    "idle": 6
+   },
+   {
+    "sec": "Full Size",
+    "sub": "",
+    "open": 14,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-19",
+    "oldest": "2026-12-05",
+    "state": "active",
+    "idle": 7
+   },
+   {
+    "sec": "Freight",
+    "sub": "Shops-built freight cars",
+    "open": 18,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-18",
+    "oldest": "2026-12-17",
+    "state": "recent",
+    "idle": 8
+   },
+   {
+    "sec": "Stations",
+    "sub": "Standard depots",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-18",
+    "oldest": "2026-12-18",
+    "state": "recent",
+    "idle": 8
+   },
+   {
+    "sec": "Morning Sun Color Guide Vol 1",
+    "sub": "",
+    "open": 5,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-18",
+    "oldest": "2026-12-18",
+    "state": "recent",
+    "idle": 8
+   },
+   {
+    "sec": "Stations",
+    "sub": "Brodhead, Wisconsin",
+    "open": 8,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-17",
+    "oldest": "2026-11-26",
+    "state": "recent",
+    "idle": 9
+   },
+   {
+    "sec": "Stations",
+    "sub": "Butte, Montana",
+    "open": 4,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-16",
+    "oldest": "2026-12-07",
+    "state": "recent",
+    "idle": 10
+   },
+   {
+    "sec": "Business car INDIANA",
+    "sub": "",
+    "open": 12,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-16",
+    "oldest": "2026-11-18",
+    "state": "recent",
+    "idle": 10
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "",
+    "open": 35,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-12",
+    "oldest": "2026-10-07",
+    "state": "recent",
+    "idle": 14
+   },
+   {
+    "sec": "RSW programs",
+    "sub": "",
+    "open": 1,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-11",
+    "oldest": "2026-12-11",
+    "state": "recent",
+    "idle": 15
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "Research and verification",
+    "open": 7,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-11",
+    "oldest": "2026-12-11",
+    "state": "recent",
+    "idle": 15
+   },
+   {
+    "sec": "Concept cars",
+    "sub": "",
+    "open": 7,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-11",
+    "oldest": "2026-12-11",
+    "state": "recent",
+    "idle": 15
+   },
+   {
+    "sec": "Stations",
+    "sub": "Boscobel, Wisconsin",
+    "open": 3,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-10",
+    "oldest": "2026-12-10",
+    "state": "recent",
+    "idle": 16
+   },
+   {
+    "sec": "Buildings",
+    "sub": "Milwaukee Shops, Menomonee Valley",
+    "open": 13,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-09",
+    "oldest": "2026-11-04",
+    "state": "recent",
+    "idle": 17
+   },
+   {
+    "sec": "Commuter bi-level cars",
+    "sub": "",
+    "open": 19,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-09",
+    "oldest": "2026-12-07",
+    "state": "recent",
+    "idle": 17
+   },
+   {
+    "sec": "Stations",
+    "sub": "Deer Lodge, Montana",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-08",
+    "oldest": "2026-12-08",
+    "state": "recent",
+    "idle": 18
+   },
+   {
+    "sec": "Stations",
+    "sub": "Aberdeen, South Dakota",
+    "open": 3,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-08",
+    "oldest": "2026-12-08",
+    "state": "recent",
+    "idle": 18
+   },
+   {
+    "sec": "Stations",
+    "sub": "Minneapolis, Minnesota",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-07",
+    "oldest": "2026-12-07",
+    "state": "recent",
+    "idle": 19
+   },
+   {
+    "sec": "Gas-electric motor cars",
+    "sub": "",
+    "open": 20,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-02",
+    "oldest": "2026-12-01",
+    "state": "quiet",
+    "idle": 24
+   },
+   {
+    "sec": "Wooden passenger cars 1876-1908",
+    "sub": "",
+    "open": 10,
+    "done": 0,
+    "high": 0,
+    "last": "2026-12-02",
+    "oldest": "2026-12-01",
+    "state": "quiet",
+    "idle": 24
+   },
+   {
+    "sec": "Stations",
+    "sub": "Madison West, Wisconsin",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": "2026-11-25",
+    "oldest": "2026-11-25",
+    "state": "quiet",
+    "idle": 31
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "Car review - ready for export",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": "2026-11-25",
+    "oldest": "2026-11-25",
+    "state": "quiet",
+    "idle": 31
+   },
+   {
+    "sec": "Locomotives",
+    "sub": "Passenger diesels",
+    "open": 25,
+    "done": 0,
+    "high": 0,
+    "last": "2026-11-23",
+    "oldest": "2026-10-30",
+    "state": "quiet",
+    "idle": 33
+   },
+   {
+    "sec": "RSW",
+    "sub": "Programs, schedules and the way we work",
+    "open": 9,
+    "done": 0,
+    "high": 0,
+    "last": "2026-11-22",
+    "oldest": "2026-11-22",
+    "state": "quiet",
+    "idle": 34
+   },
+   {
+    "sec": "Locomotives",
+    "sub": "F7 Hudson 4-6-4",
+    "open": 12,
+    "done": 0,
+    "high": 0,
+    "last": "2026-11-22",
+    "oldest": "2026-11-22",
+    "state": "quiet",
+    "idle": 34
+   },
+   {
+    "sec": "Locomotives",
+    "sub": "ES-2 switcher",
+    "open": 14,
+    "done": 0,
+    "high": 0,
+    "last": "2026-11-20",
+    "oldest": "2026-10-13",
+    "state": "quiet",
+    "idle": 36
+   },
+   {
+    "sec": "Freight",
+    "sub": "Transfer",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": "2026-11-17",
+    "oldest": "2026-11-17",
+    "state": "quiet",
+    "idle": 39
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "Heavyweight cars",
+    "open": 15,
+    "done": 0,
+    "high": 0,
+    "last": "2026-11-12",
+    "oldest": "2026-11-04",
+    "state": "quiet",
+    "idle": 44
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "1947-48 vestibule pattern",
+    "open": 6,
+    "done": 0,
+    "high": 0,
+    "last": "2026-11-11",
+    "oldest": "2026-11-07",
+    "state": "quiet",
+    "idle": 45
+   },
+   {
+    "sec": "General notes (October)",
+    "sub": "",
+    "open": 5,
+    "done": 0,
+    "high": 0,
+    "last": "2026-11-10",
+    "oldest": "2026-10-13",
+    "state": "quiet",
+    "idle": 46
+   },
+   {
+    "sec": "To get at IRM",
+    "sub": "",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": "2026-10-28",
+    "oldest": "2026-10-28",
+    "state": "quiet",
+    "idle": 59
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "Nothing Faster on Rails",
+    "open": 68,
+    "done": 0,
+    "high": 0,
+    "last": "2026-10-26",
+    "oldest": "2026-10-25",
+    "state": "quiet",
+    "idle": 61
+   },
+   {
+    "sec": "Locomotives",
+    "sub": "TMER&L L8 steeplecab",
+    "open": 7,
+    "done": 0,
+    "high": 0,
+    "last": "2026-10-25",
+    "oldest": "2026-10-25",
+    "state": "quiet",
+    "idle": 62
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "First of the Speedliners",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": "2026-10-25",
+    "oldest": "2026-10-25",
+    "state": "quiet",
+    "idle": 62
+   },
+   {
+    "sec": "Locomotives",
+    "sub": "Little Joe",
+    "open": 21,
+    "done": 0,
+    "high": 0,
+    "last": "2026-10-24",
+    "oldest": "2026-10-20",
+    "state": "quiet",
+    "idle": 63
+   },
+   {
+    "sec": "Stations",
+    "sub": "Janesville, Wisconsin",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": "2026-10-18",
+    "oldest": "2026-10-17",
+    "state": "quiet",
+    "idle": 69
+   },
+   {
+    "sec": "Trucks",
+    "sub": "",
+    "open": 3,
+    "done": 0,
+    "high": 0,
+    "last": "2026-10-13",
+    "oldest": "2026-10-13",
+    "state": "quiet",
+    "idle": 74
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "mrha.com, scanned 10/6",
+    "open": 20,
+    "done": 0,
+    "high": 0,
+    "last": "2026-10-06",
+    "oldest": null,
+    "state": "quiet",
+    "idle": 81
+   },
+   {
+    "sec": "Freight",
+    "sub": "Rib side caboose",
+    "open": 10,
+    "done": 0,
+    "high": 4,
+    "last": null,
+    "oldest": null,
+    "state": "quiet",
+    "idle": null
+   },
+   {
+    "sec": "Stations",
+    "sub": "Janesville roundhouse",
+    "open": 1,
+    "done": 0,
+    "high": 0,
+    "last": null,
+    "oldest": null,
+    "state": "quiet",
+    "idle": null
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "Test print",
+    "open": 6,
+    "done": 0,
+    "high": 0,
+    "last": null,
+    "oldest": null,
+    "state": "quiet",
+    "idle": null
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "Running gear",
+    "open": 4,
+    "done": 0,
+    "high": 0,
+    "last": null,
+    "oldest": null,
+    "state": "quiet",
+    "idle": null
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "Lighting",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": null,
+    "oldest": null,
+    "state": "quiet",
+    "idle": null
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "Photos",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": null,
+    "oldest": null,
+    "state": "quiet",
+    "idle": null
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "Models",
+    "open": 10,
+    "done": 0,
+    "high": 0,
+    "last": null,
+    "oldest": null,
+    "state": "quiet",
+    "idle": null
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "Archive.org leads (searched 10/4)",
+    "open": 2,
+    "done": 0,
+    "high": 0,
+    "last": null,
+    "oldest": null,
+    "state": "quiet",
+    "idle": null
+   },
+   {
+    "sec": "Passenger cars",
+    "sub": "Parts catalog (10/4)",
+    "open": 1,
+    "done": 0,
+    "high": 0,
+    "last": null,
+    "oldest": null,
+    "state": "quiet",
+    "idle": null
+   }
+  ],
+  "oldest": [
+   {
+    "code": 128,
+    "text": "Tom, next visit to the State (Wisconsin Historical Society) library: scan the November 1938 Milwaukee Magazine - the link on ...",
+    "area": "Passenger cars",
+    "added": "2026-10-07",
+    "done": null,
+    "age": 80,
+    "high": false
+   },
+   {
+    "code": 138,
+    "text": "Tom: find the COLOUR photo of the \"Buy War Bonds\" coach 477 that you remember seeing, and put it in Upload. Places to look: the colour section of ...",
+    "area": "Passenger cars",
+    "added": "2026-10-07",
+    "done": null,
+    "age": 80,
+    "high": false
+   },
+   {
+    "code": 134,
+    "text": "History book (Notes/Milwaukee Road Passenger Cars - A History.pdf) - KEEP ACTIVE (Tom 10/7): first draft done; revisit once the research is in. ...",
+    "area": "Passenger cars",
+    "added": "2026-10-07",
+    "done": null,
+    "age": 80,
+    "high": false
+   },
+   {
+    "code": 225,
+    "text": "Boxcab electric (Tom 10/9: add a loco group for the Boxcab). Milwaukee Road EP-1 / EF-1 boxcab (General Electric, 1915-16, for the Pacific Extension ...",
+    "area": "Locomotives",
+    "added": "2026-10-09",
+    "done": null,
+    "age": 78,
+    "high": false
+   },
+   {
+    "code": 273,
+    "text": "Greg / Tom: photos of the real finned tail would settle the fins - how many, how deep, where they start and end on the side; the lines across the ...",
+    "area": "General notes (October)",
+    "added": "2026-10-13",
+    "done": null,
+    "age": 74,
+    "high": false
+   },
+   {
+    "code": 274,
+    "text": "HO running gear for Greg's car: HO trucks to buy (with TDQ-234), couplers, and clear sheet for the two rear windows (they have no printed insert ...",
+    "area": "General notes (October)",
+    "added": "2026-10-13",
+    "done": null,
+    "age": 74,
+    "high": false
+   },
+   {
+    "code": 310,
+    "text": "Claude found 10/13: in today's G and O kits, A-end body section 1 has a thin loose upright standing 2-6 mm off the A end at one side (seen on the ...",
+    "area": "General notes (October)",
+    "added": "2026-10-13",
+    "done": null,
+    "age": 74,
+    "high": false
+   },
+   {
+    "code": 311,
+    "text": "First print, HO: body, roof, floor, window inserts (Kit / HO scale 1-87). Check the tail: the fins and swept ribs print cleanly upright (in G and O ...",
+    "area": "General notes (October)",
+    "added": "2026-10-13",
+    "done": null,
+    "age": 74,
+    "high": false
+   },
+   {
+    "code": 275,
+    "text": "Boxcab model task (Tom 10/13, from TDQ-225 / 238): build the Milwaukee Road GE boxcab in OpenSCAD, printed in G and O (HO on a bought drive). Steps: ...",
+    "area": "Locomotives",
+    "added": "2026-10-13",
+    "done": null,
+    "age": 74,
+    "high": false
+   },
+   {
+    "code": 282,
+    "text": "The five new 1934-35 cars (TDQ-278) - Tom: (1) run render_fleet.py on the Mac (it finds the new kit files by itself) for their Blender pictures, ...",
+    "area": "Locomotives",
+    "added": "2026-10-13",
+    "done": null,
+    "age": 74,
+    "high": false
+   },
+   {
+    "code": 293,
+    "text": "Review v1 in OpenSCAD (MILW_ES2_Main.scad; pictures ES2_preview / side / end / top in notes) and sign it off or list changes. 435 mm over couplers ...",
+    "area": "ES-2 switcher",
+    "added": "2026-10-13",
+    "done": null,
+    "age": 74,
+    "high": false
+   },
+   {
+    "code": 299,
+    "text": "Test print: print one frame half and hood 1 first and report (frame deck-down, about 143 cm3; hood upright with three arched bulkheads inside so the ...",
+    "area": "ES-2 switcher",
+    "added": "2026-10-13",
+    "done": null,
+    "age": 74,
+    "high": false
+   }
+  ],
+  "newest": [
+   {
+    "code": 1244,
+    "text": "Omaha (ST-22): the 1930 annual report gives the Milwaukee's own Omaha freight house and office, one-storey brick 45 x 200 ft ($81,500). Add it as a ...",
+    "area": "Big stations",
+    "added": "2026-12-22",
+    "done": null,
+    "age": 4,
+    "high": false
+   },
+   {
+    "code": 1243,
+    "text": "Dubuque (ST-13): the depot was cut from two storeys to one and modernised in 1942 (AR 1942; Magazine Feb 1943) and stood in that form until razed in ...",
+    "area": "Big stations",
+    "added": "2026-12-22",
+    "done": null,
+    "age": 4,
+    "high": false
+   },
+   {
+    "code": 1240,
+    "text": "Sioux City, Ia. (Sioux City Public Museum, Thomas Munson, 12/22): the depot at 2nd and Pierce was a 2 1/2-storey Victorian (steep hip and gable ...",
+    "area": "Historical society replies",
+    "added": "2026-12-22",
+    "done": null,
+    "age": 4,
+    "high": false
+   },
+   {
+    "code": 1239,
+    "text": "How should future weekly Amtrak scans download? The built-in browser needs you to click Save on each file, so this run downloaded through the Shops ...",
+    "area": "Amtrak research",
+    "added": "2026-12-22",
+    "done": null,
+    "age": 4,
+    "high": false
+   },
+   {
+    "code": 1238,
+    "text": "Weekly Amtrak scan 12/22: 40 photos (Venture 17, Viewliner II baggage 18, Heritage baggage 4, Superliner truck 1) are in RSW\\upload\\Amtrak scan ...",
+    "area": "Amtrak research",
+    "added": "2026-12-22",
+    "done": null,
+    "age": 4,
+    "high": false
+   },
+   {
+    "code": 1234,
+    "text": "St. Paul Union Depot (ST-09) is huge: keep the simplified whole complex in HO (head house, concourse, waiting room, 9 platforms), or model only the ...",
+    "area": "Big stations",
+    "added": "2026-12-22",
+    "done": null,
+    "age": 4,
+    "high": false
+   },
+   {
+    "code": 1231,
+    "text": "Austin (ST-25) era: keep the old depot-hotel about 1918 (chosen; gone), or also model the 1958 brick depot that still stands (license bureau, 10th ...",
+    "area": "Big stations",
+    "added": "2026-12-22",
+    "done": null,
+    "age": 4,
+    "high": false
+   },
+   {
+    "code": 1229,
+    "text": "Ottumwa (ST-24): also model Ottumwa Junction (main-line station off Sherman St, yard, roundhouse, division offices)? No sizes found; a 1952 photo ...",
+    "area": "Big stations",
+    "added": "2026-12-22",
+    "done": null,
+    "age": 4,
+    "high": false
+   },
+   {
+    "code": 1228,
+    "text": "Ottumwa (ST-24): the 1892 floor plan has a pencil note to swap the baggage room and the general waiting room ends; the model follows the plan as ...",
+    "area": "Big stations",
+    "added": "2026-12-22",
+    "done": null,
+    "age": 4,
+    "high": false
+   },
+   {
+    "code": 1226,
+    "text": "Green Bay: also model the later frame Oakland Ave depot by the yard (about 1932-38) as a second era?",
+    "area": "Big stations",
+    "added": "2026-12-22",
+    "done": null,
+    "age": 4,
+    "high": false
+   },
+   {
+    "code": 1225,
+    "text": "Green Bay (ST-23): the freight house and roundhouse are pure guesses (no plan or photo found). Keep them as placeholders, or drop them until a ...",
+    "area": "Big stations",
+    "added": "2026-12-22",
+    "done": null,
+    "age": 4,
+    "high": false
+   },
+   {
+    "code": 1222,
+    "text": "Omaha: keep only the 1931 Union Station, or also model the 1899 Charles S. Frost Union Station (used 1899-1930 by the Milwaukee's earlier trains)?",
+    "area": "Big stations",
+    "added": "2026-12-22",
+    "done": null,
+    "age": 4,
+    "high": false
+   }
+  ],
+  "closed": [
+   {
+    "code": 1146,
+    "text": "Cowgill, Mo. (nightly 12/19 evening, export/Stations/Missouri/Cowgill): Any photo or plan of the Cowgill depot (size, freight room) and its closing ...",
+    "area": "Nightly buildings",
+    "added": "2026-12-19",
+    "done": "2026-12-24",
+    "age": 7,
+    "high": false
+   },
+   {
+    "code": 1094,
+    "text": "Cedar Rapids, Iowa (nightly 12/19 pm, export/Stations/Iowa/Cedar Rapids): Roof form and elevations: view the 1921 ICC photo (MPL 7317) to confirm ...",
+    "area": "Nightly buildings",
+    "added": "2026-12-19",
+    "done": "2026-12-24",
+    "age": 7,
+    "high": false
+   },
+   {
+    "code": 952,
+    "text": "North Ave, Wis. (1943/1953 timetable index, skipped 12/16 evening): which station is this (North Avenue in Milwaukee?) and did it have a ...",
+    "area": "Nightly buildings",
+    "added": "2026-12-16",
+    "done": "2026-12-24",
+    "age": 10,
+    "high": false
+   },
+   {
+    "code": 1245,
+    "text": "Which building for these depots? Photographs of 1947-1960 show a later or different one from the model: Mount Carroll IL (brick, 1947), Spring Green ...",
+    "area": "Big stations",
+    "added": "2026-12-23",
+    "done": "2026-12-23",
+    "age": 3,
+    "high": false
+   },
+   {
+    "code": 1175,
+    "text": "Nightly 12/20: Minnesota City, Minn.: was there a depot building (photo, dates) or only a shelter? (model export/Stations/Minnesota/Minnesota ...",
+    "area": "Nightly buildings",
+    "added": "2026-12-20",
+    "done": "2026-12-23",
+    "age": 6,
+    "high": false
+   },
+   {
+    "code": 1174,
+    "text": "Nightly 12/20: Davis Junction, Ill.: redraw from the 1906 album sheet (MPL 6234) - size, rooms; was it the joint depot torn down in the 1990s? ...",
+    "area": "Nightly buildings",
+    "added": "2026-12-20",
+    "done": "2026-12-23",
+    "age": 6,
+    "high": false
+   },
+   {
+    "code": 1171,
+    "text": "Nightly 12/20: Kirkland, Ill.: did the Milwaukee have its own depot by the main line, or only the Greenhow house? (model ...",
+    "area": "Nightly buildings",
+    "added": "2026-12-20",
+    "done": "2026-12-23",
+    "age": 6,
+    "high": false
+   },
+   {
+    "code": 1160,
+    "text": "Nightly 12/20: Byron, Ill.: did the Milwaukee have its own depot (where, size, photo)? (model export/Stations/Illinois/Byron)DONE 12/23: yes - own ...",
+    "area": "Nightly buildings",
+    "added": "2026-12-20",
+    "done": "2026-12-23",
+    "age": 6,
+    "high": false
+   },
+   {
+    "code": 1150,
+    "text": "Skipped 12/19 evening: Janesvllle (OCR duplicate of Janesville), Anamosa, Iowa (nothing found on the depot), Beaver Dam Jet (= Beaver Dam), ...",
+    "area": "Nightly buildings",
+    "added": "2026-12-19",
+    "done": "2026-12-23",
+    "age": 7,
+    "high": false
+   },
+   {
+    "code": 1118,
+    "text": "Marinette, Wis. (nightly 12/19 pm, export/Stations/Wisconsin/Marinette): Original paint colours and whether the 112 ft length includes the ...",
+    "area": "Nightly buildings",
+    "added": "2026-12-19",
+    "done": "2026-12-23",
+    "age": 7,
+    "high": false
+   },
+   {
+    "code": 1062,
+    "text": "Chilton, Wis. (nightly 12/19, export/Stations/Wisconsin/Chilton): Any photo or plan of the c.1912 depot showing size, roof and layout - WHS SHPO ...",
+    "area": "Nightly buildings",
+    "added": "2026-12-19",
+    "done": "2026-12-23",
+    "age": 7,
+    "high": false
+   },
+   {
+    "code": 1013,
+    "text": "Which coaches became the parlors? 4422 and 4431 are missing from the Hiawatha coach list (pp 40-41), so probably those; p 44 gives completion dates ...",
+    "area": "1935 Hiawatha review",
+    "added": "2026-12-18",
+    "done": "2026-12-23",
+    "age": 8,
+    "high": false
+   }
+  ],
+  "weeks": [
+   {
+    "week": "2026-10-19",
+    "added": 98,
+    "closed": 0
+   },
+   {
+    "week": "2026-10-26",
+    "added": 12,
+    "closed": 0
+   },
+   {
+    "week": "2026-11-02",
+    "added": 21,
+    "closed": 0
+   },
+   {
+    "week": "2026-11-09",
+    "added": 9,
+    "closed": 0
+   },
+   {
+    "week": "2026-11-16",
+    "added": 43,
+    "closed": 0
+   },
+   {
+    "week": "2026-11-23",
+    "added": 44,
+    "closed": 0
+   },
+   {
+    "week": "2026-11-30",
+    "added": 42,
+    "closed": 2
+   },
+   {
+    "week": "2026-12-07",
+    "added": 100,
+    "closed": 0
+   },
+   {
+    "week": "2026-12-14",
+    "added": 288,
+    "closed": 0
+   },
+   {
+    "week": "2026-12-21",
+    "added": 35,
+    "closed": 40
+   }
+  ],
+  "stale_days": 60
+ },
+ "models": {
+  "total": 2101,
+  "on_viewer": 2101,
+  "release_only": 0,
+  "kinds": [
+   {
+    "kind": "cars",
+    "name": "Passenger cars",
+    "models": 212,
+    "groups": [
+     [
+      "1876-1908 Wooden Cars",
+      55
+     ],
+     [
+      "1911-1931 Heavyweights",
+      25
+     ],
+     [
+      "1948-1950 Side Sheet Modifications",
+      21
+     ],
+     [
+      "Converted Equipment",
+      17
+     ],
+     [
+      "1937 Hiawatha",
+      15
+     ],
+     [
+      "1942 Modified Hiawatha",
+      11
+     ],
+     [
+      "1939 Hiawatha",
+      10
+     ],
+     [
+      "1935 Hiawatha",
+      9
+     ],
+     [
+      "1948 Twin Cities Hiawatha",
+      9
+     ],
+     [
+      "1946-1952 Rebuilt",
+      8
+     ],
+     [
+      "1947 Olympian Hiawatha",
+      8
+     ],
+     [
+      "1928 Motor Cars",
+      6
+     ],
+     [
+      "1942 Hiawatha",
+      5
+     ],
+     [
+      "1938 Branch Line",
+      4
+     ],
+     [
+      "1912 Motor Cars",
+      3
+     ],
+     [
+      "1941 Box-Merchandise",
+      1
+     ],
+     [
+      "1948 Business Car",
+      1
+     ],
+     [
+      "1948 Motor Cars",
+      1
+     ],
+     [
+      "1952 Super Domes",
+      1
+     ],
+     [
+      "1964 Buffeteria",
+      1
+     ],
+     [
+      "Concept cars",
+      1
+     ]
+    ],
+    "pictures": 212
+   },
+   {
+    "kind": "fullsize",
+    "name": "Full size (walk inside)",
+    "models": 440,
+    "groups": [
+     [
+      "Heritage - coaches",
+      71
+     ],
+     [
+      "1876-1908 Wooden Cars",
+      55
+     ],
+     [
+      "Heritage - sleepers",
+      38
+     ],
+     [
+      "Heritage - diners and cafes",
+      25
+     ],
+     [
+      "Heritage - lounges and parlors",
+      25
+     ],
+     [
+      "Heritage - baggage and dorm",
+      24
+     ],
+     [
+      "Heritage - domes",
+      23
+     ],
+     [
+      "1948-1950 Side Sheet Modifications",
+      21
+     ],
+     [
+      "1911-1931 Heavyweights",
+      20
+     ],
+     [
+      "Heritage - other",
+      19
+     ],
+     [
+      "1937 Hiawatha",
+      15
+     ],
+     [
+      "1942 Modified Hiawatha",
+      11
+     ],
+     [
+      "Amtrak Superliner",
+      11
+     ],
+     [
+      "1939 Hiawatha",
+      10
+     ],
+     [
+      "Heritage - Hi-Level",
+      10
+     ],
+     [
+      "1935 Hiawatha",
+      9
+     ],
+     [
+      "1948 Twin Cities Hiawatha",
+      9
+     ],
+     [
+      "1946-1952 Rebuilt",
+      8
+     ],
+     [
+      "1947 Olympian Hiawatha",
+      8
+     ],
+     [
+      "1942 Hiawatha",
+      5
+     ],
+     [
+      "Amtrak Amfleet",
+      5
+     ],
+     [
+      "1938 Branch Line",
+      4
+     ],
+     [
+      "Amtrak Viewliner",
+      4
+     ],
+     [
+      "Heritage - ex-Milwaukee Road",
+      3
+     ],
+     [
+      "Amtrak Horizon",
+      2
+     ],
+     [
+      "1941 Box-Merchandise",
+      1
+     ],
+     [
+      "1948 Business Car",
+      1
+     ],
+     [
+      "1952 Super Domes",
+      1
+     ],
+     [
+      "1964 Buffeteria",
+      1
+     ],
+     [
+      "Amtrak Venture",
+      1
+     ]
+    ],
+    "pictures": 440
+   },
+   {
+    "kind": "amtrak",
+    "name": "Amtrak",
+    "models": 261,
+    "groups": [
+     [
+      "Amtrak - other",
+      260
+     ],
+     [
+      "Heritage - ex-Milwaukee Road",
+      1
+     ]
+    ],
+    "pictures": 261
+   },
+   {
+    "kind": "locos",
+    "name": "Locomotives",
+    "models": 8,
+    "groups": [
+     [
+      "Other",
+      8
+     ]
+    ],
+    "pictures": 8
+   },
+   {
+    "kind": "freight",
+    "name": "Freight",
+    "models": 20,
+    "groups": [
+     [
+      "Other",
+      20
+     ]
+    ],
+    "pictures": 20
+   },
+   {
+    "kind": "stations",
+    "name": "Stations",
+    "models": 1157,
+    "groups": [
+     [
+      "Iowa",
+      259
+     ],
+     [
+      "Wisconsin",
+      246
+     ],
+     [
+      "South Dakota",
+      169
+     ],
+     [
+      "Minnesota",
+      148
+     ],
+     [
+      "Illinois",
+      100
+     ],
+     [
+      "Washington",
+      54
+     ],
+     [
+      "Montana",
+      50
+     ],
+     [
+      "North Dakota",
+      29
+     ],
+     [
+      "Other stations",
+      22
+     ],
+     [
+      "Standard depots",
+      21
+     ],
+     [
+      "Missouri",
+      16
+     ],
+     [
+      "Idaho",
+      14
+     ],
+     [
+      "Indiana",
+      14
+     ],
+     [
+      "Michigan",
+      14
+     ],
+     [
+      "Nebraska",
+      1
+     ]
+    ],
+    "pictures": 1156
+   },
+   {
+    "kind": "trucks",
+    "name": "Trucks",
+    "models": 3,
+    "groups": [
+     [
+      "Other",
+      3
+     ]
+    ],
+    "pictures": 3
+   }
+  ],
+  "new": [
+   {
+    "name": "Coeur_d_Alene_Freight_Depot",
+    "title": "Coeur d Alene Freight Depot",
+    "kind": "Stations",
+    "group": "Idaho",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Coeur_d_Alene_Freight_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Freetown_Depot",
+    "title": "Freetown Depot",
+    "kind": "Stations",
+    "group": "Indiana",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Freetown_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Williams_IN_Depot",
+    "title": "Williams IN Depot",
+    "kind": "Stations",
+    "group": "Indiana",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Williams_IN_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Buffalo_IA_Depot",
+    "title": "Buffalo IA Depot",
+    "kind": "Stations",
+    "group": "Iowa",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Buffalo_IA_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Freeborn_Depot",
+    "title": "Freeborn Depot",
+    "kind": "Stations",
+    "group": "Minnesota",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Freeborn_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Huntley_Depot",
+    "title": "Huntley Depot",
+    "kind": "Stations",
+    "group": "Minnesota",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Huntley_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Iona_Depot",
+    "title": "Iona Depot",
+    "kind": "Stations",
+    "group": "Minnesota",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Iona_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Lansing_MN_Depot",
+    "title": "Lansing MN Depot",
+    "kind": "Stations",
+    "group": "Minnesota",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Lansing_MN_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Matawan_Depot",
+    "title": "Matawan Depot",
+    "kind": "Stations",
+    "group": "Minnesota",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Matawan_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Pemberton_Depot",
+    "title": "Pemberton Depot",
+    "kind": "Stations",
+    "group": "Minnesota",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Pemberton_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Rapidan_Depot",
+    "title": "Rapidan Depot",
+    "kind": "Stations",
+    "group": "Minnesota",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Rapidan_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Webster_MN_Depot",
+    "title": "Webster MN Depot",
+    "kind": "Stations",
+    "group": "Minnesota",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Webster_MN_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Wegdahl_Depot",
+    "title": "Wegdahl Depot",
+    "kind": "Stations",
+    "group": "Minnesota",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Wegdahl_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Dawn_Depot",
+    "title": "Dawn Depot",
+    "kind": "Stations",
+    "group": "Missouri",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Dawn_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Carterville_Depot",
+    "title": "Carterville Depot",
+    "kind": "Stations",
+    "group": "Montana",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Carterville_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Fairfield_Depot",
+    "title": "Fairfield Depot",
+    "kind": "Stations",
+    "group": "Montana",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Fairfield_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Ingomar_Depot",
+    "title": "Ingomar Depot",
+    "kind": "Stations",
+    "group": "Montana",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Ingomar_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Musselshell_Depot",
+    "title": "Musselshell Depot",
+    "kind": "Stations",
+    "group": "Montana",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Musselshell_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Vananda_Depot",
+    "title": "Vananda Depot",
+    "kind": "Stations",
+    "group": "Montana",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Vananda_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Bryant_Depot",
+    "title": "Bryant Depot",
+    "kind": "Stations",
+    "group": "South Dakota",
+    "updated": "2026-12-25",
+    "thumb": "thumbs/Bryant_Depot.jpg",
+    "first_seen": "2026-12-26"
+   },
+   {
+    "name": "Cheneyville_Tower_Depot",
+    "title": "Cheneyville Tower Depot",
+    "kind": "Stations",
+    "group": "Illinois",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/Cheneyville_Tower_Depot.jpg",
+    "first_seen": "2026-12-25"
+   },
+   {
+    "name": "Cragin_Depot",
+    "title": "Cragin Depot",
+    "kind": "Stations",
+    "group": "Illinois",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/Cragin_Depot.jpg",
+    "first_seen": "2026-12-25"
+   },
+   {
+    "name": "Medinah_Depot",
+    "title": "Medinah Depot",
+    "kind": "Stations",
+    "group": "Illinois",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/Medinah_Depot.jpg",
+    "first_seen": "2026-12-25"
+   },
+   {
+    "name": "Ontarioville_Depot",
+    "title": "Ontarioville Depot",
+    "kind": "Stations",
+    "group": "Illinois",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/Ontarioville_Depot.jpg",
+    "first_seen": "2026-12-25"
+   },
+   {
+    "name": "Rock_Island_Depot",
+    "title": "Rock Island Depot",
+    "kind": "Stations",
+    "group": "Illinois",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/Rock_Island_Depot.jpg",
+    "first_seen": "2026-12-25"
+   },
+   {
+    "name": "Wadsworth_Depot",
+    "title": "Wadsworth Depot",
+    "kind": "Stations",
+    "group": "Illinois",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/Wadsworth_Depot.jpg",
+    "first_seen": "2026-12-25"
+   },
+   {
+    "name": "Gordons_Ferry_Depot",
+    "title": "Gordons Ferry Depot",
+    "kind": "Stations",
+    "group": "Iowa",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/Gordons_Ferry_Depot.jpg",
+    "first_seen": "2026-12-25"
+   },
+   {
+    "name": "New_Hampton_Depot",
+    "title": "New Hampton Depot",
+    "kind": "Stations",
+    "group": "Iowa",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/New_Hampton_Depot.jpg",
+    "first_seen": "2026-12-25"
+   },
+   {
+    "name": "Amasa_Depot",
+    "title": "Amasa Depot",
+    "kind": "Stations",
+    "group": "Michigan",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/Amasa_Depot.jpg",
+    "first_seen": "2026-12-25"
+   },
+   {
+    "name": "Galt_Depot",
+    "title": "Galt Depot",
+    "kind": "Stations",
+    "group": "Missouri",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/Galt_Depot.jpg",
+    "first_seen": "2026-12-25"
+   }
+  ],
+  "new_count": 1182,
+  "history_since": "2026-12-11",
+  "recent": [
+   {
+    "name": "MR1930_OpenObs",
+    "title": "Open-Air Observation",
+    "kind": "Passenger cars",
+    "group": "1911-1931 Heavyweights",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/MR1930_OpenObs.jpg",
+    "first_seen": null
+   },
+   {
+    "name": "MR1947_TapLounge_G",
+    "title": "Tap-Lounge 165",
+    "kind": "Passenger cars",
+    "group": "1947 Olympian Hiawatha",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/MR1947_TapLounge_G.jpg",
+    "first_seen": null
+   },
+   {
+    "name": "MR1948_TapLounge_G",
+    "title": "Tap-Lounge 172",
+    "kind": "Passenger cars",
+    "group": "1948 Twin Cities Hiawatha",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/MR1948_TapLounge_G.jpg",
+    "first_seen": null
+   },
+   {
+    "name": "MR1948_TipTopGrill_G",
+    "title": "Tip Top Grill",
+    "kind": "Passenger cars",
+    "group": "1948 Twin Cities Hiawatha",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/MR1948_TipTopGrill_G.jpg",
+    "first_seen": null
+   },
+   {
+    "name": "AM-01-01_amfleet_i_coach_",
+    "title": "AM-01-01 amfleet i coach ",
+    "kind": "Amtrak",
+    "group": "Amtrak - other",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/AM-01-01_amfleet_i_coach_.jpg",
+    "first_seen": null
+   },
+   {
+    "name": "AM-01-02_amfleet_i_business_",
+    "title": "AM-01-02 amfleet i business ",
+    "kind": "Amtrak",
+    "group": "Amtrak - other",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/AM-01-02_amfleet_i_business_.jpg",
+    "first_seen": null
+   },
+   {
+    "name": "AM-01-04_amfleet_i_cafe_",
+    "title": "AM-01-04 amfleet i cafe ",
+    "kind": "Amtrak",
+    "group": "Amtrak - other",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/AM-01-04_amfleet_i_cafe_.jpg",
+    "first_seen": null
+   },
+   {
+    "name": "AM-02-01_amfleet_ii_coach_",
+    "title": "AM-02-01 amfleet ii coach ",
+    "kind": "Amtrak",
+    "group": "Amtrak - other",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/AM-02-01_amfleet_ii_coach_.jpg",
+    "first_seen": null
+   },
+   {
+    "name": "AM-02-02_amfleet_ii_lounge_",
+    "title": "AM-02-02 amfleet ii lounge ",
+    "kind": "Amtrak",
+    "group": "Amtrak - other",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/AM-02-02_amfleet_ii_lounge_.jpg",
+    "first_seen": null
+   },
+   {
+    "name": "AM-03-01_superliner_i_coach_",
+    "title": "AM-03-01 superliner i coach ",
+    "kind": "Amtrak",
+    "group": "Amtrak - other",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/AM-03-01_superliner_i_coach_.jpg",
+    "first_seen": null
+   },
+   {
+    "name": "AM-03-02_superliner_ii_coach_",
+    "title": "AM-03-02 superliner ii coach ",
+    "kind": "Amtrak",
+    "group": "Amtrak - other",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/AM-03-02_superliner_ii_coach_.jpg",
+    "first_seen": null
+   },
+   {
+    "name": "AM-03-03_superliner_i_coach_baggage_",
+    "title": "AM-03-03 superliner i coach baggage ",
+    "kind": "Amtrak",
+    "group": "Amtrak - other",
+    "updated": "2026-12-24",
+    "thumb": "thumbs/AM-03-03_superliner_i_coach_baggage_.jpg",
+    "first_seen": null
+   }
+  ],
+  "recent_count": 423,
+  "missing_pictures": [
+   {
+    "name": "Chicago_Union_Station_North_inside",
+    "title": "Chicago Union Station North inside",
+    "kind": "Stations",
+    "group": "North Dakota",
+    "updated": "2026-12-24",
+    "thumb": null,
+    "first_seen": "2026-12-25"
+   }
+  ],
+  "missing_count": 1,
+  "kits": {
+   "G": 562,
+   "O": 553,
+   "HO": 546
+  }
+ },
+ "systems": {
+  "site_mb": 874,
+  "site_limit_mb": 1000,
+  "budget_mb": 900,
+  "this_run": {
+   "start": "2026-12-26 02:00",
+   "fails": 0,
+   "problems": [],
+   "compress": {
+    "made": 40,
+    "same": 0,
+    "failed": 0
+   },
+   "stories": 1189,
+   "pictures": 2100,
+   "photos": 0
+  },
+  "runs": [
+   {
+    "start": "2026-12-25 02:00",
+    "fails": 0,
+    "problems": [],
+    "compress": {
+     "made": 2253,
+     "same": 0,
+     "failed": 0
+    },
+    "stories": 1159,
+    "pictures": 2080,
+    "photos": 0,
+    "pages_models": 2081,
+    "pages_mb": 873,
+    "ok": true,
+    "minutes": 60,
+    "end": "2026-12-25 02:59"
+   },
+   {
+    "start": "2026-12-24 02:00",
+    "fails": 0,
+    "problems": [],
+    "compress": {
+     "made": 851,
+     "same": 0,
+     "failed": 0
+    },
+    "stories": 1130,
+    "pictures": 2040,
+    "photos": 0,
+    "pages_models": 2062,
+    "pages_mb": 835,
+    "ok": true,
+    "minutes": 48,
+    "end": "2026-12-24 02:48"
+   },
+   {
+    "start": "2026-12-23 14:49",
+    "fails": 0,
+    "problems": [],
+    "compress": {
+     "made": 729,
+     "same": 0,
+     "failed": 0
+    },
+    "stories": 964,
+    "pictures": 1878,
+    "photos": 0,
+    "pages_models": 1907,
+    "pages_mb": 827,
+    "ok": true,
+    "minutes": 105,
+    "end": "2026-12-23 16:33"
+   },
+   {
+    "start": "2026-12-23 02:00",
+    "fails": 0,
+    "problems": [],
+    "compress": {
+     "made": 774,
+     "same": 0,
+     "failed": 0
+    },
+    "stories": 711,
+    "pictures": 1623,
+    "photos": 0,
+    "pages_models": 1654,
+    "pages_mb": 817,
+    "ok": true,
+    "minutes": 41,
+    "end": "2026-12-23 02:41"
+   },
+   {
+    "start": "2026-12-22 20:35",
+    "fails": 0,
+    "problems": [],
+    "compress": {
+     "made": 130,
+     "same": 0,
+     "failed": 0
+    },
+    "stories": 684,
+    "pictures": 1529,
+    "photos": 0,
+    "pages_models": 1643,
+    "pages_mb": 816,
+    "ok": true,
+    "minutes": 53,
+    "end": "2026-12-22 21:28"
+   },
+   {
+    "start": "2026-12-22 19:45",
+    "fails": 0,
+    "problems": [],
+    "compress": {
+     "made": 987,
+     "same": 0,
+     "failed": 0
+    },
+    "stories": 592,
+    "pictures": 1529,
+    "photos": 0,
+    "pages_models": 1551,
+    "pages_mb": 813,
+    "ok": true,
+    "minutes": 44,
+    "end": "2026-12-22 20:28"
+   },
+   {
+    "start": "2026-12-22 02:00",
+    "fails": 0,
+    "problems": [],
+    "stories": 357,
+    "pictures": 1180,
+    "photos": 0,
+    "pages_models": 1314,
+    "pages_mb": 800,
+    "ok": true,
+    "minutes": 14,
+    "end": "2026-12-22 02:14"
+   },
+   {
+    "start": "2026-12-21 02:00",
+    "fails": 0,
+    "problems": [],
+    "stories": 347,
+    "pictures": 1180,
+    "photos": 0,
+    "pages_models": 1314,
+    "pages_mb": 800,
+    "ok": true,
+    "minutes": 14,
+    "end": "2026-12-21 02:14"
+   },
+   {
+    "start": "2026-12-20 16:46",
+    "fails": 0,
+    "problems": [],
+    "stories": 347,
+    "pictures": 1180,
+    "photos": 0,
+    "pages_models": 1314,
+    "pages_mb": 800,
+    "ok": true,
+    "minutes": 11,
+    "end": "2026-12-20 16:58"
+   },
+   {
+    "start": "2026-12-20 16:32",
+    "fails": 0,
+    "problems": [],
+    "compress": {
+     "made": 1,
+     "same": 0,
+     "failed": 0
+    },
+    "stories": 347,
+    "pictures": 1180,
+    "photos": 0,
+    "pages_models": 1315,
+    "pages_mb": 801,
+    "ok": true,
+    "minutes": 15,
+    "end": "2026-12-20 16:46"
+   },
+   {
+    "start": "2026-12-20 15:02",
+    "fails": 0,
+    "problems": [],
+    "stories": 347,
+    "pictures": 1180,
+    "photos": 0,
+    "pages_models": 1315,
+    "pages_mb": 801,
+    "ok": true,
+    "minutes": 12,
+    "end": "2026-12-20 15:14"
+   },
+   {
+    "start": "2026-12-20 14:37",
+    "fails": 0,
+    "problems": [],
+    "compress": {
+     "made": 30,
+     "same": 0,
+     "failed": 0
+    },
+    "stories": 347,
+    "pictures": 1180,
+    "photos": 0,
+    "pages_models": 1315,
+    "pages_mb": 801,
+    "ok": true,
+    "minutes": 13,
+    "end": "2026-12-20 14:50"
+   },
+   {
+    "start": "2026-12-20 13:17",
+    "fails": 0,
+    "problems": [],
+    "compress": {
+     "made": 218,
+     "same": 0,
+     "failed": 0
+    },
+    "stories": 347,
+    "pictures": 1415,
+    "photos": 0,
+    "pages_models": 1550,
+    "pages_mb": 798,
+    "ok": true,
+    "minutes": 31,
+    "end": "2026-12-20 13:48"
+   },
+   {
+    "start": "2026-12-20 07:55",
+    "fails": 0,
+    "problems": [],
+    "compress": {
+     "made": 213,
+     "same": 0,
+     "failed": 0
+    },
+    "stories": 347,
+    "pictures": 1240,
+    "photos": 0,
+    "pages_models": 1375,
+    "pages_mb": 717,
+    "ok": true,
+    "minutes": 18,
+    "end": "2026-12-20 08:13"
+   }
+  ],
+  "aurora": {
+   "done_7d": 778,
+   "failed_7d": 0,
+   "last": {
+    "job": "nightly_buildings_1225",
+    "state": "DONE",
+    "when": "2026-12-25 21:56"
+   },
+   "waiting": 0,
+   "recent": [
+    {
+     "job": "nightly_buildings_1225",
+     "state": "DONE",
+     "when": "2026-12-25 21:56"
+    },
+    {
+     "job": "rsw_christmas_card_v2_1225",
+     "state": "DONE",
+     "when": "2026-12-25 19:19"
+    },
+    {
+     "job": "rsw_christmas_card_1225",
+     "state": "DONE",
+     "when": "2026-12-25 19:16"
+    },
+    {
+     "job": "nightly_buildings_1224",
+     "state": "DONE",
+     "when": "2026-12-25 19:13"
+    },
+    {
+     "job": "madison_west_fly_1224",
+     "state": "DONE",
+     "when": "2026-12-25 19:12"
+    },
+    {
+     "job": "hw_1930_openobs_v2_1224",
+     "state": "DONE",
+     "when": "2026-12-24 13:49"
+    },
+    {
+     "job": "viewer_thumbs_1224",
+     "state": "DONE",
+     "when": "2026-12-24 13:48"
+    },
+    {
+     "job": "ribside_lettering_fix_1223",
+     "state": "DONE",
+     "when": "2026-12-24 13:46"
+    },
+    {
+     "job": "nightly_buildings_1223",
+     "state": "DONE",
+     "when": "2026-12-24 13:43"
+    },
+    {
+     "job": "cus_north_1223",
+     "state": "DONE",
+     "when": "2026-12-24 13:34"
+    }
+   ]
+  },
+  "github": {
+   "repo": "n9szf/RSW",
+   "repo_ideal_mb": 1000,
+   "repo_limit_mb": 5000,
+   "release_files_limit": 1000,
+   "file_limit_mb": 2048,
+   "releases": [
+    {
+     "tag": "3d-models-stations-west",
+     "files": 750,
+     "mb": 437,
+     "largest_mb": 5,
+     "downloads": 1
+    },
+    {
+     "tag": "3d-models-amtrak",
+     "files": 521,
+     "mb": 663,
+     "largest_mb": 6,
+     "downloads": 1
+    },
+    {
+     "tag": "3d-models-fullsize",
+     "files": 439,
+     "mb": 375,
+     "largest_mb": 3,
+     "downloads": 438
+    },
+    {
+     "tag": "3d-models-stations",
+     "files": 407,
+     "mb": 613,
+     "largest_mb": 139,
+     "downloads": 0
+    },
+    {
+     "tag": "3d-models",
+     "files": 244,
+     "mb": 2490,
+     "largest_mb": 21,
+     "downloads": 245
+    }
+   ],
+   "repo_mb": 918,
+   "release_mb": 4578
+  }
+ },
+ "buildings": {
+  "total": 2488,
+  "done": 1069,
+  "todo": 1234,
+  "unable": 185,
+  "states": [
+   {
+    "state": "WI",
+    "done": 222,
+    "todo": 179,
+    "unable": 34
+   },
+   {
+    "state": "IA",
+    "done": 243,
+    "todo": 141,
+    "unable": 36
+   },
+   {
+    "state": "WA",
+    "done": 78,
+    "todo": 180,
+    "unable": 12
+   },
+   {
+    "state": "SD",
+    "done": 164,
+    "todo": 89,
+    "unable": 10
+   },
+   {
+    "state": "MN",
+    "done": 142,
+    "todo": 101,
+    "unable": 15
+   },
+   {
+    "state": "MT",
+    "done": 42,
+    "todo": 164,
+    "unable": 24
+   },
+   {
+    "state": "IL",
+    "done": 97,
+    "todo": 105,
+    "unable": 20
+   },
+   {
+    "state": "MI",
+    "done": 14,
+    "todo": 81,
+    "unable": 12
+   },
+   {
+    "state": "IN",
+    "done": 14,
+    "todo": 79,
+    "unable": 10
+   },
+   {
+    "state": "ID",
+    "done": 11,
+    "todo": 55,
+    "unable": 3
+   },
+   {
+    "state": "ND",
+    "done": 28,
+    "todo": 37,
+    "unable": 2
+   },
+   {
+    "state": "MO",
+    "done": 14,
+    "todo": 13,
+    "unable": 7
+   },
+   {
+    "state": "OR",
+    "done": 0,
+    "todo": 8,
+    "unable": 0
+   },
+   {
+    "state": "NE",
+    "done": 0,
+    "todo": 2,
+    "unable": 0
+   }
+  ],
+  "nights": 14,
+  "last_night": "2026-12-25",
+  "last": [
+   {
+    "station": "Pemberton",
+    "state": "MN",
+    "result": "done",
+    "year": "c.1907",
+    "stands": "no"
+   },
+   {
+    "station": "Rapidan",
+    "state": "MN",
+    "result": "done",
+    "year": "1906",
+    "stands": "yes (Rapidan Area Museum)"
+   },
+   {
+    "station": "Webster",
+    "state": "MN",
+    "result": "done",
+    "year": "1903",
+    "stands": "yes (moved to Little Log House Pioneer Village, Hastings)"
+   },
+   {
+    "station": "Wegdahl",
+    "state": "MN",
+    "result": "done",
+    "year": "",
+    "stands": "no (past station)"
+   },
+   {
+    "station": "Dawn",
+    "state": "MO",
+    "result": "done",
+    "year": "c.1887",
+    "stands": "unknown"
+   },
+   {
+    "station": "Delmar Blvd",
+    "state": "MO",
+    "result": "todo",
+    "year": "",
+    "stands": ""
+   },
+   {
+    "station": "Barber",
+    "state": "MT",
+    "result": "unable",
+    "year": "",
+    "stands": ""
+   },
+   {
+    "station": "Becket",
+    "state": "MT",
+    "result": "unable",
+    "year": "",
+    "stands": ""
+   },
+   {
+    "station": "Big Sag",
+    "state": "MT",
+    "result": "unable",
+    "year": "",
+    "stands": ""
+   },
+   {
+    "station": "Bonner Jct",
+    "state": "MT",
+    "result": "unable",
+    "year": "",
+    "stands": ""
+   },
+   {
+    "station": "Bundy",
+    "state": "MT",
+    "result": "unable",
+    "year": "",
+    "stands": ""
+   },
+   {
+    "station": "Carterville",
+    "state": "MT",
+    "result": "done",
+    "year": "c.1909",
+    "stands": "no"
+   },
+   {
+    "station": "Dorsey",
+    "state": "MT",
+    "result": "unable",
+    "year": "",
+    "stands": ""
+   },
+   {
+    "station": "Fairfield",
+    "state": "MT",
+    "result": "done",
+    "year": "",
+    "stands": "unknown"
+   },
+   {
+    "station": "Hanover",
+    "state": "MT",
+    "result": "unable",
+    "year": "",
+    "stands": ""
+   },
+   {
+    "station": "Ingomar",
+    "state": "MT",
+    "result": "done",
+    "year": "c.1909",
+    "stands": "yes (private house)"
+   },
+   {
+    "station": "Lacomb",
+    "state": "MT",
+    "result": "unable",
+    "year": "",
+    "stands": ""
+   },
+   {
+    "station": "Musselshell",
+    "state": "MT",
+    "result": "done",
+    "year": "c.1909",
+    "stands": "unknown"
+   },
+   {
+    "station": "Square Butte",
+    "state": "MT",
+    "result": "unable",
+    "year": "",
+    "stands": ""
+   },
+   {
+    "station": "Vananda",
+    "state": "MT",
+    "result": "done",
+    "year": "c.1908",
+    "stands": "no (removed 1950s)"
+   }
+  ],
+  "per_night": [
+   {
+    "night": "2026-12-11",
+    "done": 10,
+    "unable": 2
+   },
+   {
+    "night": "2026-12-12",
+    "done": 21,
+    "unable": 5
+   },
+   {
+    "night": "2026-12-13",
+    "done": 1,
+    "unable": 0
+   },
+   {
+    "night": "2026-12-15",
+    "done": 10,
+    "unable": 0
+   },
+   {
+    "night": "2026-12-16",
+    "done": 50,
+    "unable": 7
+   },
+   {
+    "night": "2026-12-17",
+    "done": 20,
+    "unable": 4
+   },
+   {
+    "night": "2026-12-18",
+    "done": 20,
+    "unable": 4
+   },
+   {
+    "night": "2026-12-19",
+    "done": 89,
+    "unable": 17
+   },
+   {
+    "night": "2026-12-20",
+    "done": 20,
+    "unable": 9
+   },
+   {
+    "night": "2026-12-21",
+    "done": 10,
+    "unable": 2
+   },
+   {
+    "night": "2026-12-22",
+    "done": 256,
+    "unable": 8
+   },
+   {
+    "night": "2026-12-23",
+    "done": 415,
+    "unable": 26
+   },
+   {
+    "night": "2026-12-24",
+    "done": 18,
+    "unable": 6
+   },
+   {
+    "night": "2026-12-25",
+    "done": 10,
+    "unable": 9
+   }
+  ]
+ },
+ "trend": [
+  {
+   "day": "2026-12-11",
+   "open": 490,
+   "done": 208,
+   "models": 1050,
+   "pictures": 1049,
+   "site_mb": 624
+  },
+  {
+   "day": "2026-12-12",
+   "open": 507,
+   "done": 211,
+   "models": 1061,
+   "pictures": 1051,
+   "site_mb": 626
+  },
+  {
+   "day": "2026-12-13",
+   "open": 533,
+   "done": 223,
+   "models": 1081,
+   "pictures": 1051,
+   "site_mb": 629
+  },
+  {
+   "day": "2026-12-14",
+   "open": 533,
+   "done": 223,
+   "models": 1093,
+   "pictures": 1081,
+   "site_mb": 631
+  },
+  {
+   "day": "2026-12-15",
+   "open": 536,
+   "done": 223,
+   "models": 1095,
+   "pictures": 1093,
+   "site_mb": 631
+  },
+  {
+   "day": "2026-12-16",
+   "open": 548,
+   "done": 237,
+   "models": 1116,
+   "pictures": 1116,
+   "site_mb": 631
+  },
+  {
+   "day": "2026-12-17",
+   "open": 600,
+   "done": 256,
+   "models": 1138,
+   "pictures": 1138,
+   "site_mb": 632
+  },
+  {
+   "day": "2026-12-18",
+   "open": 674,
+   "done": 260,
+   "models": 1178,
+   "pictures": 1178,
+   "site_mb": 637
+  },
+  {
+   "day": "2026-12-19",
+   "open": 698,
+   "done": 260,
+   "models": 1199,
+   "pictures": 1178,
+   "site_mb": 637
+  },
+  {
+   "day": "2026-12-20",
+   "open": 798,
+   "done": 263,
+   "models": 1314,
+   "pictures": 1180,
+   "site_mb": 800,
+   "repo_mb": 863,
+   "release_mb": 4002
+  },
+  {
+   "day": "2026-12-21",
+   "open": 797,
+   "done": 265,
+   "models": 1314,
+   "pictures": 1180,
+   "site_mb": 800,
+   "repo_mb": 866,
+   "release_mb": 4003
+  },
+  {
+   "day": "2026-12-22",
+   "open": 836,
+   "done": 13,
+   "models": 1643,
+   "pictures": 1529,
+   "site_mb": 816,
+   "repo_mb": 875,
+   "release_mb": 4097
+  },
+  {
+   "day": "2026-12-23",
+   "open": 832,
+   "done": 17,
+   "models": 1907,
+   "pictures": 1878,
+   "site_mb": 827,
+   "repo_mb": 877,
+   "release_mb": 4142
+  },
+  {
+   "day": "2026-12-24",
+   "open": 813,
+   "done": 37,
+   "models": 2062,
+   "pictures": 2040,
+   "site_mb": 835,
+   "repo_mb": 880,
+   "release_mb": 4195
+  },
+  {
+   "day": "2026-12-25",
+   "open": 810,
+   "done": 40,
+   "models": 2081,
+   "pictures": 2080,
+   "site_mb": 873,
+   "repo_mb": 886,
+   "release_mb": 4568
+  },
+  {
+   "day": "2026-12-26",
+   "open": 810,
+   "done": 40,
+   "models": 2101,
+   "pictures": 2100,
+   "site_mb": 874,
+   "repo_mb": 918,
+   "release_mb": 4578
+  }
+ ]
+}
