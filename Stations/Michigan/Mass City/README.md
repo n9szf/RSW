@@ -46,6 +46,7 @@ Company documents first, then government records, then web (marked).
 - MPL MilwRoad 8443 Standard 24' X 48' Freight and Passenger Depot (1895-1918)
 
 ## Photos (not downloaded - links only)
+Copies of the three MNRHS photos were sent by the Ontonagon County Historical Society (Brandi Steiner, 26 Dec 2026) and are now in reference / Station photos web / Mass City (rights as the MNRHS page; credit MNRHS). Same pictures as below - model not changed.
 - Mass depot looking NE (probably 1960s; unknown, MNRHS page): https://www.mnrhs.org/?p=1463
 - Mass depot east wall from coach window (1905; unknown, MNRHS page): https://www.mnrhs.org/?p=1463
 - MILW gas-electric 5925 at Mass depot (late 1940s-early 1950s; unknown, MNRHS page): https://www.mnrhs.org/?p=1463
