@@ -48,6 +48,8 @@ CUSTOM = {'Racine_Junction', 'Fond_du_Lac', 'Columbus', 'Milton', 'Mayville', 'C
           # nightly buildings 2026-12-29
           'Fernwood', 'Harvard', 'Potlatch', 'Princeton_ID', 'St_Joe', 'Edgebrook', 'Hanson_Park', 'Hermosa',
           'Long_Lake', 'Mont_Clare', 'Wilkinson', 'Wilton_IL', 'Heltonville', 'West_Clinton', 'Armstrong', 'Biscay', 'Dahlgren', 'Miloma',
+          # nightly buildings 2026-12-31
+          'Wirock', 'Agawam', 'Danvers', 'Hilger', 'Falls_Yard', 'Gallatin_Gateway',
           'Milton_Junction'}   # nightly buildings 18 Dec 2026 (hand-built)   # nightly buildings 17 Dec 2026 (hand-built)   # nightly buildings 16 Dec 2026 evening run (hand-built)   # nightly buildings 16 Dec 2026 second run (hand-built)   # nightly buildings 16 Dec 2026 (hand-built)   # nightly buildings 15 Dec 2026 (hand-built)   # nightly buildings 12 Dec 2026 evening (hand-built)   # nightly buildings 12 Dec 2026 (hand-built)   # nightly buildings 11 Dec 2026 (hand-built)   # Milton hand-built from B-1626/B-1628, 10 Dec 2026   # hand-built files - do not overwrite
 for key, d in S.items():
     if key in CUSTOM: continue
